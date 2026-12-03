@@ -4,4 +4,10 @@
          to allow setting breakpoints, to provide hot reload, etc.
     -->
     <uses-permission android:name="android.permission.INTERNET"/>
+
+    <!-- DEBUG BUILDS ONLY: the Firebase emulators (Auth 9099, Firestore 8085,
+         Storage 9199) speak plain http:// at 10.0.2.2 or a LAN IP, which
+         Android blocks by default ("Cleartext HTTP traffic not permitted").
+         Release builds don't include this file, so they stay HTTPS-only. -->
+    <application android:usesCleartextTraffic="true"/>
 </manifest>

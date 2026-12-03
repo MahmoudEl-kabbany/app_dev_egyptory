@@ -400,6 +400,7 @@ GoRoute(path: ':tripId', builder: (_, state) =&gt; LivePlanScreen(tripId: state.
 <table>
   <tr><th>Symptom</th><th>Fix</th></tr>
   <tr><td>"Could not start Firestore Emulator, port taken"</td><td>Something else is on 8085, often a leftover emulator. On Windows, <code>emulators:exec</code> can leave the Java process running. Find it with <code>Get-NetTCPConnection -LocalPort 8085</code> and end that PID. We moved off 8080 because XAMPP/Apache often uses it.</td></tr>
+  <tr><td>"Cleartext HTTP traffic to 10.0.2.2 not permitted"</td><td>Already fixed in <code>android/app/src/debug/AndroidManifest.xml</code> (cleartext allowed in debug builds only). If you still see it, fully stop the app and run again: a manifest change needs a rebuild, not a hot reload.</td></tr>
   <tr><td>App can't reach emulators</td><td>An Android emulator sees your PC as <code>10.0.2.2</code> (the default). On a real phone use <code>--dart-define=EMULATOR_HOST=&lt;PC LAN IP&gt;</code> and allow the ports through the firewall.</td></tr>
   <tr><td><code>PERMISSION_DENIED</code></td><td>The rules said no. Check that your write matches your section (field names, status, IDs), and that queries include the same conditions. Reproduce it in <code>rules.test.js</code>.</td></tr>
   <tr><td><code>FAILED_PRECONDITION: requires an index</code></td><td>Open the link in the error, then copy the index into <code>firestore.indexes.json</code>.</td></tr>
