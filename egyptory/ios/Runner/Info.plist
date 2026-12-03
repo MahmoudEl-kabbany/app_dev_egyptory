@@ -66,5 +66,26 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Egyptory uses your location to verify check-ins, find nearby monuments and show live distances to your group.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Egyptory uses the camera for Snap and Listen and for trip photos.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Egyptory lets you pick photos for Snap and Listen and your Egyptures album.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Egyptory uses the microphone for spoken hints in Snap and Listen.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Egyptory turns your spoken hint into text to identify what you photographed.</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>egyptory</string>
+			</array>
+		</dict>
+	</array>
+	<key>FlutterDeepLinkingEnabled</key>
+	<true/>
 </dict>
 </plist>

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "922626222053",
+    "project_id": "egyptory-d3510",
+    "storage_bucket": "egyptory-d3510.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:922626222053:android:a0ef7ec0ac6ca56a88310c",
+        "android_client_info": {
+          "package_name": "com.egyptory.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBxRaAd23Y5s1nHc7qc3oXLoh1N1c9eYBc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

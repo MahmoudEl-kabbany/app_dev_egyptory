@@ -1,0 +1,787 @@
+{
+  "_note": "Fact cards are DRAFTS (verified:false). A teammate must check each bullet, add Arabic bullets and sources, then set verified:true.",
+  "places": [
+    {
+      "id": "luxor-karnak",
+      "cityId": "luxor",
+      "nameEn": "Karnak Temple",
+      "nameAr": "معبد الكرنك",
+      "type": "temple",
+      "location": {
+        "lat": 25.7188,
+        "lng": 32.6573
+      },
+      "tags": [
+        "ancient-history",
+        "temples",
+        "photography"
+      ],
+      "eras": [
+        "pharaonic"
+      ],
+      "openingHours": {
+        "mon": [
+          {
+            "open": 360,
+            "close": 1050
+          }
+        ],
+        "tue": [
+          {
+            "open": 360,
+            "close": 1050
+          }
+        ],
+        "wed": [
+          {
+            "open": 360,
+            "close": 1050
+          }
+        ],
+        "thu": [
+          {
+            "open": 360,
+            "close": 1050
+          }
+        ],
+        "fri": [
+          {
+            "open": 360,
+            "close": 1050
+          }
+        ],
+        "sat": [
+          {
+            "open": 360,
+            "close": 1050
+          }
+        ],
+        "sun": [
+          {
+            "open": 360,
+            "close": 1050
+          }
+        ]
+      },
+      "avgVisitMin": 150,
+      "outdoor": true,
+      "descriptionEn": "The vast temple complex of Amun-Ra, built and expanded over some 2,000 years.",
+      "ratingAvg": 0,
+      "ratingCount": 0,
+      "featured": false,
+      "subElements": [
+        {
+          "id": "great-hypostyle-hall",
+          "nameEn": "Great Hypostyle Hall",
+          "nameAr": "بهو الأعمدة الكبير",
+          "hintKeywords": [
+            "hall",
+            "columns",
+            "hypostyle"
+          ],
+          "factCard": {
+            "bulletsEn": [
+              "Has 134 sandstone columns arranged in 16 rows.",
+              "The 12 central columns are about 21 m tall; the others about 15 m.",
+              "Begun under Seti I and completed under Ramesses II (19th Dynasty, 13th century BC).",
+              "Covers roughly 5,000 square metres."
+            ],
+            "bulletsAr": [],
+            "sources": [],
+            "verified": false
+          }
+        },
+        {
+          "id": "hatshepsut-obelisk",
+          "nameEn": "Obelisk of Hatshepsut",
+          "nameAr": "مسلة حتشبسوت",
+          "hintKeywords": [
+            "obelisk",
+            "hatshepsut",
+            "granite"
+          ],
+          "factCard": {
+            "bulletsEn": [
+              "Erected by Queen Hatshepsut of the 18th Dynasty.",
+              "About 29 m tall, among the tallest standing ancient obelisks.",
+              "Cut from a single block of red granite quarried at Aswan."
+            ],
+            "bulletsAr": [],
+            "sources": [],
+            "verified": false
+          }
+        },
+        {
+          "id": "sacred-lake",
+          "nameEn": "Sacred Lake",
+          "nameAr": "البحيرة المقدسة",
+          "hintKeywords": [
+            "lake",
+            "water",
+            "pool"
+          ],
+          "factCard": {
+            "bulletsEn": [
+              "Used by priests for ritual purification before ceremonies.",
+              "One of the largest sacred lakes of any Egyptian temple."
+            ],
+            "bulletsAr": [],
+            "sources": [],
+            "verified": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "luxor-temple",
+      "cityId": "luxor",
+      "nameEn": "Luxor Temple",
+      "nameAr": "معبد الأقصر",
+      "type": "temple",
+      "location": {
+        "lat": 25.6995,
+        "lng": 32.639
+      },
+      "tags": [
+        "ancient-history",
+        "temples",
+        "sunsets",
+        "night"
+      ],
+      "eras": [
+        "pharaonic",
+        "roman",
+        "islamic"
+      ],
+      "openingHours": {
+        "mon": [
+          {
+            "open": 360,
+            "close": 1320
+          }
+        ],
+        "tue": [
+          {
+            "open": 360,
+            "close": 1320
+          }
+        ],
+        "wed": [
+          {
+            "open": 360,
+            "close": 1320
+          }
+        ],
+        "thu": [
+          {
+            "open": 360,
+            "close": 1320
+          }
+        ],
+        "fri": [
+          {
+            "open": 360,
+            "close": 1320
+          }
+        ],
+        "sat": [
+          {
+            "open": 360,
+            "close": 1320
+          }
+        ],
+        "sun": [
+          {
+            "open": 360,
+            "close": 1320
+          }
+        ]
+      },
+      "avgVisitMin": 90,
+      "outdoor": true,
+      "descriptionEn": "Riverside temple built mainly by Amenhotep III and Ramesses II, beautifully lit at night.",
+      "ratingAvg": 0,
+      "ratingCount": 0,
+      "featured": false,
+      "subElements": [
+        {
+          "id": "ramesses-obelisk",
+          "nameEn": "Obelisk of Ramesses II",
+          "nameAr": "مسلة رمسيس الثاني",
+          "hintKeywords": [
+            "obelisk",
+            "pylon",
+            "entrance"
+          ],
+          "factCard": {
+            "bulletsEn": [
+              "Stands before the first pylon built by Ramesses II.",
+              "Its twin was given to France and has stood in the Place de la Concorde, Paris, since 1836."
+            ],
+            "bulletsAr": [],
+            "sources": [],
+            "verified": false
+          }
+        },
+        {
+          "id": "avenue-of-sphinxes",
+          "nameEn": "Avenue of Sphinxes",
+          "nameAr": "طريق الكباش",
+          "hintKeywords": [
+            "sphinx",
+            "avenue",
+            "road"
+          ],
+          "factCard": {
+            "bulletsEn": [
+              "A processional road of about 2.7 km linking Luxor Temple to Karnak.",
+              "Reopened to visitors in 2021 after decades of excavation."
+            ],
+            "bulletsAr": [],
+            "sources": [],
+            "verified": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "luxor-valley-of-kings",
+      "cityId": "luxor",
+      "nameEn": "Valley of the Kings",
+      "nameAr": "وادي الملوك",
+      "type": "monument",
+      "location": {
+        "lat": 25.7402,
+        "lng": 32.6014
+      },
+      "tags": [
+        "ancient-history",
+        "tombs",
+        "hidden-gems"
+      ],
+      "eras": [
+        "pharaonic"
+      ],
+      "openingHours": {
+        "mon": [
+          {
+            "open": 360,
+            "close": 1020
+          }
+        ],
+        "tue": [
+          {
+            "open": 360,
+            "close": 1020
+          }
+        ],
+        "wed": [
+          {
+            "open": 360,
+            "close": 1020
+          }
+        ],
+        "thu": [
+          {
+            "open": 360,
+            "close": 1020
+          }
+        ],
+        "fri": [
+          {
+            "open": 360,
+            "close": 1020
+          }
+        ],
+        "sat": [
+          {
+            "open": 360,
+            "close": 1020
+          }
+        ],
+        "sun": [
+          {
+            "open": 360,
+            "close": 1020
+          }
+        ]
+      },
+      "avgVisitMin": 180,
+      "outdoor": true,
+      "descriptionEn": "Royal burial valley on the West Bank used during the New Kingdom.",
+      "ratingAvg": 0,
+      "ratingCount": 0,
+      "featured": false,
+      "subElements": [
+        {
+          "id": "tomb-tutankhamun",
+          "nameEn": "Tomb of Tutankhamun (KV62)",
+          "nameAr": "مقبرة توت عنخ آمون",
+          "hintKeywords": [
+            "tutankhamun",
+            "kv62",
+            "tomb"
+          ],
+          "factCard": {
+            "bulletsEn": [
+              "Discovered by Howard Carter in November 1922.",
+              "Found largely intact, with over 5,000 objects."
+            ],
+            "bulletsAr": [],
+            "sources": [],
+            "verified": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "luxor-hatshepsut-temple",
+      "cityId": "luxor",
+      "nameEn": "Temple of Hatshepsut",
+      "nameAr": "معبد حتشبسوت",
+      "type": "temple",
+      "location": {
+        "lat": 25.7383,
+        "lng": 32.6065
+      },
+      "tags": [
+        "ancient-history",
+        "temples",
+        "photography"
+      ],
+      "eras": [
+        "pharaonic"
+      ],
+      "openingHours": {
+        "mon": [
+          {
+            "open": 360,
+            "close": 1020
+          }
+        ],
+        "tue": [
+          {
+            "open": 360,
+            "close": 1020
+          }
+        ],
+        "wed": [
+          {
+            "open": 360,
+            "close": 1020
+          }
+        ],
+        "thu": [
+          {
+            "open": 360,
+            "close": 1020
+          }
+        ],
+        "fri": [
+          {
+            "open": 360,
+            "close": 1020
+          }
+        ],
+        "sat": [
+          {
+            "open": 360,
+            "close": 1020
+          }
+        ],
+        "sun": [
+          {
+            "open": 360,
+            "close": 1020
+          }
+        ]
+      },
+      "avgVisitMin": 90,
+      "outdoor": true,
+      "descriptionEn": "Terraced mortuary temple at Deir el-Bahari set against the cliffs.",
+      "ratingAvg": 0,
+      "ratingCount": 0,
+      "featured": false,
+      "subElements": []
+    },
+    {
+      "id": "luxor-museum",
+      "cityId": "luxor",
+      "nameEn": "Luxor Museum",
+      "nameAr": "متحف الأقصر",
+      "type": "museum",
+      "location": {
+        "lat": 25.7076,
+        "lng": 32.6444
+      },
+      "tags": [
+        "ancient-history",
+        "museums",
+        "indoor"
+      ],
+      "eras": [
+        "pharaonic"
+      ],
+      "openingHours": {
+        "mon": [
+          {
+            "open": 540,
+            "close": 840
+          },
+          {
+            "open": 1020,
+            "close": 1260
+          }
+        ],
+        "tue": [
+          {
+            "open": 540,
+            "close": 840
+          },
+          {
+            "open": 1020,
+            "close": 1260
+          }
+        ],
+        "wed": [
+          {
+            "open": 540,
+            "close": 840
+          },
+          {
+            "open": 1020,
+            "close": 1260
+          }
+        ],
+        "thu": [
+          {
+            "open": 540,
+            "close": 840
+          },
+          {
+            "open": 1020,
+            "close": 1260
+          }
+        ],
+        "fri": [
+          {
+            "open": 540,
+            "close": 840
+          },
+          {
+            "open": 1020,
+            "close": 1260
+          }
+        ],
+        "sat": [
+          {
+            "open": 540,
+            "close": 840
+          },
+          {
+            "open": 1020,
+            "close": 1260
+          }
+        ],
+        "sun": [
+          {
+            "open": 540,
+            "close": 840
+          },
+          {
+            "open": 1020,
+            "close": 1260
+          }
+        ]
+      },
+      "avgVisitMin": 90,
+      "outdoor": false,
+      "descriptionEn": "Compact museum of finds from Theban temples and tombs.",
+      "ratingAvg": 0,
+      "ratingCount": 0,
+      "featured": false,
+      "subElements": []
+    },
+    {
+      "id": "luxor-corniche",
+      "cityId": "luxor",
+      "nameEn": "Corniche walk",
+      "nameAr": "كورنيش الأقصر",
+      "type": "viewpoint",
+      "location": {
+        "lat": 25.701,
+        "lng": 32.6385
+      },
+      "tags": [
+        "sunsets",
+        "slow-pace",
+        "free"
+      ],
+      "eras": [
+        "modern"
+      ],
+      "openingHours": {
+        "mon": [
+          {
+            "open": 0,
+            "close": 1439
+          }
+        ],
+        "tue": [
+          {
+            "open": 0,
+            "close": 1439
+          }
+        ],
+        "wed": [
+          {
+            "open": 0,
+            "close": 1439
+          }
+        ],
+        "thu": [
+          {
+            "open": 0,
+            "close": 1439
+          }
+        ],
+        "fri": [
+          {
+            "open": 0,
+            "close": 1439
+          }
+        ],
+        "sat": [
+          {
+            "open": 0,
+            "close": 1439
+          }
+        ],
+        "sun": [
+          {
+            "open": 0,
+            "close": 1439
+          }
+        ]
+      },
+      "avgVisitMin": 45,
+      "outdoor": true,
+      "descriptionEn": "Shaded Nile promenade between Luxor Temple and Karnak.",
+      "ratingAvg": 0,
+      "ratingCount": 0,
+      "featured": false,
+      "subElements": []
+    },
+    {
+      "id": "luxor-souk",
+      "cityId": "luxor",
+      "nameEn": "Luxor souk",
+      "nameAr": "سوق الأقصر",
+      "type": "market",
+      "location": {
+        "lat": 25.6985,
+        "lng": 32.6415
+      },
+      "tags": [
+        "bazaars",
+        "street-food",
+        "shopping"
+      ],
+      "eras": [
+        "modern"
+      ],
+      "openingHours": {
+        "mon": [
+          {
+            "open": 540,
+            "close": 1380
+          }
+        ],
+        "tue": [
+          {
+            "open": 540,
+            "close": 1380
+          }
+        ],
+        "wed": [
+          {
+            "open": 540,
+            "close": 1380
+          }
+        ],
+        "thu": [
+          {
+            "open": 540,
+            "close": 1380
+          }
+        ],
+        "fri": [
+          {
+            "open": 540,
+            "close": 1380
+          }
+        ],
+        "sat": [
+          {
+            "open": 540,
+            "close": 1380
+          }
+        ],
+        "sun": [
+          {
+            "open": 540,
+            "close": 1380
+          }
+        ]
+      },
+      "avgVisitMin": 60,
+      "outdoor": true,
+      "descriptionEn": "Covered market for spices, lunch and souvenirs.",
+      "ratingAvg": 0,
+      "ratingCount": 0,
+      "featured": false,
+      "subElements": []
+    },
+    {
+      "id": "luxor-felucca",
+      "cityId": "luxor",
+      "nameEn": "Felucca at sunset",
+      "nameAr": "فلوكة وقت الغروب",
+      "type": "viewpoint",
+      "location": {
+        "lat": 25.699,
+        "lng": 32.637
+      },
+      "tags": [
+        "sunsets",
+        "nile",
+        "slow-pace"
+      ],
+      "eras": [
+        "modern"
+      ],
+      "openingHours": {
+        "mon": [
+          {
+            "open": 900,
+            "close": 1200
+          }
+        ],
+        "tue": [
+          {
+            "open": 900,
+            "close": 1200
+          }
+        ],
+        "wed": [
+          {
+            "open": 900,
+            "close": 1200
+          }
+        ],
+        "thu": [
+          {
+            "open": 900,
+            "close": 1200
+          }
+        ],
+        "fri": [
+          {
+            "open": 900,
+            "close": 1200
+          }
+        ],
+        "sat": [
+          {
+            "open": 900,
+            "close": 1200
+          }
+        ],
+        "sun": [
+          {
+            "open": 900,
+            "close": 1200
+          }
+        ]
+      },
+      "avgVisitMin": 60,
+      "outdoor": true,
+      "descriptionEn": "A traditional sailboat trip on the Nile at golden hour.",
+      "ratingAvg": 0,
+      "ratingCount": 0,
+      "featured": false,
+      "subElements": []
+    },
+    {
+      "id": "luxor-nile-terrace",
+      "cityId": "luxor",
+      "nameEn": "Nile Terrace (demo restaurant)",
+      "nameAr": "نايل تراس",
+      "type": "restaurant",
+      "location": {
+        "lat": 25.7005,
+        "lng": 32.6378
+      },
+      "tags": [
+        "street-food",
+        "nile",
+        "lunch"
+      ],
+      "eras": [
+        "modern"
+      ],
+      "openingHours": {
+        "mon": [
+          {
+            "open": 720,
+            "close": 1380
+          }
+        ],
+        "tue": [
+          {
+            "open": 720,
+            "close": 1380
+          }
+        ],
+        "wed": [
+          {
+            "open": 720,
+            "close": 1380
+          }
+        ],
+        "thu": [
+          {
+            "open": 720,
+            "close": 1380
+          }
+        ],
+        "fri": [
+          {
+            "open": 720,
+            "close": 1380
+          }
+        ],
+        "sat": [
+          {
+            "open": 720,
+            "close": 1380
+          }
+        ],
+        "sun": [
+          {
+            "open": 720,
+            "close": 1380
+          }
+        ]
+      },
+      "avgVisitMin": 75,
+      "outdoor": false,
+      "descriptionEn": "DEMO featured restaurant used in the wireframes.",
+      "ratingAvg": 0,
+      "ratingCount": 0,
+      "featured": true,
+      "subElements": [],
+      "restaurantId": "nile-terrace"
+    }
+  ]
+}

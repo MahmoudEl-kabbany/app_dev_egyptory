@@ -1,0 +1,67 @@
+{
+  "@@locale": "en",
+  "@@x-note": "SHARED FILE. Prefix every key with your feature (auth_, trips_, explore_, ...). Add the same key to app_ar.arb in the same PR. Keep keys grouped under your feature's section.",
+
+  "appName": "Egyptory",
+
+  "@@x-section-common": "---------------- common (everyone) ----------------",
+  "common_save": "Save",
+  "common_cancel": "Cancel",
+  "common_retry": "Retry",
+  "common_loading": "Loading…",
+  "common_error": "Something went wrong",
+  "common_empty": "Nothing here yet",
+  "common_featured": "Featured",
+  "common_local": "Local",
+  "common_comingSoon": "Coming soon",
+  "common_back": "Back",
+
+  "@@x-section-nav": "---------------- navigation (shell) ----------------",
+  "nav_explore": "Explore",
+  "nav_trips": "Trips",
+  "nav_snap": "Snap",
+  "nav_passport": "Passport",
+  "nav_profile": "Profile",
+  "nav_listing": "Listing",
+  "nav_featuring": "Featuring",
+  "nav_reviews": "Reviews",
+
+  "@@x-section-auth": "---------------- auth / profile (Mahmoud Magdy) ----------------",
+  "auth_signInTitle": "Welcome back",
+  "auth_signUpTitle": "Create your account",
+  "auth_email": "Email",
+  "auth_password": "Password",
+  "auth_signIn": "Sign in",
+  "auth_signUp": "Sign up",
+  "auth_noAccount": "No account yet? Sign up",
+  "auth_haveAccount": "Already have an account? Sign in",
+  "auth_onboardingTitle": "Tell us about you",
+  "auth_displayName": "Your name",
+  "auth_roleTraveler": "I'm a traveler",
+  "auth_roleOwner": "I own a restaurant",
+  "auth_continue": "Continue",
+  "auth_signOut": "Sign out",
+  "settings_title": "Settings",
+  "settings_language": "Language",
+  "settings_arabic": "العربية",
+  "settings_english": "English",
+
+  "@@x-section-trips": "---------------- trips / joining (Mahmoud Ashraf) ----------------",
+  "trips_title": "Your trips",
+  "trips_new": "Plan a trip",
+  "trips_joinByCode": "Join with a code",
+  "trips_joinPublic": "Join a trip",
+
+  "@@x-section-explore": "---------------- explore / AI (Rana Ali) ----------------",
+  "explore_title": "Where in Egypt next?",
+  "explore_tapCity": "Tap a city: the map zooms in",
+  "explore_featuredPosters": "Featured posters",
+  "explore_explored": "{count} of {total} explored",
+  "@explore_explored": {
+    "placeholders": {
+      "count": {"type": "int"},
+      "total": {"type": "int"}
+    }
+  },
+  "snap_title": "Snap and Listen"
+}

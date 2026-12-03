@@ -1,30 +1,45 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
+import 'package:egyptory/app.dart';
+import 'package:egyptory/core/services/local_cache.dart';
+import 'package:egyptory/features/notifications/notification_service.dart';
+import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';
+import 'package:firebase_auth_mocks/firebase_auth_mocks.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:google_fonts/google_fonts.dart';
 
-import 'package:egyptory/main.dart';
-
+/// Smoke tests: the whole app (providers + router + redirect) boots with fake
+/// Firebase. Copy this setup to test your own screens.
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+  Widget app({required MockFirebaseAuth auth, FakeFirebaseFirestore? firestore}) => EgyptoryApp(
+        auth: auth,
+        firestore: firestore ?? FakeFirebaseFirestore(),
+        cache: MemoryLocalCache(),
+        notifications: NoopNotificationService(),
+      );
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+  testWidgets('signed-out user lands on sign-in', (tester) async {
+    await tester.pumpWidget(app(auth: MockFirebaseAuth()));
+    await tester.pumpAndSettle();
+    expect(find.text('Welcome back'), findsOneWidget);
+  });
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+  testWidgets('signed-in user without profile lands on onboarding', (tester) async {
+    final auth = MockFirebaseAuth(signedIn: true, mockUser: MockUser(uid: 'u1', email: 'a@b.c'));
+    await tester.pumpWidget(app(auth: auth));
+    await tester.pumpAndSettle();
+    expect(find.text('TELL US ABOUT YOU'), findsOneWidget);
+  });
+
+  testWidgets('signed-in traveler sees the Trips tab', (tester) async {
+    final firestore = FakeFirebaseFirestore();
+    await firestore.doc('users/u1').set({'displayName': 'Rana', 'role': 'traveler'});
+    final auth = MockFirebaseAuth(signedIn: true, mockUser: MockUser(uid: 'u1'));
+    await tester.pumpWidget(app(auth: auth, firestore: firestore));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Trips'));
+    await tester.pumpAndSettle();
+    expect(find.text('YOUR TRIPS'), findsOneWidget);
   });
 }

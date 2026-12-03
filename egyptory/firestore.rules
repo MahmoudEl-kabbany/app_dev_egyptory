@@ -1,0 +1,312 @@
+rules_version = '2';
+
+// =============================================================================
+// Egyptory: Firestore security rules (first full draft, week 1).
+//
+// "Permissions are enforced in Firestore security rules, not only in the
+// interface." (proposal 3B). Each section names its OWNER, who refines it.
+// Cloud Functions use the Admin SDK and bypass these rules: counters,
+// ratings, hiding reported photos, featuring approval.
+//
+// Test locally:  firebase emulators:start   (rules reload on save)
+// Deploy:        firebase deploy --only firestore:rules
+// Collection names mirror lib/core/firestore/firestore_paths.dart.
+// =============================================================================
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---------- helpers ------------------------------------------------------
+    function signedIn() { return request.auth != null; }
+    function uid() { return request.auth.uid; }
+    function isSelf(userId) { return signedIn() && uid() == userId; }
+    function incoming() { return request.resource.data; }
+    function existing() { return resource.data; }
+    function changedKeys() { return incoming().diff(existing()).affectedKeys(); }
+    function onlyChanges(keys) { return changedKeys().hasOnly(keys); }
+
+    function myUser() { return get(/databases/$(database)/documents/users/$(uid())).data; }
+    function isRestaurantOwner() { return signedIn() && myUser().role == 'restaurantOwner'; }
+
+    function blockedEitherWay(a, b) {
+      return exists(/databases/$(database)/documents/blocks/$(a + '_' + b)) || exists(/databases/$(database)/documents/blocks/$(b + '_' + a));
+    }
+
+    // Trip state BEFORE this request (reads) ...
+    function trip(tripId) { return get(/databases/$(database)/documents/trips/$(tripId)).data; }
+    function isMember(tripId) { return signedIn() && uid() in trip(tripId).memberIds; }
+    function isOrganizer(tripId) { return signedIn() && trip(tripId).organizerId == uid(); }
+    // ... and AFTER it (writes; works inside batches that create the trip)
+    function tripAfter(tripId) { return getAfter(/databases/$(database)/documents/trips/$(tripId)).data; }
+    function accessAfter(tripId) { return getAfter(/databases/$(database)/documents/trips/$(tripId)/members/$(uid())).data.access; }
+    function isMemberAfter(tripId) { return signedIn() && uid() in tripAfter(tripId).memberIds; }
+    function isOrganizerAfter(tripId) { return signedIn() && tripAfter(tripId).organizerId == uid(); }
+    function planning(tripId) { return tripAfter(tripId).status == 'planning'; }
+    function canEditPlan(tripId) {
+      return isMemberAfter(tripId) && accessAfter(tripId) in ['organizer', 'edit'] && planning(tripId);
+    }
+    function canVote(tripId) {
+      return isMemberAfter(tripId) && accessAfter(tripId) in ['organizer', 'edit', 'vote'] && planning(tripId);
+    }
+
+    // Verified visit marker: checkIns/{uid_placeId}
+    function visitedPlace(placeId) {
+      return exists(/databases/$(database)/documents/checkIns/$(uid() + '_' + placeId))
+        && get(/databases/$(database)/documents/checkIns/$(uid() + '_' + placeId)).data.verified == true;
+    }
+    function completedTripMember(tripId) {
+      return trip(tripId).status == 'completed' && uid() in trip(tripId).memberIds;
+    }
+
+    // =========================================================================
+    // ACCOUNTS: owner Mahmoud Magdy
+    // =========================================================================
+    // Private profile: only its owner can read it.
+    match /users/{userId} {
+      allow read: if isSelf(userId);
+      allow create: if isSelf(userId) && incoming().role in ['traveler', 'restaurantOwner'];
+      // Role can't be changed by the client after creation (use the setRole function).
+      allow update: if isSelf(userId) && !changedKeys().hasAny(['role']);
+      allow delete: if false;
+    }
+
+    // Public projection: anyone signed in can read; owner writes, but never
+    // the rating/stats (maintained by Cloud Functions).
+    match /publicProfiles/{userId} {
+      allow read: if signedIn();
+      allow create: if isSelf(userId)
+        && !incoming().keys().hasAny(['tripMateRating', 'plansJoined', 'citiesExplored', 'unlockedCityIds']);
+      allow update: if isSelf(userId)
+        && !changedKeys().hasAny(['tripMateRating', 'plansJoined', 'citiesExplored', 'unlockedCityIds']);
+      allow delete: if false;
+    }
+
+    // =========================================================================
+    // PLACES (read-only data, seeded by script): owner Rana Ali
+    // =========================================================================
+    match /cities/{cityId} {
+      allow read: if signedIn();
+      allow write: if false;
+    }
+    match /places/{placeId} {
+      allow read: if signedIn();
+      allow write: if false;
+      match /subElements/{subId} {
+        allow read: if signedIn();
+        allow write: if false;
+      }
+    }
+
+    // =========================================================================
+    // TRIPS: owner Mahmoud Ashraf
+    // =========================================================================
+    match /trips/{tripId} {
+      // Members see their trips; anyone signed in sees public plans.
+      allow read: if signedIn() && (uid() in existing().memberIds || existing().visibility == 'public');
+
+      allow create: if signedIn()
+        && incoming().organizerId == uid()
+        && incoming().memberIds == [uid()]
+        && incoming().status == 'planning';
+
+      allow update: if signedIn() && (
+        // Organizer: full control (lock, visibility, limits, accept members...)
+        existing().organizerId == uid()
+        // Editors: tastes, conflicts, meeting point, title
+        || (uid() in existing().memberIds
+            && get(/databases/$(database)/documents/trips/$(tripId)/members/$(uid())).data.access in ['organizer', 'edit']
+            && onlyChanges(['mergedTastes', 'tasteConflicts', 'meetingPoint', 'title']))
+        // Any member may set the meeting point
+        || (uid() in existing().memberIds && onlyChanges(['meetingPoint']))
+        // Self-join with invite code: add ONLY yourself, and your member doc
+        // (validated below) must exist after this batch.
+        || (onlyChanges(['memberIds'])
+            && incoming().memberIds.toSet().difference(existing().memberIds.toSet()) == [uid()].toSet()
+            && existsAfter(/databases/$(database)/documents/trips/$(tripId)/members/$(uid())))
+      );
+
+      allow delete: if signedIn() && existing().organizerId == uid();
+
+      match /members/{memberId} {
+        allow read: if isMember(tripId);
+        allow create: if signedIn() && (
+          // organizer adds self when creating the trip
+          (memberId == uid() && isOrganizerAfter(tripId) && incoming().access == 'organizer')
+          // organizer adds someone (accepting a join request)
+          || (memberId != uid() && isOrganizerAfter(tripId) && incoming().access != 'organizer')
+          // self-join with a valid invite code for THIS trip, at the code's access level
+          || (memberId == uid()
+              && incoming().inviteCode is string
+              && get(/databases/$(database)/documents/inviteCodes/$(incoming().inviteCode)).data.tripId == tripId
+              && incoming().access == get(/databases/$(database)/documents/inviteCodes/$(incoming().inviteCode)).data.access)
+        );
+        // Members update their own tastes and location (location sharing is opt-in).
+        allow update: if (isSelf(memberId)
+                && onlyChanges(['tastes', 'sharingLocation', 'location', 'locationUpdatedAt', 'simulated']))
+          || isOrganizer(tripId);
+        allow delete: if isSelf(memberId) || isOrganizer(tripId);
+      }
+
+      match /days/{dayId} {
+        allow read: if isMember(tripId);
+        allow write: if canEditPlan(tripId);
+      }
+
+      match /stops/{stopId} {
+        allow read: if isMember(tripId);
+        // boostCount / vetoCount are maintained by the onVoteWritten function.
+        allow create, update: if canEditPlan(tripId)
+          && (resource == null || !changedKeys().hasAny(['boostCount', 'vetoCount']));
+        allow delete: if canEditPlan(tripId);
+      }
+
+      match /votes/{voteId} {
+        allow read: if isMember(tripId);
+        allow create, update: if canVote(tripId)
+          && incoming().uid == uid()
+          && voteId == incoming().stopId + '_' + uid()
+          && incoming().type in ['boost', 'veto'];
+        allow delete: if signedIn() && existing().uid == uid();
+      }
+
+      match /joinRequests/{requesterId} {
+        allow read: if isSelf(requesterId) || isOrganizer(tripId);
+        allow create: if isSelf(requesterId)
+          && trip(tripId).visibility == 'public'
+          && !(uid() in trip(tripId).memberIds)
+          && !blockedEitherWay(uid(), trip(tripId).organizerId)
+          && incoming().status == 'pending';
+        allow update: if (isOrganizer(tripId)
+                && onlyChanges(['status', 'decidedAt'])
+                && incoming().status in ['accepted', 'rejected'])
+          || (isSelf(requesterId) && onlyChanges(['status']) && incoming().status == 'cancelled');
+        allow delete: if isSelf(requesterId);
+      }
+    }
+
+    // Invite codes: readable one at a time (get), never listable.
+    match /inviteCodes/{code} {
+      allow get: if signedIn();
+      allow list: if false;
+      allow create: if signedIn() && incoming().createdBy == uid() && isOrganizerAfter(incoming().tripId);
+      allow delete: if signedIn() && existing().createdBy == uid();
+      allow update: if false;
+    }
+
+    // Egyptures album: per-photo visibility.
+    match /photos/{photoId} {
+      allow read: if signedIn() && (
+        existing().ownerId == uid()
+        || (existing().hidden == false && (
+              existing().visibility == 'everyone'
+              || (existing().visibility == 'group' && uid() in existing().tripMemberIds))));
+      allow create: if signedIn()
+        && incoming().ownerId == uid()
+        && isMember(incoming().tripId)
+        && incoming().hidden == false
+        && incoming().reportCount == 0;
+      allow update: if signedIn() && existing().ownerId == uid()
+        && onlyChanges(['visibility', 'caption', 'updatedAt']);
+      allow delete: if signedIn() && existing().ownerId == uid();
+    }
+
+    // =========================================================================
+    // REVIEWS, TIPS, CHECK-INS, RESTAURANTS, SAFETY: owner Mahmoud Magdy
+    // =========================================================================
+    // A review can only be posted after a check-in or a completed trip (3B / 5C).
+    match /reviews/{reviewId} {
+      allow read: if signedIn() && (existing().hidden == false || existing().authorId == uid());
+      allow create: if signedIn()
+        && incoming().authorId == uid()
+        && incoming().rating is int && incoming().rating >= 1 && incoming().rating <= 5
+        && incoming().hidden == false
+        && (
+          (incoming().get('tripId', null) != null && completedTripMember(incoming().tripId))
+          || (incoming().targetType == 'place' && visitedPlace(incoming().targetId))
+        )
+        && (incoming().targetType != 'tripMate'
+            || (incoming().targetId != uid() && incoming().targetId in trip(incoming().tripId).memberIds));
+      allow update: if signedIn() && existing().authorId == uid() && onlyChanges(['text', 'rating']);
+      allow delete: if signedIn() && existing().authorId == uid();
+    }
+
+    // Local tips: the "Local" badge is verified against the author's home city.
+    match /tips/{tipId} {
+      allow read: if signedIn();
+      allow create: if signedIn()
+        && incoming().authorId == uid()
+        && incoming().isLocal == (myUser().get('homeCityId', '') == incoming().cityId);
+      allow update: if signedIn() && existing().authorId == uid() && onlyChanges(['text']);
+      allow delete: if signedIn() && existing().authorId == uid();
+    }
+
+    // Check-ins: doc id = uid_placeId (one marker per place, latest wins).
+    match /checkIns/{checkInId} {
+      allow read: if signedIn() && existing().uid == uid();
+      allow create, update: if signedIn()
+        && incoming().uid == uid()
+        && checkInId == uid() + '_' + incoming().placeId;
+      allow delete: if signedIn() && existing().uid == uid();
+    }
+
+    match /restaurants/{restaurantId} {
+      allow read: if signedIn();
+      allow create: if isRestaurantOwner() && incoming().ownerId == uid();
+      allow update: if signedIn() && existing().ownerId == uid()
+        && !changedKeys().hasAny(['ownerId', 'featuredUntil', 'featuredSlots', 'plansThisWeek', 'pageTaps', 'ratingAvg']);
+      allow delete: if false;
+
+      match /featuringRequests/{requestId} {
+        allow read: if signedIn() && get(/databases/$(database)/documents/restaurants/$(restaurantId)).data.ownerId == uid();
+        allow create: if signedIn()
+          && get(/databases/$(database)/documents/restaurants/$(restaurantId)).data.ownerId == uid()
+          && incoming().ownerId == uid()
+          && incoming().status == 'pending';
+        allow update, delete: if false; // approved by a Cloud Function / console
+      }
+    }
+
+    match /reports/{reportId} {
+      allow create: if signedIn() && incoming().reporterId == uid();
+      allow read, update, delete: if false;
+    }
+
+    match /blocks/{blockId} {
+      allow get: if signedIn() && uid() in [existing().blockerId, existing().blockedId];
+      allow list: if signedIn() && existing().blockerId == uid();
+      allow create: if signedIn()
+        && incoming().blockerId == uid()
+        && blockId == uid() + '_' + incoming().blockedId;
+      allow delete: if signedIn() && existing().blockerId == uid();
+    }
+
+    // =========================================================================
+    // AI CACHES AND LOGS: owner Rana Ali
+    // =========================================================================
+    // Narrations are generated once by a client and reused; `reviewed` can
+    // only be flipped from the console.
+    match /narrations/{id} {
+      allow read: if signedIn();
+      allow create: if signedIn() && incoming().reviewed == false;
+      allow update, delete: if false;
+    }
+    match /reviewSummaries/{id} {
+      allow read: if signedIn();
+      allow create, update: if signedIn();
+      allow delete: if false;
+    }
+    match /corrections/{id} {
+      allow create: if signedIn() && incoming().uid == uid();
+      allow read, update, delete: if false;
+    }
+    // Daily snap limit: aiUsage/{uid_yyyymmdd}, count goes up by 1, max 20
+    // (keep in sync with AppConfig.dailySnapLimit).
+    match /aiUsage/{id} {
+      allow read: if signedIn() && id.matches(uid() + '_[0-9]{8}');
+      allow create: if signedIn() && id.matches(uid() + '_[0-9]{8}') && incoming().count == 1;
+      allow update: if signedIn() && id.matches(uid() + '_[0-9]{8}')
+        && incoming().count == existing().count + 1
+        && incoming().count <= 20;
+      allow delete: if false;
+    }
+  }
+}

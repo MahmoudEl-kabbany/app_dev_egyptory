@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Handoff: Mahmoud Ashraf</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section class="cover">
+  <div class="cover-band">
+    <div class="kicker">Handoff guide · Module 2</div>
+    <h1>Mahmoud Ashraf<br>Group Trips &amp; Joining</h1>
+    <div class="sub">Trips and invites, live group plan, voting and organizer lock, public plans and join requests, meeting point, Egyptures album, push notifications and their Cloud Functions, demo location service.</div>
+  </div>
+  <div>
+    <div class="cover-meta">
+      <div><b>Read first</b>Egyptory Implementation Guide (sections 2, 7, 8, 9, 10, 11, 15)</div>
+      <div><b>Your branch prefix</b><code>ashraf/…</code></div>
+      <div><b>Your folders</b><code>features/trips, join, meeting_point, album, notifications</code> + <code>core/services/location_service.dart</code></div>
+      <div><b>Wireframes</b>Fig. 2, 3, 4, 6, 7, 8, 12</div>
+    </div>
+    <div class="columns" style="margin-top:18pt"><span style="height:60%"></span><span style="height:90%"></span><span style="height:75%"></span><span style="height:100%"></span><span style="height:75%"></span><span style="height:90%"></span><span style="height:60%"></span></div>
+  </div>
+</section>
+
+<h2>1. Already done for you</h2>
+<table>
+  <tr><th>What</th><th>Where</th><th>State</th></tr>
+  <tr><td><code>TripRepository</code>: createTrip (trip + organizer member + days + invite code in one batch), joinByCode, watchMyTrips / Trip / Members / Stops / Votes / PublicTrips, replaceStops, vote / clearVote, lockPlan, invite code generator</td><td><code>trips/data/trip_repository.dart</code></td><td><span class="pill done">works + rules-tested</span></td></tr>
+  <tr><td><code>JoinRequestRepository</code>: send, watchPending, watchMine, accept (adds member atomically), reject</td><td><code>join/data/</code></td><td><span class="pill done">works</span></td></tr>
+  <tr><td><code>PhotoRepository</code>: upload to Storage + doc, visibility-aware queries</td><td><code>album/data/</code></td><td><span class="pill done">works</span></td></tr>
+  <tr><td><code>MemberLocationPublisher</code>: writes your (real or simulated) position to your member doc, throttled</td><td><code>meeting_point/data/</code></td><td><span class="pill done">works</span></td></tr>
+  <tr><td><code>LocationService</code>: real GPS / simulated, teleport presets, walk simulator</td><td><code>core/services/location_service.dart</code></td><td><span class="pill done">works</span></td></tr>
+  <tr><td><code>NotificationService</code> (FCM): permission, token → <code>users.fcmTokens</code>, tap → <code>router.push(data.route)</code></td><td><code>notifications/notification_service.dart</code></td><td><span class="pill done">works</span></td></tr>
+  <tr><td>Functions <code>onStopWritten</code>, <code>onVoteWritten</code> (recount + push), <code>onJoinRequestWritten</code></td><td><code>functions/src/index.ts</code>, <code>notify.ts</code></td><td><span class="pill done">compiles</span></td></tr>
+  <tr><td>All trip routes + invite deep link (Android intent filter, iOS URL scheme)</td><td><code>trips/trips_routes.dart</code></td><td><span class="pill blue">placeholders</span></td></tr>
+  <tr><td>TRIPS rules section (members, days, stops, votes, joinRequests, inviteCodes, photos)</td><td><code>firestore.rules</code></td><td><span class="pill done">tested</span></td></tr>
+  <tr><td>Developer tools: location switch, teleport chips, "walk to Luxor Temple"</td><td><code>features/dev/dev_routes.dart</code></td><td><span class="pill done">works</span></td></tr>
+</table>
+
+<h2>2. Your routes</h2>
+<table>
+  <tr><th>Location</th><th>Build</th><th>Fig.</th></tr>
+  <tr><td><code>/trips</code></td><td>My trips (<code>watchMyTrips</code>), buttons: plan, join with code, join a trip</td><td>n/a</td></tr>
+  <tr><td><code>/trips/new?cityId=</code></td><td>Plan your trip: city poster, days + group, taste chips, premium toggle, "Generate my plan"</td><td>2</td></tr>
+  <tr><td><code>/trips/join</code>, <code>/invite/:code</code></td><td>Type or scan a code (mobile_scanner); deep-link landing → join → <code>AppRoutes.trip(id)</code></td><td>n/a</td></tr>
+  <tr><td><code>/trips/:tripId</code></td><td>Live plan: stops stream, boost/veto, conflicts banner, "Lock plan (organizer)"</td><td>3</td></tr>
+  <tr><td><code>/trips/:tripId/plan</code></td><td>Day tabs, timeline with walk minutes, "Rebuild from here", "Invite friends"</td><td>4</td></tr>
+  <tr><td><code>/trips/:tripId/invite</code></td><td>Code, QR, share link, access level</td><td>n/a</td></tr>
+  <tr><td><code>/trips/public</code></td><td>Tabs: For you (AI) / All public plans / Solo travelers</td><td>7</td></tr>
+  <tr><td><code>/trips/:tripId/requests</code></td><td>Pending requests with <code>ProfileCard</code>, match %, Accept / Reject</td><td>8</td></tr>
+  <tr><td><code>/trips/:tripId/meet</code></td><td>Map with members' live positions, distances and ETA, "Meet here"</td><td>6</td></tr>
+  <tr><td><code>/trips/:tripId/album</code></td><td>Egyptures grid, Add photos, "Who can see this photo?" sheet</td><td>12</td></tr>
+</table>
+
+<h2>3. Week-by-week tasks</h2>
+<h3>Week 1: trip creation, invites by link or code</h3>
+<ul class="check">
+  <li>Create-trip form (Fig. 2). On "Generate my plan":
+<pre>final id = await trips.createTrip(organizerUid: uid, cityId: cityId, title: ..., startDate: ...,
+    dayCount: days, tastes: myTastes, noFeatured: session.isPremium &amp;&amp; premiumToggle);
+final trip = (await db.trip(id).get()).data()!;
+for (var d = 0; d &lt; days; d++) {
+  final stops = await context.read&lt;PlannerService&gt;().generatePlan(
+      PlanRequest(trip: trip, dayIndex: d, memberTastes: [myTastes]));
+  await trips.replaceStops(id, d, stops);
+}
+context.go(AppRoutes.trip(id));</pre>
+  The planner is Rana's stub for now and returns real seeded places.</li>
+  <li>Invite screen: big code, share link <code>egyptory://invite/CODE</code> with <code>share_plus</code>. A QR image needs <code>qr_flutter</code> (add it in a small shared PR).</li>
+  <li>Join by code (text + mobile_scanner) → <code>joinByCode</code>. Then merge tastes: update <code>trip.mergedTastes / tasteConflicts</code> with <code>PlannerService.mergeTastes</code> (editors and the organizer may write those fields).</li>
+  <li>Deep link: <code>/invite/:code</code> landing; test with <code>adb shell am start -a android.intent.action.VIEW -d "egyptory://invite/ABC234" com.egyptory.app</code>. If signed out, the redirect returns here after sign-in (<code>?from=</code>).</li>
+</ul>
+<h3>Week 2: live group plan, voting and organizer lock</h3>
+<ul class="check">
+  <li>Live plan (Fig. 3): <code>StreamBuilder</code> on <code>watchStops</code> + <code>watchVotes</code> + <code>watchMembers</code>; show "Boosted by", "Proposed by", the vote tally (<code>boostCount/vetoCount</code> maintained by <code>onVoteWritten</code>; you can also compute locally from votes for instant feedback).</li>
+  <li>Edit stops (reorder, remove, add from city places via <code>PlacesRepository</code>). After an edit, recompute times: ask Rana for a <code>reorder</code> helper on the planner, or call <code>generatePlan</code> with <code>startAfter</code> for "Rebuild from here".</li>
+  <li>Respect access: <code>MemberAccess.canEdit / canVote</code> in the UI (the rules enforce it). After <code>lockPlan</code>, stop edits and votes are rejected by the rules, so disable the buttons.</li>
+  <li>Optional "Salma is editing…": an <code>editingUid</code> field on the trip (add it to your rules list of editable fields).</li>
+</ul>
+<h3>Week 3: public plans, join requests, push notifications, meeting point</h3>
+<ul class="check">
+  <li>Public toggle + join limits on the trip settings (organizer). Set <code>trip.languages</code> from the members' languages.</li>
+  <li>Join a trip (Fig. 7): <code>watchPublicTrips(cityId)</code> → filter with <code>MatchingService.passesHardRules(plan, me, blockedEitherWay)</code> (blocked set from Magdy's <code>SafetyRepository.watchBlockedBy</code>) → rank with <code>rankPlans</code> → show score % and <code>reason</code>. "Request to join" → <code>sendRequest(..., matchScore, matchReason)</code>.</li>
+  <li>Join requests (Fig. 8): <code>watchPending</code>, each row is <code>ProfileCard(uid: r.requesterId, trailing: Text('${(r.matchScore! * 100).round()}%'))</code>, then Accept / Reject.</li>
+  <li>Push: the functions already exist. Test them in the emulator (<code>firebase emulators:start</code> includes functions). Real pushes need deployed functions (Blaze) and the Android 13 notification permission (requested by <code>attach</code>). Add an Android notification channel and a foreground banner (<code>FirebaseMessaging.onMessage</code>).</li>
+  <li>Meeting point (Fig. 6): opt-in switch → <code>MemberLocationPublisher.start(tripId, uid)</code>. Draw members from <code>watchMembers</code> on flutter_map, distance with <code>Geo.meters</code>, ETA with <code>OsrmService.walkingMinutes</code>. "Meet here" writes <code>trip.meetingPoint</code> (any member may). The "AI fair point" can be the geographic midpoint snapped to the nearest place, computed in code.</li>
+</ul>
+<h3>Week 4: Egyptures album and demo location service</h3>
+<ul class="check">
+  <li>Album (Fig. 12): image_picker (<code>imageQuality: 80, maxWidth: 1600</code>) → <code>PhotoRepository.upload</code>. The "All" tab merges <code>watchTripPhotos(tripId, uid)</code> + <code>watchMyPhotos</code>. The visibility sheet calls <code>setVisibility</code>. Report button → Magdy's <code>SafetyRepository.report(type: photo)</code>.</li>
+  <li>Demo location: add a location switch and teleport menu inside the trip and meeting-point screens (reuse the Developer tools UI), and more presets around Cairo for demo 2. Each emulator runs with <code>--dart-define=DEMO_LOCATION=true</code>.</li>
+</ul>
+
+<h2>4. Contracts</h2>
+<div class="grid2">
+  <div class="card"><h4>You provide</h4><ul>
+    <li><code>LocationService</code> (everyone). Keep <code>current()</code>, <code>positions</code>, <code>isSimulated</code>, <code>teleport</code> and <code>walkTo</code> stable.</li>
+    <li><code>NotificationService</code>: other modules add pushes as Cloud Functions with <code>route</code> = an AppRoutes location.</li>
+    <li><code>TripRepository</code> reads for Magdy's feedback screen.</li>
+    <li>A link to <code>AppRoutes.tripFeedback(id)</code> when <code>status == completed</code> (add a "Mark trip completed" organizer action).</li>
+  </ul></div>
+  <div class="card"><h4>You consume</h4><ul>
+    <li><code>PlannerService</code> (Rana): <code>generatePlan</code>, <code>mergeTastes</code>.</li>
+    <li><code>MatchingService</code> (Rana): <code>rankPlans</code>, <code>rankTravelers</code>, <code>passesHardRules</code>.</li>
+    <li><code>ProfileCard</code>, <code>SafetyRepository</code>, <code>SessionState.isPremium</code> (Magdy).</li>
+    <li><code>PlacesRepository</code>, <code>OsrmService</code>.</li>
+  </ul></div>
+</div>
+
+<h2>5. Rules and data gotchas</h2>
+<ul>
+  <li><b>Keep <code>memberIds</code> in sync</b> with the members subcollection. Use only the repository methods (<code>createTrip</code>, <code>joinByCode</code>, <code>accept</code>), which batch both.</li>
+  <li>Self-join requires the member doc to carry <code>inviteCode</code> and the code's exact <code>access</code>. A joiner can't grant themselves <code>edit</code>.</li>
+  <li>Stops, days and votes are writable only while <code>status == 'planning'</code>. Votes need the doc ID <code>DocIds.vote(stopId, uid)</code>.</li>
+  <li>Clients can't write <code>boostCount/vetoCount</code> (function-owned). <code>replaceStops</code> writes new stops with the counts from <code>Stop</code> (0), which is allowed on create.</li>
+  <li>Queries must match the rules: "my trips" uses <code>arrayContains: uid</code>; album uses <code>tripMemberIds arrayContains uid</code>. The indexes are already in <code>firestore.indexes.json</code>.</li>
+  <li>Join requests: the doc ID is the requester's uid, the trip must be public, and blocked users are rejected by the rules.</li>
+  <li>Routes: static segments (<code>new</code>, <code>join</code>, <code>public</code>) are declared before <code>:tripId</code>. Keep it that way.</li>
+  <li>The push throttle is 60 s per trip (<code>functions/src/config.ts</code>). Lower it while testing.</li>
+  <li>FCM: we use classic tokens (<code>getToken</code>, deprecated but working) because the Admin SDK sends to them. Don't switch to <code>register()/onRegistered</code> without testing sends.</li>
+</ul>
+
+<h2>6. First-day checklist</h2>
+<ul class="check">
+  <li>Run emulators + seed + app; sign up two accounts on two Android emulators (or one emulator + a cold restart with another account).</li>
+  <li>Open Developer tools → "Plan a trip" placeholder → start building <code>/trips/new</code> on branch <code>ashraf/create-trip</code>.</li>
+  <li>Read <code>trip_repository.dart</code> and the TRIPS section of <code>firestore.rules</code> side by side, and run <code>npm run test:rules</code>.</li>
+</ul>
+
+<h2>7. Demo acceptance criteria</h2>
+<ul class="check">
+  <li>A creates a Luxor trip and B joins by code; B's tastes merge and conflicts are flagged.</li>
+  <li>B's edit or vote appears on A's screen instantly, without a refresh.</li>
+  <li>After A locks, B can't edit (button disabled, rules reject).</li>
+  <li>A push opens the right screen when tapped.</li>
+  <li>Both see each other on the meeting map with live distance and ETA (simulated positions).</li>
+  <li>Public Cairo plan limited to ages 20–40: B sees it ranked with a reason, requests, A accepts from the profile card, and B is notified.</li>
+  <li>Album photo visibility works (only me / group / everyone).</li>
+</ul>
+</body>
+</html>

@@ -1,0 +1,534 @@
+{
+  "_note": "Fact cards are DRAFTS (verified:false). A teammate must check each bullet, add Arabic bullets and sources, then set verified:true.",
+  "places": [
+    {
+      "id": "cairo-egyptian-museum",
+      "cityId": "cairo",
+      "nameEn": "Egyptian Museum",
+      "nameAr": "المتحف المصري",
+      "type": "museum",
+      "location": {
+        "lat": 30.0478,
+        "lng": 31.2336
+      },
+      "tags": [
+        "ancient-history",
+        "museums",
+        "indoor"
+      ],
+      "eras": [
+        "pharaonic"
+      ],
+      "openingHours": {
+        "mon": [
+          {
+            "open": 540,
+            "close": 1020
+          }
+        ],
+        "tue": [
+          {
+            "open": 540,
+            "close": 1020
+          }
+        ],
+        "wed": [
+          {
+            "open": 540,
+            "close": 1020
+          }
+        ],
+        "thu": [
+          {
+            "open": 540,
+            "close": 1020
+          }
+        ],
+        "fri": [
+          {
+            "open": 540,
+            "close": 1020
+          }
+        ],
+        "sat": [
+          {
+            "open": 540,
+            "close": 1020
+          }
+        ],
+        "sun": [
+          {
+            "open": 540,
+            "close": 1020
+          }
+        ]
+      },
+      "avgVisitMin": 150,
+      "outdoor": false,
+      "descriptionEn": "Tahrir Square museum housing a vast collection of Pharaonic antiquities.",
+      "ratingAvg": 0,
+      "ratingCount": 0,
+      "featured": false,
+      "subElements": []
+    },
+    {
+      "id": "cairo-khan-el-khalili",
+      "cityId": "cairo",
+      "nameEn": "Khan el-Khalili",
+      "nameAr": "خان الخليلي",
+      "type": "market",
+      "location": {
+        "lat": 30.0477,
+        "lng": 31.2623
+      },
+      "tags": [
+        "bazaars",
+        "street-food",
+        "islamic-history"
+      ],
+      "eras": [
+        "islamic"
+      ],
+      "openingHours": {
+        "mon": [
+          {
+            "open": 600,
+            "close": 1439
+          }
+        ],
+        "tue": [
+          {
+            "open": 600,
+            "close": 1439
+          }
+        ],
+        "wed": [
+          {
+            "open": 600,
+            "close": 1439
+          }
+        ],
+        "thu": [
+          {
+            "open": 600,
+            "close": 1439
+          }
+        ],
+        "fri": [
+          {
+            "open": 600,
+            "close": 1439
+          }
+        ],
+        "sat": [
+          {
+            "open": 600,
+            "close": 1439
+          }
+        ],
+        "sun": [
+          {
+            "open": 600,
+            "close": 1439
+          }
+        ]
+      },
+      "avgVisitMin": 90,
+      "outdoor": true,
+      "descriptionEn": "Historic bazaar dating back to the 14th century.",
+      "ratingAvg": 0,
+      "ratingCount": 0,
+      "featured": false,
+      "subElements": []
+    },
+    {
+      "id": "cairo-al-azhar",
+      "cityId": "cairo",
+      "nameEn": "Al-Azhar Mosque",
+      "nameAr": "الجامع الأزهر",
+      "type": "mosque",
+      "location": {
+        "lat": 30.0457,
+        "lng": 31.2627
+      },
+      "tags": [
+        "islamic-history",
+        "fatimid",
+        "architecture"
+      ],
+      "eras": [
+        "islamic"
+      ],
+      "openingHours": {
+        "mon": [
+          {
+            "open": 540,
+            "close": 1140
+          }
+        ],
+        "tue": [
+          {
+            "open": 540,
+            "close": 1140
+          }
+        ],
+        "wed": [
+          {
+            "open": 540,
+            "close": 1140
+          }
+        ],
+        "thu": [
+          {
+            "open": 540,
+            "close": 1140
+          }
+        ],
+        "fri": [
+          {
+            "open": 540,
+            "close": 1140
+          }
+        ],
+        "sat": [
+          {
+            "open": 540,
+            "close": 1140
+          }
+        ],
+        "sun": [
+          {
+            "open": 540,
+            "close": 1140
+          }
+        ]
+      },
+      "avgVisitMin": 45,
+      "outdoor": false,
+      "descriptionEn": "Fatimid mosque founded in 970, home of one of the world's oldest universities.",
+      "ratingAvg": 0,
+      "ratingCount": 0,
+      "featured": false,
+      "subElements": [
+        {
+          "id": "main-courtyard",
+          "nameEn": "Main courtyard",
+          "nameAr": "الصحن",
+          "hintKeywords": [
+            "courtyard",
+            "minaret"
+          ],
+          "factCard": {
+            "bulletsEn": [
+              "The mosque was founded by the Fatimids in 970 AD.",
+              "Its minarets come from different eras, including the Mamluk period."
+            ],
+            "bulletsAr": [],
+            "sources": [],
+            "verified": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "cairo-muizz-street",
+      "cityId": "cairo",
+      "nameEn": "Al-Muizz Street",
+      "nameAr": "شارع المعز",
+      "type": "monument",
+      "location": {
+        "lat": 30.051,
+        "lng": 31.2617
+      },
+      "tags": [
+        "islamic-history",
+        "fatimid",
+        "architecture",
+        "night"
+      ],
+      "eras": [
+        "islamic"
+      ],
+      "openingHours": {
+        "mon": [
+          {
+            "open": 0,
+            "close": 1439
+          }
+        ],
+        "tue": [
+          {
+            "open": 0,
+            "close": 1439
+          }
+        ],
+        "wed": [
+          {
+            "open": 0,
+            "close": 1439
+          }
+        ],
+        "thu": [
+          {
+            "open": 0,
+            "close": 1439
+          }
+        ],
+        "fri": [
+          {
+            "open": 0,
+            "close": 1439
+          }
+        ],
+        "sat": [
+          {
+            "open": 0,
+            "close": 1439
+          }
+        ],
+        "sun": [
+          {
+            "open": 0,
+            "close": 1439
+          }
+        ]
+      },
+      "avgVisitMin": 90,
+      "outdoor": true,
+      "descriptionEn": "Open-air museum street of Fatimid and Mamluk monuments.",
+      "ratingAvg": 0,
+      "ratingCount": 0,
+      "featured": false,
+      "subElements": []
+    },
+    {
+      "id": "cairo-citadel",
+      "cityId": "cairo",
+      "nameEn": "Citadel of Saladin",
+      "nameAr": "قلعة صلاح الدين",
+      "type": "monument",
+      "location": {
+        "lat": 30.0287,
+        "lng": 31.2599
+      },
+      "tags": [
+        "islamic-history",
+        "viewpoint",
+        "architecture"
+      ],
+      "eras": [
+        "islamic"
+      ],
+      "openingHours": {
+        "mon": [
+          {
+            "open": 480,
+            "close": 1020
+          }
+        ],
+        "tue": [
+          {
+            "open": 480,
+            "close": 1020
+          }
+        ],
+        "wed": [
+          {
+            "open": 480,
+            "close": 1020
+          }
+        ],
+        "thu": [
+          {
+            "open": 480,
+            "close": 1020
+          }
+        ],
+        "fri": [
+          {
+            "open": 480,
+            "close": 1020
+          }
+        ],
+        "sat": [
+          {
+            "open": 480,
+            "close": 1020
+          }
+        ],
+        "sun": [
+          {
+            "open": 480,
+            "close": 1020
+          }
+        ]
+      },
+      "avgVisitMin": 120,
+      "outdoor": true,
+      "descriptionEn": "Medieval fortress with the Mosque of Muhammad Ali and city views.",
+      "ratingAvg": 0,
+      "ratingCount": 0,
+      "featured": false,
+      "subElements": [
+        {
+          "id": "muhammad-ali-mosque",
+          "nameEn": "Mosque of Muhammad Ali",
+          "nameAr": "جامع محمد علي",
+          "hintKeywords": [
+            "mosque",
+            "dome",
+            "alabaster"
+          ],
+          "factCard": {
+            "bulletsEn": [
+              "Built between 1830 and 1848 on the orders of Muhammad Ali Pasha.",
+              "Often called the Alabaster Mosque for its marble-like cladding."
+            ],
+            "bulletsAr": [],
+            "sources": [],
+            "verified": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "cairo-hanging-church",
+      "cityId": "cairo",
+      "nameEn": "The Hanging Church",
+      "nameAr": "الكنيسة المعلقة",
+      "type": "church",
+      "location": {
+        "lat": 30.0052,
+        "lng": 31.2302
+      },
+      "tags": [
+        "coptic-history",
+        "architecture"
+      ],
+      "eras": [
+        "coptic"
+      ],
+      "openingHours": {
+        "mon": [
+          {
+            "open": 480,
+            "close": 960
+          }
+        ],
+        "tue": [
+          {
+            "open": 480,
+            "close": 960
+          }
+        ],
+        "wed": [
+          {
+            "open": 480,
+            "close": 960
+          }
+        ],
+        "thu": [
+          {
+            "open": 480,
+            "close": 960
+          }
+        ],
+        "fri": [
+          {
+            "open": 480,
+            "close": 960
+          }
+        ],
+        "sat": [
+          {
+            "open": 480,
+            "close": 960
+          }
+        ],
+        "sun": [
+          {
+            "open": 480,
+            "close": 960
+          }
+        ]
+      },
+      "avgVisitMin": 45,
+      "outdoor": false,
+      "descriptionEn": "Coptic church built above the gatehouse of the Roman Babylon Fortress.",
+      "ratingAvg": 0,
+      "ratingCount": 0,
+      "featured": false,
+      "subElements": []
+    },
+    {
+      "id": "cairo-abou-tarek",
+      "cityId": "cairo",
+      "nameEn": "Koshary Abou Tarek",
+      "nameAr": "كشري أبو طارق",
+      "type": "restaurant",
+      "location": {
+        "lat": 30.05,
+        "lng": 31.242
+      },
+      "tags": [
+        "street-food",
+        "lunch",
+        "local-favourite"
+      ],
+      "eras": [
+        "modern"
+      ],
+      "openingHours": {
+        "mon": [
+          {
+            "open": 480,
+            "close": 1439
+          }
+        ],
+        "tue": [
+          {
+            "open": 480,
+            "close": 1439
+          }
+        ],
+        "wed": [
+          {
+            "open": 480,
+            "close": 1439
+          }
+        ],
+        "thu": [
+          {
+            "open": 480,
+            "close": 1439
+          }
+        ],
+        "fri": [
+          {
+            "open": 480,
+            "close": 1439
+          }
+        ],
+        "sat": [
+          {
+            "open": 480,
+            "close": 1439
+          }
+        ],
+        "sun": [
+          {
+            "open": 480,
+            "close": 1439
+          }
+        ]
+      },
+      "avgVisitMin": 40,
+      "outdoor": false,
+      "descriptionEn": "Famous koshary spot downtown.",
+      "ratingAvg": 0,
+      "ratingCount": 0,
+      "featured": false,
+      "subElements": []
+    }
+  ]
+}

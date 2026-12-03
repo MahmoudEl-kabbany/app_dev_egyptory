@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Handoff: Rana Ali</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section class="cover">
+  <div class="cover-band">
+    <div class="kicker">Handoff guide · Module 3</div>
+    <h1>Rana Ali<br>Explore, AI &amp; Design</h1>
+    <div class="sub">Theme and shared widgets, Egypt map and city hub, Explore today, day planner and route ordering (featured and premium rules), Snap and Listen, narration and text-to-speech, AI travel matching, review summaries.</div>
+  </div>
+  <div>
+    <div class="cover-meta">
+      <div><b>Read first</b>Egyptory Implementation Guide (sections 2, 6, 12, 13, 14)</div>
+      <div><b>Your branch prefix</b><code>rana/…</code></div>
+      <div><b>Your folders</b><code>features/explore, place, planner, snap, matching</code> + <code>core/theme</code>, <code>core/widgets</code>, <code>seed/</code></div>
+      <div><b>Wireframes</b>Fig. 1, 2 (AI part), 4 (ordering), 5, 7 (ranking), 10</div>
+    </div>
+    <div class="columns" style="margin-top:18pt"><span style="height:60%"></span><span style="height:90%"></span><span style="height:75%"></span><span style="height:100%"></span><span style="height:75%"></span><span style="height:90%"></span><span style="height:60%"></span></div>
+  </div>
+</section>
+
+<h2>1. Already done for you</h2>
+<table>
+  <tr><th>What</th><th>Where</th><th>State</th></tr>
+  <tr><td>Brand theme (colors, Bebas Neue / Inter / Cairo, buttons, chips, cards, nav bar) + spacing and radius tokens</td><td><code>core/theme/</code></td><td><span class="pill done">base</span> refine to match the wireframes</td></tr>
+  <tr><td>Shared widgets: PosterTitle, PosterHeader (sun + columns fallback art), TagChip, Pill, FeaturedBadge, LocalBadge, RatingStars, AvatarStack, Loading / Error / EmptyState, PlaceholderScreen</td><td><code>core/widgets/</code></td><td><span class="pill done">base</span></td></tr>
+  <tr><td>Traveler shell with the gold centre camera button</td><td><code>core/router/app_shell.dart</code></td><td><span class="pill done">works</span></td></tr>
+  <tr><td>Explore home: OpenStreetMap of Egypt with a marker per city from Firestore</td><td><code>explore/screens/explore_home_screen.dart</code></td><td><span class="pill done">starter</span></td></tr>
+  <tr><td>Place page with tabs (Reviews = Magdy's widget, Local tips, About)</td><td><code>place/screens/place_screen.dart</code></td><td><span class="pill done">starter</span></td></tr>
+  <tr><td><code>PlacesRepository</code>: cities, places, sub-elements, <code>nearby(here, cityId, radius)</code></td><td><code>explore/data/places_repository.dart</code></td><td><span class="pill done">works</span></td></tr>
+  <tr><td><code>GeminiClient</code>: <code>text()</code> and <code>json()</code> with structured output + images, via Firebase AI Logic</td><td><code>core/services/gemini_client.dart</code></td><td><span class="pill done">ready</span></td></tr>
+  <tr><td><code>OsrmService.walkingMatrix()</code> (falls back to straight-line estimates offline), <code>Geo.meters</code> / <code>walkMinutes</code></td><td><code>core/services/</code></td><td><span class="pill done">works</span></td></tr>
+  <tr><td>Contracts + stubs: <code>PlannerService</code>, <code>MatchingService</code> (hard rules real), <code>ReviewSummaryService</code>; <code>SnapService</code> interface, <code>NarrationPlayer</code> (flutter_tts)</td><td><code>planner/</code>, <code>matching/</code>, <code>place/data/</code>, <code>snap/</code></td><td><span class="pill blue">stubs</span></td></tr>
+  <tr><td>Seed: 27 governorates, 17 places (Luxor, Cairo, Giza), 10 sub-elements with <b>draft</b> fact cards</td><td><code>egyptory/seed/*.json</code></td><td><span class="pill">verify facts</span></td></tr>
+  <tr><td>Rules sections PLACES (read-only) and AI CACHES (narrations, summaries, corrections, aiUsage ≤ 20/day)</td><td><code>firestore.rules</code></td><td><span class="pill done">tested</span></td></tr>
+  <tr><td>Model name + limits in one place: <code>geminiModel</code>, <code>narrationTemperature</code>, <code>dailySnapLimit</code>, <code>snapMaxImageEdge</code></td><td><code>core/config/app_config.dart</code></td><td><span class="pill done">ready</span></td></tr>
+</table>
+
+<h2>2. Your routes</h2>
+<table>
+  <tr><th>Location</th><th>Build</th><th>Fig.</th></tr>
+  <tr><td><code>/explore</code></td><td>Illustrated Egypt map, "X of 27 explored", gold for unlocked cities, featured posters strip</td><td>1</td></tr>
+  <tr><td><code>/explore/city/:cityId</code></td><td>City hub: poster, places map/list, "Plan a trip here", "Explore today"</td><td>n/a</td></tr>
+  <tr><td><code>/explore/place/:placeId</code></td><td>Place page: poster, rating, tabs, check-in button (Magdy's widget)</td><td>10</td></tr>
+  <tr><td><code>/explore/today</code></td><td>One-day route from where you stand, by district, time and mood (Should)</td><td>n/a</td></tr>
+  <tr><td><code>/snap</code></td><td>Snap and Listen full screen</td><td>5</td></tr>
+</table>
+<p>You also own the AI <i>inside</i> Ashraf's screens (Fig. 2 plan generation, Fig. 4 ordering, Fig. 7 ranking). He calls your contracts, so you never edit his screens.</p>
+
+<h2>3. Week-by-week tasks</h2>
+<h3>Week 1: theme and shared widgets, Egypt map, city hub, place data loaded</h3>
+<ul class="check">
+  <li>Match the wireframes: poster art in <code>assets/images/posters/&lt;cityId&gt;.png</code> (paths are already in <code>cities.json</code>), card styles, chip styles. Others are building screens now, so ship widget changes early and announce them.</li>
+  <li>Explore home: style the map (or an illustrated SVG map with tappable cities), gold markers for <code>CheckInService.watchUnlockedCityIds(uid)</code>, "X of 27 explored", featured posters (<code>city.featured</code>).</li>
+  <li>City hub screen.</li>
+  <li><b>Fact cards:</b> verify every bullet in <code>seed/places_*.json</code>, add <code>bulletsAr</code> + sources, set <code>verified: true</code>. Add places for Alexandria and Aswan if time allows. Re-run <code>npm run seed:emulator</code>.</li>
+</ul>
+<h3>Week 2: day planner and route ordering</h3>
+<ul class="check">
+  <li><code>GeminiPlannerService implements PlannerService</code>:
+    <ol>
+      <li>Load the city's places (<code>PlacesRepository.getPlacesInCity</code>); drop featured ones if <code>trip.noFeatured</code>.</li>
+      <li>Gemini <b>picks</b> 4–6 candidate IDs for the merged tastes and pace: <code>GeminiClient.json</code> with <code>Schema.array(items: Schema.enumString(enumValues: placeIds))</code>. Include local tips as context.</li>
+      <li>A <code>RouteOptimizer</code> (plain Dart, unit-testable) <b>orders</b> them: <code>OsrmService.walkingMatrix</code>, <code>OpeningHours.isOpenAt</code>, heat (<code>outdoor</code> stops before 11:00 or after 16:00), meals (a restaurant near 13:00 / 19:00), <code>avgVisitMin</code>. Produces <code>Stop</code>s with startTime and walkMinFromPrev.</li>
+      <li>Featured rule: insert a featured restaurant only if it fits route, hours and tastes, with <code>isFeatured: true</code>.</li>
+    </ol></li>
+  <li><code>mergeTastes</code>: union plus conflicts (e.g. one member excluded museums).</li>
+  <li>Swap the provider line in <code>explore_providers.dart</code>: <code>Provider&lt;PlannerService&gt;(create: (c) =&gt; GeminiPlannerService(...))</code>. Ashraf's code doesn't change.</li>
+</ul>
+<h3>Week 3: Snap and Listen, narration and TTS, AI travel matching</h3>
+<ul class="check">
+  <li><b>Identify</b> (proposal 4B): <code>LocationService.current()</code> → <code>PlacesRepository.nearby(…, radiusMeters: 400)</code> → collect sub-elements → photo from image_picker with <code>maxWidth: AppConfig.snapMaxImageEdge</code> → <code>GeminiClient.json(images: [...], schema: {subElementId: enumString([...ids, 'none']), confidence: number})</code>. If confidence &lt; 0.6, show "Is this…?" chips (<code>hintKeywords</code>). Typed or spoken hint via <code>speech_to_text</code>.</li>
+  <li><b>Daily limit:</b> before each call, increment <code>aiUsage/{DocIds.aiUsage(uid, today)}</code> (create with <code>count: 1</code>, then +1). The rules reject the 21st.</li>
+  <li><b>Narrate</b> (4C): look up the cache <code>narrations/{DocIds.narration(sub, lang, depth)}</code>; otherwise build the prompt from the fact card only, call <code>GeminiClient.text</code> at <code>narrationTemperature</code>, save it (<code>reviewed: false</code>), and also save to <code>LocalCache.narrationsBox</code> for offline. Play with <code>NarrationPlayer.speak(text, lang:)</code>. 30-second version + "Go deeper" (<code>NarrationDepth.deep</code>). "Wrong?" → <code>db.corrections.add(Correction(...).toMap())</code>.</li>
+  <li><b>Matching</b> (4D): <code>GeminiMatchingService</code>. Input is the plans that already passed <code>passesHardRules</code>; output JSON <code>[{id, score, reason}]</code> with ids constrained by an enum. Reason is one line, e.g. "You both picked street food, Fatimid history and a slow pace."</li>
+</ul>
+<h3>Week 4: review summaries, Explore today</h3>
+<ul class="check">
+  <li><code>GeminiReviewSummaryService</code>: cache key <code>DocIds.reviewSummary(place, nat, lang)</code>; regenerate when <code>reviewCount</code> differs; 2–3 sentences built only from the given reviews.</li>
+  <li>Explore today (Should): reuse the planner with "from here" as the start and a mood chip.</li>
+</ul>
+
+<h2>4. Contracts</h2>
+<div class="grid2">
+  <div class="card"><h4>You provide</h4><ul>
+    <li><code>PlannerService</code> → Ashraf (create trip, rebuild from here).</li>
+    <li><code>MatchingService</code> → Ashraf (Join a trip, requests).</li>
+    <li><code>ReviewSummaryService</code> → Magdy (reviews tab).</li>
+    <li><code>PlacesRepository</code> → everyone.</li>
+    <li>Theme and shared widgets → everyone.</li>
+  </ul></div>
+  <div class="card"><h4>You consume</h4><ul>
+    <li><code>PlaceReviewsTab</code>, <code>PlaceTipsTab</code>, <code>CheckInButton</code>, <code>CheckInService</code> (Magdy).</li>
+    <li><code>LocationService</code> (Ashraf) for Snap and Explore today. Never call geolocator directly.</li>
+    <li><code>SessionState</code> for uid, language and premium.</li>
+  </ul></div>
+</div>
+<div class="note"><b>Keep signatures stable.</b> Ashraf and Magdy build against the stubs today. If you need more input (for example member paces), add an optional field to <code>PlanRequest</code> rather than changing the method.</div>
+
+<h2>5. AI and data gotchas</h2>
+<ul>
+  <li><b>Console first:</b> enable Firebase AI Logic (Gemini Developer API) and add the App Check debug token from logcat, otherwise calls fail (Implementation Guide §3).</li>
+  <li>The model is set in <code>AppConfig.geminiModel</code> (<code>gemini-3.5-flash-lite</code>, the default fast multimodal model in the firebase_ai 5.2 examples). Change it there only.</li>
+  <li>The model never orders, measures or checks hours. If you catch yourself prompting "order these by distance", move that into <code>RouteOptimizer</code>.</li>
+  <li>Use enum schemas for every ID the model returns, and handle <code>'none'</code>.</li>
+  <li>Places and fact cards are read-only for clients: edit the seed JSON and re-seed.</li>
+  <li><code>google_fonts</code> is pinned to 8.x (9.x breaks <code>TextTheme</code>).</li>
+  <li>OSM tiles: fine for a course demo (user agent <code>com.egyptory.app</code> is set); don't hammer them with tests.</li>
+  <li>The public OSRM server is rate-limited; <code>walkingMatrix</code> falls back to estimates, so cache matrices per city during planning.</li>
+  <li>RTL: use <code>EdgeInsetsDirectional</code> / <code>PositionedDirectional</code>, and check every screen in Arabic.</li>
+</ul>
+
+<h2>6. First-day checklist</h2>
+<ul class="check">
+  <li>Run emulators + seed + app; open Explore and tap Luxor → Karnak (place page).</li>
+  <li>Enable AI Logic in the console and try <code>GeminiClient().text('Say hi')</code> from a debug button on a real-project run.</li>
+  <li>Branch <code>rana/theme-and-map</code>: theme refinements + explore home.</li>
+  <li>Split fact-card verification with the team (the proposal lists it as "All").</li>
+</ul>
+
+<h2>7. Demo acceptance criteria</h2>
+<ul class="check">
+  <li>Tap a city: the map zooms in, the hub opens, and unlocked cities are gold.</li>
+  <li>"Generate my plan" returns stops ordered by walking time with sensible times; a featured restaurant appears labelled, and never for premium.</li>
+  <li>At Karnak (teleported), snapping a column photo identifies the Hypostyle Hall; low confidence asks "Is this the hall or the sanctuary?".</li>
+  <li>Narration plays in English and Arabic, uses only fact-card facts, and is cached the second time.</li>
+  <li>Join a trip ranks A's plan first with a one-line reason.</li>
+  <li>Filtering reviews by French shows "What French travelers say".</li>
+</ul>
+</body>
+</html>

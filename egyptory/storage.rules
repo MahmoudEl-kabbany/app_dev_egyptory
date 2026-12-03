@@ -1,0 +1,34 @@
+rules_version = '2';
+
+// Egyptory: Cloud Storage rules. Paths mirror StoragePaths in
+// lib/core/firestore/firestore_paths.dart.
+service firebase.storage {
+  match /b/{bucket}/o {
+    function signedIn() { return request.auth != null; }
+    function isImage(maxMb) {
+      return request.resource.size < maxMb * 1024 * 1024
+        && request.resource.contentType.matches('image/.*');
+    }
+
+    // Profile photos (Magdy): users/{uid}/profile.jpg
+    match /users/{userId}/{file} {
+      allow read: if signedIn();
+      allow write: if signedIn() && request.auth.uid == userId && isImage(5);
+    }
+
+    // Trip photos (Ashraf): trips/{tripId}/photos/{photoId}.jpg, trip members only.
+    // Per-photo visibility is enforced on the Firestore `photos` doc.
+    match /trips/{tripId}/photos/{file} {
+      allow read: if signedIn()
+        && request.auth.uid in firestore.get(/databases/(default)/documents/trips/$(tripId)).data.memberIds;
+      allow write: if signedIn()
+        && request.auth.uid in firestore.get(/databases/(default)/documents/trips/$(tripId)).data.memberIds
+        && isImage(8);
+    }
+
+    // Optional Snap and Listen uploads (Rana): snaps/{uid}/{id}.jpg
+    match /snaps/{userId}/{file} {
+      allow read, write: if signedIn() && request.auth.uid == userId && (request.resource == null || isImage(3));
+    }
+  }
+}

@@ -1,0 +1,83 @@
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+import '../../../core/models/models.dart';
+import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_theme.dart';
+import '../../../core/widgets/widgets.dart';
+import '../data/profile_repository.dart';
+
+/// CONTRACT, provided by Mahmoud Magdy.
+/// Consumed by Mahmoud Ashraf on the join-requests screen (Fig. 8) and
+/// anywhere a trip mate is shown.
+///
+/// Shows ONLY what the user chose to share (it reads `publicProfiles`).
+/// STARTER version: name, avatar, shared details, trip-mate rating.
+/// TODO(magdy): stats row (plans joined, cities explored), recent trip-mate
+/// reviews, block/report menu.
+///
+/// ```dart
+/// ProfileCard(uid: request.requesterId, trailing: Text('86%'))
+/// ```
+class ProfileCard extends StatelessWidget {
+  const ProfileCard({super.key, required this.uid, this.trailing, this.onTap});
+
+  final String uid;
+  final Widget? trailing;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return StreamBuilder<PublicProfile?>(
+      stream: context.read<ProfileRepository>().watchPublicProfile(uid),
+      builder: (context, snap) {
+        final p = snap.data;
+        final details = [
+          if (p?.gender != null) p!.gender!.name,
+          if (p?.age != null) '${p!.age}',
+          if (p?.nationality != null) p!.nationality!,
+          if (p?.languages != null) p!.languages!.join(' · ').toUpperCase(),
+        ];
+        return Card(
+          child: InkWell(
+            borderRadius: BorderRadius.circular(AppRadius.card),
+            onTap: onTap,
+            child: Padding(
+              padding: const EdgeInsets.all(AppSpacing.md),
+              child: Row(
+                children: [
+                  CircleAvatar(
+                    radius: 24,
+                    backgroundColor: AppColors.nileNavy,
+                    foregroundImage: p?.photoUrl == null ? null : NetworkImage(p!.photoUrl!),
+                    child: Text(
+                      (p?.displayName.isNotEmpty ?? false) ? p!.displayName.characters.first.toUpperCase() : '?',
+                      style: const TextStyle(color: AppColors.white, fontWeight: FontWeight.w700),
+                    ),
+                  ),
+                  const SizedBox(width: AppSpacing.md),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(p?.displayName ?? '…', style: Theme.of(context).textTheme.titleMedium),
+                        if (details.isNotEmpty)
+                          Text(details.join(' · '), style: Theme.of(context).textTheme.bodySmall),
+                        if (p != null && p.tripMateRating.count > 0)
+                          Row(children: [
+                            RatingStars(rating: p.tripMateRating.avg, size: 14),
+                            Text(' ${p.tripMateRating.avg.toStringAsFixed(1)}'),
+                          ]),
+                      ],
+                    ),
+                  ),
+                  ?trailing,
+                ],
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+}

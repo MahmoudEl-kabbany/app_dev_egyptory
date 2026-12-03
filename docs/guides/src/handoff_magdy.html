@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Handoff: Mahmoud Magdy</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section class="cover">
+  <div class="cover-band">
+    <div class="kicker">Handoff guide · Module 1</div>
+    <h1>Mahmoud Magdy<br>Accounts, Restaurants &amp; Reviews</h1>
+    <div class="sub">Sign-in, profiles and privacy, roles and protected routes, restaurant listings and featuring, premium plans, reviews and trip-mate ratings, local tips, check-ins and the passport, blocking and reporting.</div>
+  </div>
+  <div>
+    <div class="cover-meta">
+      <div><b>Read first</b>Egyptory Implementation Guide (sections 2, 7, 9, 10, 12)</div>
+      <div><b>Your branch prefix</b><code>magdy/…</code></div>
+      <div><b>Your folders</b><code>features/auth, profile, restaurants, reviews, passport, safety</code></div>
+      <div><b>Wireframes</b>Fig. 8 (profile card), 9, 10 (reviews tab), 11</div>
+    </div>
+    <div class="columns" style="margin-top:18pt"><span style="height:60%"></span><span style="height:90%"></span><span style="height:75%"></span><span style="height:100%"></span><span style="height:75%"></span><span style="height:90%"></span><span style="height:60%"></span></div>
+  </div>
+</section>
+
+<h2>1. Already done for you</h2>
+<table>
+  <tr><th>What</th><th>Where</th><th>State</th></tr>
+  <tr><td>Email/password sign-in and sign-up screen</td><td><code>auth/screens/sign_in_screen.dart</code></td><td><span class="pill done">works</span> restyle, add localized errors</td></tr>
+  <tr><td>Onboarding (name + role → creates both profile docs)</td><td><code>auth/screens/onboarding_screen.dart</code></td><td><span class="pill done">works</span> add the remaining fields</td></tr>
+  <tr><td><code>AuthRepository</code> (sign in/up/out, reset)</td><td><code>auth/data/auth_repository.dart</code></td><td><span class="pill done">works</span></td></tr>
+  <tr><td><code>ProfileRepository.saveProfile()</code>: private + public doc in one batch, honours visibility</td><td><code>profile/data/profile_repository.dart</code></td><td><span class="pill done">works</span></td></tr>
+  <tr><td><code>SessionState</code> (auth user + live profile + role) and the role redirect</td><td><code>core/state/session_state.dart</code>, <code>core/router/session_redirect.dart</code></td><td><span class="pill done">works + tested</span></td></tr>
+  <tr><td>Profile tab, Settings (language switch, dev tools link)</td><td><code>profile/screens/</code></td><td><span class="pill done">starter</span></td></tr>
+  <tr><td><code>ProfileCard</code> contract widget</td><td><code>profile/widgets/profile_card.dart</code></td><td><span class="pill done">starter</span></td></tr>
+  <tr><td><code>PlaceReviewsTab</code> contract widget</td><td><code>reviews/widgets/place_reviews_tab.dart</code></td><td><span class="pill done">starter</span></td></tr>
+  <tr><td><code>ReviewRepository</code> (reviews with nationality filter, tips)</td><td><code>reviews/data/review_repository.dart</code></td><td><span class="pill done">works</span></td></tr>
+  <tr><td><code>CheckInService</code> (verify within 250 m, visited/unlocked streams)</td><td><code>passport/data/check_in_service.dart</code></td><td><span class="pill done">works</span></td></tr>
+  <tr><td><code>RestaurantRepository</code>, <code>SafetyRepository</code> (block/unblock/report)</td><td><code>restaurants/data</code>, <code>safety/data</code></td><td><span class="pill done">works</span></td></tr>
+  <tr><td>Owner shell with 4 tabs, route guards for owners</td><td><code>restaurants/restaurants_routes.dart</code></td><td><span class="pill blue">placeholders</span></td></tr>
+  <tr><td>Rules sections ACCOUNTS + REVIEWS/TIPS/CHECK-INS/RESTAURANTS/SAFETY</td><td><code>firestore.rules</code></td><td><span class="pill done">tested</span></td></tr>
+  <tr><td>Functions <code>onReportCreated</code>, <code>onReviewCreated</code>, <code>onCheckInWritten</code>, <code>setRole</code></td><td><code>functions/src/index.ts</code></td><td><span class="pill done">compiles</span></td></tr>
+  <tr><td>Demo restaurant "Nile Terrace" (seed)</td><td><code>seed/restaurants.json</code></td><td>run seed with <code>--owner &lt;uid&gt;</code></td></tr>
+</table>
+
+<h2>2. Your routes</h2>
+<table>
+  <tr><th>Location</th><th>Build</th><th>File to edit</th></tr>
+  <tr><td><code>/sign-in</code>, <code>/sign-up</code>, <code>/onboarding</code></td><td>Polish; full profile on onboarding with a "show this?" toggle per field</td><td><code>auth/auth_routes.dart</code></td></tr>
+  <tr><td><code>/profile</code>, <code>/profile/edit</code>, <code>/profile/privacy</code>, <code>/profile/settings</code></td><td>Edit profile + photo, privacy toggles + blocked list, premium toggle</td><td><code>profile/profile_routes.dart</code></td></tr>
+  <tr><td><code>/profile/user/:uid</code></td><td>Public profile (Fig. 8 card, expanded): stats, trip-mate reviews, block / report</td><td><code>profile/profile_routes.dart</code></td></tr>
+  <tr><td><code>/passport</code></td><td>Stamps of unlocked cities, check-in history, "X of 27 explored"</td><td><code>passport/passport_routes.dart</code></td></tr>
+  <tr><td><code>/trips/:tripId/feedback</code></td><td>Fig. 9: rate city, places visited, trip mates</td><td><code>reviews/screens/trip_feedback_screen.dart</code></td></tr>
+  <tr><td><code>/owner/listing · featuring · reviews · profile</code></td><td>Fig. 11 owner area</td><td><code>restaurants/restaurants_routes.dart</code></td></tr>
+</table>
+
+<h2>3. Week-by-week tasks</h2>
+<h3>Week 1: sign-in, profiles with privacy settings, roles and protected routes</h3>
+<ul class="check">
+  <li>Restyle sign-in in the poster look; localized error messages (map <code>FirebaseAuthException.code</code> → ARB keys <code>auth_err…</code>); "Forgot password?" → <code>sendPasswordReset</code>.</li>
+  <li>Onboarding: photo (image_picker, <code>maxWidth: 512</code>, upload to <code>StoragePaths.profilePhoto(uid)</code>), gender, birth year, nationality (ISO code picker), languages, home city (from <code>PlacesRepository.watchCities()</code>), and a visibility switch for each (<code>ProfileVisibility</code>). Save with <code>saveProfile</code>, never write the docs directly.</li>
+  <li>Edit profile and Privacy screens reuse the same form.</li>
+  <li>Optional: call the <code>setRole</code> function after onboarding (needs <code>cloud_functions</code> package, a shared PR) if you want <code>request.auth.token.role</code> in rules. The current rules read the role from <code>users/{uid}</code>, so this isn't required.</li>
+  <li>Verify the guards: an owner account lands on <code>/owner/listing</code> and can't open traveler tabs; a traveler can't open <code>/owner/*</code>.</li>
+</ul>
+<h3>Week 2: reviews, trip-mate ratings and check-ins</h3>
+<ul class="check">
+  <li><code>PlaceReviewsTab</code>: nationality chips (All / your nationality / others present in the reviews), review list in the Fig. 10 style, AI summary card at the top: call <code>context.read&lt;ReviewSummaryService&gt;().summarize(...)</code> with the filtered list (Rana's stub returns null; hide the card when null).</li>
+  <li>"Write a review" sheet: check <code>CheckInService.hasVerifiedVisit(uid, placeId:)</code> first and show a friendly message when it's false. Fill <code>authorNationality</code> / <code>authorLanguage</code> from the profile.</li>
+  <li>Provide a <code>CheckInButton(place)</code> widget (new, in <code>passport/widgets/</code>) that calls <code>CheckInService.checkIn</code> with <code>context.read&lt;LocationService&gt;()</code>'s position and <code>simulated: isSimulated</code>. Rana places it on the place page and Ashraf on stops.</li>
+  <li>Trip feedback screen (Fig. 9): city rating, one row per stop place, one row per trip mate (<code>ReviewTargetType.tripMate</code>, <b>must include <code>tripId</code></b>). Shown when the trip is <code>completed</code>.</li>
+  <li><code>onReviewCreated</code> already aggregates place and trip-mate ratings. Check it in the emulator.</li>
+</ul>
+<h3>Week 3: restaurant listings, featuring requests and premium plans</h3>
+<ul class="check">
+  <li>Owner Listing tab: create or edit the restaurant (<code>RestaurantRepository.save</code>). A restaurant also needs a matching <code>places/{id}</code> doc (type restaurant) so the planner can use it. Places are read-only for clients, so either add a Cloud Function that mirrors the restaurant into <code>places</code>, or seed it.</li>
+  <li>Featuring tab (Fig. 11): stats (plansThisWeek, pageTaps, rating), period chips (1 week / 1 month / 3 months), meal slots, "Request featuring" → <code>requestFeaturing</code>.</li>
+  <li>Approval: add a function <code>onFeaturingRequestCreated</code> that, for the demo, auto-approves: it sets <code>restaurants.featuredUntil</code> and <code>places/{placeId}.featured = true</code> (the planner reads <code>places.featured</code>).</li>
+  <li>Premium: a toggle in Settings that writes <code>users.isPremium</code> (allowed by the rules; there's no real payment). Ashraf's create-trip reads <code>session.isPremium</code> to set <code>trip.noFeatured</code>.</li>
+  <li>Owner Reviews tab: <code>watchReviews(ReviewTargetType.restaurant, id)</code>.</li>
+</ul>
+<h3>Week 4: local tips, passport, blocking and reporting</h3>
+<ul class="check">
+  <li><code>PlaceTipsTab(placeId)</code> widget (new, in <code>reviews/widgets/</code>) for Rana's place page: list with <code>LocalBadge</code>, "Add a tip" (set <code>isLocal</code> = home city equals place city; the rules verify it).</li>
+  <li>Passport tab: <code>CheckInService.watchUnlockedCityIds</code> → stamps; <code>onCheckInWritten</code> maintains <code>publicProfiles.unlockedCityIds / citiesExplored</code>.</li>
+  <li>Block / report menus on the public profile, <code>ProfileCard</code>, reviews and photos (<code>SafetyRepository</code>). Extend <code>onReportCreated</code> to hide reviews and tips too.</li>
+</ul>
+
+<h2>4. Contracts</h2>
+<div class="grid2">
+  <div class="card"><h4>You provide</h4><ul>
+    <li><code>ProfileCard(uid, trailing, onTap)</code> → Ashraf (join requests). Keep the constructor stable.</li>
+    <li><code>PlaceReviewsTab(placeId)</code> and the new <code>PlaceTipsTab(placeId)</code> → Rana (place page).</li>
+    <li><code>CheckInService</code> + new <code>CheckInButton</code> → Rana, Ashraf.</li>
+    <li><code>SafetyRepository.watchBlockedBy</code> → Ashraf (matching filter).</li>
+    <li><code>SessionState.isPremium</code> → Ashraf (noFeatured).</li>
+    <li><code>TripFeedbackScreen(tripId)</code> → Ashraf links to it.</li>
+  </ul></div>
+  <div class="card"><h4>You consume</h4><ul>
+    <li><code>ReviewSummaryService</code> (Rana): stub returns null.</li>
+    <li><code>PlacesRepository</code> (Rana): cities for home city, place names.</li>
+    <li><code>LocationService</code> (Ashraf): position for check-ins.</li>
+    <li><code>TripRepository.watchTrip/watchStops/watchMembers</code> (Ashraf): for the feedback screen.</li>
+  </ul></div>
+</div>
+
+<h2>5. Rules and data gotchas</h2>
+<ul>
+  <li><code>users.role</code> can't change after creation, so pick it carefully at onboarding.</li>
+  <li><code>publicProfiles</code>: you may write the projection but never <code>tripMateRating</code>, <code>plansJoined</code>, <code>citiesExplored</code> or <code>unlockedCityIds</code> (functions own them).</li>
+  <li>Check-in doc ID is <code>DocIds.checkIn(uid, placeId)</code>. The review rule checks <code>checkIns/{uid_placeId}.verified</code>.</li>
+  <li>The review rule accepts either a verified check-in (targetType <code>place</code>) or a <code>tripId</code> of a <b>completed</b> trip you belong to. Restaurant and city reviews currently need the <code>tripId</code> path. Extend your rules section if you want check-in-based restaurant reviews, and add a test.</li>
+  <li>Reviews must be created with <code>hidden: false</code>; queries filter on <code>hidden == false</code> (indexes already exist).</li>
+  <li>Restaurants: owners can't write <code>featuredUntil</code>, <code>featuredSlots</code> or stats. Approval goes through a function.</li>
+  <li>Add a test to <code>functions/test/rules.test.js</code> for every rule you change (<code>npm run test:rules</code>).</li>
+</ul>
+
+<h2>6. First-day checklist</h2>
+<ul class="check">
+  <li>Pull main, run the emulators, seed, and run "Egyptory (emulators)".</li>
+  <li>Sign up two accounts: one traveler, one restaurant owner. Re-run <code>npm run seed:emulator -- --owner &lt;ownerUid&gt;</code> so Nile Terrace belongs to the owner.</li>
+  <li>Open the Emulator UI (localhost:4000) and look at <code>users</code> / <code>publicProfiles</code> after onboarding.</li>
+  <li>Create branch <code>magdy/onboarding-profile</code> and start on the onboarding form.</li>
+</ul>
+
+<h2>7. Demo acceptance criteria</h2>
+<ul class="check">
+  <li>Sign-in persists across restarts; sign-out returns to sign-in.</li>
+  <li>B's profile card shows only what B chose to share (gender hidden if off).</li>
+  <li>A review can't be posted before a check-in; after teleporting to Karnak and checking in, it can.</li>
+  <li>After the trip, both rate each other and the rating shows on the profile card.</li>
+  <li>The owner requests featuring and Nile Terrace appears in a Luxor plan labelled "Featured"; a premium trip never shows it.</li>
+  <li>Three reports hide a photo; a blocked user can't send a join request.</li>
+  <li>Everything works in Arabic (RTL).</li>
+</ul>
+</body>
+</html>

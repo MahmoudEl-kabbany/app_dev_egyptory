@@ -1,0 +1,113 @@
+{
+  "_note": "Fact cards are DRAFTS (verified:false). A teammate must check each bullet, add Arabic bullets and sources, then set verified:true.",
+  "places": [
+    {
+      "id": "giza-pyramids",
+      "cityId": "giza",
+      "nameEn": "Pyramids of Giza",
+      "nameAr": "أهرامات الجيزة",
+      "type": "monument",
+      "location": {
+        "lat": 29.9792,
+        "lng": 31.1342
+      },
+      "tags": [
+        "ancient-history",
+        "photography",
+        "sunrise"
+      ],
+      "eras": [
+        "pharaonic"
+      ],
+      "openingHours": {
+        "mon": [
+          {
+            "open": 420,
+            "close": 1020
+          }
+        ],
+        "tue": [
+          {
+            "open": 420,
+            "close": 1020
+          }
+        ],
+        "wed": [
+          {
+            "open": 420,
+            "close": 1020
+          }
+        ],
+        "thu": [
+          {
+            "open": 420,
+            "close": 1020
+          }
+        ],
+        "fri": [
+          {
+            "open": 420,
+            "close": 1020
+          }
+        ],
+        "sat": [
+          {
+            "open": 420,
+            "close": 1020
+          }
+        ],
+        "sun": [
+          {
+            "open": 420,
+            "close": 1020
+          }
+        ]
+      },
+      "avgVisitMin": 180,
+      "outdoor": true,
+      "descriptionEn": "The Great Pyramid of Khufu, the pyramids of Khafre and Menkaure, and the Sphinx.",
+      "ratingAvg": 0,
+      "ratingCount": 0,
+      "featured": false,
+      "subElements": [
+        {
+          "id": "great-pyramid",
+          "nameEn": "Great Pyramid of Khufu",
+          "nameAr": "الهرم الأكبر",
+          "hintKeywords": [
+            "khufu",
+            "great pyramid"
+          ],
+          "factCard": {
+            "bulletsEn": [
+              "Built for Pharaoh Khufu of the 4th Dynasty, around 2560 BC.",
+              "Originally about 146.6 m tall: the tallest human-made structure for nearly 4,000 years.",
+              "The only one of the Seven Wonders of the Ancient World still standing."
+            ],
+            "bulletsAr": [],
+            "sources": [],
+            "verified": false
+          }
+        },
+        {
+          "id": "great-sphinx",
+          "nameEn": "Great Sphinx",
+          "nameAr": "أبو الهول",
+          "hintKeywords": [
+            "sphinx",
+            "lion"
+          ],
+          "factCard": {
+            "bulletsEn": [
+              "Carved from the bedrock of the Giza plateau.",
+              "About 73 m long and 20 m high."
+            ],
+            "bulletsAr": [],
+            "sources": [],
+            "verified": false
+          }
+        }
+      ]
+    }
+  ]
+}

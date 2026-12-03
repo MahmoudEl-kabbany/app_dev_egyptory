@@ -1,0 +1,8 @@
+# gen-l10n config. Strings live in lib/l10n/app_en.arb and app_ar.arb.
+# Run `flutter gen-l10n` (or just `flutter run`; it regenerates automatically).
+# Use in code:  AppLocalizations.of(context).explore_title   (or context.l10n.explore_title)
+arb-dir: lib/l10n
+template-arb-file: app_en.arb
+output-localization-file: app_localizations.dart
+output-class: AppLocalizations
+nullable-getter: false

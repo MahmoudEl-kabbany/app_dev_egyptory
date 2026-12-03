@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Egyptory Implementation Guide</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section class="cover">
+  <div class="cover-band">
+    <div class="kicker">Story · History · Territory</div>
+    <h1>Egyptory<br>Implementation Guide</h1>
+    <div class="sub">How the project is set up, how the data and navigation are modelled, and how the three modules fit back together. Read this first, then your own handoff guide.</div>
+  </div>
+  <div>
+    <div class="cover-meta">
+      <div><b>Team</b>Rana Ali · Mahmoud Ashraf · Mahmoud Magdy</div>
+      <div><b>Status</b>Week 1 foundation complete: branch <code>setup/foundation</code></div>
+      <div><b>Firebase project</b><code>egyptory-d3510</code>, app id <code>com.egyptory.app</code></div>
+      <div><b>Date</b>3 December 2026. Demo / final: 15 December</div>
+    </div>
+    <div class="columns" style="margin-top:18pt"><span style="height:60%"></span><span style="height:90%"></span><span style="height:75%"></span><span style="height:100%"></span><span style="height:75%"></span><span style="height:90%"></span><span style="height:60%"></span></div>
+  </div>
+</section>
+
+<h2>Contents</h2>
+<ol class="toc">
+  <li>What is already done</li>
+  <li>Getting started (first hour)</li>
+  <li>One-time Firebase console steps</li>
+  <li>Architecture</li>
+  <li>Folder map and ownership</li>
+  <li>Packages and what they are for</li>
+  <li>State management pattern</li>
+  <li>Routing and navigation</li>
+  <li>Firestore data model</li>
+  <li>Security rules</li>
+  <li>Cloud Functions</li>
+  <li>Cross-module contracts</li>
+  <li>Localization, theme, offline</li>
+  <li>AI rules of the road</li>
+  <li>Location and the demo setup</li>
+  <li>Git workflow and definition of done</li>
+  <li>Timeline</li>
+  <li>Integration checklist and demo script</li>
+  <li>Troubleshooting</li>
+</ol>
+
+<h2>1. What is already done</h2>
+<p>The week-1 "All" task from the proposal (<em>project setup, Firestore data model, routing</em>) is finished. The aim was a skeleton where each of us can start on our own module straight away and merge back without conflicts.</p>
+<ul class="done-list">
+  <li><b>Project config:</b> package <code>com.egyptory.app</code>, Firebase wired with FlutterFire (Android + iOS), minSdk 23, permissions (location, camera, microphone, notifications), deep link <code>egyptory://invite/&lt;code&gt;</code>.</li>
+  <li><b>All packages</b> from the proposal added and version-resolved; <code>flutter analyze</code> is clean.</li>
+  <li><b>Data model:</b> typed Dart models for every collection in the proposal, plus typed Firestore references (<code>Db</code>) and one file of collection names (<code>Col</code>).</li>
+  <li><b>Routing:</b> every screen in the wireframes has a route. Protected routes redirect by sign-in state and role, and the traveler shell has the gold camera button. Unbuilt screens show a placeholder that names the owner and the wireframe figure.</li>
+  <li><b>Security rules</b> for every collection, organised into sections per owner, with <b>16 passing rules tests</b>. Storage rules and composite indexes are included.</li>
+  <li><b>Cloud Functions</b> (TypeScript): pushes for plan, vote and join-request changes; report moderation; rating aggregation; passport unlocks; role claim.</li>
+  <li><b>Seed data:</b> all 27 governorates, plus 17 places in Luxor, Cairo and Giza with draft fact cards. One command loads it.</li>
+  <li><b>Cross-module contracts with working stubs</b> (planner, matching, review summary, profile card, reviews tab, check-ins, location, notifications).</li>
+  <li><b>Core services:</b> LocationService (real GPS or simulated, with teleport and walk), OSRM client, Gemini client (Firebase AI Logic), Hive offline cache, session and settings state.</li>
+  <li><b>Arabic + English</b> through gen-l10n, with RTL switching at runtime. The brand theme and a shared widget kit are in place.</li>
+  <li><b>Starter screens that work:</b> sign-in/sign-up, onboarding (creates the profile), profile, settings (language), the Egypt map with city markers, the place page with the reviews tab, and the developer tools screen.</li>
+  <li><b>Team tooling:</b> README, CONTRIBUTING, PR template, GitHub Actions CI (analyze, tests, functions build, rules tests), VS Code launch configs.</li>
+</ul>
+
+<h2>2. Getting started (first hour)</h2>
+<h4>Prerequisites</h4>
+<p>Flutter <b>3.47+</b> (Dart 3.13) · Node <b>22</b> · Java <b>17+</b> (the emulators need it) · Firebase CLI <code>npm i -g firebase-tools</code> · Android Studio with an emulator (API 33+ recommended).</p>
+<pre><span class="c"># 1. Get the code (after the setup branch is merged into main)</span>
+git clone &lt;repo-url&gt; &amp;&amp; cd app_dev_egyptory/egyptory
+git checkout -b &lt;yourname&gt;/&lt;first-topic&gt;
+
+<span class="c"># 2. Dependencies</span>
+flutter pub get
+cd functions &amp;&amp; npm install &amp;&amp; npm run build &amp;&amp; cd ..
+firebase login                                  <span class="c"># once per machine</span>
+
+<span class="c"># 3. Start the local backend (Auth 9099, Firestore 8085, Storage 9199, Functions 5001, UI :4000)</span>
+firebase emulators:start --import=./emulator-data --export-on-exit
+
+<span class="c"># 4. In a 2nd terminal: load cities, places and fact cards (once per fresh emulator)</span>
+cd functions &amp;&amp; npm run seed:emulator
+
+<span class="c"># 5. In a 3rd terminal: run the app against the emulators</span>
+flutter run --dart-define=USE_EMULATORS=true</pre>
+<p>In VS Code you can skip step 5 and choose <b>Egyptory (emulators)</b> under Run and Debug. Sign up with any email (the emulator accepts fake ones), finish onboarding and you land on the Egypt map. From there, <b>Profile → Settings → Developer tools</b> lists every route, lets you toggle Arabic, and runs the location simulator.</p>
+<div class="tip"><b>Why emulators?</b> They're free and fast, nobody overwrites anyone else's data, and the rules reload on save. Open the Emulator UI at <code>http://localhost:4000</code> to inspect documents. Use the real project only for the final demo rehearsal.</div>
+
+<h4>Daily commands</h4>
+<table>
+  <tr><th>Command (from <code>egyptory/</code>)</th><th>What it does</th></tr>
+  <tr><td><code>flutter analyze</code></td><td>Must say <i>No issues found!</i> before a PR.</td></tr>
+  <tr><td><code>flutter test</code></td><td>Unit and widget tests with fake Firebase (14 tests today).</td></tr>
+  <tr><td><code>cd functions &amp;&amp; npm run test:rules</code></td><td>Runs the Firestore rules tests in the emulator. Run it after any rules change.</td></tr>
+  <tr><td><code>flutter gen-l10n</code></td><td>Regenerates <code>AppLocalizations</code> after you edit an ARB file (<code>flutter run</code> also does this).</td></tr>
+  <tr><td><code>flutter run --dart-define=DEMO_LOCATION=true</code></td><td>Starts with simulated GPS (teleport and walk from Developer tools).</td></tr>
+</table>
+
+<h2>3. One-time Firebase console steps</h2>
+<p>FlutterFire already registered the Android and iOS apps in <code>egyptory-d3510</code>. When we checked, <b>Cloud Firestore had not been created yet</b> in the project. The emulators don't need any of this; it only matters for the real-device demo. One person does these once, at <a href="https://console.firebase.google.com/project/egyptory-d3510">console.firebase.google.com/project/egyptory-d3510</a>:</p>
+<ol>
+  <li><b>Firestore Database → Create database</b> (production mode, location <code>europe-west1</code> or <code>me-central1</code>; this can't be changed later).</li>
+  <li><b>Authentication → Sign-in method →</b> enable Email/Password (add Google later if we want it).</li>
+  <li><b>Storage → Get started</b> (same region).</li>
+  <li><b>AI Logic (Build → AI Logic) → Get started →</b> choose the <i>Gemini Developer API</i>. This keeps the key on Firebase's side.</li>
+  <li><b>App Check →</b> register the Android app with Play Integrity, and add the <b>debug token</b> each emulator prints in logcat (<code>Enter this debug secret into the allow list…</code>). Without it, AI calls fail once enforcement is on.</li>
+  <li>Deploy rules and indexes: <code>firebase deploy --only firestore:rules,firestore:indexes,storage</code></li>
+  <li>Seed the real project with a service-account key that is <b>never committed</b>: <code>set GOOGLE_APPLICATION_CREDENTIALS=C:\keys\egyptory.json</code> then <code>npm run seed</code>.</li>
+  <li><b>Cloud Functions deploy needs the Blaze plan</b> (pay-as-you-go; a course demo stays inside the free tier). Until we upgrade, the functions still run in the emulator.</li>
+</ol>
+
+<h2>4. Architecture</h2>
+<p>"A Flutter client talks to Firebase for everything live and calls Gemini through Firebase AI Logic. Cloud Functions handle the server-side events." (proposal §5)</p>
+<div class="arch">
+  <div class="layer">UI (screens)</div><div class="box">features/&lt;feature&gt;/screens/ · shared widgets in core/widgets · theme in core/theme · strings in l10n</div>
+  <div class="layer">State</div><div class="box">Provider (SessionState, SettingsState, LocationService) for app-wide state · StreamBuilder / StreamProvider for live shared data (trip plan, votes, join requests, member locations, reviews)</div>
+  <div class="layer">Data</div><div class="box">Repositories per feature (features/&lt;feature&gt;/data/) → typed <code>Db</code> refs → Cloud Firestore / Storage. Contracts (abstract classes) between modules.</div>
+  <div class="layer">Services</div><div class="box gold">GeminiClient (AI Logic) · OsrmService (REST) · LocationService (GPS/simulated) · LocalCache (Hive) · NotificationService (FCM)</div>
+  <div class="layer">Backend</div><div class="box">Firebase Auth · Firestore + rules · Storage + rules · Cloud Functions (push, counters, moderation) · App Check</div>
+</div>
+<h4>Request flow example: B boosts a stop</h4>
+<p>The button calls <code>TripRepository.vote()</code>, which writes <code>trips/t1/votes/s1_B</code>. The rules check that B is a member with vote access and the plan is still in planning. The <code>onVoteWritten</code> function recounts and updates <code>stops/s1.boostCount</code>, then pushes to the other members (throttled). A's <code>StreamBuilder</code> on stops rebuilds immediately, and tapping the push opens <code>/trips/t1</code>.</p>
+
+<h2>5. Folder map and ownership</h2>
+<pre>egyptory/lib/
+  main.dart                 Firebase init, App Check, emulators, Hive → runApp(EgyptoryApp)
+  app.dart                  MultiProvider (core + 3 module lists) + MaterialApp.router
+  core/                     <span class="k">SHARED</span>
+    config/app_config.dart  dart-define flags, AI model name, limits (snap limit, report threshold)
+    theme/                  AppColors, AppTextStyles, AppTheme, AppSpacing, AppRadius         (Rana)
+    router/                 routes.dart (AppRoutes), app_router.dart, session_redirect.dart, app_shell.dart
+    firestore/              firestore_paths.dart (Col, DocIds, StoragePaths), db.dart (typed refs), converters.dart
+    models/                 enums, AppUser, PublicProfile, City, Place/SubElement/FactCard, Trip, TripMember,
+                            TripDay, Stop, Vote, JoinRequest, InviteCode, Review, Tip, CheckIn, TripPhoto,
+                            Report, Block, Restaurant, FeaturingRequest, Narration, ReviewSummary, Correction
+    services/               location_service, osrm_service, gemini_client, local_cache
+    state/                  session_state (auth + profile + role), settings_state (language)
+    widgets/                PosterTitle, PosterHeader, TagChip, Pill, FeaturedBadge, LocalBadge, RatingStars,
+                            AvatarStack, Loading/Error/EmptyState, PlaceholderScreen, context.l10n
+  features/
+    auth/ profile/ restaurants/ reviews/ passport/ safety/        <span class="k">Mahmoud Magdy</span>
+    trips/ join/ meeting_point/ album/ notifications/              <span class="k">Mahmoud Ashraf</span>
+    explore/ place/ planner/ snap/ matching/                       <span class="k">Rana Ali</span>
+    dev/                                                           shared debug screen
+  l10n/app_en.arb, app_ar.arb                                      SHARED (namespaced keys)
+egyptory/functions/  src/index.ts (triggers) · scripts/seed.js · test/rules.test.js
+egyptory/seed/       cities.json · places_luxor.json · places_cairo.json · places_giza.json · restaurants.json</pre>
+<p>Every feature follows the same layout: <code>data/</code> for repositories, <code>screens/</code>, <code>widgets/</code>, and optionally <code>state/</code>. Each module also has two entry files. Its <b>routes file</b> exports a <code>GoRoute</code> or a list of them, and the router composes them. Its <b>providers list</b> (<code>accountsModuleProviders</code>, <code>tripsModuleProviders</code>, <code>exploreModuleProviders</code>) is spread into the root by <code>app.dart</code>. So you add screens and services without touching shared files.</p>
+
+<h2>6. Packages and what they are for</h2>
+<table>
+  <tr><th>Package</th><th>Use</th><th>Main users</th></tr>
+  <tr><td><code>firebase_core</code>, <code>firebase_auth</code></td><td>Init; sign-in with persistent sessions</td><td>Magdy</td></tr>
+  <tr><td><code>cloud_firestore</code></td><td>All shared data; offline persistence is on by default</td><td>all</td></tr>
+  <tr><td><code>firebase_storage</code></td><td>Profile and trip photos</td><td>Magdy, Ashraf</td></tr>
+  <tr><td><code>firebase_messaging</code></td><td>Push notifications; taps open <code>data.route</code></td><td>Ashraf</td></tr>
+  <tr><td><code>firebase_app_check</code></td><td>Blocks non-app clients (protects AI Logic)</td><td>Rana</td></tr>
+  <tr><td><code>firebase_ai</code></td><td>Gemini Flash via Firebase AI Logic (structured output, multimodal)</td><td>Rana</td></tr>
+  <tr><td><code>provider</code></td><td>Provider / ChangeNotifierProvider / StreamProvider</td><td>all</td></tr>
+  <tr><td><code>go_router</code></td><td>Structured, protected routes with parameters</td><td>all</td></tr>
+  <tr><td><code>hive_ce</code>, <code>hive_ce_flutter</code></td><td>Offline cache for settings, plans, narrations and drafts (the maintained Hive fork, same API)</td><td>all</td></tr>
+  <tr><td><code>geolocator</code></td><td>GPS, only ever through <code>LocationService</code></td><td>Ashraf (owner)</td></tr>
+  <tr><td><code>image_picker</code></td><td>Camera and gallery (use <code>maxWidth</code> to downscale)</td><td>Rana, Ashraf, Magdy</td></tr>
+  <tr><td><code>mobile_scanner</code></td><td>Scan invite QR codes</td><td>Ashraf</td></tr>
+  <tr><td><code>speech_to_text</code></td><td>Spoken hints in Snap and Listen</td><td>Rana</td></tr>
+  <tr><td><code>flutter_tts</code></td><td>Narration audio (ar-EG / en-US), wrapped by <code>NarrationPlayer</code></td><td>Rana</td></tr>
+  <tr><td><code>http</code></td><td>OSRM walking-time REST calls (<code>OsrmService</code>)</td><td>Rana, Ashraf</td></tr>
+  <tr><td><code>flutter_map</code>, <code>latlong2</code></td><td>OpenStreetMap maps, no API key needed</td><td>Rana, Ashraf</td></tr>
+  <tr><td><code>google_fonts</code> <span class="pill">pinned 8.x</span></td><td>Bebas Neue, Inter, Cairo. 9.x clashes with Flutter's TextTheme, so don't upgrade it.</td><td>Rana</td></tr>
+  <tr><td><code>cached_network_image</code>, <code>share_plus</code>, <code>uuid</code>, <code>intl</code></td><td>Image cache, sharing invite links, IDs, dates</td><td>all</td></tr>
+  <tr><td>dev: <code>fake_cloud_firestore</code>, <code>firebase_auth_mocks</code></td><td>Tests without a backend</td><td>all</td></tr>
+</table>
+<p class="small">Need a new package (for example <code>qr_flutter</code> to draw invite QR codes)? Add it with <code>flutter pub add</code> in a small PR of its own and tell the team. See section 16.</p>
+
+<h2>7. State management pattern</h2>
+<p>The proposal's rule: <b>Provider</b> holds app-wide state (signed-in user, language, theme), and <b>StreamProvider/StreamBuilder</b> carries live shared data. In practice:</p>
+<ul>
+  <li><code>context.read&lt;X&gt;()</code> to <i>call</i> something (repositories, services, inside callbacks).</li>
+  <li><code>context.watch&lt;X&gt;()</code> to <i>rebuild</i> when a ChangeNotifier changes (SessionState, SettingsState, LocationService).</li>
+  <li>Live Firestore data comes from a repository method returning a <code>Stream</code>, consumed with <code>StreamBuilder</code>. For screen-wide streams, use a <code>StreamProvider</code> at the top of the screen.</li>
+</ul>
+<pre><span class="c">// features/trips/data/trip_repository.dart  (already exists)</span>
+Stream&lt;List&lt;Stop&gt;&gt; watchStops(String tripId, {int? dayIndex}) =&gt; ...
+
+<span class="c">// features/trips/screens/live_plan_screen.dart  (you write this)</span>
+<span class="k">class</span> LivePlanScreen <span class="k">extends</span> StatelessWidget {
+  <span class="k">const</span> LivePlanScreen({super.key, required this.tripId});
+  <span class="k">final</span> String tripId;
+
+  @override
+  Widget build(BuildContext context) {
+    <span class="k">final</span> repo = context.read&lt;TripRepository&gt;();
+    <span class="k">final</span> uid = context.watch&lt;SessionState&gt;().uid!;
+    <span class="k">return</span> StreamBuilder&lt;List&lt;Stop&gt;&gt;(
+      stream: repo.watchStops(tripId),
+      builder: (context, snap) =&gt; asyncView(snap, (stops) =&gt; ListView(
+        children: [<span class="k">for</span> (<span class="k">final</span> s <span class="k">in</span> stops) StopCard(stop: s,
+          onBoost: () =&gt; repo.vote(tripId, s.id, uid, VoteType.boost))],
+      )),
+    );
+  }
+}
+
+<span class="c">// features/trips/trips_routes.dart: swap the placeholder</span>
+GoRoute(path: ':tripId', builder: (_, state) =&gt; LivePlanScreen(tripId: state.pathParameters['tripId']!)),</pre>
+<div class="note"><b>Testing tip:</b> repositories take <code>Db</code>, so you can test them with <code>Db(FakeFirebaseFirestore())</code>. <code>test/widget_test.dart</code> shows how to boot the whole app with fake auth and Firestore.</div>
+
+<h2>8. Routing and navigation</h2>
+<p>All locations live in <code>core/router/routes.dart</code> (<code>AppRoutes</code>). Navigate with <code>context.push(AppRoutes.trip(id))</code> to open on top (back works) or <code>context.go(...)</code> to replace. Never type a path string in a widget. Push notifications carry an AppRoutes location in <code>data.route</code>.</p>
+<h4>Protected routes (session_redirect.dart, unit-tested)</h4>
+<ul>
+  <li>Session unknown → <code>/splash</code>. Signed out → <code>/sign-in?from=…</code>, so deep links resume after sign-in.</li>
+  <li>Signed in without <code>users/{uid}</code> → <code>/onboarding</code>.</li>
+  <li>Restaurant owners stay inside <code>/owner/*</code> (plus settings). Travelers can never open <code>/owner/*</code>.</li>
+  <li>The UI redirect is only for convenience. The real enforcement is in Firestore rules.</li>
+</ul>
+<table>
+  <tr><th>Location</th><th>Screen</th><th>Fig.</th><th>Owner</th><th>Today</th></tr>
+  <tr><td><code>/sign-in</code>, <code>/sign-up</code>, <code>/onboarding</code></td><td>Auth + profile creation</td><td>n/a</td><td>Magdy</td><td><span class="pill done">starter works</span></td></tr>
+  <tr><td><code>/explore</code></td><td>Egypt map home</td><td>1</td><td>Rana</td><td><span class="pill done">starter works</span></td></tr>
+  <tr><td><code>/explore/city/:cityId</code></td><td>City hub</td><td>n/a</td><td>Rana</td><td><span class="pill blue">placeholder</span></td></tr>
+  <tr><td><code>/explore/today</code></td><td>Explore today (Should)</td><td>n/a</td><td>Rana</td><td><span class="pill blue">placeholder</span></td></tr>
+  <tr><td><code>/explore/place/:placeId</code></td><td>Place page (reviews tab = Magdy)</td><td>10</td><td>Rana</td><td><span class="pill done">starter works</span></td></tr>
+  <tr><td><code>/trips</code></td><td>My trips</td><td>n/a</td><td>Ashraf</td><td><span class="pill blue">placeholder</span></td></tr>
+  <tr><td><code>/trips/new?cityId=</code></td><td>Plan your trip</td><td>2</td><td>Ashraf (+Rana AI)</td><td><span class="pill blue">placeholder</span></td></tr>
+  <tr><td><code>/trips/join</code></td><td>Join with a code</td><td>n/a</td><td>Ashraf</td><td><span class="pill blue">placeholder</span></td></tr>
+  <tr><td><code>/trips/public</code></td><td>Join a trip (AI ranked)</td><td>7</td><td>Ashraf (+Rana)</td><td><span class="pill blue">placeholder</span></td></tr>
+  <tr><td><code>/trips/:tripId</code></td><td>Live group plan</td><td>3</td><td>Ashraf</td><td><span class="pill blue">placeholder</span></td></tr>
+  <tr><td><code>/trips/:tripId/plan</code></td><td>Day plan timeline</td><td>4</td><td>Ashraf (+Rana)</td><td><span class="pill blue">placeholder</span></td></tr>
+  <tr><td><code>/trips/:tripId/invite</code></td><td>Invite (code, QR, link)</td><td>n/a</td><td>Ashraf</td><td><span class="pill blue">placeholder</span></td></tr>
+  <tr><td><code>/trips/:tripId/requests</code></td><td>Join requests</td><td>8</td><td>Ashraf (+Magdy card)</td><td><span class="pill blue">placeholder</span></td></tr>
+  <tr><td><code>/trips/:tripId/meet</code></td><td>Meeting point (full screen)</td><td>6</td><td>Ashraf</td><td><span class="pill blue">placeholder</span></td></tr>
+  <tr><td><code>/trips/:tripId/album</code></td><td>Egyptures</td><td>12</td><td>Ashraf</td><td><span class="pill blue">placeholder</span></td></tr>
+  <tr><td><code>/trips/:tripId/feedback</code></td><td>How was it? (post-trip)</td><td>9</td><td>Magdy</td><td><span class="pill blue">placeholder</span></td></tr>
+  <tr><td><code>/invite/:code</code></td><td>Deep-link landing</td><td>n/a</td><td>Ashraf</td><td><span class="pill blue">placeholder</span></td></tr>
+  <tr><td><code>/snap</code></td><td>Snap and Listen (full screen)</td><td>5</td><td>Rana</td><td><span class="pill blue">placeholder</span></td></tr>
+  <tr><td><code>/passport</code></td><td>Passport tab</td><td>n/a</td><td>Magdy</td><td><span class="pill blue">placeholder</span></td></tr>
+  <tr><td><code>/profile</code>, <code>/profile/settings</code></td><td>Profile, settings (language)</td><td>n/a</td><td>Magdy</td><td><span class="pill done">starter works</span></td></tr>
+  <tr><td><code>/profile/edit</code>, <code>/profile/privacy</code>, <code>/profile/user/:uid</code></td><td>Edit, privacy, public profile</td><td>8</td><td>Magdy</td><td><span class="pill blue">placeholder</span></td></tr>
+  <tr><td><code>/owner/listing · featuring · reviews · profile</code></td><td>Restaurant owner shell</td><td>11</td><td>Magdy</td><td><span class="pill blue">placeholder</span></td></tr>
+  <tr><td><code>/dev</code> (debug only)</td><td>Developer tools: route index, location simulator</td><td>n/a</td><td>shared</td><td><span class="pill done">works</span></td></tr>
+</table>
+<h4>Adding a route</h4>
+<ol>
+  <li>Add a constant or builder to <code>AppRoutes</code> (shared file, small change).</li>
+  <li>Add a <code>GoRoute</code> in <i>your</i> routes file. Child paths are relative (<code>'requests'</code>, not <code>'/trips/:id/requests'</code>). Static segments go <b>before</b> <code>:param</code> segments.</li>
+  <li>To cover the bottom bar, add <code>parentNavigatorKey: rootNavigatorKey</code>.</li>
+</ol>
+
+<h2 class="page-break">9. Firestore data model</h2>
+<p>The models in <code>core/models/</code> <b>are</b> the agreed data model, and collection names are in <code>Col</code>. Enums are stored by name (<code>'planning'</code>, <code>'boost'</code>…), dates as Timestamps, positions as GeoPoints.</p>
+<table>
+  <tr><th>Collection</th><th>Key fields</th><th>Owner</th></tr>
+  <tr><td><code>users/{uid}</code> <span class="pill navy">private</span></td><td>displayName, photoUrl, role (traveler|restaurantOwner), gender, birthYear, nationality (ISO), languages[], homeCityId, visibility{gender,age,nationality,languages,homeCity}, isPremium, fcmTokens[], locale</td><td>Magdy</td></tr>
+  <tr><td><code>publicProfiles/{uid}</code></td><td>Only the fields the user chose to show, plus tripMateRating{avg,count}, plansJoined, citiesExplored, unlockedCityIds[] (stats are written by functions)</td><td>Magdy</td></tr>
+  <tr><td><code>cities/{cityId}</code></td><td>nameEn/Ar, center, zoom, posterAsset, featured, order (27 governorates)</td><td>Rana</td></tr>
+  <tr><td><code>places/{placeId}</code></td><td>cityId, nameEn/Ar, type, eras[], tags[], location, openingHours{mon:[{open,close}]}, avgVisitMin, outdoor, ratingAvg/Count, restaurantId?, featured</td><td>Rana</td></tr>
+  <tr><td>&nbsp;&nbsp;<code>…/subElements/{subId}</code></td><td>nameEn/Ar, hintKeywords[], factCard{bulletsEn[], bulletsAr[], sources[], verified}</td><td>Rana</td></tr>
+  <tr><td><code>trips/{tripId}</code></td><td>cityId, title, startDate, endDate, dayCount, organizerId, <b>memberIds[]</b>, status (planning|locked|active|completed), visibility, joinLimits{gender,minAge,maxAge,maxMembers}, inviteCode, mergedTastes[], tasteConflicts[], pace, noFeatured, languages[], meetingPoint{}</td><td>Ashraf</td></tr>
+  <tr><td>&nbsp;&nbsp;<code>…/members/{uid}</code></td><td>access (organizer|edit|vote|view), tastes[], sharingLocation, location, locationUpdatedAt, simulated</td><td>Ashraf</td></tr>
+  <tr><td>&nbsp;&nbsp;<code>…/days/{index}</code> · <code>…/stops/{id}</code></td><td>Day: date, title · Stop: dayIndex, order, placeId, placeName, startTime, durationMin, walkMinFromPrev, proposedBy, isFeatured, boostCount, vetoCount, note</td><td>Ashraf</td></tr>
+  <tr><td>&nbsp;&nbsp;<code>…/votes/{stopId_uid}</code></td><td>stopId, uid, type (boost|veto)</td><td>Ashraf</td></tr>
+  <tr><td>&nbsp;&nbsp;<code>…/joinRequests/{uid}</code></td><td>status (pending|accepted|rejected|cancelled), message, matchScore, matchReason</td><td>Ashraf</td></tr>
+  <tr><td><code>inviteCodes/{CODE}</code></td><td>tripId, access, createdBy</td><td>Ashraf</td></tr>
+  <tr><td><code>photos/{id}</code></td><td>ownerId, tripId, placeId?, storagePath, url, visibility (onlyMe|group|everyone), tripMemberIds[], reportCount, hidden</td><td>Ashraf</td></tr>
+  <tr><td><code>reviews/{id}</code></td><td>targetType (place|restaurant|city|tripMate), targetId, cityId, authorId, authorName, authorNationality, authorLanguage, rating 1-5, text, tripId?, hidden</td><td>Magdy</td></tr>
+  <tr><td><code>tips/{id}</code></td><td>placeId, cityId, authorId, authorName, text, isLocal, hidden</td><td>Magdy</td></tr>
+  <tr><td><code>checkIns/{uid_placeId}</code></td><td>uid, placeId, cityId, tripId?, location, verified, simulated</td><td>Magdy</td></tr>
+  <tr><td><code>restaurants/{id}</code> · <code>…/featuringRequests/{id}</code></td><td>ownerId, placeId, cityId, name, cuisine, featuredUntil, featuredSlots[], stats · request: periodDays, slots[], status</td><td>Magdy</td></tr>
+  <tr><td><code>reports/{id}</code> · <code>blocks/{blocker_blocked}</code></td><td>reporterId, targetType, targetId, reason · blockerId, blockedId</td><td>Magdy</td></tr>
+  <tr><td><code>narrations/{sub_lang_depth}</code> · <code>reviewSummaries/{place_nat_lang}</code></td><td>Cached AI output: text, reviewed / reviewCount</td><td>Rana</td></tr>
+  <tr><td><code>corrections/{id}</code> · <code>aiUsage/{uid_yyyymmdd}</code></td><td>"Wrong?" button log · daily snap counter (max 20)</td><td>Rana</td></tr>
+</table>
+<h4>Design decisions worth knowing</h4>
+<ul>
+  <li><b>Private vs public profile.</b> Rules apply per document, not per field, so "show gender only if shared" means a second document. Always save through <code>ProfileRepository.saveProfile()</code>, which writes both docs in one batch.</li>
+  <li><b><code>memberIds</code> on the trip</b> makes both "my trips" (<code>arrayContains</code>) and the rules (<code>uid in memberIds</code>) cheap. It must stay in sync with the members subcollection: <code>createTrip</code>, <code>joinByCode</code> and <code>accept</code> already do this in batches.</li>
+  <li><b>Deterministic IDs</b> (<code>DocIds</code>): one vote per user per stop, one join request per user per trip, one check-in marker per user per place. They make writes idempotent and let the rules check for a document's existence.</li>
+  <li><b>Invite codes</b> are separate documents, so joining by code never requires the ability to list trips.</li>
+  <li><b>Counters and ratings</b> (boostCount, ratingAvg, tripMateRating, unlockedCityIds) are written only by Cloud Functions, never by clients.</li>
+  <li><b>Changing the model:</b> adding a field is fine as long as <code>fromMap</code> tolerates it being missing. Renaming or removing a field needs everyone to agree.</li>
+</ul>
+
+<h2>10. Security rules</h2>
+<p><code>egyptory/firestore.rules</code> covers every collection and is split into sections with an owner name. Edit only your own section, and add a test in <code>functions/test/rules.test.js</code> for every change. What the rules enforce today:</p>
+<div class="grid2">
+  <div class="card"><h4>Accounts and safety</h4><ul><li>Only the owner can read <code>users/{uid}</code>. Role is immutable after creation.</li><li>Owners can't write their own rating or stats.</li><li>Blocked users can't send join requests.</li><li>Reports are write-only.</li></ul></div>
+  <div class="card"><h4>Trips</h4><ul><li>Members read their trips; anyone signed in reads public plans.</li><li>Only the organizer locks or changes settings and decides requests.</li><li>Stops can be edited by organizer/edit members while <i>planning</i> only.</li><li>Self-join needs a valid invite code, at the code's access level.</li></ul></div>
+  <div class="card"><h4>Reviews and tips</h4><ul><li>Review only after a verified check-in or a completed trip.</li><li>Trip-mate reviews only target co-members, never yourself.</li><li>The "Local" badge must match the author's home city.</li></ul></div>
+  <div class="card"><h4>Places and AI</h4><ul><li>Places, cities and fact cards are read-only for clients.</li><li>Photos follow per-photo visibility.</li><li>Snap counter: +1 per call, max 20 per day.</li><li>Narration "reviewed" can only be set from the console.</li></ul></div>
+</div>
+<div class="warn"><b>Queries must be provably allowed.</b> Firestore rejects a query if the rules can't guarantee every result is readable, so put the same condition in the query (for example <code>where('memberIds', arrayContains: uid)</code>). A missing composite index shows an error with a create link. Add that index to <code>firestore.indexes.json</code> too.</div>
+
+<h2>11. Cloud Functions</h2>
+<table>
+  <tr><th>Function</th><th>Trigger</th><th>Does</th><th>Owner</th></tr>
+  <tr><td><code>onStopWritten</code></td><td>trips/*/stops/*</td><td>Pushes "plan updated" to the other members (throttled to 1 per minute per trip)</td><td>Ashraf</td></tr>
+  <tr><td><code>onVoteWritten</code></td><td>trips/*/votes/*</td><td>Recounts boost/veto on the stop and pushes "new votes"</td><td>Ashraf</td></tr>
+  <tr><td><code>onJoinRequestWritten</code></td><td>trips/*/joinRequests/*</td><td>New request → organizer; decision → requester</td><td>Ashraf</td></tr>
+  <tr><td><code>onReportCreated</code></td><td>reports/*</td><td>Photo reportCount++, hidden at 3 reports</td><td>Magdy</td></tr>
+  <tr><td><code>onReviewCreated</code></td><td>reviews/*</td><td>Aggregates place rating and trip-mate rating</td><td>Magdy</td></tr>
+  <tr><td><code>onCheckInWritten</code></td><td>checkIns/*</td><td>Verified visit → unlock the city (passport, "X of 27")</td><td>Magdy</td></tr>
+  <tr><td><code>setRole</code></td><td>callable</td><td>Copies users.role into an Auth custom claim</td><td>Magdy</td></tr>
+</table>
+<p>Every push has <code>data.route</code> set to an AppRoutes location, and <code>NotificationService</code> opens it on tap. Functions run in the emulator now. Deploying them needs the Blaze plan.</p>
+
+<h2>12. Cross-module contracts</h2>
+<p>When one module needs another, the dependency is an <b>abstract class with a working stub</b>, registered in Provider by its <i>abstract</i> type. Consumers build against the stub today. When the real implementation lands, the owner changes <b>one line</b> in their providers list and every consumer picks it up, so integration is just that swap.</p>
+<table>
+  <tr><th>Contract</th><th>Provider → consumer</th><th>Stub behaviour today</th><th>File</th></tr>
+  <tr><td><code>PlannerService.generatePlan()</code></td><td>Rana → Ashraf</td><td>City's first places, nearest-neighbour order, 09:00 start</td><td><code>features/planner/planner_service.dart</code></td></tr>
+  <tr><td><code>MatchingService.rankPlans/rankTravelers</code> + <code>passesHardRules</code></td><td>Rana → Ashraf</td><td>Tag overlap score, empty reason (hard rules are real)</td><td><code>features/matching/matching_service.dart</code></td></tr>
+  <tr><td><code>ReviewSummaryService.summarize()</code></td><td>Rana → Magdy</td><td>Returns null</td><td><code>features/place/data/review_summary_service.dart</code></td></tr>
+  <tr><td><code>PlacesRepository</code></td><td>Rana → all</td><td>Real (cities, places, sub-elements, nearby)</td><td><code>features/explore/data/places_repository.dart</code></td></tr>
+  <tr><td><code>ProfileCard(uid)</code> widget</td><td>Magdy → Ashraf</td><td>Name, avatar, shared details, rating</td><td><code>features/profile/widgets/profile_card.dart</code></td></tr>
+  <tr><td><code>PlaceReviewsTab(placeId)</code> widget</td><td>Magdy → Rana</td><td>Plain review list</td><td><code>features/reviews/widgets/place_reviews_tab.dart</code></td></tr>
+  <tr><td><code>CheckInService</code></td><td>Magdy → Rana</td><td>Real (Firestore)</td><td><code>features/passport/data/check_in_service.dart</code></td></tr>
+  <tr><td><code>LocationService</code></td><td>Ashraf → all</td><td>Real GPS + simulator</td><td><code>core/services/location_service.dart</code></td></tr>
+  <tr><td><code>NotificationService</code></td><td>Ashraf → all</td><td>FCM token save + tap routing</td><td><code>features/notifications/notification_service.dart</code></td></tr>
+</table>
+<div class="note"><b>Rule:</b> don't change a contract's method signatures without telling the consumer. Add a new method instead.</div>
+
+<h2>13. Localization, theme, offline</h2>
+<ul>
+  <li><b>Strings:</b> put them in <code>lib/l10n/app_en.arb</code> and <code>app_ar.arb</code>, prefixed by feature (<code>trips_lockPlan</code>), and use them with <code>context.l10n.trips_lockPlan</code>. Switching to Arabic flips the whole app to RTL automatically. Use <code>EdgeInsetsDirectional</code> and <code>PositionedDirectional</code> instead of left/right.</li>
+  <li><b>Theme:</b> Nile navy <code>#0E2A5C</code>, lapis blue <code>#2453D3</code> and sun gold <code>#FFC52E</code> on white. Bebas Neue is used for poster headlines (<code>PosterTitle</code>), Inter for body text, Cairo for Arabic. Use <code>AppColors</code>, <code>AppSpacing</code> and <code>AppRadius</code> only. Primary buttons are gold (FilledButton) and secondary ones navy outline.</li>
+  <li><b>Featured is always labelled:</b> use <code>FeaturedBadge</code> wherever a featured place appears.</li>
+  <li><b>Offline:</b> Firestore caches every document you've listened to, which covers plans and places. Use <code>LocalCache</code> (Hive boxes <code>settings</code>, <code>plans</code>, <code>narrations</code>, <code>drafts</code>) for narrations to play offline, unsent drafts and settings.</li>
+</ul>
+
+<h2>14. AI rules of the road</h2>
+<ol>
+  <li><b>Code handles geography, time and hard rules; the model handles taste and words.</b> The model never orders stops, estimates distances or checks opening hours.</li>
+  <li><b>Every factual claim comes from our data.</b> Narration is grounded in the fact card (RAG). Places without a card get a general overview.</li>
+  <li><b>Structured output</b> whenever the model picks something. Use <code>Schema.enumString</code> of <i>our</i> IDs plus <code>"none"</code>, so the model can't invent a place.</li>
+  <li><b>Low temperature</b> (0.2–0.3) and a "wrong?" button that logs to <code>corrections</code>.</li>
+  <li><b>Cache everything</b> (narrations, summaries), downscale photos to 768 px, and enforce the daily snap limit (20). All calls go through <code>GeminiClient</code>; the model name is in <code>AppConfig.geminiModel</code>.</li>
+  <li>Premium trips (<code>trip.noFeatured</code>) never get featured places, and featured ones are added only when they fit route, hours and tastes.</li>
+</ol>
+
+<h2>15. Location and the demo setup</h2>
+<p>All location reads go through <code>LocationService</code>. In simulated mode (<code>--dart-define=DEMO_LOCATION=true</code>, or the switch in Developer tools) you can <b>teleport</b> to presets (Karnak, Luxor Temple, Tahrir, Khan el-Khalili, Giza, Alexandria) or <b>walk</b> towards a point at 5 km/h. <code>MemberLocationPublisher</code> writes the current position (real or simulated) to <code>trips/{id}/members/{uid}</code>, so the two-emulator demo shows live distances on the meeting-point map. Snap and Listen photos come from the emulator camera's virtual scene or the gallery.</p>
+
+<h2>16. Git workflow and definition of done</h2>
+<ul>
+  <li>Branch from <code>main</code> as <code>magdy/…</code>, <code>ashraf/…</code> or <code>rana/…</code>. Keep PRs small, have a teammate review, squash-merge, and rebase daily.</li>
+  <li><b>Shared files</b> go in a small dedicated PR and are announced in the chat: <code>pubspec.yaml</code>, <code>core/models</code>, <code>routes.dart</code>, <code>app_router.dart</code>, <code>app.dart</code>, ARB files (add keys only in your section), <code>firestore.rules</code> (your section), <code>firestore.indexes.json</code>, <code>core/theme</code>, <code>core/widgets</code>.</li>
+  <li>CI runs analyze, tests, the functions build and the rules tests on every PR.</li>
+</ul>
+<ul class="check">
+  <li><code>flutter analyze</code> clean and <code>flutter test</code> green</li>
+  <li>Works in English and Arabic (RTL), with no hard-coded strings</li>
+  <li>Rules updated and tested for new data; indexes added</li>
+  <li>Contracts unchanged (or the consumer was told)</li>
+  <li>Screenshots in the PR for UI changes</li>
+</ul>
+
+<h2>17. Timeline</h2>
+<table>
+  <tr><th>Phase</th><th>Mahmoud Magdy</th><th>Mahmoud Ashraf</th><th>Rana Ali</th></tr>
+  <tr><td><b>Week 1</b></td><td>Sign-in, profiles with privacy settings, roles and protected routes</td><td>Trip creation, invites by link or code</td><td>Theme and shared widgets, Egypt map, city hub, place data loaded</td></tr>
+  <tr><td><b>Week 2</b></td><td>Reviews, trip-mate ratings, check-ins</td><td>Live group plan, voting, organizer lock</td><td>Day planner and route ordering</td></tr>
+  <tr><td><b>Week 3</b></td><td>Restaurant listings, featuring requests, premium plans</td><td>Public plans, join requests, push notifications, meeting point</td><td>Snap and Listen, narration and TTS, AI travel matching</td></tr>
+  <tr><td><b>Week 4 → Dec 15</b></td><td>Local tips, passport, blocking and reporting</td><td>Egyptures album, demo location service</td><td>Review summaries, Explore today</td></tr>
+  <tr><td><b>All</b></td><td colspan="3">Arabic/English polish, fact cards verified, testing, README, technical report, two-account demo rehearsal. The last four days are for polish only, and Should features are cut first.</td></tr>
+</table>
+
+<h2>18. Integration checklist and demo script</h2>
+<h4>Integration points (who plugs into whom)</h4>
+<ul class="check">
+  <li>Ashraf's create-trip calls <code>PlannerService.generatePlan</code> per day, then <code>TripRepository.replaceStops</code>. Rana swaps the stub for the real planner.</li>
+  <li>Ashraf's create-trip sets <code>noFeatured</code> from <code>session.isPremium</code> (Magdy's premium flag).</li>
+  <li>Ashraf's Join a trip filters with <code>MatchingService.passesHardRules</code> + Magdy's <code>SafetyRepository.watchBlockedBy</code>, then ranks with <code>rankPlans</code>.</li>
+  <li>Ashraf's join requests screen shows Magdy's <code>ProfileCard</code> plus Rana's match score and reason.</li>
+  <li>Rana's place page hosts Magdy's <code>PlaceReviewsTab</code> and tips tab. Magdy's reviews tab calls Rana's <code>ReviewSummaryService</code>.</li>
+  <li>Rana's map turns cities and places gold from Magdy's <code>CheckInService</code> streams.</li>
+  <li>The trip screen links to Magdy's <code>TripFeedbackScreen</code> when <code>status == completed</code>.</li>
+</ul>
+<h4>Demo 1: group co-planning (two emulators)</h4>
+<ol>
+  <li>A picks Luxor, sets the days and taste tags, and invites B by code. <span class="small">(Rana map/hub → Ashraf create + invite)</span></li>
+  <li>B joins and adds tastes; the app merges them and flags conflicts. <span class="small">(Ashraf join → Rana mergeTastes)</span></li>
+  <li>The AI proposes a day plan; A and B edit together and B's change appears on A's screen. <span class="small">(Rana planner → Ashraf live plan)</span></li>
+  <li>Both boost or veto stops, and A locks the plan. <span class="small">(Ashraf votes + lock + rules)</span></li>
+  <li>Push notifications open the right screen. <span class="small">(Ashraf functions + NotificationService)</span></li>
+  <li>On the day, they see each other on the map and meet at a point with live distances. <span class="small">(Ashraf meeting point + LocationService simulator)</span></li>
+</ol>
+<h4>Demo 2: joining a public plan</h4>
+<ol>
+  <li>A makes a Cairo plan public, limited to ages 20–40. <span class="small">(Ashraf)</span></li>
+  <li>B opens Join a trip; the AI ranks A's plan first with a reason; B requests. <span class="small">(Ashraf + Rana matching)</span></li>
+  <li>A gets a push and opens B's profile card, then accepts. <span class="small">(Ashraf + Magdy ProfileCard)</span></li>
+  <li>B is notified, joins the plan and votes; they meet. <span class="small">(Ashraf)</span></li>
+  <li>After the trip, both review places and rate each other. <span class="small">(Magdy feedback → onReviewCreated)</span></li>
+</ol>
+<p>Snap and Listen (Rana) and the passport (Magdy) are shown along the way: at Karnak, teleport there, snap a column, listen, then check in so the city turns gold.</p>
+
+<h2>19. Troubleshooting</h2>
+<table>
+  <tr><th>Symptom</th><th>Fix</th></tr>
+  <tr><td>"Could not start Firestore Emulator, port taken"</td><td>Something else is on 8085, often a leftover emulator. On Windows, <code>emulators:exec</code> can leave the Java process running. Find it with <code>Get-NetTCPConnection -LocalPort 8085</code> and end that PID. We moved off 8080 because XAMPP/Apache often uses it.</td></tr>
+  <tr><td>App can't reach emulators</td><td>An Android emulator sees your PC as <code>10.0.2.2</code> (the default). On a real phone use <code>--dart-define=EMULATOR_HOST=&lt;PC LAN IP&gt;</code> and allow the ports through the firewall.</td></tr>
+  <tr><td><code>PERMISSION_DENIED</code></td><td>The rules said no. Check that your write matches your section (field names, status, IDs), and that queries include the same conditions. Reproduce it in <code>rules.test.js</code>.</td></tr>
+  <tr><td><code>FAILED_PRECONDITION: requires an index</code></td><td>Open the link in the error, then copy the index into <code>firestore.indexes.json</code>.</td></tr>
+  <tr><td>AI calls fail with App Check errors</td><td>Add the emulator's debug token in Firebase console → App Check, and enable AI Logic (section 3).</td></tr>
+  <tr><td>Fonts look default in tests</td><td>Expected: tests disable font fetching. On a device, fonts download once and are cached.</td></tr>
+  <tr><td>google_fonts upgrade breaks the build</td><td>Stay on 8.x (9.x uses a different TextTheme type).</td></tr>
+  <tr><td>Deep link test</td><td><code>adb shell am start -a android.intent.action.VIEW -d "egyptory://invite/ABC234" com.egyptory.app</code></td></tr>
+</table>
+
+</body>
+</html>

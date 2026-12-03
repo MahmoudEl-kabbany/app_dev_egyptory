@@ -1,0 +1,25 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Egyptory (emulators)",
+      "cwd": "egyptory",
+      "request": "launch",
+      "type": "dart",
+      "args": ["--dart-define=USE_EMULATORS=true"]
+    },
+    {
+      "name": "Egyptory (emulators + demo location)",
+      "cwd": "egyptory",
+      "request": "launch",
+      "type": "dart",
+      "args": ["--dart-define=USE_EMULATORS=true", "--dart-define=DEMO_LOCATION=true"]
+    },
+    {
+      "name": "Egyptory (real Firebase)",
+      "cwd": "egyptory",
+      "request": "launch",
+      "type": "dart"
+    }
+  ]
+}

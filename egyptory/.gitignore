@@ -46,3 +46,22 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# ---- Egyptory -------------------------------------------------------------
+# Secrets: NEVER commit service-account keys or Gemini keys.
+service-account*.json
+*-adminsdk-*.json
+.env
+.env.*
+# Firebase local
+firebase-debug.log
+firebase-debug.*.log
+firestore-debug.log
+storage-debug.log
+ui-debug.log
+.firebase/
+emulator-data/
+functions/node_modules/
+functions/lib/
+# Kotlin/Gradle caches
+android/.kotlin/
