@@ -133,6 +133,139 @@ class AppLocalizationsEn extends AppLocalizations {
   String get trips_joinPublic => 'Join a trip';
 
   @override
+  String get trips_upcoming => 'Upcoming';
+
+  @override
+  String get trips_past => 'Past';
+
+  @override
+  String get trips_empty => 'No trips yet. Plan one or join your friends.';
+
+  @override
+  String trips_dayCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String trips_memberCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count travelers',
+      one: '1 traveler',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String trips_planYourTrip(String city) {
+    return 'Plan your $city trip';
+  }
+
+  @override
+  String get trips_chooseCity => 'Choose a city';
+
+  @override
+  String get trips_titleLabel => 'Trip name';
+
+  @override
+  String get trips_startDate => 'Start date';
+
+  @override
+  String get trips_days => 'Days';
+
+  @override
+  String get trips_yourTastes => 'Your tastes (the AI merges everyone\'s)';
+
+  @override
+  String get trips_pace => 'Pace';
+
+  @override
+  String get trips_paceSlow => 'Slow';
+
+  @override
+  String get trips_paceMedium => 'Medium';
+
+  @override
+  String get trips_paceFast => 'Fast';
+
+  @override
+  String get trips_premiumNoFeatured =>
+      'Premium: no featured places, stops are chosen by rating and fit only';
+
+  @override
+  String get trips_generate => 'Generate my plan';
+
+  @override
+  String get trips_generating => 'Building your plan…';
+
+  @override
+  String trips_planFailed(String error) {
+    return 'Trip created, but the plan couldn\'t be generated: $error';
+  }
+
+  @override
+  String get trips_invite => 'Invite friends';
+
+  @override
+  String get trips_inviteCode => 'Invite code';
+
+  @override
+  String get trips_shareInvite => 'Share invite';
+
+  @override
+  String get trips_accessLabel => 'Friends who join can';
+
+  @override
+  String get trips_accessEdit => 'Edit';
+
+  @override
+  String get trips_accessVote => 'Vote';
+
+  @override
+  String get trips_accessView => 'View only';
+
+  @override
+  String trips_shareText(String city, String link, String code) {
+    return 'Join my $city trip on Egyptory! Open $link or enter the code $code in the app.';
+  }
+
+  @override
+  String get trips_enterCode => 'Enter the 6-character code';
+
+  @override
+  String get trips_scanQr => 'Scan QR code';
+
+  @override
+  String get trips_join => 'Join';
+
+  @override
+  String get trips_invalidCode => 'This invite code doesn\'t exist.';
+
+  @override
+  String get trips_alreadyMember => 'You\'re already in this trip.';
+
+  @override
+  String get trips_youreInvited => 'You\'re invited';
+
+  @override
+  String get trips_openTrip => 'Open trip';
+
+  @override
+  String get trips_pickTastes => 'Pick your tastes';
+
+  @override
+  String trips_joinedAs(String access) {
+    return 'You\'ll join with $access access';
+  }
+
+  @override
   String get explore_title => 'Where in Egypt next?';
 
   @override

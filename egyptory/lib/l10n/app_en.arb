@@ -1,9 +1,7 @@
 {
   "@@locale": "en",
   "@@x-note": "SHARED FILE. Prefix every key with your feature (auth_, trips_, explore_, ...). Add the same key to app_ar.arb in the same PR. Keep keys grouped under your feature's section.",
-
   "appName": "Egyptory",
-
   "@@x-section-common": "---------------- common (everyone) ----------------",
   "common_save": "Save",
   "common_cancel": "Cancel",
@@ -15,7 +13,6 @@
   "common_local": "Local",
   "common_comingSoon": "Coming soon",
   "common_back": "Back",
-
   "@@x-section-nav": "---------------- navigation (shell) ----------------",
   "nav_explore": "Explore",
   "nav_trips": "Trips",
@@ -25,7 +22,6 @@
   "nav_listing": "Listing",
   "nav_featuring": "Featuring",
   "nav_reviews": "Reviews",
-
   "@@x-section-auth": "---------------- auth / profile (Mahmoud Magdy) ----------------",
   "auth_signInTitle": "Welcome back",
   "auth_signUpTitle": "Create your account",
@@ -45,13 +41,95 @@
   "settings_language": "Language",
   "settings_arabic": "العربية",
   "settings_english": "English",
-
   "@@x-section-trips": "---------------- trips / joining (Mahmoud Ashraf) ----------------",
   "trips_title": "Your trips",
   "trips_new": "Plan a trip",
   "trips_joinByCode": "Join with a code",
   "trips_joinPublic": "Join a trip",
-
+  "trips_upcoming": "Upcoming",
+  "trips_past": "Past",
+  "trips_empty": "No trips yet. Plan one or join your friends.",
+  "trips_dayCount": "{count, plural, =1{1 day} other{{count} days}}",
+  "@trips_dayCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "trips_memberCount": "{count, plural, =1{1 traveler} other{{count} travelers}}",
+  "@trips_memberCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "trips_planYourTrip": "Plan your {city} trip",
+  "@trips_planYourTrip": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "trips_chooseCity": "Choose a city",
+  "trips_titleLabel": "Trip name",
+  "trips_startDate": "Start date",
+  "trips_days": "Days",
+  "trips_yourTastes": "Your tastes (the AI merges everyone's)",
+  "trips_pace": "Pace",
+  "trips_paceSlow": "Slow",
+  "trips_paceMedium": "Medium",
+  "trips_paceFast": "Fast",
+  "trips_premiumNoFeatured": "Premium: no featured places, stops are chosen by rating and fit only",
+  "trips_generate": "Generate my plan",
+  "trips_generating": "Building your plan…",
+  "trips_planFailed": "Trip created, but the plan couldn't be generated: {error}",
+  "@trips_planFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "trips_invite": "Invite friends",
+  "trips_inviteCode": "Invite code",
+  "trips_shareInvite": "Share invite",
+  "trips_accessLabel": "Friends who join can",
+  "trips_accessEdit": "Edit",
+  "trips_accessVote": "Vote",
+  "trips_accessView": "View only",
+  "trips_shareText": "Join my {city} trip on Egyptory! Open {link} or enter the code {code} in the app.",
+  "@trips_shareText": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      },
+      "link": {
+        "type": "String"
+      },
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "trips_enterCode": "Enter the 6-character code",
+  "trips_scanQr": "Scan QR code",
+  "trips_join": "Join",
+  "trips_invalidCode": "This invite code doesn't exist.",
+  "trips_alreadyMember": "You're already in this trip.",
+  "trips_youreInvited": "You're invited",
+  "trips_openTrip": "Open trip",
+  "trips_pickTastes": "Pick your tastes",
+  "trips_joinedAs": "You'll join with {access} access",
+  "@trips_joinedAs": {
+    "placeholders": {
+      "access": {
+        "type": "String"
+      }
+    }
+  },
   "@@x-section-explore": "---------------- explore / AI (Rana Ali) ----------------",
   "explore_title": "Where in Egypt next?",
   "explore_tapCity": "Tap a city: the map zooms in",
@@ -59,8 +137,12 @@
   "explore_explored": "{count} of {total} explored",
   "@explore_explored": {
     "placeholders": {
-      "count": {"type": "int"},
-      "total": {"type": "int"}
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
     }
   },
   "snap_title": "Snap and Listen"

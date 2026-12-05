@@ -344,6 +344,222 @@ abstract class AppLocalizations {
   /// **'Join a trip'**
   String get trips_joinPublic;
 
+  /// No description provided for @trips_upcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming'**
+  String get trips_upcoming;
+
+  /// No description provided for @trips_past.
+  ///
+  /// In en, this message translates to:
+  /// **'Past'**
+  String get trips_past;
+
+  /// No description provided for @trips_empty.
+  ///
+  /// In en, this message translates to:
+  /// **'No trips yet. Plan one or join your friends.'**
+  String get trips_empty;
+
+  /// No description provided for @trips_dayCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day} other{{count} days}}'**
+  String trips_dayCount(int count);
+
+  /// No description provided for @trips_memberCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 traveler} other{{count} travelers}}'**
+  String trips_memberCount(int count);
+
+  /// No description provided for @trips_planYourTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan your {city} trip'**
+  String trips_planYourTrip(String city);
+
+  /// No description provided for @trips_chooseCity.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a city'**
+  String get trips_chooseCity;
+
+  /// No description provided for @trips_titleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip name'**
+  String get trips_titleLabel;
+
+  /// No description provided for @trips_startDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Start date'**
+  String get trips_startDate;
+
+  /// No description provided for @trips_days.
+  ///
+  /// In en, this message translates to:
+  /// **'Days'**
+  String get trips_days;
+
+  /// No description provided for @trips_yourTastes.
+  ///
+  /// In en, this message translates to:
+  /// **'Your tastes (the AI merges everyone\'s)'**
+  String get trips_yourTastes;
+
+  /// No description provided for @trips_pace.
+  ///
+  /// In en, this message translates to:
+  /// **'Pace'**
+  String get trips_pace;
+
+  /// No description provided for @trips_paceSlow.
+  ///
+  /// In en, this message translates to:
+  /// **'Slow'**
+  String get trips_paceSlow;
+
+  /// No description provided for @trips_paceMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get trips_paceMedium;
+
+  /// No description provided for @trips_paceFast.
+  ///
+  /// In en, this message translates to:
+  /// **'Fast'**
+  String get trips_paceFast;
+
+  /// No description provided for @trips_premiumNoFeatured.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium: no featured places, stops are chosen by rating and fit only'**
+  String get trips_premiumNoFeatured;
+
+  /// No description provided for @trips_generate.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate my plan'**
+  String get trips_generate;
+
+  /// No description provided for @trips_generating.
+  ///
+  /// In en, this message translates to:
+  /// **'Building your plan…'**
+  String get trips_generating;
+
+  /// No description provided for @trips_planFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip created, but the plan couldn\'t be generated: {error}'**
+  String trips_planFailed(String error);
+
+  /// No description provided for @trips_invite.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite friends'**
+  String get trips_invite;
+
+  /// No description provided for @trips_inviteCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite code'**
+  String get trips_inviteCode;
+
+  /// No description provided for @trips_shareInvite.
+  ///
+  /// In en, this message translates to:
+  /// **'Share invite'**
+  String get trips_shareInvite;
+
+  /// No description provided for @trips_accessLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Friends who join can'**
+  String get trips_accessLabel;
+
+  /// No description provided for @trips_accessEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get trips_accessEdit;
+
+  /// No description provided for @trips_accessVote.
+  ///
+  /// In en, this message translates to:
+  /// **'Vote'**
+  String get trips_accessVote;
+
+  /// No description provided for @trips_accessView.
+  ///
+  /// In en, this message translates to:
+  /// **'View only'**
+  String get trips_accessView;
+
+  /// No description provided for @trips_shareText.
+  ///
+  /// In en, this message translates to:
+  /// **'Join my {city} trip on Egyptory! Open {link} or enter the code {code} in the app.'**
+  String trips_shareText(String city, String link, String code);
+
+  /// No description provided for @trips_enterCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the 6-character code'**
+  String get trips_enterCode;
+
+  /// No description provided for @trips_scanQr.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan QR code'**
+  String get trips_scanQr;
+
+  /// No description provided for @trips_join.
+  ///
+  /// In en, this message translates to:
+  /// **'Join'**
+  String get trips_join;
+
+  /// No description provided for @trips_invalidCode.
+  ///
+  /// In en, this message translates to:
+  /// **'This invite code doesn\'t exist.'**
+  String get trips_invalidCode;
+
+  /// No description provided for @trips_alreadyMember.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re already in this trip.'**
+  String get trips_alreadyMember;
+
+  /// No description provided for @trips_youreInvited.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re invited'**
+  String get trips_youreInvited;
+
+  /// No description provided for @trips_openTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'Open trip'**
+  String get trips_openTrip;
+
+  /// No description provided for @trips_pickTastes.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick your tastes'**
+  String get trips_pickTastes;
+
+  /// No description provided for @trips_joinedAs.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ll join with {access} access'**
+  String trips_joinedAs(String access);
+
   /// No description provided for @explore_title.
   ///
   /// In en, this message translates to:

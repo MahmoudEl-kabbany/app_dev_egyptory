@@ -4,44 +4,27 @@ import '../../core/router/app_router.dart';
 import '../../core/router/routes.dart';
 import '../../core/widgets/widgets.dart';
 import '../reviews/screens/trip_feedback_screen.dart';
+import 'screens/create_trip_screen.dart';
+import 'screens/invite_landing_screen.dart';
+import 'screens/invite_screen.dart';
+import 'screens/join_code_screen.dart';
+import 'screens/my_trips_screen.dart';
 
 /// OWNER: Mahmoud Ashraf. The Trips tab and everything under it.
 /// Replace each PlaceholderScreen with your real screen by changing its
 /// builder. Paths are relative to /trips.
 final GoRoute tripsRoute = GoRoute(
   path: AppRoutes.trips,
-  builder: (_, _) => PlaceholderScreen(
-    title: 'Your trips',
-    owner: 'Mahmoud Ashraf',
-    showAppBar: false,
-    description: 'Upcoming and past trips (TripRepository.watchMyTrips). Buttons: plan a trip, join with a code, join a public trip.',
-    links: {
-      'Plan a trip (Luxor)': AppRoutes.newTrip(cityId: 'luxor'),
-      'Join with a code': AppRoutes.joinByCode,
-      'Join a trip (public plans)': AppRoutes.publicPlans,
-      'Open demo trip': AppRoutes.trip('demo'),
-    },
-  ),
+  builder: (_, _) => const MyTripsScreen(),
   routes: [
     // Static segments MUST come before ':tripId' so "new" isn't read as an ID.
     GoRoute(
       path: 'new', // /trips/new?cityId=luxor
-      builder: (_, state) => PlaceholderScreen(
-        title: 'Plan your trip',
-        owner: 'Mahmoud Ashraf (form) + Rana Ali (AI plan)',
-        figure: 'Fig. 2',
-        description: 'Days, group, everyone\'s tastes, premium no-featured toggle. "Generate my plan" → '
-            'TripRepository.createTrip then PlannerService.generatePlan → replaceStops.',
-        params: {'cityId': state.uri.queryParameters['cityId']},
-      ),
+      builder: (_, state) => CreateTripScreen(cityId: state.uri.queryParameters['cityId']),
     ),
     GoRoute(
       path: 'join', // /trips/join
-      builder: (_, _) => const PlaceholderScreen(
-        title: 'Join with a code',
-        owner: 'Mahmoud Ashraf',
-        description: 'Type or scan (mobile_scanner) the 6-character code → TripRepository.joinByCode.',
-      ),
+      builder: (_, _) => const JoinCodeScreen(),
     ),
     GoRoute(
       path: 'public', // /trips/public
@@ -86,12 +69,7 @@ final GoRoute tripsRoute = GoRoute(
         ),
         GoRoute(
           path: 'invite',
-          builder: (_, state) => PlaceholderScreen(
-            title: 'Invite friends',
-            owner: 'Mahmoud Ashraf',
-            description: 'Show code + QR, share link egyptory://invite/<code> (share_plus), choose edit/vote/view access.',
-            params: {'tripId': state.pathParameters['tripId']},
-          ),
+          builder: (_, state) => InviteScreen(tripId: state.pathParameters['tripId']!),
         ),
         GoRoute(
           path: 'requests',
@@ -138,11 +116,6 @@ final List<RouteBase> tripsTopLevelRoutes = [
   // egyptory://invite/<code> deep link (Android intent-filter / iOS URL scheme)
   GoRoute(
     path: '/invite/:code',
-    builder: (_, state) => PlaceholderScreen(
-      title: 'You\'re invited',
-      owner: 'Mahmoud Ashraf',
-      description: 'Show the trip preview and a "Join" button → TripRepository.joinByCode, then go to AppRoutes.trip(id).',
-      params: {'code': state.pathParameters['code']},
-    ),
+    builder: (_, state) => InviteLandingScreen(code: state.pathParameters['code']!),
   ),
 ];

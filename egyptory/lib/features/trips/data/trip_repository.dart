@@ -132,7 +132,76 @@ class TripRepository {
   Future<void> clearVote(String tripId, String stopId, String uid) =>
       _db.votes(tripId).doc(DocIds.vote(stopId, uid)).delete();
 
+  // ---- Invites, tastes, membership (Phase 1) ---------------------------------
+  Future<Trip?> getTrip(String tripId) async => (await _db.trip(tripId).get()).data();
+
+  Future<InviteCode?> getInviteCode(String code) async =>
+      (await _db.inviteCodes.doc(code.toUpperCase()).get()).data();
+
+  /// Invite code for [access]. Vote access uses the trip's default code; other
+  /// levels are created once by the organizer and remembered in
+  /// `trip.accessCodes` (invite codes can't be listed, by design).
+  Future<String> inviteCodeFor(Trip trip, MemberAccess access, String organizerUid) async {
+    if (access == MemberAccess.vote && trip.inviteCode != null) return trip.inviteCode!;
+    final existing = trip.accessCodes[access.name];
+    if (existing != null) return existing;
+    final code = generateInviteCode();
+    final batch = _db.raw.batch()
+      ..set(_db.inviteCodes.doc(code), InviteCode(code: code, tripId: trip.id, createdBy: organizerUid, access: access))
+      ..update(_db.raw.doc('${Col.trips}/${trip.id}'), {'accessCodes.${access.name}': code});
+    await batch.commit();
+    return code;
+  }
+
+  /// Recomputes the group's merged tastes and conflicts from every member's
+  /// tastes (via the planner's `mergeTastes`), plus the shared languages from
+  /// members' public profiles. Any member may call it (rules allow it).
+  Future<void> mergeTastes(
+    String tripId,
+    ({List<String> merged, List<String> conflicts}) Function(List<List<String>>) merge,
+  ) async {
+    final members = (await _db.members(tripId).get()).docs.map((d) => d.data()).toList();
+    final result = merge([for (final m in members) m.tastes]);
+    final profiles = await Future.wait(members.map((m) => _db.publicProfile(m.uid).get()));
+    final languages = <String>{
+      for (final p in profiles) ...?p.data()?.languages,
+    }.toList();
+    await _db.trip(tripId).update({
+      'mergedTastes': result.merged,
+      'tasteConflicts': result.conflicts,
+      'languages': languages,
+    });
+  }
+
+  /// A non-organizer member leaves the trip.
+  Future<void> leaveTrip(String tripId, String uid) {
+    final batch = _db.raw.batch()
+      ..update(_db.raw.doc('${Col.trips}/$tripId'), {
+        'memberIds': FieldValue.arrayRemove([uid]),
+      })
+      ..delete(_db.members(tripId).doc(uid));
+    return batch.commit();
+  }
+
+  /// Organizer: visibility and join limits (Phase 3 settings sheet).
+  Future<void> updateSettings(String tripId, {TripVisibility? visibility, JoinLimits? joinLimits, String? title}) =>
+      _db.trip(tripId).update({
+        if (visibility != null) 'visibility': visibility.name,
+        if (joinLimits != null) 'joinLimits': joinLimits.toMap(),
+        'title': ?title,
+      });
+
+  Future<void> setMeetingPoint(String tripId, MeetingPoint point) =>
+      _db.trip(tripId).update({'meetingPoint': point.toMap()});
+
   static const _codeAlphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // no 0/O/1/I
+
+  /// Extracts an invite code from a bare code or an `egyptory://invite/CODE`
+  /// link (QR content). Returns null if none is found.
+  static String? parseInviteCode(String raw) {
+    final match = RegExp(r'([A-HJ-NP-Z2-9]{6})\s*$').firstMatch(raw.trim().toUpperCase());
+    return match?.group(1);
+  }
   static String generateInviteCode([Random? rng]) {
     final r = rng ?? Random.secure();
     return List.generate(6, (_) => _codeAlphabet[r.nextInt(_codeAlphabet.length)]).join();

@@ -133,6 +133,145 @@ class AppLocalizationsAr extends AppLocalizations {
   String get trips_joinPublic => 'انضم إلى رحلة';
 
   @override
+  String get trips_upcoming => 'القادمة';
+
+  @override
+  String get trips_past => 'السابقة';
+
+  @override
+  String get trips_empty =>
+      'لا توجد رحلات بعد. خطّط لرحلة أو انضم إلى أصدقائك.';
+
+  @override
+  String trips_dayCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count يومًا',
+      few: '$count أيام',
+      two: 'يومان',
+      one: 'يوم واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String trips_memberCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count مسافرًا',
+      few: '$count مسافرين',
+      two: 'مسافران',
+      one: 'مسافر واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String trips_planYourTrip(String city) {
+    return 'خطّط لرحلتك إلى $city';
+  }
+
+  @override
+  String get trips_chooseCity => 'اختر مدينة';
+
+  @override
+  String get trips_titleLabel => 'اسم الرحلة';
+
+  @override
+  String get trips_startDate => 'تاريخ البداية';
+
+  @override
+  String get trips_days => 'الأيام';
+
+  @override
+  String get trips_yourTastes =>
+      'اهتماماتك (يدمج الذكاء الاصطناعي اهتمامات الجميع)';
+
+  @override
+  String get trips_pace => 'الإيقاع';
+
+  @override
+  String get trips_paceSlow => 'هادئ';
+
+  @override
+  String get trips_paceMedium => 'متوسط';
+
+  @override
+  String get trips_paceFast => 'سريع';
+
+  @override
+  String get trips_premiumNoFeatured =>
+      'بريميوم: بدون أماكن مميّزة، تُختار المحطات حسب التقييم والملاءمة فقط';
+
+  @override
+  String get trips_generate => 'أنشئ خطتي';
+
+  @override
+  String get trips_generating => 'جارٍ إعداد خطتك…';
+
+  @override
+  String trips_planFailed(String error) {
+    return 'تم إنشاء الرحلة لكن تعذّر إعداد الخطة: $error';
+  }
+
+  @override
+  String get trips_invite => 'ادعُ أصدقاءك';
+
+  @override
+  String get trips_inviteCode => 'رمز الدعوة';
+
+  @override
+  String get trips_shareInvite => 'شارك الدعوة';
+
+  @override
+  String get trips_accessLabel => 'الأصدقاء المنضمون يمكنهم';
+
+  @override
+  String get trips_accessEdit => 'التعديل';
+
+  @override
+  String get trips_accessVote => 'التصويت';
+
+  @override
+  String get trips_accessView => 'المشاهدة فقط';
+
+  @override
+  String trips_shareText(String city, String link, String code) {
+    return 'انضم إلى رحلتي إلى $city على إيجيبتوري! افتح $link أو أدخل الرمز $code في التطبيق.';
+  }
+
+  @override
+  String get trips_enterCode => 'أدخل الرمز المكوّن من 6 أحرف';
+
+  @override
+  String get trips_scanQr => 'امسح رمز QR';
+
+  @override
+  String get trips_join => 'انضم';
+
+  @override
+  String get trips_invalidCode => 'رمز الدعوة هذا غير موجود.';
+
+  @override
+  String get trips_alreadyMember => 'أنت بالفعل في هذه الرحلة.';
+
+  @override
+  String get trips_youreInvited => 'أنت مدعو';
+
+  @override
+  String get trips_openTrip => 'افتح الرحلة';
+
+  @override
+  String get trips_pickTastes => 'اختر اهتماماتك';
+
+  @override
+  String trips_joinedAs(String access) {
+    return 'ستنضم بصلاحية $access';
+  }
+
+  @override
   String get explore_title => 'إلى أين في مصر بعد ذلك؟';
 
   @override
