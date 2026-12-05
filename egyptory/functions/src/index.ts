@@ -4,7 +4,7 @@
  * request changes, and hiding photos that receive several reports."
  *
  * Owners:
- *   - Mahmoud Ashraf: push notifications (onStopWritten, onVoteWritten, onJoinRequestWritten)
+ *   - Mahmoud Ashraf: push notifications (onStopWritten, onVoteWritten, onJoinRequestWritten), album sync (onTripMembersChanged)
  *   - Mahmoud Magdy:  moderation + ratings + passport (onReportCreated, onReviewCreated, onCheckInWritten, setRole)
  *
  * Run locally:  npm run build && firebase emulators:start
@@ -98,6 +98,27 @@ export const onVoteWritten = onDocumentWrittenWithAuthContext(
       body: "Your group is voting on stops.",
       route: Routes.trip(tripId),
     });
+  },
+);
+
+/**
+ * Keep each trip photo's `tripMemberIds` equal to the trip's members, so
+ * people who join later see the group's earlier photos and people who leave
+ * stop seeing them. (Clients can't do this: only a photo's owner may edit it.)
+ */
+export const onTripMembersChanged = onDocumentWritten(
+  `${Col.trips}/{tripId}`,
+  async (event) => {
+    const before = (event.data?.before.get("memberIds") as string[] | undefined) ?? [];
+    const after = event.data?.after.exists ? ((event.data.after.get("memberIds") as string[] | undefined) ?? []) : null;
+    if (after === null) return; // trip deleted
+    if (before.length === after.length && before.every((u) => after.includes(u))) return;
+    const photos = await db().collection(Col.photos).where("tripId", "==", event.params.tripId).get();
+    for (let i = 0; i < photos.docs.length; i += 400) {
+      const batch = db().batch();
+      photos.docs.slice(i, i + 400).forEach((d) => batch.update(d.ref, { tripMemberIds: after }));
+      await batch.commit();
+    }
   },
 );
 

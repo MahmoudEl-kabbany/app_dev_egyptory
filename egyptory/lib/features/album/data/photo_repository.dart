@@ -10,10 +10,13 @@ import '../../../core/models/models.dart';
 /// OWNER: Mahmoud Ashraf. Egyptures album (Fig. 12): trip photos with
 /// per-photo visibility (only me / my group / everyone).
 class PhotoRepository {
-  PhotoRepository(this._db, this._storage);
+  /// [storage] is looked up only when a file is uploaded or deleted, so
+  /// browsing the album (and widget tests) never touch Firebase Storage.
+  PhotoRepository(this._db, FirebaseStorage Function() storage) : _storageOf = storage;
 
   final Db _db;
-  final FirebaseStorage _storage;
+  final FirebaseStorage Function() _storageOf;
+  FirebaseStorage get _storage => _storageOf();
 
   /// Uploads JPEG bytes (downscale first!) and creates the photo doc.
   Future<TripPhoto> upload({
@@ -73,4 +76,15 @@ class PhotoRepository {
 
   Future<void> setVisibility(String photoId, PhotoVisibility v) =>
       _db.photos.doc(photoId).update({'visibility': v.name, 'updatedAt': FieldValue.serverTimestamp()});
+
+  /// Owner deletes a photo: the file first (ignored if it's already gone),
+  /// then the doc, so the album never shows a broken image.
+  Future<void> delete(TripPhoto photo) async {
+    try {
+      await _storage.ref(photo.storagePath).delete();
+    } on FirebaseException catch (e) {
+      if (e.code != 'object-not-found') rethrow;
+    }
+    await _db.photos.doc(photo.id).delete();
+  }
 }

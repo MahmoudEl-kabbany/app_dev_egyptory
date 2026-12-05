@@ -1040,6 +1040,222 @@ abstract class AppLocalizations {
   /// **'Location permission is off. Turn it on in Settings to share.'**
   String get meet_permissionDenied;
 
+  /// No description provided for @album_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Egyptures'**
+  String get album_title;
+
+  /// No description provided for @album_all.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get album_all;
+
+  /// No description provided for @album_group.
+  ///
+  /// In en, this message translates to:
+  /// **'Group'**
+  String get album_group;
+
+  /// No description provided for @album_onlyMe.
+  ///
+  /// In en, this message translates to:
+  /// **'Only me'**
+  String get album_onlyMe;
+
+  /// No description provided for @album_add.
+  ///
+  /// In en, this message translates to:
+  /// **'Add photos'**
+  String get album_add;
+
+  /// No description provided for @album_empty.
+  ///
+  /// In en, this message translates to:
+  /// **'No photos yet. Add the first one!'**
+  String get album_empty;
+
+  /// No description provided for @album_gallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Gallery'**
+  String get album_gallery;
+
+  /// No description provided for @album_camera.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera'**
+  String get album_camera;
+
+  /// No description provided for @album_uploading.
+  ///
+  /// In en, this message translates to:
+  /// **'Uploading {done}/{total}…'**
+  String album_uploading(int done, int total);
+
+  /// No description provided for @album_uploaded.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 photo added} other{{count} photos added}}'**
+  String album_uploaded(int count);
+
+  /// No description provided for @album_whoCanSee.
+  ///
+  /// In en, this message translates to:
+  /// **'Who can see this photo?'**
+  String get album_whoCanSee;
+
+  /// No description provided for @album_visOnlyMeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Only you.'**
+  String get album_visOnlyMeHint;
+
+  /// No description provided for @album_visGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'My group'**
+  String get album_visGroup;
+
+  /// No description provided for @album_visGroupHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone in this trip.'**
+  String get album_visGroupHint;
+
+  /// No description provided for @album_visEveryone.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone'**
+  String get album_visEveryone;
+
+  /// No description provided for @album_visEveryoneHint.
+  ///
+  /// In en, this message translates to:
+  /// **'All travelers, on the place\'s page too.'**
+  String get album_visEveryoneHint;
+
+  /// No description provided for @album_tagPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Place (optional)'**
+  String get album_tagPlace;
+
+  /// No description provided for @album_noPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'No place'**
+  String get album_noPlace;
+
+  /// No description provided for @album_delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete photo'**
+  String get album_delete;
+
+  /// No description provided for @album_deleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this photo for everyone?'**
+  String get album_deleteConfirm;
+
+  /// No description provided for @album_report.
+  ///
+  /// In en, this message translates to:
+  /// **'Report photo'**
+  String get album_report;
+
+  /// No description provided for @album_reportReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Why are you reporting this photo?'**
+  String get album_reportReason;
+
+  /// No description provided for @album_reasonInappropriate.
+  ///
+  /// In en, this message translates to:
+  /// **'Inappropriate'**
+  String get album_reasonInappropriate;
+
+  /// No description provided for @album_reasonPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Shows me without my consent'**
+  String get album_reasonPrivacy;
+
+  /// No description provided for @album_reasonSpam.
+  ///
+  /// In en, this message translates to:
+  /// **'Spam or unrelated'**
+  String get album_reasonSpam;
+
+  /// No description provided for @album_reported.
+  ///
+  /// In en, this message translates to:
+  /// **'Thanks, we\'ll review it.'**
+  String get album_reported;
+
+  /// No description provided for @album_hidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden after reports'**
+  String get album_hidden;
+
+  /// No description provided for @album_by.
+  ///
+  /// In en, this message translates to:
+  /// **'by {name}'**
+  String album_by(String name);
+
+  /// No description provided for @loc_simulated.
+  ///
+  /// In en, this message translates to:
+  /// **'Simulated · {place}'**
+  String loc_simulated(String place);
+
+  /// No description provided for @loc_gps.
+  ///
+  /// In en, this message translates to:
+  /// **'GPS'**
+  String get loc_gps;
+
+  /// No description provided for @loc_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo location'**
+  String get loc_title;
+
+  /// No description provided for @loc_useSimulated.
+  ///
+  /// In en, this message translates to:
+  /// **'Simulated location'**
+  String get loc_useSimulated;
+
+  /// No description provided for @loc_realGps.
+  ///
+  /// In en, this message translates to:
+  /// **'Real GPS'**
+  String get loc_realGps;
+
+  /// No description provided for @loc_walkToMeet.
+  ///
+  /// In en, this message translates to:
+  /// **'Walk to the meeting point'**
+  String get loc_walkToMeet;
+
+  /// No description provided for @loc_luxor.
+  ///
+  /// In en, this message translates to:
+  /// **'Luxor'**
+  String get loc_luxor;
+
+  /// No description provided for @loc_cairo.
+  ///
+  /// In en, this message translates to:
+  /// **'Cairo'**
+  String get loc_cairo;
+
   /// No description provided for @explore_title.
   ///
   /// In en, this message translates to:

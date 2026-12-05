@@ -8,6 +8,7 @@ import '../../../core/router/routes.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/widgets.dart';
+import '../../meeting_point/widgets/location_sim_sheet.dart';
 import '../data/trip_repository.dart';
 import '../logic/plan_timeline.dart';
 import '../logic/vote_tally.dart';
@@ -140,6 +141,7 @@ class _LivePlanScreenState extends State<LivePlanScreen> {
           appBar: AppBar(
             title: Text(trip.title),
             actions: [
+              const LocationChip(compact: true),
               MemberAvatars(uids: trip.memberIds, size: 26),
               PopupMenuButton<String>(
                 onSelected: (a) => _menu(live, a),

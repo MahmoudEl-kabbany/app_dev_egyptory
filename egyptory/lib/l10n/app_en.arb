@@ -303,6 +303,73 @@
   "meet_you": "You",
   "meet_simulated": "Simulated",
   "meet_permissionDenied": "Location permission is off. Turn it on in Settings to share.",
+  "album_title": "Egyptures",
+  "album_all": "All",
+  "album_group": "Group",
+  "album_onlyMe": "Only me",
+  "album_add": "Add photos",
+  "album_empty": "No photos yet. Add the first one!",
+  "album_gallery": "Gallery",
+  "album_camera": "Camera",
+  "album_uploading": "Uploading {done}/{total}…",
+  "@album_uploading": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "album_uploaded": "{count, plural, =1{1 photo added} other{{count} photos added}}",
+  "@album_uploaded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "album_whoCanSee": "Who can see this photo?",
+  "album_visOnlyMeHint": "Only you.",
+  "album_visGroup": "My group",
+  "album_visGroupHint": "Everyone in this trip.",
+  "album_visEveryone": "Everyone",
+  "album_visEveryoneHint": "All travelers, on the place's page too.",
+  "album_tagPlace": "Place (optional)",
+  "album_noPlace": "No place",
+  "album_delete": "Delete photo",
+  "album_deleteConfirm": "Delete this photo for everyone?",
+  "album_report": "Report photo",
+  "album_reportReason": "Why are you reporting this photo?",
+  "album_reasonInappropriate": "Inappropriate",
+  "album_reasonPrivacy": "Shows me without my consent",
+  "album_reasonSpam": "Spam or unrelated",
+  "album_reported": "Thanks, we'll review it.",
+  "album_hidden": "Hidden after reports",
+  "album_by": "by {name}",
+  "@album_by": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "loc_simulated": "Simulated · {place}",
+  "@loc_simulated": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "loc_gps": "GPS",
+  "loc_title": "Demo location",
+  "loc_useSimulated": "Simulated location",
+  "loc_realGps": "Real GPS",
+  "loc_walkToMeet": "Walk to the meeting point",
+  "loc_luxor": "Luxor",
+  "loc_cairo": "Cairo",
   "@trips_joinedAs": {
     "placeholders": {
       "access": {

@@ -211,6 +211,34 @@ test("meeting point: any member sets it and shares only their own location", asy
   await assertFails(updateDoc(doc(as("bob"), "trips/t1/members/bob"), { access: "edit" }));
 });
 
+test("photos: members upload; visibility decides who reads; only the owner edits; reports are write-only", async () => {
+  await createTrip(as("alice"), "alice");
+  await joinAsBob();
+  const photo = (owner, visibility) => ({
+    ownerId: owner, tripId: "t1", storagePath: "x", visibility, tripMemberIds: ["alice", "bob"],
+    hidden: false, reportCount: 0,
+  });
+  await assertSucceeds(setDoc(doc(as("alice"), "photos/p1"), photo("alice", "group")));
+  await assertSucceeds(setDoc(doc(as("alice"), "photos/p2"), photo("alice", "onlyMe")));
+  await assertFails(setDoc(doc(as("eve"), "photos/p3"), photo("eve", "group"))); // not a member
+  await assertFails(setDoc(doc(as("bob"), "photos/p4"), { ...photo("bob", "group"), hidden: true }));
+
+  await assertSucceeds(getDoc(doc(as("bob"), "photos/p1")));
+  await assertFails(getDoc(doc(as("bob"), "photos/p2")));
+  await assertFails(getDoc(doc(as("eve"), "photos/p1")));
+  // the album's group query matches the rules
+  await assertSucceeds(getDocs(query(collection(as("bob"), "photos"),
+    where("tripId", "==", "t1"), where("tripMemberIds", "array-contains", "bob"),
+    where("hidden", "==", false), where("visibility", "in", ["group", "everyone"]))));
+
+  await assertFails(updateDoc(doc(as("bob"), "photos/p1"), { visibility: "everyone" }));
+  await assertFails(updateDoc(doc(as("alice"), "photos/p1"), { hidden: true }));
+  await assertSucceeds(updateDoc(doc(as("alice"), "photos/p1"), { visibility: "everyone" }));
+  await assertSucceeds(setDoc(doc(as("bob"), "reports/r1"), { reporterId: "bob", targetType: "photo", targetId: "p1", reason: "spam" }));
+  await assertFails(getDoc(doc(as("bob"), "reports/r1")));
+  await assertSucceeds(deleteDoc(doc(as("alice"), "photos/p1")));
+});
+
 test("trips: organizer can add invite codes for other access levels", async () => {
   await createTrip(as("alice"), "alice");
   await assertSucceeds(setDoc(doc(as("alice"), "inviteCodes/EDIT77"), { tripId: "t1", createdBy: "alice", access: "edit" }));

@@ -145,8 +145,29 @@ abstract final class LocationPresets {
   static const luxorCorniche = LocationPreset('Luxor Corniche', LatLng(25.7000, 32.6380));
   static const tahrir = LocationPreset('Tahrir Square, Cairo', LatLng(30.0444, 31.2357));
   static const khanElKhalili = LocationPreset('Khan el-Khalili', LatLng(30.0477, 31.2623));
+  // Cairo, for demo 2 (joining a public plan): match seeded Cairo places.
+  static const egyptianMuseum = LocationPreset('Egyptian Museum, Cairo', LatLng(30.0478, 31.2336));
+  static const alMuizz = LocationPreset('Al-Muizz Street', LatLng(30.0510, 31.2617));
+  static const alAzhar = LocationPreset('Al-Azhar Mosque', LatLng(30.0457, 31.2627));
+  static const citadel = LocationPreset('Citadel of Saladin', LatLng(30.0287, 31.2599));
   static const gizaPyramids = LocationPreset('Giza Pyramids', LatLng(29.9792, 31.1342));
   static const alexandriaLibrary = LocationPreset('Bibliotheca Alexandrina', LatLng(31.2089, 29.9092));
 
-  static const all = [karnak, luxorTemple, luxorCorniche, tahrir, khanElKhalili, gizaPyramids, alexandriaLibrary];
+  static const luxor = [karnak, luxorTemple, luxorCorniche];
+  static const cairo = [tahrir, egyptianMuseum, khanElKhalili, alMuizz, alAzhar, citadel, gizaPyramids];
+  static const all = [...luxor, ...cairo, alexandriaLibrary];
+
+  /// The preset within [withinMeters] of [p], for labels like "Simulated · Karnak".
+  static LocationPreset? near(LatLng p, {double withinMeters = 250}) {
+    LocationPreset? best;
+    var bestM = withinMeters;
+    for (final preset in all) {
+      final m = Geo.meters(p, preset.position);
+      if (m <= bestM) {
+        bestM = m;
+        best = preset;
+      }
+    }
+    return best;
+  }
 }

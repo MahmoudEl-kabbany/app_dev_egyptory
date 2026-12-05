@@ -558,6 +558,128 @@ class AppLocalizationsAr extends AppLocalizations {
       'إذن الموقع متوقف. فعّله من الإعدادات للمشاركة.';
 
   @override
+  String get album_title => 'صور مصرية';
+
+  @override
+  String get album_all => 'الكل';
+
+  @override
+  String get album_group => 'المجموعة';
+
+  @override
+  String get album_onlyMe => 'أنا فقط';
+
+  @override
+  String get album_add => 'أضف صوراً';
+
+  @override
+  String get album_empty => 'لا توجد صور بعد. أضف أول صورة!';
+
+  @override
+  String get album_gallery => 'المعرض';
+
+  @override
+  String get album_camera => 'الكاميرا';
+
+  @override
+  String album_uploading(int done, int total) {
+    return 'جارٍ الرفع $done/$total…';
+  }
+
+  @override
+  String album_uploaded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'تمت إضافة $count صور',
+      one: 'تمت إضافة صورة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get album_whoCanSee => 'من يمكنه رؤية هذه الصورة؟';
+
+  @override
+  String get album_visOnlyMeHint => 'أنت فقط.';
+
+  @override
+  String get album_visGroup => 'مجموعتي';
+
+  @override
+  String get album_visGroupHint => 'كل أعضاء هذه الرحلة.';
+
+  @override
+  String get album_visEveryone => 'الجميع';
+
+  @override
+  String get album_visEveryoneHint => 'كل المسافرين، وفي صفحة المكان أيضاً.';
+
+  @override
+  String get album_tagPlace => 'المكان (اختياري)';
+
+  @override
+  String get album_noPlace => 'بدون مكان';
+
+  @override
+  String get album_delete => 'حذف الصورة';
+
+  @override
+  String get album_deleteConfirm => 'حذف هذه الصورة للجميع؟';
+
+  @override
+  String get album_report => 'الإبلاغ عن الصورة';
+
+  @override
+  String get album_reportReason => 'لماذا تبلّغ عن هذه الصورة؟';
+
+  @override
+  String get album_reasonInappropriate => 'غير لائقة';
+
+  @override
+  String get album_reasonPrivacy => 'تظهرني دون موافقتي';
+
+  @override
+  String get album_reasonSpam => 'مزعجة أو غير ذات صلة';
+
+  @override
+  String get album_reported => 'شكراً، سنراجعها.';
+
+  @override
+  String get album_hidden => 'مخفية بعد البلاغات';
+
+  @override
+  String album_by(String name) {
+    return 'بواسطة $name';
+  }
+
+  @override
+  String loc_simulated(String place) {
+    return 'محاكاة · $place';
+  }
+
+  @override
+  String get loc_gps => 'GPS';
+
+  @override
+  String get loc_title => 'موقع العرض التجريبي';
+
+  @override
+  String get loc_useSimulated => 'موقع محاكى';
+
+  @override
+  String get loc_realGps => 'GPS حقيقي';
+
+  @override
+  String get loc_walkToMeet => 'امشِ إلى نقطة اللقاء';
+
+  @override
+  String get loc_luxor => 'الأقصر';
+
+  @override
+  String get loc_cairo => 'القاهرة';
+
+  @override
   String get explore_title => 'إلى أين في مصر بعد ذلك؟';
 
   @override

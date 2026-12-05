@@ -554,6 +554,129 @@ class AppLocalizationsEn extends AppLocalizations {
       'Location permission is off. Turn it on in Settings to share.';
 
   @override
+  String get album_title => 'Egyptures';
+
+  @override
+  String get album_all => 'All';
+
+  @override
+  String get album_group => 'Group';
+
+  @override
+  String get album_onlyMe => 'Only me';
+
+  @override
+  String get album_add => 'Add photos';
+
+  @override
+  String get album_empty => 'No photos yet. Add the first one!';
+
+  @override
+  String get album_gallery => 'Gallery';
+
+  @override
+  String get album_camera => 'Camera';
+
+  @override
+  String album_uploading(int done, int total) {
+    return 'Uploading $done/$total…';
+  }
+
+  @override
+  String album_uploaded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count photos added',
+      one: '1 photo added',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get album_whoCanSee => 'Who can see this photo?';
+
+  @override
+  String get album_visOnlyMeHint => 'Only you.';
+
+  @override
+  String get album_visGroup => 'My group';
+
+  @override
+  String get album_visGroupHint => 'Everyone in this trip.';
+
+  @override
+  String get album_visEveryone => 'Everyone';
+
+  @override
+  String get album_visEveryoneHint =>
+      'All travelers, on the place\'s page too.';
+
+  @override
+  String get album_tagPlace => 'Place (optional)';
+
+  @override
+  String get album_noPlace => 'No place';
+
+  @override
+  String get album_delete => 'Delete photo';
+
+  @override
+  String get album_deleteConfirm => 'Delete this photo for everyone?';
+
+  @override
+  String get album_report => 'Report photo';
+
+  @override
+  String get album_reportReason => 'Why are you reporting this photo?';
+
+  @override
+  String get album_reasonInappropriate => 'Inappropriate';
+
+  @override
+  String get album_reasonPrivacy => 'Shows me without my consent';
+
+  @override
+  String get album_reasonSpam => 'Spam or unrelated';
+
+  @override
+  String get album_reported => 'Thanks, we\'ll review it.';
+
+  @override
+  String get album_hidden => 'Hidden after reports';
+
+  @override
+  String album_by(String name) {
+    return 'by $name';
+  }
+
+  @override
+  String loc_simulated(String place) {
+    return 'Simulated · $place';
+  }
+
+  @override
+  String get loc_gps => 'GPS';
+
+  @override
+  String get loc_title => 'Demo location';
+
+  @override
+  String get loc_useSimulated => 'Simulated location';
+
+  @override
+  String get loc_realGps => 'Real GPS';
+
+  @override
+  String get loc_walkToMeet => 'Walk to the meeting point';
+
+  @override
+  String get loc_luxor => 'Luxor';
+
+  @override
+  String get loc_cairo => 'Cairo';
+
+  @override
   String get explore_title => 'Where in Egypt next?';
 
   @override

@@ -15,7 +15,7 @@ import 'data/trip_repository.dart';
 final List<SingleChildWidget> tripsModuleProviders = [
   Provider<TripRepository>(create: (c) => TripRepository(c.read<Db>())),
   Provider<JoinRequestRepository>(create: (c) => JoinRequestRepository(c.read<Db>())),
-  Provider<PhotoRepository>(create: (c) => PhotoRepository(c.read<Db>(), c.read<FirebaseStorage>())),
+  Provider<PhotoRepository>(create: (c) => PhotoRepository(c.read<Db>(), () => c.read<FirebaseStorage>())),
   Provider<MemberLocationPublisher>(
     create: (c) => MemberLocationPublisher(c.read<Db>(), c.read<LocationService>()),
     dispose: (_, p) => p.stop(),

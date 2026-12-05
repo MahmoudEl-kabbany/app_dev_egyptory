@@ -15,6 +15,7 @@ import '../../trips/data/trip_repository.dart';
 import '../../trips/widgets/trip_live_builder.dart';
 import '../data/member_location_publisher.dart';
 import '../logic/fair_point.dart';
+import '../widgets/location_sim_sheet.dart';
 
 /// Meeting point (Fig. 6). Members opt in to share their position (real GPS
 /// or the demo's simulated one); everyone sees the others on the map with
@@ -155,7 +156,7 @@ class _MeetingPointScreenState extends State<MeetingPointScreen> {
         final iShare = live.me?.sharingLocation ?? false;
 
         return Scaffold(
-          appBar: AppBar(title: Text(l10n.trips_menuMeet)),
+          appBar: AppBar(title: Text(l10n.trips_menuMeet), actions: [LocationChip(walkTarget: meetAt)]),
           body: Column(children: [
             Expanded(
               flex: 3,

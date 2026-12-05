@@ -4,11 +4,11 @@ import 'package:provider/provider.dart';
 
 import '../../core/config/app_config.dart';
 import '../../core/router/routes.dart';
-import '../../core/services/location_service.dart';
 import '../../core/state/session_state.dart';
 import '../../core/state/settings_state.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/widgets.dart';
+import '../meeting_point/widgets/location_sim_sheet.dart';
 
 /// SHARED (debug builds only). Developer tools: location simulator for the
 /// two-emulator demo, session info, language switch, and an index of every
@@ -42,7 +42,6 @@ class DevScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final loc = context.watch<LocationService>();
     final session = context.watch<SessionState>();
     final settings = context.watch<SettingsState>();
     return Scaffold(
@@ -60,27 +59,7 @@ class DevScreen extends StatelessWidget {
             onChanged: (_) => settings.toggleLanguage(),
           ),
           const SectionTitle('Location (demo mode)'),
-          SwitchListTile(
-            title: const Text('Simulated location'),
-            subtitle: Text(loc.isSimulated
-                ? '${loc.simulatedPosition.latitude.toStringAsFixed(5)}, ${loc.simulatedPosition.longitude.toStringAsFixed(5)}'
-                : 'Real GPS'),
-            value: loc.isSimulated,
-            onChanged: loc.setSimulated,
-          ),
-          if (loc.isSimulated)
-            Wrap(
-              spacing: AppSpacing.sm,
-              children: [
-                for (final p in LocationPresets.all)
-                  ActionChip(label: Text(p.label), onPressed: () => loc.teleport(p.position)),
-                ActionChip(
-                  avatar: const Icon(Icons.directions_walk, size: 18),
-                  label: const Text('Walk to Luxor Temple'),
-                  onPressed: () => loc.walkTo(LocationPresets.luxorTemple.position),
-                ),
-              ],
-            ),
+          const LocationSimControls(),
           const SectionTitle('Route index'),
           for (final e in _routeIndex.entries)
             ListTile(

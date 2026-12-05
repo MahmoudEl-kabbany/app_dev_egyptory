@@ -2,7 +2,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/router/app_router.dart';
 import '../../core/router/routes.dart';
-import '../../core/widgets/widgets.dart';
+import '../album/screens/album_screen.dart';
 import '../join/screens/join_requests_screen.dart';
 import '../join/screens/public_plans_screen.dart';
 import '../meeting_point/screens/meeting_point_screen.dart';
@@ -58,13 +58,7 @@ final GoRoute tripsRoute = GoRoute(
         ),
         GoRoute(
           path: 'album',
-          builder: (_, state) => PlaceholderScreen(
-            title: 'Egyptures',
-            owner: 'Mahmoud Ashraf',
-            figure: 'Fig. 12',
-            description: 'Trip album, + Add photos, "Who can see this photo?" sheet (PhotoRepository).',
-            params: {'tripId': state.pathParameters['tripId']},
-          ),
+          builder: (_, state) => AlbumScreen(tripId: state.pathParameters['tripId']!),
         ),
         GoRoute(
           path: 'feedback', // screen owned by Magdy
