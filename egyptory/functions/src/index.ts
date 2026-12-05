@@ -4,7 +4,7 @@
  * request changes, and hiding photos that receive several reports."
  *
  * Owners:
- *   - Mahmoud Ashraf: push notifications (onStopWritten, onVoteWritten, onJoinRequestWritten), album sync (onTripMembersChanged)
+ *   - Mahmoud Ashraf: push notifications (onStopWritten, onVoteWritten, onJoinRequestWritten), album sync (onTripMembersChanged), token ownership (onUserTokensChanged)
  *   - Mahmoud Magdy:  moderation + ratings + passport (onReportCreated, onReviewCreated, onCheckInWritten, setRole)
  *
  * Run locally:  npm run build && firebase emulators:start
@@ -118,6 +118,26 @@ export const onTripMembersChanged = onDocumentWritten(
       const batch = db().batch();
       photos.docs.slice(i, i + 400).forEach((d) => batch.update(d.ref, { tripMemberIds: after }));
       await batch.commit();
+    }
+  },
+);
+
+/**
+ * A device token belongs to one account at a time: when a token is added to
+ * users/{uid}, remove it from every other user. Covers switching accounts on
+ * one phone even if the app couldn't drop the token at sign-out.
+ */
+export const onUserTokensChanged = onDocumentWritten(
+  `${Col.users}/{uid}`,
+  async (event) => {
+    const before = (event.data?.before.get("fcmTokens") as string[] | undefined) ?? [];
+    const after = (event.data?.after.get("fcmTokens") as string[] | undefined) ?? [];
+    const added = after.filter((t) => !before.includes(t));
+    for (const token of added) {
+      const others = await db().collection(Col.users).where("fcmTokens", "array-contains", token).get();
+      await Promise.all(others.docs
+        .filter((d) => d.id !== event.params.uid)
+        .map((d) => d.ref.update({ fcmTokens: FieldValue.arrayRemove(token) })));
     }
   },
 );

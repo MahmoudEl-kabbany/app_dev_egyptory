@@ -103,7 +103,21 @@ class FcmNotificationService implements NotificationService {
 
   Future<void> _registerToken({bool force = false}) async {
     final uid = _session.status == SessionStatus.ready ? _session.uid : null;
-    if (uid == null || (!force && _registeredFor == uid)) return;
+    if (uid == null) {
+      // Signed out: a token belongs to the DEVICE, so drop it. Otherwise the
+      // next account on this phone gets the previous one's pushes. FCM then
+      // reports the old token as dead and notifyUsers prunes it.
+      if (_session.status == SessionStatus.signedOut && _registeredFor != null) {
+        _registeredFor = null;
+        try {
+          await _messaging.deleteToken();
+        } catch (e) {
+          debugPrint('NotificationService: deleteToken failed: $e');
+        }
+      }
+      return;
+    }
+    if (!force && _registeredFor == uid) return;
     _registeredFor = uid;
     // ignore: deprecated_member_use
     final token = await _messaging.getToken();
