@@ -13,6 +13,7 @@ import '../logic/plan_timeline.dart';
 import '../logic/vote_tally.dart';
 import '../widgets/stop_card.dart';
 import '../widgets/trip_live_builder.dart';
+import '../widgets/trip_settings_sheet.dart';
 import '../widgets/trip_widgets.dart';
 
 /// The live group plan (Fig. 3). Every member sees every change instantly.
@@ -110,6 +111,8 @@ class _LivePlanScreenState extends State<LivePlanScreen> {
         context.push(AppRoutes.tripMeet(id));
       case 'album':
         context.push(AppRoutes.tripAlbum(id));
+      case 'settings':
+        await showTripSettingsSheet(context, live.trip);
       case 'unlock':
         await _run(() => _repo.setStatus(id, TripStatus.planning));
       case 'complete':
@@ -146,6 +149,7 @@ class _LivePlanScreenState extends State<LivePlanScreen> {
                   if (live.isOrganizer) PopupMenuItem(value: 'requests', child: Text(l10n.trips_menuRequests)),
                   PopupMenuItem(value: 'meet', child: Text(l10n.trips_menuMeet)),
                   PopupMenuItem(value: 'album', child: Text(l10n.trips_menuAlbum)),
+                  if (live.isOrganizer) PopupMenuItem(value: 'settings', child: Text(l10n.trips_settings)),
                   if (live.isOrganizer && trip.status == TripStatus.locked)
                     PopupMenuItem(value: 'unlock', child: Text(l10n.trips_unlockPlan)),
                   if (live.isOrganizer && trip.status != TripStatus.completed)

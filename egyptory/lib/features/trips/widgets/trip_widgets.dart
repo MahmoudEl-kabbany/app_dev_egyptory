@@ -127,7 +127,7 @@ class TastePicker extends StatelessWidget {
 }
 
 /// Bottom sheet that asks for tastes; returns null if dismissed.
-Future<List<String>?> showTastePickerSheet(BuildContext context, {Set<String> initial = const {}}) {
+Future<List<String>?> showTastePickerSheet(BuildContext context, {Set<String> initial = const {}, String? confirmLabel}) {
   var selected = {...initial};
   return showModalBottomSheet<List<String>>(
     context: context,
@@ -146,7 +146,7 @@ Future<List<String>?> showTastePickerSheet(BuildContext context, {Set<String> in
               const SizedBox(height: AppSpacing.lg),
               FilledButton(
                 onPressed: () => Navigator.pop(ctx, selected.toList()),
-                child: Text(ctx.l10n.trips_join),
+                child: Text(confirmLabel ?? ctx.l10n.trips_join),
               ),
             ],
           ),

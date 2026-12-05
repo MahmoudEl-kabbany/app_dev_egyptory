@@ -192,6 +192,7 @@ class JoinRequest {
   final String? message;
   final double? matchScore; // 0-1 from MatchingService
   final String? matchReason; // one-line AI reason
+  final List<String> tastes; // requester's tastes, copied to their member doc on accept
   final DateTime? createdAt;
   final DateTime? decidedAt;
 
@@ -202,6 +203,7 @@ class JoinRequest {
     this.message,
     this.matchScore,
     this.matchReason,
+    this.tastes = const [],
     this.createdAt,
     this.decidedAt,
   });
@@ -219,6 +221,7 @@ class JoinRequest {
         message: m['message'] as String?,
         matchScore: (m['matchScore'] as num?)?.toDouble(),
         matchReason: m['matchReason'] as String?,
+        tastes: stringList(m['tastes']),
         createdAt: dateFrom(m['createdAt']),
         decidedAt: dateFrom(m['decidedAt']),
       );
@@ -229,6 +232,7 @@ class JoinRequest {
         'message': message,
         'matchScore': matchScore,
         'matchReason': matchReason,
+        'tastes': tastes,
         'createdAt': createdAt == null ? FieldValue.serverTimestamp() : tsFrom(createdAt),
         'decidedAt': tsFrom(decidedAt),
       };

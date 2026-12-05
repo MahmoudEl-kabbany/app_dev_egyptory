@@ -172,6 +172,45 @@ test("trips: a member can leave by removing only themselves", async () => {
   await assertSucceeds(b.commit());
 });
 
+test("trips: anyone signed in can preview stops of a PUBLIC trip, not a private one", async () => {
+  await createTrip(as("alice"), "alice"); // public
+  await seed((db) => setDoc(doc(db, "trips/t1/stops/s1"), { dayIndex: 0, order: 0, placeId: "p" }));
+  await assertSucceeds(getDocs(collection(as("bob"), "trips/t1/stops")));
+  await assertFails(getDocs(collection(as("bob"), "trips/t1/members")));
+  await seed((db) => updateDoc(doc(db, "trips/t1"), { visibility: "private" }));
+  await assertFails(getDocs(collection(as("bob"), "trips/t1/stops")));
+});
+
+test("joinRequests: organizer accepts in one batch (request + member with tastes + memberIds); requester can cancel", async () => {
+  await createTrip(as("alice"), "alice"); // public
+  await assertSucceeds(setDoc(doc(as("bob"), "trips/t1/joinRequests/bob"),
+    { requesterId: "bob", status: "pending", tastes: ["bazaars"], matchScore: 0.8 }));
+  await assertFails(getDoc(doc(as("eve"), "trips/t1/joinRequests/bob")));
+
+  const db = as("alice");
+  const b = writeBatch(db);
+  b.update(doc(db, "trips/t1/joinRequests/bob"), { status: "accepted", decidedAt: new Date() });
+  b.set(doc(db, "trips/t1/members/bob"), { access: "vote", tastes: ["bazaars"] });
+  b.update(doc(db, "trips/t1"), { memberIds: arrayUnion("bob") });
+  await assertSucceeds(b.commit());
+
+  await assertSucceeds(setDoc(doc(as("eve"), "trips/t1/joinRequests/eve"), { requesterId: "eve", status: "pending" }));
+  await assertFails(deleteDoc(doc(as("bob"), "trips/t1/joinRequests/eve")));
+  await assertSucceeds(deleteDoc(doc(as("eve"), "trips/t1/joinRequests/eve")));
+});
+
+test("meeting point: any member sets it and shares only their own location", async () => {
+  await createTrip(as("alice"), "alice");
+  await joinAsBob();
+  const point = { location: { lat: 25.7, lng: 32.6 }, label: "Karnak", setBy: "bob", placeId: "karnak" };
+  await assertSucceeds(updateDoc(doc(as("bob"), "trips/t1"), { meetingPoint: point }));
+  await assertFails(updateDoc(doc(as("eve"), "trips/t1"), { meetingPoint: point }));
+  await assertSucceeds(updateDoc(doc(as("bob"), "trips/t1/members/bob"),
+    { sharingLocation: true, location: { lat: 25.7, lng: 32.6 }, simulated: true }));
+  await assertFails(updateDoc(doc(as("bob"), "trips/t1/members/alice"), { sharingLocation: true }));
+  await assertFails(updateDoc(doc(as("bob"), "trips/t1/members/bob"), { access: "edit" }));
+});
+
 test("trips: organizer can add invite codes for other access levels", async () => {
   await createTrip(as("alice"), "alice");
   await assertSucceeds(setDoc(doc(as("alice"), "inviteCodes/EDIT77"), { tripId: "t1", createdBy: "alice", access: "edit" }));

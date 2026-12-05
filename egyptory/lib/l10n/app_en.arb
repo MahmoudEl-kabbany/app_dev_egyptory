@@ -190,6 +190,119 @@
   "trips_settings": "Trip settings",
   "trips_confirm": "Confirm",
   "trips_viewOnly": "You can view this plan",
+  "trips_public": "Public plan",
+  "trips_publicHint": "Travelers can find this plan and ask to join.",
+  "trips_limits": "Who can ask to join",
+  "trips_womenOnly": "Women only",
+  "trips_ageRange": "Age range",
+  "trips_anyAge": "Any age",
+  "trips_maxMembers": "Max members",
+  "trips_noLimit": "No limit",
+  "trips_saved": "Saved",
+  "join_title": "Join a trip",
+  "join_forYou": "For you",
+  "join_all": "All plans",
+  "join_solo": "Solo travelers",
+  "join_match": "{percent}% match",
+  "@join_match": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "join_request": "Request to join",
+  "join_requested": "Requested",
+  "join_cancelRequest": "Cancel request",
+  "join_openTrip": "Open trip",
+  "join_rejected": "Not this time",
+  "join_viewPlan": "View plan",
+  "join_noPlans": "No public plans you can join here yet. Try another city.",
+  "join_ages": "Ages {min}–{max}",
+  "@join_ages": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "join_agesFrom": "Ages {min}+",
+  "@join_agesFrom": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "join_agesUpTo": "Up to {max}",
+  "@join_agesUpTo": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "join_spots": "{count, plural, =1{1 spot left} other{{count} spots left}}",
+  "@join_spots": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "join_myTastes": "Your tastes",
+  "join_pickTastesHint": "Pick your tastes to see how well each plan matches you.",
+  "join_requestSent": "Request sent to the organizer",
+  "join_requestsTitle": "Join requests",
+  "join_noRequests": "No pending requests.",
+  "join_accept": "Accept",
+  "join_reject": "Reject",
+  "join_accepted": "{name} joined the trip",
+  "@join_accepted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "join_whoCanRequest": "Who can request",
+  "join_everyone": "Everyone",
+  "join_privateHint": "This plan is private. Make it public so travelers can find it and request to join.",
+  "join_preview": "Plan preview",
+  "notif_open": "Open",
+  "meet_share": "Share my location",
+  "meet_shareHint": "Only members of this trip see it. Turn it off anytime.",
+  "meet_fairPoint": "AI fair point",
+  "meet_fairNeedOne": "Nobody is sharing a location yet.",
+  "meet_fairSet": "Meeting point set: {place}",
+  "@meet_fairSet": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "meet_point": "Meeting point",
+  "meet_noPoint": "No meeting point yet. Long-press the map or use AI fair point.",
+  "meet_pinned": "Pinned spot",
+  "meet_notSharing": "Not sharing",
+  "meet_away": "{km} km · {min} min walk",
+  "@meet_away": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      },
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "meet_you": "You",
+  "meet_simulated": "Simulated",
+  "meet_permissionDenied": "Location permission is off. Turn it on in Settings to share.",
   "@trips_joinedAs": {
     "placeholders": {
       "access": {

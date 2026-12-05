@@ -1,10 +1,12 @@
 import 'dart:async';
 
 import 'package:firebase_messaging/firebase_messaging.dart';
-import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/router/app_router.dart';
 import '../../core/state/session_state.dart';
+import '../../core/widgets/widgets.dart';
 import '../profile/data/profile_repository.dart';
 
 /// CONTRACT, provided by Mahmoud Ashraf (push notifications).
@@ -27,9 +29,33 @@ class NoopNotificationService implements NotificationService {
   Future<void> attach(GoRouter router) async {}
 }
 
+/// Shows a push that arrived while the app is open as a SnackBar, with an
+/// "Open" action when it carries a route. [context] is any context under the
+/// app's ScaffoldMessenger (FCM uses `rootNavigatorKey.currentContext`).
+/// Kept separate from FCM so it can be widget-tested.
+void showPushBanner(BuildContext? context, {String? title, String? body, String? route, required void Function(String) open}) {
+  if (context == null || (title == null && body == null)) return;
+  final messenger = ScaffoldMessenger.maybeOf(context);
+  if (messenger == null) return;
+  final hasRoute = route != null && route.startsWith('/');
+  messenger.showSnackBar(SnackBar(
+    behavior: SnackBarBehavior.floating,
+    duration: const Duration(seconds: 6),
+    content: Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (title != null) Text(title, style: const TextStyle(fontWeight: FontWeight.w700)),
+        if (body != null) Text(body),
+      ],
+    ),
+    action: hasRoute ? SnackBarAction(label: context.l10n.notif_open, onPressed: () => open(route)) : null,
+  ));
+}
+
 /// Firebase Cloud Messaging implementation.
-/// TODO(ashraf): foreground banner (onMessage) styled like the app,
-/// Android notification channel, Cloud Functions that send the pushes.
+/// TODO(ashraf): Android notification channel (background pushes use the
+/// default channel for now).
 class FcmNotificationService implements NotificationService {
   FcmNotificationService(this._messaging, this._profiles, this._session);
 
@@ -49,7 +75,14 @@ class FcmNotificationService implements NotificationService {
       if (initial != null) _open(initial);
       // App in background, notification tapped.
       FirebaseMessaging.onMessageOpenedApp.listen(_open);
-      FirebaseMessaging.onMessage.listen((m) => debugPrint('Push (foreground): ${m.notification?.title}'));
+      // App open: Android shows nothing by itself, so show an in-app banner.
+      FirebaseMessaging.onMessage.listen((m) => showPushBanner(
+            rootNavigatorKey.currentContext,
+            title: m.notification?.title,
+            body: m.notification?.body,
+            route: m.data['route'] as String?,
+            open: (r) => _router?.push(r),
+          ));
       // Classic FCM registration tokens: Cloud Functions send with
       // admin.messaging().sendEachForMulticast({tokens}). firebase_messaging 17
       // also offers register()/onRegistered (FID); switch once the Admin SDK

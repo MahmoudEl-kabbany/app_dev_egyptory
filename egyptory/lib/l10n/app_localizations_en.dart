@@ -372,6 +372,188 @@ class AppLocalizationsEn extends AppLocalizations {
   String get trips_viewOnly => 'You can view this plan';
 
   @override
+  String get trips_public => 'Public plan';
+
+  @override
+  String get trips_publicHint =>
+      'Travelers can find this plan and ask to join.';
+
+  @override
+  String get trips_limits => 'Who can ask to join';
+
+  @override
+  String get trips_womenOnly => 'Women only';
+
+  @override
+  String get trips_ageRange => 'Age range';
+
+  @override
+  String get trips_anyAge => 'Any age';
+
+  @override
+  String get trips_maxMembers => 'Max members';
+
+  @override
+  String get trips_noLimit => 'No limit';
+
+  @override
+  String get trips_saved => 'Saved';
+
+  @override
+  String get join_title => 'Join a trip';
+
+  @override
+  String get join_forYou => 'For you';
+
+  @override
+  String get join_all => 'All plans';
+
+  @override
+  String get join_solo => 'Solo travelers';
+
+  @override
+  String join_match(int percent) {
+    return '$percent% match';
+  }
+
+  @override
+  String get join_request => 'Request to join';
+
+  @override
+  String get join_requested => 'Requested';
+
+  @override
+  String get join_cancelRequest => 'Cancel request';
+
+  @override
+  String get join_openTrip => 'Open trip';
+
+  @override
+  String get join_rejected => 'Not this time';
+
+  @override
+  String get join_viewPlan => 'View plan';
+
+  @override
+  String get join_noPlans =>
+      'No public plans you can join here yet. Try another city.';
+
+  @override
+  String join_ages(int min, int max) {
+    return 'Ages $min–$max';
+  }
+
+  @override
+  String join_agesFrom(int min) {
+    return 'Ages $min+';
+  }
+
+  @override
+  String join_agesUpTo(int max) {
+    return 'Up to $max';
+  }
+
+  @override
+  String join_spots(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count spots left',
+      one: '1 spot left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get join_myTastes => 'Your tastes';
+
+  @override
+  String get join_pickTastesHint =>
+      'Pick your tastes to see how well each plan matches you.';
+
+  @override
+  String get join_requestSent => 'Request sent to the organizer';
+
+  @override
+  String get join_requestsTitle => 'Join requests';
+
+  @override
+  String get join_noRequests => 'No pending requests.';
+
+  @override
+  String get join_accept => 'Accept';
+
+  @override
+  String get join_reject => 'Reject';
+
+  @override
+  String join_accepted(String name) {
+    return '$name joined the trip';
+  }
+
+  @override
+  String get join_whoCanRequest => 'Who can request';
+
+  @override
+  String get join_everyone => 'Everyone';
+
+  @override
+  String get join_privateHint =>
+      'This plan is private. Make it public so travelers can find it and request to join.';
+
+  @override
+  String get join_preview => 'Plan preview';
+
+  @override
+  String get notif_open => 'Open';
+
+  @override
+  String get meet_share => 'Share my location';
+
+  @override
+  String get meet_shareHint =>
+      'Only members of this trip see it. Turn it off anytime.';
+
+  @override
+  String get meet_fairPoint => 'AI fair point';
+
+  @override
+  String get meet_fairNeedOne => 'Nobody is sharing a location yet.';
+
+  @override
+  String meet_fairSet(String place) {
+    return 'Meeting point set: $place';
+  }
+
+  @override
+  String get meet_point => 'Meeting point';
+
+  @override
+  String get meet_noPoint =>
+      'No meeting point yet. Long-press the map or use AI fair point.';
+
+  @override
+  String get meet_pinned => 'Pinned spot';
+
+  @override
+  String get meet_notSharing => 'Not sharing';
+
+  @override
+  String meet_away(String km, int min) {
+    return '$km km · $min min walk';
+  }
+
+  @override
+  String get meet_you => 'You';
+
+  @override
+  String get meet_simulated => 'Simulated';
+
+  @override
+  String get meet_permissionDenied =>
+      'Location permission is off. Turn it on in Settings to share.';
+
+  @override
   String get explore_title => 'Where in Egypt next?';
 
   @override

@@ -35,6 +35,8 @@ service cloud.firestore {
     function trip(tripId) { return get(/databases/$(database)/documents/trips/$(tripId)).data; }
     function isMember(tripId) { return signedIn() && uid() in trip(tripId).memberIds; }
     function isOrganizer(tripId) { return signedIn() && trip(tripId).organizerId == uid(); }
+    // Public plans can be previewed ("View plan" in Join a trip): stops and days only.
+    function canPreview(tripId) { return isMember(tripId) || (signedIn() && trip(tripId).visibility == 'public'); }
     // ... and AFTER it (writes; works inside batches that create the trip)
     function tripAfter(tripId) { return getAfter(/databases/$(database)/documents/trips/$(tripId)).data; }
     function accessAfter(tripId) { return getAfter(/databases/$(database)/documents/trips/$(tripId)/members/$(uid())).data.access; }
@@ -154,12 +156,12 @@ service cloud.firestore {
       }
 
       match /days/{dayId} {
-        allow read: if isMember(tripId);
+        allow read: if canPreview(tripId);
         allow write: if canEditPlan(tripId);
       }
 
       match /stops/{stopId} {
-        allow read: if isMember(tripId);
+        allow read: if canPreview(tripId);
         // boostCount / vetoCount are maintained by the onVoteWritten function.
         allow create, update: if canEditPlan(tripId)
           && (resource == null || !changedKeys().hasAny(['boostCount', 'vetoCount']));

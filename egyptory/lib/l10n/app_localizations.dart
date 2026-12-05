@@ -734,6 +734,312 @@ abstract class AppLocalizations {
   /// **'You can view this plan'**
   String get trips_viewOnly;
 
+  /// No description provided for @trips_public.
+  ///
+  /// In en, this message translates to:
+  /// **'Public plan'**
+  String get trips_public;
+
+  /// No description provided for @trips_publicHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Travelers can find this plan and ask to join.'**
+  String get trips_publicHint;
+
+  /// No description provided for @trips_limits.
+  ///
+  /// In en, this message translates to:
+  /// **'Who can ask to join'**
+  String get trips_limits;
+
+  /// No description provided for @trips_womenOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Women only'**
+  String get trips_womenOnly;
+
+  /// No description provided for @trips_ageRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Age range'**
+  String get trips_ageRange;
+
+  /// No description provided for @trips_anyAge.
+  ///
+  /// In en, this message translates to:
+  /// **'Any age'**
+  String get trips_anyAge;
+
+  /// No description provided for @trips_maxMembers.
+  ///
+  /// In en, this message translates to:
+  /// **'Max members'**
+  String get trips_maxMembers;
+
+  /// No description provided for @trips_noLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'No limit'**
+  String get trips_noLimit;
+
+  /// No description provided for @trips_saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get trips_saved;
+
+  /// No description provided for @join_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Join a trip'**
+  String get join_title;
+
+  /// No description provided for @join_forYou.
+  ///
+  /// In en, this message translates to:
+  /// **'For you'**
+  String get join_forYou;
+
+  /// No description provided for @join_all.
+  ///
+  /// In en, this message translates to:
+  /// **'All plans'**
+  String get join_all;
+
+  /// No description provided for @join_solo.
+  ///
+  /// In en, this message translates to:
+  /// **'Solo travelers'**
+  String get join_solo;
+
+  /// No description provided for @join_match.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% match'**
+  String join_match(int percent);
+
+  /// No description provided for @join_request.
+  ///
+  /// In en, this message translates to:
+  /// **'Request to join'**
+  String get join_request;
+
+  /// No description provided for @join_requested.
+  ///
+  /// In en, this message translates to:
+  /// **'Requested'**
+  String get join_requested;
+
+  /// No description provided for @join_cancelRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel request'**
+  String get join_cancelRequest;
+
+  /// No description provided for @join_openTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'Open trip'**
+  String get join_openTrip;
+
+  /// No description provided for @join_rejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Not this time'**
+  String get join_rejected;
+
+  /// No description provided for @join_viewPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'View plan'**
+  String get join_viewPlan;
+
+  /// No description provided for @join_noPlans.
+  ///
+  /// In en, this message translates to:
+  /// **'No public plans you can join here yet. Try another city.'**
+  String get join_noPlans;
+
+  /// No description provided for @join_ages.
+  ///
+  /// In en, this message translates to:
+  /// **'Ages {min}–{max}'**
+  String join_ages(int min, int max);
+
+  /// No description provided for @join_agesFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Ages {min}+'**
+  String join_agesFrom(int min);
+
+  /// No description provided for @join_agesUpTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to {max}'**
+  String join_agesUpTo(int max);
+
+  /// No description provided for @join_spots.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 spot left} other{{count} spots left}}'**
+  String join_spots(int count);
+
+  /// No description provided for @join_myTastes.
+  ///
+  /// In en, this message translates to:
+  /// **'Your tastes'**
+  String get join_myTastes;
+
+  /// No description provided for @join_pickTastesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick your tastes to see how well each plan matches you.'**
+  String get join_pickTastesHint;
+
+  /// No description provided for @join_requestSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Request sent to the organizer'**
+  String get join_requestSent;
+
+  /// No description provided for @join_requestsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Join requests'**
+  String get join_requestsTitle;
+
+  /// No description provided for @join_noRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'No pending requests.'**
+  String get join_noRequests;
+
+  /// No description provided for @join_accept.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept'**
+  String get join_accept;
+
+  /// No description provided for @join_reject.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject'**
+  String get join_reject;
+
+  /// No description provided for @join_accepted.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} joined the trip'**
+  String join_accepted(String name);
+
+  /// No description provided for @join_whoCanRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Who can request'**
+  String get join_whoCanRequest;
+
+  /// No description provided for @join_everyone.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone'**
+  String get join_everyone;
+
+  /// No description provided for @join_privateHint.
+  ///
+  /// In en, this message translates to:
+  /// **'This plan is private. Make it public so travelers can find it and request to join.'**
+  String get join_privateHint;
+
+  /// No description provided for @join_preview.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan preview'**
+  String get join_preview;
+
+  /// No description provided for @notif_open.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get notif_open;
+
+  /// No description provided for @meet_share.
+  ///
+  /// In en, this message translates to:
+  /// **'Share my location'**
+  String get meet_share;
+
+  /// No description provided for @meet_shareHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Only members of this trip see it. Turn it off anytime.'**
+  String get meet_shareHint;
+
+  /// No description provided for @meet_fairPoint.
+  ///
+  /// In en, this message translates to:
+  /// **'AI fair point'**
+  String get meet_fairPoint;
+
+  /// No description provided for @meet_fairNeedOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody is sharing a location yet.'**
+  String get meet_fairNeedOne;
+
+  /// No description provided for @meet_fairSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Meeting point set: {place}'**
+  String meet_fairSet(String place);
+
+  /// No description provided for @meet_point.
+  ///
+  /// In en, this message translates to:
+  /// **'Meeting point'**
+  String get meet_point;
+
+  /// No description provided for @meet_noPoint.
+  ///
+  /// In en, this message translates to:
+  /// **'No meeting point yet. Long-press the map or use AI fair point.'**
+  String get meet_noPoint;
+
+  /// No description provided for @meet_pinned.
+  ///
+  /// In en, this message translates to:
+  /// **'Pinned spot'**
+  String get meet_pinned;
+
+  /// No description provided for @meet_notSharing.
+  ///
+  /// In en, this message translates to:
+  /// **'Not sharing'**
+  String get meet_notSharing;
+
+  /// No description provided for @meet_away.
+  ///
+  /// In en, this message translates to:
+  /// **'{km} km · {min} min walk'**
+  String meet_away(String km, int min);
+
+  /// No description provided for @meet_you.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get meet_you;
+
+  /// No description provided for @meet_simulated.
+  ///
+  /// In en, this message translates to:
+  /// **'Simulated'**
+  String get meet_simulated;
+
+  /// No description provided for @meet_permissionDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Location permission is off. Turn it on in Settings to share.'**
+  String get meet_permissionDenied;
+
   /// No description provided for @explore_title.
   ///
   /// In en, this message translates to:

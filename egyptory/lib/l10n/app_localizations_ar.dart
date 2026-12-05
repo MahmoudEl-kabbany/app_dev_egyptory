@@ -378,6 +378,186 @@ class AppLocalizationsAr extends AppLocalizations {
   String get trips_viewOnly => 'يمكنك مشاهدة هذه الخطة';
 
   @override
+  String get trips_public => 'خطة عامة';
+
+  @override
+  String get trips_publicHint =>
+      'يمكن للمسافرين العثور على هذه الخطة وطلب الانضمام.';
+
+  @override
+  String get trips_limits => 'من يمكنه طلب الانضمام';
+
+  @override
+  String get trips_womenOnly => 'للنساء فقط';
+
+  @override
+  String get trips_ageRange => 'الفئة العمرية';
+
+  @override
+  String get trips_anyAge => 'أي عمر';
+
+  @override
+  String get trips_maxMembers => 'الحد الأقصى للأعضاء';
+
+  @override
+  String get trips_noLimit => 'بلا حد';
+
+  @override
+  String get trips_saved => 'تم الحفظ';
+
+  @override
+  String get join_title => 'انضم إلى رحلة';
+
+  @override
+  String get join_forYou => 'لك';
+
+  @override
+  String get join_all => 'كل الخطط';
+
+  @override
+  String get join_solo => 'مسافرون منفردون';
+
+  @override
+  String join_match(int percent) {
+    return 'تطابق $percent%';
+  }
+
+  @override
+  String get join_request => 'اطلب الانضمام';
+
+  @override
+  String get join_requested => 'تم الطلب';
+
+  @override
+  String get join_cancelRequest => 'إلغاء الطلب';
+
+  @override
+  String get join_openTrip => 'افتح الرحلة';
+
+  @override
+  String get join_rejected => 'ليس هذه المرة';
+
+  @override
+  String get join_viewPlan => 'عرض الخطة';
+
+  @override
+  String get join_noPlans =>
+      'لا توجد خطط عامة يمكنك الانضمام إليها هنا بعد. جرّب مدينة أخرى.';
+
+  @override
+  String join_ages(int min, int max) {
+    return 'الأعمار $min–$max';
+  }
+
+  @override
+  String join_agesFrom(int min) {
+    return 'الأعمار $min+';
+  }
+
+  @override
+  String join_agesUpTo(int max) {
+    return 'حتى $max';
+  }
+
+  @override
+  String join_spots(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count أماكن متبقية',
+      one: 'مكان واحد متبقٍ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get join_myTastes => 'اهتماماتك';
+
+  @override
+  String get join_pickTastesHint => 'اختر اهتماماتك لترى مدى تطابق كل خطة معك.';
+
+  @override
+  String get join_requestSent => 'تم إرسال الطلب إلى المنظّم';
+
+  @override
+  String get join_requestsTitle => 'طلبات الانضمام';
+
+  @override
+  String get join_noRequests => 'لا توجد طلبات معلّقة.';
+
+  @override
+  String get join_accept => 'قبول';
+
+  @override
+  String get join_reject => 'رفض';
+
+  @override
+  String join_accepted(String name) {
+    return 'انضم $name إلى الرحلة';
+  }
+
+  @override
+  String get join_whoCanRequest => 'من يمكنه الطلب';
+
+  @override
+  String get join_everyone => 'الجميع';
+
+  @override
+  String get join_privateHint =>
+      'هذه الخطة خاصة. اجعلها عامة ليعثر عليها المسافرون ويطلبوا الانضمام.';
+
+  @override
+  String get join_preview => 'معاينة الخطة';
+
+  @override
+  String get notif_open => 'افتح';
+
+  @override
+  String get meet_share => 'شارك موقعي';
+
+  @override
+  String get meet_shareHint => 'يراه أعضاء هذه الرحلة فقط. أوقفه في أي وقت.';
+
+  @override
+  String get meet_fairPoint => 'نقطة لقاء عادلة بالذكاء الاصطناعي';
+
+  @override
+  String get meet_fairNeedOne => 'لا أحد يشارك موقعه بعد.';
+
+  @override
+  String meet_fairSet(String place) {
+    return 'تم تحديد نقطة اللقاء: $place';
+  }
+
+  @override
+  String get meet_point => 'نقطة اللقاء';
+
+  @override
+  String get meet_noPoint =>
+      'لا توجد نقطة لقاء بعد. اضغط مطولاً على الخريطة أو استخدم النقطة العادلة.';
+
+  @override
+  String get meet_pinned => 'نقطة محددة';
+
+  @override
+  String get meet_notSharing => 'لا يشارك';
+
+  @override
+  String meet_away(String km, int min) {
+    return '$km كم · $min دقيقة مشياً';
+  }
+
+  @override
+  String get meet_you => 'أنت';
+
+  @override
+  String get meet_simulated => 'محاكاة';
+
+  @override
+  String get meet_permissionDenied =>
+      'إذن الموقع متوقف. فعّله من الإعدادات للمشاركة.';
+
+  @override
   String get explore_title => 'إلى أين في مصر بعد ذلك؟';
 
   @override
