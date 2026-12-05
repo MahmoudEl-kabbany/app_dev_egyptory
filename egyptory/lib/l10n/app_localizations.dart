@@ -560,6 +560,180 @@ abstract class AppLocalizations {
   /// **'You\'ll join with {access} access'**
   String trips_joinedAs(String access);
 
+  /// No description provided for @trips_dayN.
+  ///
+  /// In en, this message translates to:
+  /// **'Day {n}'**
+  String trips_dayN(int n);
+
+  /// No description provided for @trips_live.
+  ///
+  /// In en, this message translates to:
+  /// **'Live'**
+  String get trips_live;
+
+  /// No description provided for @trips_conflicts.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Group match · 1 conflict} other{Group match · {count} conflicts}}'**
+  String trips_conflicts(int count);
+
+  /// No description provided for @trips_boost.
+  ///
+  /// In en, this message translates to:
+  /// **'Boost'**
+  String get trips_boost;
+
+  /// No description provided for @trips_veto.
+  ///
+  /// In en, this message translates to:
+  /// **'Veto'**
+  String get trips_veto;
+
+  /// No description provided for @trips_proposedByAi.
+  ///
+  /// In en, this message translates to:
+  /// **'Proposed by AI'**
+  String get trips_proposedByAi;
+
+  /// No description provided for @trips_proposedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Proposed by {name}'**
+  String trips_proposedBy(String name);
+
+  /// No description provided for @trips_voteTally.
+  ///
+  /// In en, this message translates to:
+  /// **'{boosts} boosts · {vetoes} vetoes'**
+  String trips_voteTally(int boosts, int vetoes);
+
+  /// No description provided for @trips_lockPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Lock plan (organizer)'**
+  String get trips_lockPlan;
+
+  /// No description provided for @trips_lockConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Lock the plan? Members won\'t be able to edit stops or vote.'**
+  String get trips_lockConfirm;
+
+  /// No description provided for @trips_unlockPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock plan'**
+  String get trips_unlockPlan;
+
+  /// No description provided for @trips_locked.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan locked'**
+  String get trips_locked;
+
+  /// No description provided for @trips_addStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Add stop'**
+  String get trips_addStop;
+
+  /// No description provided for @trips_removeStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove stop'**
+  String get trips_removeStop;
+
+  /// No description provided for @trips_walkMin.
+  ///
+  /// In en, this message translates to:
+  /// **'{min} min walk'**
+  String trips_walkMin(int min);
+
+  /// No description provided for @trips_dayPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Day plan'**
+  String get trips_dayPlan;
+
+  /// No description provided for @trips_rebuildFromHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Rebuild from here'**
+  String get trips_rebuildFromHere;
+
+  /// No description provided for @trips_markCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark trip completed'**
+  String get trips_markCompleted;
+
+  /// No description provided for @trips_completedBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip done! Rate the places and your trip mates.'**
+  String get trips_completedBanner;
+
+  /// No description provided for @trips_rateTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate the trip'**
+  String get trips_rateTrip;
+
+  /// No description provided for @trips_leave.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave trip'**
+  String get trips_leave;
+
+  /// No description provided for @trips_leaveConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave this trip? You\'ll need a new invite to come back.'**
+  String get trips_leaveConfirm;
+
+  /// No description provided for @trips_noStops.
+  ///
+  /// In en, this message translates to:
+  /// **'No stops for this day yet.'**
+  String get trips_noStops;
+
+  /// No description provided for @trips_menuRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Join requests'**
+  String get trips_menuRequests;
+
+  /// No description provided for @trips_menuMeet.
+  ///
+  /// In en, this message translates to:
+  /// **'Meeting point'**
+  String get trips_menuMeet;
+
+  /// No description provided for @trips_menuAlbum.
+  ///
+  /// In en, this message translates to:
+  /// **'Egyptures album'**
+  String get trips_menuAlbum;
+
+  /// No description provided for @trips_settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip settings'**
+  String get trips_settings;
+
+  /// No description provided for @trips_confirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get trips_confirm;
+
+  /// No description provided for @trips_viewOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'You can view this plan'**
+  String get trips_viewOnly;
+
   /// No description provided for @explore_title.
   ///
   /// In en, this message translates to:

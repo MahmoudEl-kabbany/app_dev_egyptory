@@ -266,6 +266,112 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String trips_dayN(int n) {
+    return 'Day $n';
+  }
+
+  @override
+  String get trips_live => 'Live';
+
+  @override
+  String trips_conflicts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Group match · $count conflicts',
+      one: 'Group match · 1 conflict',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get trips_boost => 'Boost';
+
+  @override
+  String get trips_veto => 'Veto';
+
+  @override
+  String get trips_proposedByAi => 'Proposed by AI';
+
+  @override
+  String trips_proposedBy(String name) {
+    return 'Proposed by $name';
+  }
+
+  @override
+  String trips_voteTally(int boosts, int vetoes) {
+    return '$boosts boosts · $vetoes vetoes';
+  }
+
+  @override
+  String get trips_lockPlan => 'Lock plan (organizer)';
+
+  @override
+  String get trips_lockConfirm =>
+      'Lock the plan? Members won\'t be able to edit stops or vote.';
+
+  @override
+  String get trips_unlockPlan => 'Unlock plan';
+
+  @override
+  String get trips_locked => 'Plan locked';
+
+  @override
+  String get trips_addStop => 'Add stop';
+
+  @override
+  String get trips_removeStop => 'Remove stop';
+
+  @override
+  String trips_walkMin(int min) {
+    return '$min min walk';
+  }
+
+  @override
+  String get trips_dayPlan => 'Day plan';
+
+  @override
+  String get trips_rebuildFromHere => 'Rebuild from here';
+
+  @override
+  String get trips_markCompleted => 'Mark trip completed';
+
+  @override
+  String get trips_completedBanner =>
+      'Trip done! Rate the places and your trip mates.';
+
+  @override
+  String get trips_rateTrip => 'Rate the trip';
+
+  @override
+  String get trips_leave => 'Leave trip';
+
+  @override
+  String get trips_leaveConfirm =>
+      'Leave this trip? You\'ll need a new invite to come back.';
+
+  @override
+  String get trips_noStops => 'No stops for this day yet.';
+
+  @override
+  String get trips_menuRequests => 'Join requests';
+
+  @override
+  String get trips_menuMeet => 'Meeting point';
+
+  @override
+  String get trips_menuAlbum => 'Egyptures album';
+
+  @override
+  String get trips_settings => 'Trip settings';
+
+  @override
+  String get trips_confirm => 'Confirm';
+
+  @override
+  String get trips_viewOnly => 'You can view this plan';
+
+  @override
   String get explore_title => 'Where in Egypt next?';
 
   @override

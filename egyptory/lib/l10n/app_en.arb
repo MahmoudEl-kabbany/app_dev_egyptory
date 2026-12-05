@@ -123,6 +123,73 @@
   "trips_openTrip": "Open trip",
   "trips_pickTastes": "Pick your tastes",
   "trips_joinedAs": "You'll join with {access} access",
+  "trips_dayN": "Day {n}",
+  "@trips_dayN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "trips_live": "Live",
+  "trips_conflicts": "{count, plural, =1{Group match · 1 conflict} other{Group match · {count} conflicts}}",
+  "@trips_conflicts": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "trips_boost": "Boost",
+  "trips_veto": "Veto",
+  "trips_proposedByAi": "Proposed by AI",
+  "trips_proposedBy": "Proposed by {name}",
+  "@trips_proposedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "trips_voteTally": "{boosts} boosts · {vetoes} vetoes",
+  "@trips_voteTally": {
+    "placeholders": {
+      "boosts": {
+        "type": "int"
+      },
+      "vetoes": {
+        "type": "int"
+      }
+    }
+  },
+  "trips_lockPlan": "Lock plan (organizer)",
+  "trips_lockConfirm": "Lock the plan? Members won't be able to edit stops or vote.",
+  "trips_unlockPlan": "Unlock plan",
+  "trips_locked": "Plan locked",
+  "trips_addStop": "Add stop",
+  "trips_removeStop": "Remove stop",
+  "trips_walkMin": "{min} min walk",
+  "@trips_walkMin": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "trips_dayPlan": "Day plan",
+  "trips_rebuildFromHere": "Rebuild from here",
+  "trips_markCompleted": "Mark trip completed",
+  "trips_completedBanner": "Trip done! Rate the places and your trip mates.",
+  "trips_rateTrip": "Rate the trip",
+  "trips_leave": "Leave trip",
+  "trips_leaveConfirm": "Leave this trip? You'll need a new invite to come back.",
+  "trips_noStops": "No stops for this day yet.",
+  "trips_menuRequests": "Join requests",
+  "trips_menuMeet": "Meeting point",
+  "trips_menuAlbum": "Egyptures album",
+  "trips_settings": "Trip settings",
+  "trips_confirm": "Confirm",
+  "trips_viewOnly": "You can view this plan",
   "@trips_joinedAs": {
     "placeholders": {
       "access": {

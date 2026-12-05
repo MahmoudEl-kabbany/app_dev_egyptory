@@ -111,12 +111,16 @@ class TripRepository {
 
   Future<void> lockPlan(String tripId) => setStatus(tripId, TripStatus.locked);
 
-  /// Replace a day's stops (e.g. after the planner generates or "Rebuild from here").
+  /// Replace a day's stops (planner output, "Rebuild from here", manual edits).
+  /// Stops that keep their id are overwritten in place (so their votes stay
+  /// attached); stops no longer in the list are deleted; new stops (empty id)
+  /// get fresh ids.
   Future<void> replaceStops(String tripId, int dayIndex, List<Stop> stops) async {
     final existing = await _db.stops(tripId).where('dayIndex', isEqualTo: dayIndex).get();
+    final keep = {for (final s in stops) if (s.id.isNotEmpty) s.id};
     final batch = _db.raw.batch();
     for (final d in existing.docs) {
-      batch.delete(d.reference);
+      if (!keep.contains(d.id)) batch.delete(d.reference);
     }
     for (final s in stops) {
       batch.set(s.id.isEmpty ? _db.stops(tripId).doc() : _db.stops(tripId).doc(s.id), s);

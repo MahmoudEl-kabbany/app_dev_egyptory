@@ -1,0 +1,66 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:egyptory/app.dart';
+import 'package:egyptory/core/services/local_cache.dart';
+import 'package:egyptory/features/notifications/notification_service.dart';
+import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';
+import 'package:firebase_auth_mocks/firebase_auth_mocks.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:google_fonts/google_fonts.dart';
+
+void main() {
+  setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
+
+  Future<FakeFirebaseFirestore> seed({String status = 'planning', String access = 'vote'}) async {
+    final f = FakeFirebaseFirestore();
+    await f.doc('users/bob').set({'displayName': 'Bob', 'role': 'traveler'});
+    await f.doc('cities/luxor').set({'nameEn': 'Luxor', 'nameAr': 'الأقصر'});
+    await f.doc('places/karnak').set({'cityId': 'luxor', 'nameEn': 'Karnak Temple', 'nameAr': 'الكرنك', 'location': const GeoPoint(25.7188, 32.6573)});
+    await f.doc('trips/t1').set({
+      'cityId': 'luxor', 'title': 'Luxor weekend', 'organizerId': 'alice', 'memberIds': ['alice', 'bob'],
+      'status': status, 'visibility': 'private', 'dayCount': 1,
+      'startDate': Timestamp.fromDate(DateTime.now().add(const Duration(days: 2))),
+    });
+    await f.doc('trips/t1/members/bob').set({'access': access, 'tastes': []});
+    await f.doc('trips/t1/members/alice').set({'access': 'organizer', 'tastes': []});
+    await f.doc('trips/t1/stops/s1').set({'dayIndex': 0, 'order': 0, 'placeId': 'karnak', 'placeName': 'Karnak Temple', 'startTime': '09:00', 'durationMin': 120, 'proposedBy': 'ai'});
+    return f;
+  }
+
+  Future<void> openTrip(WidgetTester tester, FakeFirebaseFirestore f) async {
+    await tester.pumpWidget(EgyptoryApp(
+      auth: MockFirebaseAuth(signedIn: true, mockUser: MockUser(uid: 'bob')),
+      firestore: f,
+      cache: MemoryLocalCache(),
+      notifications: NoopNotificationService(),
+    ));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Trips'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Luxor weekend'));
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets('member sees the stop and a Boost tap writes a vote', (tester) async {
+    final f = await seed();
+    await openTrip(tester, f);
+    expect(find.textContaining('Proposed by AI'), findsOneWidget);
+    expect(find.text('0 boosts · 0 vetoes'), findsOneWidget);
+
+    await tester.tap(find.text('Boost'));
+    await tester.pumpAndSettle();
+    final vote = await f.doc('trips/t1/votes/s1_bob').get();
+    expect(vote.data()?['type'], 'boost');
+    expect(find.text('1 boosts · 0 vetoes'), findsOneWidget);
+  });
+
+  testWidgets('locked plan disables voting', (tester) async {
+    final f = await seed(status: 'locked');
+    await openTrip(tester, f);
+    expect(find.text('Plan locked'), findsOneWidget);
+    await tester.tap(find.text('Boost'));
+    await tester.pumpAndSettle();
+    expect((await f.doc('trips/t1/votes/s1_bob').get()).exists, isFalse);
+    expect(find.byIcon(Icons.drag_indicator), findsNothing);
+  });
+}

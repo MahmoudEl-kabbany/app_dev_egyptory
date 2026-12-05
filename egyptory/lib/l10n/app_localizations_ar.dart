@@ -272,6 +272,112 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String trips_dayN(int n) {
+    return 'اليوم $n';
+  }
+
+  @override
+  String get trips_live => 'مباشر';
+
+  @override
+  String trips_conflicts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'توافق المجموعة · $count تعارضات',
+      one: 'توافق المجموعة · تعارض واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get trips_boost => 'ادعم';
+
+  @override
+  String get trips_veto => 'ارفض';
+
+  @override
+  String get trips_proposedByAi => 'اقتراح الذكاء الاصطناعي';
+
+  @override
+  String trips_proposedBy(String name) {
+    return 'اقترحها $name';
+  }
+
+  @override
+  String trips_voteTally(int boosts, int vetoes) {
+    return '$boosts دعم · $vetoes رفض';
+  }
+
+  @override
+  String get trips_lockPlan => 'اقفل الخطة (المنظّم)';
+
+  @override
+  String get trips_lockConfirm =>
+      'قفل الخطة؟ لن يتمكن الأعضاء من تعديل المحطات أو التصويت.';
+
+  @override
+  String get trips_unlockPlan => 'افتح الخطة';
+
+  @override
+  String get trips_locked => 'الخطة مقفلة';
+
+  @override
+  String get trips_addStop => 'أضف محطة';
+
+  @override
+  String get trips_removeStop => 'احذف المحطة';
+
+  @override
+  String trips_walkMin(int min) {
+    return '$min دقيقة مشيًا';
+  }
+
+  @override
+  String get trips_dayPlan => 'خطة اليوم';
+
+  @override
+  String get trips_rebuildFromHere => 'أعد البناء من هنا';
+
+  @override
+  String get trips_markCompleted => 'اعتبر الرحلة منتهية';
+
+  @override
+  String get trips_completedBanner =>
+      'انتهت الرحلة! قيّم الأماكن ورفاق الرحلة.';
+
+  @override
+  String get trips_rateTrip => 'قيّم الرحلة';
+
+  @override
+  String get trips_leave => 'غادر الرحلة';
+
+  @override
+  String get trips_leaveConfirm =>
+      'مغادرة هذه الرحلة؟ ستحتاج دعوة جديدة للعودة.';
+
+  @override
+  String get trips_noStops => 'لا توجد محطات لهذا اليوم بعد.';
+
+  @override
+  String get trips_menuRequests => 'طلبات الانضمام';
+
+  @override
+  String get trips_menuMeet => 'نقطة الالتقاء';
+
+  @override
+  String get trips_menuAlbum => 'ألبوم إيجيبتشرز';
+
+  @override
+  String get trips_settings => 'إعدادات الرحلة';
+
+  @override
+  String get trips_confirm => 'تأكيد';
+
+  @override
+  String get trips_viewOnly => 'يمكنك مشاهدة هذه الخطة';
+
+  @override
   String get explore_title => 'إلى أين في مصر بعد ذلك؟';
 
   @override

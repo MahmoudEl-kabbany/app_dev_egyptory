@@ -5,9 +5,11 @@ import '../../core/router/routes.dart';
 import '../../core/widgets/widgets.dart';
 import '../reviews/screens/trip_feedback_screen.dart';
 import 'screens/create_trip_screen.dart';
+import 'screens/day_plan_screen.dart';
 import 'screens/invite_landing_screen.dart';
 import 'screens/invite_screen.dart';
 import 'screens/join_code_screen.dart';
+import 'screens/live_plan_screen.dart';
 import 'screens/my_trips_screen.dart';
 
 /// OWNER: Mahmoud Ashraf. The Trips tab and everything under it.
@@ -38,34 +40,11 @@ final GoRoute tripsRoute = GoRoute(
     ),
     GoRoute(
       path: ':tripId', // /trips/<id>: the live group plan
-      builder: (_, state) {
-        final id = state.pathParameters['tripId']!;
-        return PlaceholderScreen(
-          title: 'Live plan',
-          owner: 'Mahmoud Ashraf',
-          figure: 'Fig. 3',
-          description: 'Live stops stream, boost / veto, "X is editing…", conflicts, organizer "Lock plan".',
-          params: {'tripId': id},
-          links: {
-            'Day plan': AppRoutes.tripPlan(id),
-            'Invite friends': AppRoutes.tripInvite(id),
-            'Join requests': AppRoutes.tripRequests(id),
-            'Meeting point': AppRoutes.tripMeet(id),
-            'Egyptures album': AppRoutes.tripAlbum(id),
-            'Trip feedback (Magdy)': AppRoutes.tripFeedback(id),
-          },
-        );
-      },
+      builder: (_, state) => LivePlanScreen(tripId: state.pathParameters['tripId']!),
       routes: [
         GoRoute(
           path: 'plan',
-          builder: (_, state) => PlaceholderScreen(
-            title: 'Day plan',
-            owner: 'Mahmoud Ashraf (+ Rana: ordering)',
-            figure: 'Fig. 4',
-            description: 'Day tabs, timeline of stops with walking minutes, "Rebuild from here", "Invite friends".',
-            params: {'tripId': state.pathParameters['tripId']},
-          ),
+          builder: (_, state) => DayPlanScreen(tripId: state.pathParameters['tripId']!),
         ),
         GoRoute(
           path: 'invite',
