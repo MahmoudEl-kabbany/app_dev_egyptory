@@ -46,5 +46,15 @@ void main() {
       expect(go(SessionStatus.ready, AppRoutes.settings, UserRole.restaurantOwner), isNull);
       expect(go(SessionStatus.ready, AppRoutes.onboarding, UserRole.restaurantOwner), AppRoutes.ownerListing);
     });
+
+    test('egyptory://invite/CODE deep links open the invite screen', () {
+      expect(go(SessionStatus.ready, 'egyptory://invite/K7PQ2M', UserRole.traveler), '/invite/K7PQ2M');
+      expect(go(SessionStatus.ready, '/K7PQ2M', UserRole.traveler), '/invite/K7PQ2M');
+      expect(go(SessionStatus.ready, '/invite/K7PQ2M', UserRole.traveler), isNull);
+      expect(go(SessionStatus.ready, AppRoutes.trips, UserRole.traveler), isNull);
+      // signed out: sign in first, then resume the invite
+      expect(go(SessionStatus.signedOut, 'egyptory://invite/K7PQ2M'),
+          '${AppRoutes.signIn}?from=${Uri.encodeComponent('/invite/K7PQ2M')}');
+    });
   });
 }
