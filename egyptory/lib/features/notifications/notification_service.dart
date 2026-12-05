@@ -110,6 +110,8 @@ class FcmNotificationService implements NotificationService {
       if (_session.status == SessionStatus.signedOut && _registeredFor != null) {
         _registeredFor = null;
         try {
+          // Pairs with getToken() below (classic tokens; see attach()).
+          // ignore: deprecated_member_use
           await _messaging.deleteToken();
         } catch (e) {
           debugPrint('NotificationService: deleteToken failed: $e');
