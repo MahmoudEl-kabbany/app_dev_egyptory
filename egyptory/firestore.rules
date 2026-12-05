@@ -111,12 +111,19 @@ service cloud.firestore {
       allow update: if signedIn() && (
         // Organizer: full control (lock, visibility, limits, accept members...)
         existing().organizerId == uid()
-        // Editors: tastes, conflicts, meeting point, title
+        // Editors: title too
         || (uid() in existing().memberIds
             && get(/databases/$(database)/documents/trips/$(tripId)/members/$(uid())).data.access in ['organizer', 'edit']
-            && onlyChanges(['mergedTastes', 'tasteConflicts', 'meetingPoint', 'title']))
-        // Any member may set the meeting point
-        || (uid() in existing().memberIds && onlyChanges(['meetingPoint']))
+            && onlyChanges(['mergedTastes', 'tasteConflicts', 'languages', 'meetingPoint', 'title']))
+        // Any member: merge group tastes/languages (after joining) and set the meeting point
+        || (uid() in existing().memberIds
+            && onlyChanges(['mergedTastes', 'tasteConflicts', 'languages', 'meetingPoint']))
+        // Leave trip: a member removes ONLY themselves (organizer can't leave; delete the trip instead)
+        || (uid() in existing().memberIds
+            && existing().organizerId != uid()
+            && onlyChanges(['memberIds'])
+            && existing().memberIds.toSet().difference(incoming().memberIds.toSet()) == [uid()].toSet()
+            && incoming().memberIds.toSet().difference(existing().memberIds.toSet()).size() == 0)
         // Self-join with invite code: add ONLY yourself, and your member doc
         // (validated below) must exist after this batch.
         || (onlyChanges(['memberIds'])

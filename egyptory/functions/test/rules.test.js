@@ -13,7 +13,7 @@ const {
   assertFails,
 } = require("@firebase/rules-unit-testing");
 const {
-  doc, getDoc, setDoc, updateDoc, writeBatch, collection, getDocs, query, where, arrayUnion,
+  doc, getDoc, setDoc, updateDoc, deleteDoc, writeBatch, collection, getDocs, query, where, arrayUnion, arrayRemove,
 } = require("firebase/firestore");
 
 let env;
@@ -141,6 +141,41 @@ test("votes: one per user per stop, only members", async () => {
   await assertSucceeds(setDoc(doc(as("alice"), "trips/t1/votes/s1_alice"), { stopId: "s1", uid: "alice", type: "boost" }));
   await assertFails(setDoc(doc(as("alice"), "trips/t1/votes/s1_bob"), { stopId: "s1", uid: "bob", type: "boost" }));
   await assertFails(setDoc(doc(as("bob"), "trips/t1/votes/s1_bob"), { stopId: "s1", uid: "bob", type: "veto" }));
+});
+
+/** B joins t1 with the default vote code. */
+async function joinAsBob() {
+  const db = as("bob");
+  const b = writeBatch(db);
+  b.set(doc(db, "trips/t1/members/bob"), { access: "vote", tastes: ["street-food"], inviteCode: "ABC234" });
+  b.update(doc(db, "trips/t1"), { memberIds: arrayUnion("bob") });
+  return b.commit();
+}
+
+test("trips: any member (vote access) can merge tastes; non-members can't", async () => {
+  await createTrip(as("alice"), "alice");
+  await joinAsBob();
+  await assertSucceeds(updateDoc(doc(as("bob"), "trips/t1"),
+    { mergedTastes: ["sunsets", "street-food"], tasteConflicts: [], languages: ["en"] }));
+  await assertFails(updateDoc(doc(as("bob"), "trips/t1"), { title: "Hijacked" }));
+  await assertFails(updateDoc(doc(as("eve"), "trips/t1"), { mergedTastes: ["x"] }));
+});
+
+test("trips: a member can leave by removing only themselves", async () => {
+  await createTrip(as("alice"), "alice");
+  await joinAsBob();
+  await assertFails(updateDoc(doc(as("bob"), "trips/t1"), { memberIds: arrayRemove("alice") }));
+  const db = as("bob");
+  const b = writeBatch(db);
+  b.update(doc(db, "trips/t1"), { memberIds: arrayRemove("bob") });
+  b.delete(doc(db, "trips/t1/members/bob"));
+  await assertSucceeds(b.commit());
+});
+
+test("trips: organizer can add invite codes for other access levels", async () => {
+  await createTrip(as("alice"), "alice");
+  await assertSucceeds(setDoc(doc(as("alice"), "inviteCodes/EDIT77"), { tripId: "t1", createdBy: "alice", access: "edit" }));
+  await assertFails(setDoc(doc(as("bob"), "inviteCodes/EVIL77"), { tripId: "t1", createdBy: "bob", access: "edit" }));
 });
 
 // ---------------- reviews / tips / check-ins ----------------------------------
