@@ -134,6 +134,54 @@ abstract class AppLocalizations {
   /// **'Something went wrong'**
   String get common_error;
 
+  /// No description provided for @common_errorPermission.
+  ///
+  /// In en, this message translates to:
+  /// **'You don\'t have access to this. It may be private, or your access changed.'**
+  String get common_errorPermission;
+
+  /// No description provided for @common_errorNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection. Check your internet and try again.'**
+  String get common_errorNetwork;
+
+  /// No description provided for @common_errorNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This doesn\'t exist anymore.'**
+  String get common_errorNotFound;
+
+  /// No description provided for @common_errorBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many requests right now. Wait a moment and try again.'**
+  String get common_errorBusy;
+
+  /// No description provided for @common_errorTimeout.
+  ///
+  /// In en, this message translates to:
+  /// **'This is taking too long. Please try again.'**
+  String get common_errorTimeout;
+
+  /// No description provided for @common_errorSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Please sign in again to continue.'**
+  String get common_errorSignIn;
+
+  /// No description provided for @common_errorGeneric.
+  ///
+  /// In en, this message translates to:
+  /// **'Please try again. If it keeps happening, restart the app.'**
+  String get common_errorGeneric;
+
+  /// No description provided for @common_errorDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Details'**
+  String get common_errorDetails;
+
   /// No description provided for @common_empty.
   ///
   /// In en, this message translates to:

@@ -28,6 +28,35 @@ class AppLocalizationsEn extends AppLocalizations {
   String get common_error => 'Something went wrong';
 
   @override
+  String get common_errorPermission =>
+      'You don\'t have access to this. It may be private, or your access changed.';
+
+  @override
+  String get common_errorNetwork =>
+      'No connection. Check your internet and try again.';
+
+  @override
+  String get common_errorNotFound => 'This doesn\'t exist anymore.';
+
+  @override
+  String get common_errorBusy =>
+      'Too many requests right now. Wait a moment and try again.';
+
+  @override
+  String get common_errorTimeout =>
+      'This is taking too long. Please try again.';
+
+  @override
+  String get common_errorSignIn => 'Please sign in again to continue.';
+
+  @override
+  String get common_errorGeneric =>
+      'Please try again. If it keeps happening, restart the app.';
+
+  @override
+  String get common_errorDetails => 'Details';
+
+  @override
   String get common_empty => 'Nothing here yet';
 
   @override

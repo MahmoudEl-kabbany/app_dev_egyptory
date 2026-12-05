@@ -46,7 +46,7 @@ class _JoinRequestsScreenState extends State<JoinRequestsScreen> {
         await joins.reject(widget.tripId, r.requesterId);
       }
     } catch (e) {
-      messenger.showSnackBar(SnackBar(content: Text('$e')));
+      showErrorSnackBar(messenger, e);
     } finally {
       if (mounted) setState(() => _busy.remove(r.requesterId));
     }
@@ -81,15 +81,30 @@ class _JoinRequestsScreenState extends State<JoinRequestsScreen> {
   Widget _header(BuildContext context, Trip trip) {
     final l10n = context.l10n;
     final limits = limitLabels(context, trip);
+    final text = Theme.of(context).textTheme;
     return Card(
       color: trip.isPublic ? AppColors.lapisTint : AppColors.goldTint,
-      child: ListTile(
-        leading: Icon(trip.isPublic ? Icons.public : Icons.lock_outline, color: AppColors.nileNavy),
-        title: Text(trip.isPublic ? l10n.join_whoCanRequest : l10n.trips_public),
-        subtitle: Text(trip.isPublic ? (limits.isEmpty ? l10n.join_everyone : limits.join(' · ')) : l10n.join_privateHint),
-        trailing: TextButton(
-          onPressed: () => showTripSettingsSheet(context, trip),
-          child: Text(l10n.trips_settings),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.md, AppSpacing.sm, AppSpacing.xs),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(children: [
+              Icon(trip.isPublic ? Icons.public : Icons.lock_outline, color: AppColors.nileNavy),
+              const SizedBox(width: AppSpacing.sm),
+              Expanded(child: Text(trip.isPublic ? l10n.join_whoCanRequest : l10n.trips_public, style: text.titleSmall)),
+            ]),
+            const SizedBox(height: AppSpacing.xs),
+            Text(trip.isPublic ? (limits.isEmpty ? l10n.join_everyone : limits.join(' · ')) : l10n.join_privateHint),
+            Align(
+              alignment: AlignmentDirectional.centerEnd,
+              child: TextButton.icon(
+                onPressed: () => showTripSettingsSheet(context, trip),
+                icon: const Icon(Icons.tune, size: 18),
+                label: Text(l10n.trips_settings),
+              ),
+            ),
+          ],
         ),
       ),
     );
@@ -109,8 +124,12 @@ class _JoinRequestsScreenState extends State<JoinRequestsScreen> {
             uid: r.requesterId,
             trailing: r.matchScore == null
                 ? null
-                : Pill(l10n.join_match((r.matchScore! * 100).round()),
-                    background: AppColors.lapisBlue, foreground: AppColors.white),
+                // capped so a long name + large font never overflow the card
+                : ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 110),
+                    child: Pill(l10n.join_match((r.matchScore! * 100).round()),
+                        background: AppColors.lapisBlue, foreground: AppColors.white),
+                  ),
           ),
           if (r.tastes.isNotEmpty)
             Padding(

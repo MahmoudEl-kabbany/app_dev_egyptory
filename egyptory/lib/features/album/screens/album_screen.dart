@@ -70,7 +70,7 @@ class _AlbumScreenState extends State<AlbumScreen> {
       }
       messenger.showSnackBar(SnackBar(content: Text(l10n.album_uploaded(files.length))));
     } catch (e) {
-      messenger.showSnackBar(SnackBar(content: Text('$e')));
+      showErrorSnackBar(messenger, e);
     } finally {
       if (mounted) setState(() => _upload = null);
     }
@@ -312,7 +312,7 @@ class _PhotoViewer extends StatelessWidget {
       await repo.setVisibility(photo.id, v);
       nav.pop();
     } catch (e) {
-      messenger.showSnackBar(SnackBar(content: Text('$e')));
+      showErrorSnackBar(messenger, e);
     }
   }
 
@@ -337,7 +337,7 @@ class _PhotoViewer extends StatelessWidget {
       await repo.delete(photo);
       nav.pop();
     } catch (e) {
-      messenger.showSnackBar(SnackBar(content: Text('$e')));
+      showErrorSnackBar(messenger, e);
     }
   }
 
@@ -367,7 +367,7 @@ class _PhotoViewer extends StatelessWidget {
       nav.pop();
       messenger.showSnackBar(SnackBar(content: Text(l10n.album_reported)));
     } catch (e) {
-      messenger.showSnackBar(SnackBar(content: Text('$e')));
+      showErrorSnackBar(messenger, e);
     }
   }
 

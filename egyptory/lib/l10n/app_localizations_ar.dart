@@ -28,6 +28,34 @@ class AppLocalizationsAr extends AppLocalizations {
   String get common_error => 'حدث خطأ ما';
 
   @override
+  String get common_errorPermission =>
+      'ليس لديك صلاحية للوصول إلى هذا. ربما يكون خاصاً أو تغيّرت صلاحيتك.';
+
+  @override
+  String get common_errorNetwork =>
+      'لا يوجد اتصال. تحقّق من الإنترنت وحاول مرة أخرى.';
+
+  @override
+  String get common_errorNotFound => 'هذا لم يعد موجوداً.';
+
+  @override
+  String get common_errorBusy =>
+      'طلبات كثيرة الآن. انتظر قليلاً وحاول مرة أخرى.';
+
+  @override
+  String get common_errorTimeout => 'يستغرق هذا وقتاً طويلاً. حاول مرة أخرى.';
+
+  @override
+  String get common_errorSignIn => 'سجّل الدخول مرة أخرى للمتابعة.';
+
+  @override
+  String get common_errorGeneric =>
+      'حاول مرة أخرى. إذا تكرّر ذلك، أعد تشغيل التطبيق.';
+
+  @override
+  String get common_errorDetails => 'التفاصيل';
+
+  @override
   String get common_empty => 'لا يوجد شيء هنا بعد';
 
   @override

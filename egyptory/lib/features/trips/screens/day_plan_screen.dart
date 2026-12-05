@@ -45,7 +45,7 @@ class _DayPlanScreenState extends State<DayPlanScreen> {
       final rest = generated.where((s) => !keptPlaces.contains(s.placeId)).toList();
       await repo.replaceStops(widget.tripId, _day, retime([...kept, ...rest], live.places, dayIndex: _day));
     } catch (e) {
-      messenger.showSnackBar(SnackBar(content: Text('$e')));
+      showErrorSnackBar(messenger, e);
     } finally {
       if (mounted) setState(() => _busy = false);
     }

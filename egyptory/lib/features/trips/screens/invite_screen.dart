@@ -38,7 +38,7 @@ class _InviteScreenState extends State<InviteScreen> {
       final code = await context.read<TripRepository>().inviteCodeFor(trip, access, context.read<SessionState>().uid!);
       if (mounted) setState(() => _code = code);
     } catch (e) {
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('$e')));
+      if (mounted) showErrorSnackBar(ScaffoldMessenger.of(context), e);
     } finally {
       if (mounted) setState(() => _busy = false);
     }

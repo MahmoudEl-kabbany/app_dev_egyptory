@@ -52,16 +52,18 @@ class _LivePlanScreenState extends State<LivePlanScreen> {
     try {
       await action();
     } catch (e) {
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('$e')));
+      if (mounted) showErrorSnackBar(ScaffoldMessenger.of(context), e);
     }
   }
 
   Future<void> _saveDay(TripLive live, List<Stop> ordered) =>
       _run(() => _repo.replaceStops(widget.tripId, _day, retime(ordered, live.places, dayIndex: _day)));
 
-  Future<void> _vote(TripLive live, Stop s, VoteType type, StopVotes v) => _run(() => v.mine == type
-      ? _repo.clearVote(widget.tripId, s.id, live.uid)
-      : _repo.vote(widget.tripId, s.id, live.uid, type));
+  Future<void> _vote(TripLive live, Stop s, VoteType type, StopVotes v) => _run(
+    () => v.mine == type
+        ? _repo.clearVote(widget.tripId, s.id, live.uid)
+        : _repo.vote(widget.tripId, s.id, live.uid, type),
+  );
 
   Future<bool> _confirm(String message) async =>
       await showDialog<bool>(
@@ -83,15 +85,17 @@ class _LivePlanScreenState extends State<LivePlanScreen> {
     final place = await showModalBottomSheet<Place>(
       context: context,
       builder: (ctx) => SafeArea(
-        child: ListView(children: [
-          for (final p in candidates)
-            ListTile(
-              title: Text(p.name(ctx.lang)),
-              subtitle: Text(p.type.name),
-              trailing: p.featured ? const FeaturedBadge() : null,
-              onTap: () => Navigator.pop(ctx, p),
-            ),
-        ]),
+        child: ListView(
+          children: [
+            for (final p in candidates)
+              ListTile(
+                title: Text(p.name(ctx.lang)),
+                subtitle: Text(p.type.name),
+                trailing: p.featured ? const FeaturedBadge() : null,
+                onTap: () => Navigator.pop(ctx, p),
+              ),
+          ],
+        ),
       ),
     );
     if (place == null) return;
@@ -161,99 +165,122 @@ class _LivePlanScreenState extends State<LivePlanScreen> {
               ),
             ],
           ),
-          body: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Padding(
-                padding: const EdgeInsets.fromLTRB(AppSpacing.md, 0, AppSpacing.md, AppSpacing.sm),
-                child: Row(children: [
-                  Expanded(
-                    child: PosterTitle('${l10n.trips_dayN(_day + 1)} · ${live.cityName(context.lang)}', size: 30),
-                  ),
-                  if (live.planning)
-                    Pill(l10n.trips_live, background: AppColors.lapisBlue, foreground: AppColors.white, icon: Icons.circle)
-                  else if (trip.status == TripStatus.locked)
-                    Pill(l10n.trips_locked, background: AppColors.nileNavy, foreground: AppColors.sunGold, icon: Icons.lock),
-                ]),
-              ),
-              if (trip.dayCount > 1)
-                SizedBox(
-                  height: 44,
-                  child: ListView(
-                    scrollDirection: Axis.horizontal,
-                    padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+          // The header scrolls with the stops, so a short screen or a large
+          // font never squeezes the list out.
+          body: _stopList(
+            live,
+            day,
+            tally,
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(AppSpacing.md, 0, AppSpacing.md, AppSpacing.sm),
+                  child: Row(
                     children: [
-                      for (var d = 0; d < trip.dayCount; d++)
-                        Padding(
-                          padding: const EdgeInsetsDirectional.only(end: AppSpacing.sm),
-                          child: ChoiceChip(
-                            label: Text(l10n.trips_dayN(d + 1)),
-                            selected: d == _day,
-                            onSelected: (_) => setState(() => _day = d),
-                          ),
+                      Expanded(
+                        child: PosterTitle('${l10n.trips_dayN(_day + 1)} · ${live.cityName(context.lang)}', size: 30),
+                      ),
+                      if (live.planning)
+                        Pill(
+                          l10n.trips_live,
+                          background: AppColors.lapisBlue,
+                          foreground: AppColors.white,
+                          icon: Icons.circle,
+                        )
+                      else if (trip.status == TripStatus.locked)
+                        Pill(
+                          l10n.trips_locked,
+                          background: AppColors.nileNavy,
+                          foreground: AppColors.sunGold,
+                          icon: Icons.lock,
                         ),
                     ],
                   ),
                 ),
-              if (trip.tasteConflicts.isNotEmpty)
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.xs),
-                  child: Card(
-                    child: ListTile(
-                      leading: const Icon(Icons.groups_2_outlined, color: AppColors.lapisBlue),
-                      title: Text(l10n.trips_conflicts(trip.tasteConflicts.length)),
-                      subtitle: Text(trip.tasteConflicts.join(' · ')),
+                if (trip.dayCount > 1)
+                  // Sizes to the chips, so larger fonts don't clip them.
+                  SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+                    child: Row(
+                      children: [
+                        for (var d = 0; d < trip.dayCount; d++)
+                          Padding(
+                            padding: const EdgeInsetsDirectional.only(end: AppSpacing.sm),
+                            child: ChoiceChip(
+                              label: Text(l10n.trips_dayN(d + 1)),
+                              selected: d == _day,
+                              onSelected: (_) => setState(() => _day = d),
+                            ),
+                          ),
+                      ],
                     ),
                   ),
-                ),
-              if (trip.status == TripStatus.completed)
-                Padding(
-                  padding: const EdgeInsets.all(AppSpacing.md),
-                  child: Card(
-                    color: AppColors.goldTint,
-                    child: ListTile(
-                      leading: const Icon(Icons.star_rounded, color: AppColors.sunGold),
-                      title: Text(l10n.trips_completedBanner),
-                      trailing: TextButton(
-                        onPressed: () => context.push(AppRoutes.tripFeedback(widget.tripId)),
-                        child: Text(l10n.trips_rateTrip),
+                if (trip.tasteConflicts.isNotEmpty)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.xs),
+                    child: Card(
+                      child: ListTile(
+                        leading: const Icon(Icons.groups_2_outlined, color: AppColors.lapisBlue),
+                        title: Text(l10n.trips_conflicts(trip.tasteConflicts.length)),
+                        subtitle: Text(trip.tasteConflicts.join(' · ')),
                       ),
                     ),
                   ),
-                ),
-              if (!live.canVote && live.planning)
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
-                  child: Text(l10n.trips_viewOnly, style: Theme.of(context).textTheme.bodySmall),
-                ),
-              Expanded(child: _stopList(live, day, tally)),
-            ],
+                if (trip.status == TripStatus.completed)
+                  Padding(
+                    padding: const EdgeInsets.all(AppSpacing.md),
+                    child: Card(
+                      color: AppColors.goldTint,
+                      child: ListTile(
+                        leading: const Icon(Icons.star_rounded, color: AppColors.sunGold),
+                        title: Text(l10n.trips_completedBanner),
+                        trailing: TextButton(
+                          onPressed: () => context.push(AppRoutes.tripFeedback(widget.tripId)),
+                          child: Text(l10n.trips_rateTrip),
+                        ),
+                      ),
+                    ),
+                  ),
+                if (!live.canVote && live.planning)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+                    child: Text(l10n.trips_viewOnly, style: Theme.of(context).textTheme.bodySmall),
+                  ),
+              ],
+            ),
           ),
           bottomNavigationBar: SafeArea(
             child: Padding(
               padding: const EdgeInsets.all(AppSpacing.md),
-              child: Row(children: [
-                if (live.canEdit)
-                  Expanded(
-                    child: OutlinedButton.icon(
-                      onPressed: () => _addStop(live, day),
-                      icon: const Icon(Icons.add_location_alt_outlined),
-                      label: Text(l10n.trips_addStop),
+              child: Row(
+                children: [
+                  if (live.canEdit)
+                    Expanded(
+                      child: OutlinedButton.icon(
+                        onPressed: () => _addStop(live, day),
+                        icon: const Icon(Icons.add_location_alt_outlined),
+                        label: Text(l10n.trips_addStop),
+                      ),
                     ),
-                  ),
-                if (live.canEdit && live.isOrganizer) const SizedBox(width: AppSpacing.sm),
-                if (live.isOrganizer && live.planning)
-                  Expanded(
-                    child: FilledButton.icon(
-                      style: FilledButton.styleFrom(backgroundColor: AppColors.nileNavy, foregroundColor: AppColors.white),
-                      onPressed: () async {
-                        if (await _confirm(l10n.trips_lockConfirm)) await _run(() => _repo.lockPlan(widget.tripId));
-                      },
-                      icon: const Icon(Icons.lock_outline),
-                      label: Text(l10n.trips_lockPlan),
+                  if (live.canEdit && live.isOrganizer) const SizedBox(width: AppSpacing.sm),
+                  if (live.isOrganizer && live.planning)
+                    Expanded(
+                      child: FilledButton.icon(
+                        style: FilledButton.styleFrom(
+                          backgroundColor: AppColors.nileNavy,
+                          foregroundColor: AppColors.white,
+                        ),
+                        onPressed: () async {
+                          if (await _confirm(l10n.trips_lockConfirm)) await _run(() => _repo.lockPlan(widget.tripId));
+                        },
+                        icon: const Icon(Icons.lock_outline),
+                        label: Text(l10n.trips_lockPlan),
+                      ),
                     ),
-                  ),
-              ]),
+                ],
+              ),
             ),
           ),
         );
@@ -261,40 +288,57 @@ class _LivePlanScreenState extends State<LivePlanScreen> {
     );
   }
 
-  Widget _stopList(TripLive live, List<Stop> day, Map<String, StopVotes> tally) {
-    if (day.isEmpty) return EmptyState(message: context.l10n.trips_noStops, icon: Icons.map_outlined);
+  Widget _stopList(TripLive live, List<Stop> day, Map<String, StopVotes> tally, Widget header) {
+    if (day.isEmpty) {
+      return ListView(
+        children: [
+          header,
+          EmptyState(message: context.l10n.trips_noStops, icon: Icons.map_outlined),
+        ],
+      );
+    }
 
     Widget card(Stop s, int index) {
       final v = tally[s.id] ?? StopVotes.empty;
       return Padding(
         key: ValueKey(s.id),
-        padding: const EdgeInsets.only(bottom: AppSpacing.md),
-        child: Column(children: [
-          if (s.walkMinFromPrev != null && index > 0) WalkConnector(minutes: s.walkMinFromPrev!),
-          StopCard(
-            stop: s,
-            votes: v,
-            proposerName: s.proposedBy == 'ai' ? null : (_names[s.proposedBy] ?? '…'),
-            onTap: () => context.push(AppRoutes.place(s.placeId)),
-            onBoost: live.canVote ? () => _vote(live, s, VoteType.boost, v) : null,
-            onVeto: live.canVote ? () => _vote(live, s, VoteType.veto, v) : null,
-            onRemove: live.canEdit ? () => _saveDay(live, [...day]..removeWhere((x) => x.id == s.id)) : null,
-            dragHandle: live.canEdit
-                ? ReorderableDragStartListener(index: index, child: const Icon(Icons.drag_indicator))
-                : null,
-          ),
-        ]),
+        padding: const EdgeInsets.fromLTRB(AppSpacing.md, 0, AppSpacing.md, AppSpacing.md),
+        child: Column(
+          children: [
+            if (s.walkMinFromPrev != null && index > 0) WalkConnector(minutes: s.walkMinFromPrev!),
+            StopCard(
+              stop: s,
+              votes: v,
+              proposerName: s.proposedBy == 'ai' ? null : (_names[s.proposedBy] ?? '…'),
+              onTap: () => context.push(AppRoutes.place(s.placeId)),
+              onBoost: live.canVote ? () => _vote(live, s, VoteType.boost, v) : null,
+              onVeto: live.canVote ? () => _vote(live, s, VoteType.veto, v) : null,
+              onRemove: live.canEdit ? () => _saveDay(live, [...day]..removeWhere((x) => x.id == s.id)) : null,
+              dragHandle: live.canEdit
+                  ? ReorderableDragStartListener(index: index, child: const Icon(Icons.drag_indicator))
+                  : null,
+            ),
+          ],
+        ),
       );
     }
 
     if (!live.canEdit) {
       return ListView(
-        padding: const EdgeInsets.all(AppSpacing.md),
-        children: [for (var i = 0; i < day.length; i++) card(day[i], i)],
+        padding: const EdgeInsets.only(bottom: AppSpacing.md),
+        children: [
+          header,
+          const SizedBox(height: AppSpacing.sm),
+          for (var i = 0; i < day.length; i++) card(day[i], i),
+        ],
       );
     }
     return ReorderableListView.builder(
-      padding: const EdgeInsets.all(AppSpacing.md),
+      padding: const EdgeInsets.only(bottom: AppSpacing.md),
+      header: Padding(
+        padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+        child: header,
+      ),
       buildDefaultDragHandles: false,
       itemCount: day.length,
       itemBuilder: (_, i) => card(day[i], i),

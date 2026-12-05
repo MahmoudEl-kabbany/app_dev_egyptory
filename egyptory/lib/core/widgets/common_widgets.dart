@@ -1,6 +1,8 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../../l10n/app_localizations.dart';
+import '../errors/friendly_error.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_text_styles.dart';
 import '../theme/app_theme.dart';
@@ -12,15 +14,42 @@ extension L10nX on BuildContext {
 }
 
 /// Big uppercase poster title, e.g. "WHERE IN EGYPT NEXT?" (Fig. 1).
+///
+/// [size] is the size it *wants*. Long titles (or Arabic, or a large system
+/// font) shrink step by step, down to [minScale] of that, to fit in
+/// [maxLines]; anything still too long ends with "…".
 class PosterTitle extends StatelessWidget {
-  const PosterTitle(this.text, {super.key, this.size = 34, this.color});
+  const PosterTitle(this.text, {super.key, this.size = 34, this.color, this.maxLines = 2, this.minScale = 0.6});
   final String text;
   final double size;
   final Color? color;
+  final int maxLines;
+  final double minScale;
 
   @override
-  Widget build(BuildContext context) =>
-      Text(text.toUpperCase(), style: AppTextStyles.poster(context, size: size, color: color));
+  Widget build(BuildContext context) {
+    final upper = text.toUpperCase();
+    final scaler = MediaQuery.textScalerOf(context);
+    final direction = Directionality.of(context);
+    return LayoutBuilder(builder: (context, constraints) {
+      var style = AppTextStyles.poster(context, size: size, color: color);
+      if (constraints.hasBoundedWidth) {
+        for (var s = size; s >= size * minScale; s -= size * 0.05) {
+          style = AppTextStyles.poster(context, size: s, color: color);
+          final painter = TextPainter(
+            text: TextSpan(text: upper, style: style),
+            maxLines: maxLines,
+            textDirection: direction,
+            textScaler: scaler,
+          )..layout(maxWidth: constraints.maxWidth);
+          final fits = !painter.didExceedMaxLines;
+          painter.dispose();
+          if (fits) break;
+        }
+      }
+      return Text(upper, style: style, maxLines: maxLines, overflow: TextOverflow.ellipsis);
+    });
+  }
 }
 
 /// Illustrated poster header used on city / place / plan screens (Fig. 2, 4, 10).
@@ -136,7 +165,15 @@ class Pill extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             if (icon != null) ...[Icon(icon, size: 14, color: foreground), const SizedBox(width: 4)],
-            Text(label, style: TextStyle(color: foreground, fontSize: 12, fontWeight: FontWeight.w700)),
+            // Shrinks with "…" instead of overflowing in tight rows.
+            Flexible(
+              child: Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(color: foreground, fontSize: 12, fontWeight: FontWeight.w700),
+              ),
+            ),
           ],
         ),
       );
@@ -235,25 +272,49 @@ class ErrorView extends StatelessWidget {
   final VoidCallback? onRetry;
 
   @override
-  Widget build(BuildContext context) => Center(
-        child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.lg),
+  Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
+    // Scrolls instead of overflowing on small screens / large text.
+    return Center(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(AppSpacing.lg),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 420),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Icon(Icons.error_outline, size: 48, color: AppColors.danger),
-              const SizedBox(height: AppSpacing.sm),
-              Text(context.l10n.common_error, style: Theme.of(context).textTheme.titleMedium),
-              if (error != null)
-                Text('$error', textAlign: TextAlign.center, style: Theme.of(context).textTheme.bodySmall),
+              CircleAvatar(
+                radius: 36,
+                backgroundColor: AppColors.goldTint,
+                child: Icon(errorIcon(error), size: 36, color: AppColors.nileNavy),
+              ),
+              const SizedBox(height: AppSpacing.md),
+              Text(context.l10n.common_error, textAlign: TextAlign.center, style: text.titleMedium),
+              const SizedBox(height: AppSpacing.xs),
+              Text(errorMessage(context.l10n, error), textAlign: TextAlign.center, style: text.bodyMedium),
               if (onRetry != null) ...[
                 const SizedBox(height: AppSpacing.md),
-                OutlinedButton(onPressed: onRetry, child: Text(context.l10n.common_retry)),
+                FilledButton.icon(
+                  onPressed: onRetry,
+                  icon: const Icon(Icons.refresh),
+                  label: Text(context.l10n.common_retry),
+                ),
+              ],
+              // Raw details help us debug; travelers never see them.
+              if (kDebugMode && error != null) ...[
+                const SizedBox(height: AppSpacing.md),
+                ExpansionTile(
+                  dense: true,
+                  title: Text(context.l10n.common_errorDetails, style: text.bodySmall),
+                  children: [SelectableText('$error', style: text.bodySmall)],
+                ),
               ],
             ],
           ),
         ),
-      );
+      ),
+    );
+  }
 }
 
 class EmptyState extends StatelessWidget {

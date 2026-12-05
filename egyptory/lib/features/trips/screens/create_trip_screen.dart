@@ -93,7 +93,7 @@ class _CreateTripScreenState extends State<CreateTripScreen> {
       }
       router.pushReplacement(AppRoutes.trip(id));
     } catch (e) {
-      messenger.showSnackBar(SnackBar(content: Text('$e')));
+      showErrorSnackBar(messenger, e);
       if (mounted) setState(() => _busy = false);
     }
   }

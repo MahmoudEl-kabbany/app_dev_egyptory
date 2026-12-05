@@ -61,7 +61,7 @@ class _InviteLandingScreenState extends State<InviteLandingScreen> {
       await repo.mergeTastes(tripId, planner.mergeTastes);
       router.pushReplacement(AppRoutes.trip(tripId));
     } catch (e) {
-      messenger.showSnackBar(SnackBar(content: Text('$e')));
+      showErrorSnackBar(messenger, e);
       if (mounted) setState(() => _busy = false);
     }
   }

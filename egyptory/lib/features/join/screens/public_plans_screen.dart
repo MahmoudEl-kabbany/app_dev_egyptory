@@ -137,7 +137,7 @@ class _PublicPlansScreenState extends State<PublicPlansScreen> {
           matchScore: match.score, matchReason: match.reason.isEmpty ? null : match.reason, tastes: tastes);
       messenger.showSnackBar(SnackBar(content: Text(l10n.join_requestSent)));
     } catch (e) {
-      messenger.showSnackBar(SnackBar(content: Text('$e')));
+      showErrorSnackBar(messenger, e);
     }
   }
 
@@ -168,11 +168,10 @@ class _PublicPlansScreenState extends State<PublicPlansScreen> {
             return Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                SizedBox(
-                  height: 52,
-                  child: ListView(
-                    scrollDirection: Axis.horizontal,
-                    padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.sm),
+                SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.sm),
+                  child: Row(
                     children: [
                       for (final c in cities)
                         Padding(

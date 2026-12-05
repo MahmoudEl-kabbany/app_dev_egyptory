@@ -115,6 +115,14 @@ class _RouterHostState extends State<_RouterHost> {
       title: 'Egyptory',
       debugShowCheckedModeBanner: false,
       routerConfig: _router,
+      // Follow the phone's font-size setting, within a range every screen is
+      // tested at (test/ui/text_scale_test.dart), so huge system fonts can't
+      // break layouts.
+      builder: (context, child) => MediaQuery.withClampedTextScaling(
+        minScaleFactor: 0.85,
+        maxScaleFactor: 1.3,
+        child: child!,
+      ),
       theme: AppTheme.light(locale.languageCode),
       locale: locale,
       supportedLocales: SettingsState.supportedLocales,

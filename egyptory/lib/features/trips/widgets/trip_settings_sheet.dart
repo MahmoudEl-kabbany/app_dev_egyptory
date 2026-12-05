@@ -54,7 +54,7 @@ class _TripSettingsSheetState extends State<_TripSettingsSheet> {
       nav.pop();
       messenger.showSnackBar(SnackBar(content: Text(saved)));
     } catch (e) {
-      messenger.showSnackBar(SnackBar(content: Text('$e')));
+      showErrorSnackBar(messenger, e);
       if (mounted) setState(() => _saving = false);
     }
   }

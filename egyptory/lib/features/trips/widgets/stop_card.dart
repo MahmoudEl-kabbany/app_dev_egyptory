@@ -45,46 +45,56 @@ class StopCard extends StatelessWidget {
           children: [
             Stack(children: [
               PosterHeader(title: stop.placeName, height: 96),
-              Positioned(
+              // Bounded on both sides so a long name shrinks with "…".
+              PositionedDirectional(
                 top: AppSpacing.sm,
-                left: AppSpacing.sm,
-                child: Pill(
-                  proposerName == null ? l10n.trips_proposedByAi : l10n.trips_proposedBy(proposerName!),
-                  background: AppColors.white,
+                start: AppSpacing.sm,
+                end: stop.isFeatured ? 110 : AppSpacing.sm,
+                child: Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: Pill(
+                    proposerName == null ? l10n.trips_proposedByAi : l10n.trips_proposedBy(proposerName!),
+                    background: AppColors.white,
+                  ),
                 ),
               ),
-              if (stop.isFeatured) const Positioned(top: AppSpacing.sm, right: AppSpacing.sm, child: FeaturedBadge()),
+              if (stop.isFeatured)
+                const PositionedDirectional(top: AppSpacing.sm, end: AppSpacing.sm, child: FeaturedBadge()),
             ]),
             Padding(
               padding: const EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.sm, AppSpacing.sm, AppSpacing.sm),
-              child: Row(
+              // The buttons move to a second line when the text is large
+              // or the screen narrow, instead of overflowing.
+              child: Wrap(
+                alignment: WrapAlignment.spaceBetween,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                runSpacing: AppSpacing.xs,
                 children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          [
-                            if (stop.startTime != null) stop.startTime!,
-                            '${stop.durationMin} min',
-                          ].join(' · '),
-                          style: Theme.of(context).textTheme.bodySmall,
-                        ),
-                        Text(l10n.trips_voteTally(votes.boosts, votes.vetoes),
-                            style: Theme.of(context).textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w600)),
-                      ],
-                    ),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        [
+                          if (stop.startTime != null) stop.startTime!,
+                          '${stop.durationMin} min',
+                        ].join(' · '),
+                        style: Theme.of(context).textTheme.bodySmall,
+                      ),
+                      Text(l10n.trips_voteTally(votes.boosts, votes.vetoes),
+                          style: Theme.of(context).textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w600)),
+                    ],
                   ),
-                  _VoteButton(label: l10n.trips_boost, active: boosted, onTap: onBoost, filled: true),
-                  const SizedBox(width: AppSpacing.xs),
-                  _VoteButton(label: l10n.trips_veto, active: vetoed, onTap: onVeto, filled: false),
-                  if (onRemove != null)
-                    IconButton(
-                      tooltip: l10n.trips_removeStop,
-                      onPressed: onRemove,
-                      icon: const Icon(Icons.close, size: 20),
-                    ),
-                  ?dragHandle,
+                  Wrap(spacing: AppSpacing.xs, crossAxisAlignment: WrapCrossAlignment.center, children: [
+                    _VoteButton(label: l10n.trips_boost, active: boosted, onTap: onBoost, filled: true),
+                    _VoteButton(label: l10n.trips_veto, active: vetoed, onTap: onVeto, filled: false),
+                    if (onRemove != null)
+                      IconButton(
+                        tooltip: l10n.trips_removeStop,
+                        onPressed: onRemove,
+                        icon: const Icon(Icons.close, size: 20),
+                      ),
+                    ?dragHandle,
+                  ]),
                 ],
               ),
             ),

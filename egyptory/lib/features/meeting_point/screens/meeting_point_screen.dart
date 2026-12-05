@@ -89,7 +89,7 @@ class _MeetingPointScreenState extends State<MeetingPointScreen> {
         await publisher.stop(tripId: widget.tripId, uid: live.uid);
       }
     } catch (e) {
-      messenger.showSnackBar(SnackBar(content: Text('$e')));
+      showErrorSnackBar(messenger, e);
     } finally {
       if (mounted) setState(() => _toggling = false);
     }
@@ -126,7 +126,7 @@ class _MeetingPointScreenState extends State<MeetingPointScreen> {
       _map.move(point, _map.camera.zoom);
       if (snapped != null) messenger.showSnackBar(SnackBar(content: Text(l10n.meet_fairSet(snapped.name(lang)))));
     } catch (e) {
-      messenger.showSnackBar(SnackBar(content: Text('$e')));
+      showErrorSnackBar(messenger, e);
     }
   }
 
