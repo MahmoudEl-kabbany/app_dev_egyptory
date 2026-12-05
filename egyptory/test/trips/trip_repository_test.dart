@@ -46,6 +46,15 @@ void main() {
     expect(bob.tastes, ['street-food']);
   });
 
+  test('joining twice (e.g. a double tap) keeps the first membership untouched', () async {
+    final id = await newTrip();
+    final code = (await repo.getTrip(id))!.inviteCode!;
+    await repo.joinByCode(uid: 'bob', code: code, tastes: const ['street-food']);
+    expect(await repo.joinByCode(uid: 'bob', code: code, tastes: const ['bazaars']), id);
+    expect((await db.members(id).doc('bob').get()).data()!.tastes, ['street-food']);
+    expect((await repo.getTrip(id))!.memberIds, ['alice', 'bob']);
+  });
+
   test('joinByCode with an unknown code throws', () async {
     expect(() => repo.joinByCode(uid: 'bob', code: 'ZZZZZZ'), throwsStateError);
   });

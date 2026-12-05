@@ -94,6 +94,14 @@ class TripRepository {
   Future<String> joinByCode({required String uid, required String code, List<String> tastes = const []}) async {
     final invite = (await _db.inviteCodes.doc(code.toUpperCase()).get()).data();
     if (invite == null) throw StateError('Invalid invite code');
+    // Already a member (e.g. a second tap)? Re-joining would overwrite the
+    // member doc, which the rules rightly refuse, so just open the trip.
+    // Non-members can't read the members collection: that read throws.
+    try {
+      if ((await _db.members(invite.tripId).doc(uid).get()).exists) return invite.tripId;
+    } on FirebaseException {
+      // not a member yet
+    }
     final batch = _db.raw.batch()
       ..set(_db.raw.doc('${Col.trips}/${invite.tripId}/${Col.members}/$uid'), {
         ...TripMember(uid: uid, access: invite.access, tastes: tastes).toMap(),

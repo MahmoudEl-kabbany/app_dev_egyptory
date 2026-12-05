@@ -43,14 +43,19 @@ class _InviteLandingScreenState extends State<InviteLandingScreen> {
   }
 
   Future<void> _join(InviteCode invite) async {
+    if (_busy) return; // a double tap must not open two taste sheets
+    setState(() => _busy = true);
     final tastes = await showTastePickerSheet(context);
-    if (tastes == null || !mounted) return;
+    if (!mounted) return;
+    if (tastes == null) {
+      setState(() => _busy = false);
+      return;
+    }
     final repo = context.read<TripRepository>();
     final planner = context.read<PlannerService>();
     final uid = context.read<SessionState>().uid!;
     final router = GoRouter.of(context);
     final messenger = ScaffoldMessenger.of(context);
-    setState(() => _busy = true);
     try {
       final tripId = await repo.joinByCode(uid: uid, code: invite.code, tastes: tastes);
       await repo.mergeTastes(tripId, planner.mergeTastes);
