@@ -72,6 +72,9 @@ class PlanDebug {
         return sum + (to > from ? to - from : 0);
       });
 
+  /// How many times the day moves between areas (e.g. across the Nile).
+  int get areaSwitches => countAreaSwitches(scheduled);
+
   /// Minutes spent waiting (for doors to open, or for a meal slot).
   int get totalWaitMin => scheduled.fold(0, (sum, s) => sum + s.waitMin);
 }

@@ -100,6 +100,7 @@ void main() {
     expect(debug.totalTravelMin, debug.scheduled.fold<int>(0, (a, s) => a + s.travelMinFromPrev));
     expect(debug.totalWaitMin, debug.scheduled.fold<int>(0, (a, s) => a + s.waitMin));
     expect(debug.totalHotMin, greaterThanOrEqualTo(0));
+    expect(debug.areaSwitches, lessThanOrEqualTo(1), reason: 'the day crosses the Nile at most once');
   });
 
   test('without a city centre nothing is filtered by distance (Esna is offered); with it, Esna is not', () async {

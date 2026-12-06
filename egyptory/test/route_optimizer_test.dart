@@ -721,4 +721,106 @@ void main() {
       expect(r.stops.last.taxi, isTrue);
     });
   });
+
+  group('areas', () {
+    List<int> areasOf(List<Place> ps) => assignAreas(ps);
+
+    test('the link distance is 3.5 km and the extra-switch penalty is 500', () {
+      expect(areaLinkMeters, 3500);
+      expect(areaSwitchPenalty, 500);
+    });
+
+    test('3.4 km apart is one area, 3.6 km apart is two', () {
+      expect(areasOf([place('a', km: 0), place('b', km: 3.4)]), [0, 0]);
+      expect(areasOf([place('a', km: 0), place('b', km: 3.6)]), [0, 1]);
+    });
+
+    test('single linkage: a chain of places within 3.5 km is one area, however long', () {
+      // 3 km steps: the ends are 9 km apart but linked through the middle places.
+      expect(areasOf([place('a', km: 0), place('b', km: 3), place('c', km: 6), place('d', km: 9)]), [0, 0, 0, 0]);
+    });
+
+    test('areas are numbered from 0 in the order the places were given', () {
+      expect(areasOf([place('x', km: 10), place('y', km: 0), place('z', km: 10.5), place('w', km: 0.5)]), [0, 1, 0, 1]);
+    });
+
+    test('stops carry their area, and the switches are counted between consecutive stops', () async {
+      final r = await optimizer().optimize(
+        places: [place('a', km: 0, visit: 30), place('b', km: 0.5, visit: 30), place('c', km: 10, visit: 30), place('d', km: 10.5, visit: 30)],
+        day: monday,
+        pace: Pace.medium,
+      );
+      expect(r.stops, hasLength(4));
+      expect({for (final s in r.stops) s.area}, {0, 1});
+      expect(countAreaSwitches(r.stops), 1);
+    });
+
+    test('a single area: no switches, and the nearest-first order is unchanged', () async {
+      final r = await optimizer().optimize(
+        places: [place('c', km: 1.5), place('a', km: 0.0), place('b', km: 0.7)],
+        day: monday,
+        pace: Pace.medium,
+        startPoint: const LatLng(25.0, 32.0),
+      );
+      expect(ids(r), ['a', 'b', 'c']);
+      expect(r.stops.every((s) => s.area == 0), isTrue);
+      expect(countAreaSwitches(r.stops), 0);
+    });
+
+    // Two clusters 10 km apart. West has an outdoor visit that wants to dodge the
+    // midday heat and a place that closes early; East has indoor places.
+    List<Place> twoClusters({bool earlyCloserWest = true}) => [
+          place('w1', km: 0, visit: 90, outdoor: true, hours: daily(hm(6), earlyCloserWest ? hm(11, 30) : hm(23))),
+          place('w2', km: 0.5, visit: 90, outdoor: true),
+          place('w3', km: 1.0, visit: 60),
+          place('e1', km: 10, visit: 90, outdoor: true),
+          place('e2', km: 10.5, visit: 60, hours: daily(hm(12), hm(22))),
+          place('e3', km: 11, visit: 60),
+        ];
+
+    test('two clusters with an early closer and heat pressure never produce more than one switch', () async {
+      for (final early in [true, false]) {
+        final places = twoClusters(earlyCloserWest: early);
+        for (final pace in [Pace.medium, Pace.fast]) {
+          final r = await optimizer().optimize(places: places, day: monday, pace: pace);
+          expect(r.stops.length, greaterThanOrEqualTo(5), reason: 'early=$early $pace');
+          expect(countAreaSwitches(r.stops), lessThanOrEqualTo(1), reason: 'early=$early $pace: ${ids(r)}');
+        }
+      }
+    });
+
+    test('a different picker order does not bring the crossings back', () async {
+      final places = twoClusters();
+      for (final order in [places, places.reversed.toList(), [places[3], places[0], places[4], places[1], places[5], places[2]]]) {
+        final r = await optimizer().optimize(places: order, day: monday, pace: Pace.fast);
+        expect(countAreaSwitches(r.stops), lessThanOrEqualTo(1), reason: '${ids(r)}');
+      }
+    });
+
+    test('when a one-switch order is impossible the extra switch is still allowed', () async {
+      // w1 is only open 09:00-10:00 and e1 only 12:00-13:00 (cannot be reached any other way),
+      // and w2 only 14:00-15:00: West, East, West is the only feasible order.
+      final r = await optimizer().optimize(
+        places: [
+          place('w1', km: 0, visit: 60, hours: daily(hm(9), hm(10))),
+          place('e1', km: 10, visit: 60, hours: daily(hm(12), hm(13))),
+          place('w2', km: 0.5, visit: 60, hours: daily(hm(14), hm(15))),
+        ],
+        day: monday,
+        pace: Pace.medium,
+      );
+      expect(ids(r), ['w1', 'e1', 'w2']);
+      expect(countAreaSwitches(r.stops), 2);
+      expect(r.droppedPlaceIds, isEmpty);
+    });
+
+    test('the same input always gives the same plan', () async {
+      final places = twoClusters();
+      final first = await optimizer().optimize(places: places, day: monday, pace: Pace.fast);
+      final second = await optimizer().optimize(places: places, day: monday, pace: Pace.fast);
+      expect(ids(second), ids(first));
+      expect([for (final s in second.stops) s.startMin], [for (final s in first.stops) s.startMin]);
+      expect([for (final s in second.stops) s.area], [for (final s in first.stops) s.area]);
+    });
+  });
 }

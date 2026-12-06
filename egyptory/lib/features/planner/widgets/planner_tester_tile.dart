@@ -193,7 +193,7 @@ String describePlan(PlanDebug r) {
   if (r.scheduled.isNotEmpty) {
     b
       ..writeln()
-      ..writeln('Totals: travel ${r.totalTravelMin} min · in hot hours ${r.totalHotMin} min · waiting ${r.totalWaitMin} min');
+      ..writeln('Totals: travel ${r.totalTravelMin} min · in hot hours ${r.totalHotMin} min · waiting ${r.totalWaitMin} min · area switches ${r.areaSwitches}');
   }
   if (r.dropped.isNotEmpty) {
     b.writeln();

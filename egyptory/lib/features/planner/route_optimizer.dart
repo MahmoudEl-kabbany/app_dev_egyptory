@@ -46,6 +46,21 @@ const int mealSplitMinute = (lunchEndMinute + dinnerStartMinute) ~/ 2;
 /// Legs longer than this are discouraged (zig-zag), even when they are taxis.
 const int longLegMeters = 2500;
 
+/// Two places are in the same AREA when a chain of places, each within this
+/// many meters (straight line) of the next, connects them. In Luxor this
+/// separates the West Bank sites from the East Bank ones.
+const int areaLinkMeters = 3500;
+
+/// Every switch between areas beyond the minimum needed to visit all the areas
+/// of a plan costs this much. The minimum (areas - 1) is free.
+///
+/// Why 500 and not 60: heat costs [heatPenaltyPerMinute] (5) per minute, so one
+/// 150 minute outdoor visit moved out of 11:00-16:00 saves up to 750, far more
+/// than the 35-45 minutes of a taxi crossing plus 2 x 60. On the Luxor seed, of
+/// all 792 five-place picks, 161 still crossed the Nile more than needed at 60,
+/// 33 at 150, 3 at 300, 2 at 400, and none at 450 or more.
+const int areaSwitchPenalty = 500;
+
 /// Score = travel + waiting + the penalties below. Lowest wins.
 const int heatPenaltyPerMinute = 5; // per minute of an outdoor visit inside 11:00-16:00
 const int mealPenaltyPerMinute = 2; // per minute a restaurant starts outside a meal slot
@@ -75,6 +90,7 @@ class ScheduledStop {
     required this.travelMinFromPrev,
     this.taxi = false,
     this.note,
+    this.area = 0,
   });
 
   final Place place;
@@ -94,6 +110,10 @@ class ScheduledStop {
   final bool taxi;
   final String? note;
 
+  /// The area (see [areaLinkMeters]) this stop is in, numbered from 0 in the
+  /// order the plan's places were given.
+  final int area;
+
   int get waitMin => startMin - arriveMin;
 }
 
@@ -107,6 +127,31 @@ class OptimizedRoute {
 
   /// Human-readable reasons for the drops.
   final List<String> notes;
+}
+
+/// The area of each place: single-linkage clustering on straight-line distance
+/// ([areaLinkMeters], inclusive). Areas are numbered from 0 by first appearance.
+List<int> assignAreas(List<Place> places) {
+  final n = places.length;
+  final parent = List<int>.generate(n, (i) => i);
+  int find(int i) => parent[i] == i ? i : parent[i] = find(parent[i]);
+  final points = [for (final p in places) latLngFromGeo(p.location)];
+  for (var i = 0; i < n; i++) {
+    for (var j = i + 1; j < n; j++) {
+      if (Geo.meters(points[i], points[j]) <= areaLinkMeters) parent[find(j)] = find(i);
+    }
+  }
+  final ids = <int, int>{};
+  return [for (var i = 0; i < n; i++) ids.putIfAbsent(find(i), () => ids.length)];
+}
+
+/// How many times consecutive stops of [stops] are in different areas.
+int countAreaSwitches(List<ScheduledStop> stops) {
+  var n = 0;
+  for (var i = 1; i < stops.length; i++) {
+    if (stops[i].area != stops[i - 1].area) n++;
+  }
+  return n;
 }
 
 /// Orders a day's places. PLAIN CODE, no AI: opening hours, walking and taxi
@@ -202,6 +247,7 @@ class RouteOptimizer {
     if (kept.isNotEmpty) {
       final solver = _Solver(
         places: kept,
+        areas: assignAreas(kept), // once per call
         meters: matrix,
         hasStart: startPoint != null,
         dayKey: dayKey,
@@ -291,6 +337,7 @@ class _Solution {
 class _Solver {
   _Solver({
     required this.places,
+    required this.areas,
     required this.meters,
     required this.hasStart,
     required this.dayKey,
@@ -298,6 +345,9 @@ class _Solver {
   }) : _legs = _buildLegs(meters);
 
   final List<Place> places;
+
+  /// The area of each place (same index as [places]).
+  final List<int> areas;
   final List<List<int>> meters;
   final bool hasStart;
   final String dayKey;
@@ -410,7 +460,10 @@ class _Solver {
     final steps = <_Step>[];
     final used = <int>{};
 
-    void dfs(int? prev, int time, double score, int slots) {
+    // A switch between areas is "extra" when it goes back to an area the day has
+    // already been in: entering a new area is a needed switch (areas - 1 of
+    // them), returning to one is not. Extras cost [areaSwitchPenalty].
+    void dfs(int? prev, int? prevPlace, int time, double score, int slots, int seenAreas) {
       if (steps.length == subset.length) {
         if (score < bestScore) {
           bestScore = score;
@@ -421,19 +474,20 @@ class _Solver {
       for (final c in subset) {
         // `subset` is in picker order, so the first order found wins ties.
         if (used.contains(c)) continue;
+        final extraSwitch = prevPlace != null && areas[c] != areas[prevPlace] && seenAreas & (1 << areas[c]) != 0;
         for (final next in _placements(c, prev, time, slots)) {
-          final cost = score + next.cost;
+          final cost = score + next.cost + (extraSwitch ? areaSwitchPenalty : 0);
           if (cost >= bestScore) continue;
           used.add(c);
           steps.add(next.step);
-          dfs(_m(c), next.step.leave, cost, next.slots);
+          dfs(_m(c), c, next.step.leave, cost, next.slots, seenAreas | (1 << areas[c]));
           steps.removeLast();
           used.remove(c);
         }
       }
     }
 
-    dfs(hasStart ? 0 : null, startMinute, 0, 0);
+    dfs(hasStart ? 0 : null, null, startMinute, 0, 0, 0);
     return best;
   }
 
@@ -547,6 +601,7 @@ class _Solver {
         travelMinFromPrev: s.leg?.minutes ?? 0,
         taxi: s.leg?.taxi ?? false,
         note: notes.isEmpty ? null : notes.join(' · '),
+        area: areas[s.index],
       ));
     }
     return _Solution(stops, {for (final s in stops) s.place.id});
