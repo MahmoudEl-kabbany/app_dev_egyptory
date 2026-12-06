@@ -175,7 +175,9 @@ class _PlannerTesterTileState extends State<PlannerTesterTile> {
 String describePlan(PlanDebug r) {
   final b = StringBuffer()
     ..writeln('Picked by: ${r.source == PickSource.gemini ? 'Gemini' : 'the code picker'}')
-    ..writeln(r.featuredInserted ? 'Featured restaurant added: ${r.featuredId}' : 'No featured restaurant added')
+    ..writeln(r.featuredInserted
+        ? 'Featured restaurant added: ${r.featuredId}${r.featuredReplacedId == null ? '' : ' (replacing ${r.featuredReplacedId})'}'
+        : 'No featured restaurant added')
     ..writeln();
   if (r.scheduled.isEmpty) b.writeln('No stops.');
   for (var i = 0; i < r.scheduled.length; i++) {

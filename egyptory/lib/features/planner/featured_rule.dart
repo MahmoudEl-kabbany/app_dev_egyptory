@@ -14,7 +14,7 @@ const bool featuredNeedsTasteMatch = true;
 const String featuredNote = 'Featured';
 
 class FeaturedOutcome {
-  const FeaturedOutcome(this.route, [this.inserted]);
+  const FeaturedOutcome(this.route, [this.inserted, this.replaced]);
 
   /// The route to use: the original one, or the one with the restaurant in it.
   final OptimizedRoute route;
@@ -22,7 +22,11 @@ class FeaturedOutcome {
   /// The featured restaurant that was added, or null.
   final Place? inserted;
 
+  /// The regular restaurant the featured one took the place of, or null.
+  final Place? replaced;
+
   bool get wasInserted => inserted != null;
+  bool get wasSwap => replaced != null;
 }
 
 /// Adds ONE featured restaurant to a day's route, when it fits. Plain code.
@@ -35,7 +39,14 @@ class FeaturedOutcome {
 ///  * it is in the new route, in a meal slot the restaurant is featured for,
 ///  * no other place was dropped, and nothing finishes after 21:30,
 ///  * the route has at most the pace's stop cap + 1 stops.
-/// Otherwise the original [route] is returned untouched.
+///
+/// If that does not work because a regular (not featured) restaurant already
+/// holds the meal the featured one would take, the featured restaurant may
+/// REPLACE it: the lowest-priority regular restaurant in that meal is removed
+/// and the day is optimized again, under the same rules. A route with no
+/// regular restaurant in that meal is never touched this way.
+///
+/// If nothing is accepted the original [route] is returned untouched.
 ///
 /// [picked] is the list that produced [route] (the optimizer's input), and
 /// [startMinute] / [startPoint] the values it was run with.
@@ -64,36 +75,77 @@ Future<FeaturedOutcome> applyFeaturedRule({
     if (allowed.isEmpty) return FeaturedOutcome(route);
 
     final cap = paceStopCap[pace] ?? paceStopCap[Pace.medium]!;
-    final trial = await optimizer.optimize(
-      places: [...picked, best],
-      day: day,
-      startMinute: startMinute,
-      pace: pace,
-      startPoint: startPoint,
-      maxStops: cap + 1,
-    );
+    Future<OptimizedRoute> run(List<Place> places) => optimizer.optimize(
+          places: places,
+          day: day,
+          startMinute: startMinute,
+          pace: pace,
+          startPoint: startPoint,
+          maxStops: cap + 1,
+        );
 
-    final stop = trial.stops.where((s) => s.place.id == best.id).firstOrNull;
-    if (stop == null) return FeaturedOutcome(route);
-    final newlyDropped = trial.droppedPlaceIds.toSet().difference(route.droppedPlaceIds.toSet());
-    if (newlyDropped.isNotEmpty) return FeaturedOutcome(route);
-    if (trial.stops.length > cap + 1) return FeaturedOutcome(route);
-    if (trial.stops.any((s) => s.leaveMin > dayEndMinute)) return FeaturedOutcome(route);
-    final slot = stop.startMin <= mealSplitMinute ? MealSlot.lunch : MealSlot.dinner;
-    if (!allowed.contains(slot)) return FeaturedOutcome(route);
+    /// The trial's stop for [best] if the trial obeys every rule, else null.
+    ScheduledStop? accepted(OptimizedRoute trial, {MealSlot? mustLandIn}) {
+      final stop = trial.stops.where((s) => s.place.id == best.id).firstOrNull;
+      if (stop == null) return null;
+      if (trial.droppedPlaceIds.toSet().difference(route.droppedPlaceIds.toSet()).isNotEmpty) return null;
+      if (trial.stops.length > cap + 1) return null;
+      if (trial.stops.any((s) => s.leaveMin > dayEndMinute)) return null;
+      final slot = _slotOf(stop);
+      if (!allowed.contains(slot) || (mustLandIn != null && slot != mustLandIn)) return null;
+      return stop;
+    }
 
-    return FeaturedOutcome(
-      OptimizedRoute(
-        stops: [for (final s in trial.stops) s.place.id == best.id ? _labelled(s) : s],
-        droppedPlaceIds: trial.droppedPlaceIds,
-        notes: trial.notes,
-      ),
-      best,
-    );
+    // 1. Just add it.
+    final plain = await run([...picked, best]);
+    if (accepted(plain) != null) {
+      return FeaturedOutcome(
+        OptimizedRoute(
+          stops: [for (final s in plain.stops) s.place.id == best.id ? _labelled(s) : s],
+          droppedPlaceIds: plain.droppedPlaceIds,
+          notes: plain.notes,
+        ),
+        best,
+      );
+    }
+
+    // 2. Take the place of a regular restaurant in the same meal.
+    final priority = {for (var i = 0; i < picked.length; i++) picked[i].id: i};
+    for (final slot in const [MealSlot.lunch, MealSlot.dinner]) {
+      if (!allowed.contains(slot)) continue;
+      final regulars = [
+        for (final s in route.stops)
+          if (s.place.type == PlaceType.restaurant && !s.place.featured && _slotOf(s) == slot) s.place,
+      ]..sort((a, b) => (priority[b.id] ?? -1).compareTo(priority[a.id] ?? -1)); // lowest priority first
+      if (regulars.isEmpty) continue;
+
+      final out = regulars.first;
+      final trial = await run([...picked.where((p) => p.id != out.id), best]);
+      if (accepted(trial, mustLandIn: slot) == null) continue;
+
+      // The replaced restaurant is reported with the other drops, in picker order.
+      final entries = [
+        for (var i = 0; i < trial.droppedPlaceIds.length; i++) (id: trial.droppedPlaceIds[i], note: trial.notes[i]),
+        (id: out.id, note: '${out.nameEn} was replaced by the featured ${best.nameEn}.'),
+      ]..sort((a, b) => (priority[a.id] ?? 1 << 20).compareTo(priority[b.id] ?? 1 << 20));
+      return FeaturedOutcome(
+        OptimizedRoute(
+          stops: [for (final s in trial.stops) s.place.id == best.id ? _labelled(s) : s],
+          droppedPlaceIds: [for (final e in entries) e.id],
+          notes: [for (final e in entries) e.note],
+        ),
+        best,
+        out,
+      );
+    }
+    return FeaturedOutcome(route);
   } catch (_) {
     return FeaturedOutcome(route);
   }
 }
+
+/// Which meal a restaurant stop is: lunch up to 16:30, dinner after.
+MealSlot _slotOf(ScheduledStop s) => s.startMin <= mealSplitMinute ? MealSlot.lunch : MealSlot.dinner;
 
 /// Lunch and dinner are the slots the optimizer can place a restaurant in.
 Set<MealSlot> _allowedSlots(List<MealSlot>? slots) {

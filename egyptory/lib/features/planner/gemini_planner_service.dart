@@ -21,6 +21,7 @@ class PlanDebug {
     this.source = PickSource.code,
     this.featuredInserted = false,
     this.featuredId,
+    this.featuredReplacedId,
     this.pickedIds = const [],
   });
 
@@ -28,7 +29,8 @@ class PlanDebug {
   final List<Stop> stops;
   final List<ScheduledStop> scheduled;
 
-  /// Places that were picked but could not be used, in picker order.
+  /// Places that were picked but could not be used (or were swapped for the
+  /// featured restaurant), in picker order.
   final List<String> dropped;
 
   /// The reasons for [dropped].
@@ -38,6 +40,9 @@ class PlanDebug {
   final PickSource source;
   final bool featuredInserted;
   final String? featuredId;
+
+  /// The regular restaurant the featured one took the place of, if any.
+  final String? featuredReplacedId;
 
   /// What the picker chose, most important first (before ordering and dropping).
   final List<String> pickedIds;
@@ -54,10 +59,15 @@ class GeminiPlannerService implements PlannerService {
     required this.places,
     TastePicker? picker,
     DistanceMatrix? matrix,
+    CheckedDistanceMatrix? checkedMatrix,
     this.isPremium,
     Future<List<Restaurant>> Function(String cityId)? restaurants,
   })  : _picker = picker ?? CodeTastePicker(),
-        _matrix = CachingMatrix(matrix ?? OsrmService().roadDistanceMatrix),
+        _matrix = checkedMatrix != null
+            ? CachingMatrix.checked(checkedMatrix)
+            : matrix != null
+                ? CachingMatrix(matrix)
+                : CachingMatrix.checked(OsrmService().roadDistances),
         _restaurants = restaurants ?? places.getRestaurantsInCity;
 
   /// The app's wiring: Gemini through the shared [GeminiClient] (falling back to
@@ -71,7 +81,7 @@ class GeminiPlannerService implements PlannerService {
       GeminiPlannerService(
         places: places,
         picker: FallbackTastePicker(GeminiTastePicker.withClient(gemini), CodeTastePicker()),
-        matrix: osrm.roadDistanceMatrix,
+        checkedMatrix: osrm.roadDistances,
         isPremium: isPremium,
       );
 
@@ -167,6 +177,7 @@ class GeminiPlannerService implements PlannerService {
 
     // Featured rule: one featured restaurant, only if it fits.
     Place? featured;
+    Place? replaced;
     if (!noFeatured) {
       final outcome = await applyFeaturedRule(
         optimizer: _optimizer,
@@ -184,6 +195,7 @@ class GeminiPlannerService implements PlannerService {
       );
       route = outcome.route;
       featured = outcome.inserted;
+      replaced = outcome.replaced;
     }
 
     final firstOrder = after == null ? 0 : after.order + 1;
@@ -198,6 +210,7 @@ class GeminiPlannerService implements PlannerService {
       source: pick.source,
       featuredInserted: featured != null,
       featuredId: featured?.id,
+      featuredReplacedId: replaced?.id,
       pickedIds: [for (final p in picked) p.id],
     );
   }

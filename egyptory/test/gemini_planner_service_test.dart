@@ -16,6 +16,8 @@ import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';
 import 'package:firebase_auth_mocks/firebase_auth_mocks.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:provider/provider.dart';
 
@@ -523,6 +525,71 @@ void main() {
       await cache([a, b]);
       await cache([a, b]);
       expect(calls, 2);
+    });
+  });
+
+  group('CachingMatrix.checked', () {
+    const a = LatLng(25.0, 32.0), b = LatLng(25.01, 32.0);
+
+    test('a fallback answer is not cached', () async {
+      final cache = CachingMatrix.checked((pts) async => RoadDistances(await straight(pts), fromServer: false));
+      final first = await cache([a, b]);
+      expect(first[0][1], greaterThan(0)); // still used for this plan
+      expect(cache.hits, 0);
+      await cache([a, b]);
+      expect(cache.hits, 0);
+      expect(cache.misses, 2);
+    });
+
+    test('the next call retries OSRM and caches once it answers for real', () async {
+      var calls = 0;
+      var up = false;
+      final cache = CachingMatrix.checked((pts) async {
+        calls++;
+        return RoadDistances(await straight(pts), fromServer: up);
+      });
+      await cache([a, b]);
+      await cache([a, b]);
+      expect(calls, 2); // both went to OSRM
+      up = true;
+      await cache([a, b]);
+      expect(calls, 3);
+      await cache([a, b]);
+      expect(calls, 3); // now from memory
+      expect(cache.hits, 1);
+    });
+
+    test('a real answer is cached', () async {
+      var calls = 0;
+      final cache = CachingMatrix.checked((pts) async {
+        calls++;
+        return RoadDistances(await straight(pts), fromServer: true);
+      });
+      await cache([a, b]);
+      await cache([b, a]);
+      expect(calls, 1);
+      expect(cache.hits, 1);
+    });
+
+    test('with OsrmService: a failing server is retried, a working one cached', () async {
+      var up = false;
+      var requests = 0;
+      final osrm = OsrmService(
+        client: MockClient((req) async {
+          requests++;
+          if (!up) return http.Response('nope', 500);
+          return http.Response('{"distances":[[0,1000],[1000,0]]}', 200);
+        }),
+      );
+      final cache = CachingMatrix.checked(osrm.roadDistances);
+      final down = await cache([a, b]);
+      expect(down[0][1], Geo.meters(a, b).round()); // estimate used
+      await cache([a, b]);
+      expect(requests, 2);
+      up = true;
+      expect((await cache([a, b]))[0][1], 1000);
+      await cache([a, b]);
+      expect(requests, 3);
     });
   });
 

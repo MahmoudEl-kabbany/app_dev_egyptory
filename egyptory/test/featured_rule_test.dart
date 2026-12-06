@@ -252,6 +252,156 @@ void main() {
     });
   });
 
+  group('replacing a regular restaurant', () {
+    Place regular(String id, {double km = 0.2, int visit = 40}) => restaurant(id, km: km, visit: visit, featured: false, tags: const []);
+
+    test('the featured restaurant replaces the regular lunch restaurant', () async {
+      final day = [sight('a', visit: 150), regular('lunchy')];
+      final base = await plan(day);
+      expect(ids(base), ['a', 'lunchy']);
+
+      final out = await apply(base, day, [restaurant('terrace', km: 0.3)]);
+      expect(out.wasInserted, isTrue);
+      expect(out.wasSwap, isTrue);
+      expect(out.inserted!.id, 'terrace');
+      expect(out.replaced!.id, 'lunchy');
+      expect(ids(out.route), ['a', 'terrace']);
+      final stop = out.route.stops.last;
+      expect(stop.note, 'Featured');
+      expect(stop.startMin, inInclusiveRange(hm(12), hm(14, 30)));
+      expect(out.route.stops.every((s) => s.leaveMin <= hm(21, 30)), isTrue);
+    });
+
+    test('the replaced restaurant is reported with a reason, in step with the notes', () async {
+      final day = [sight('a', visit: 150), regular('lunchy')];
+      final out = await apply(await plan(day), day, [restaurant('terrace', km: 0.3)]);
+      expect(out.route.droppedPlaceIds, ['lunchy']);
+      expect(out.route.notes, hasLength(1));
+      expect(out.route.notes.single, contains('replaced by the featured'));
+    });
+
+    test('the featured restaurant replaces the regular dinner restaurant', () async {
+      final day = [sight('a', visit: 60), regular('dinnerly')];
+      final base = await plan(day, start: hm(17));
+      expect(base.stops.last.startMin, hm(18, 30)); // waits for dinner
+
+      final out = await apply(base, day, [restaurant('terrace', km: 0.3)], start: hm(17));
+      expect(out.wasSwap, isTrue);
+      expect(out.replaced!.id, 'dinnerly');
+      expect(ids(out.route), ['a', 'terrace']);
+      expect(out.route.stops.last.startMin, hm(18, 30));
+      expect(out.route.stops.last.note, 'Featured');
+    });
+
+    test('a day with a regular lunch and dinner gets the featured one in place of one of them', () async {
+      final day = [
+        sight('a', visit: 150),
+        sight('b', km: 0.1, visit: 150),
+        sight('c', km: 0.2, visit: 90),
+        regular('r1'),
+        regular('r2'),
+      ];
+      final base = await plan(day);
+      expect(base.stops, hasLength(5));
+      expect(base.droppedPlaceIds, isEmpty);
+
+      final out = await apply(base, day, [restaurant('terrace', km: 0.3)]);
+      expect(out.wasSwap, isTrue);
+      expect(['r1', 'r2'], contains(out.replaced!.id));
+      final other = out.replaced!.id == 'r1' ? 'r2' : 'r1';
+      expect(ids(out.route), containsAll(['a', 'b', 'c', 'terrace', other]));
+      expect(ids(out.route), isNot(contains(out.replaced!.id)));
+      expect(out.route.stops, hasLength(5));
+      // The day still has a lunch and a dinner, one of them featured.
+      final meals = [for (final s in out.route.stops) if (s.place.type == PlaceType.restaurant) s]
+        ..sort((x, y) => x.startMin.compareTo(y.startMin));
+      expect(meals.first.startMin, lessThanOrEqualTo(mealSplitMinute));
+      expect(meals.last.startMin, greaterThan(mealSplitMinute));
+      expect(out.route.stops.every((s) => s.leaveMin <= hm(21, 30)), isTrue);
+      expect(out.route.stops.where((s) => s.note == 'Featured'), hasLength(1));
+    });
+
+    test('the other stops are kept', () async {
+      final day = [sight('a', visit: 150), sight('b', km: 0.4), regular('lunchy')];
+      final out = await apply(await plan(day), day, [restaurant('terrace', km: 0.3)]);
+      expect(ids(out.route), containsAll(['a', 'b', 'terrace']));
+      expect(out.route.stops.where((s) => s.note == 'Featured'), hasLength(1));
+    });
+
+    test('only the meal the restaurant is featured for is touched', () async {
+      // A regular lunch restaurant, but the featured one is for dinner only: leave the day alone.
+      final day = [sight('a', visit: 150), regular('lunchy')];
+      final base = await plan(day);
+      final out = await apply(base, day, [restaurant('terrace', km: 0.3)], slots: {
+        'terrace': [MealSlot.dinner],
+      });
+      expect(out.wasInserted, isFalse);
+      expect(identical(out.route, base), isTrue);
+    });
+
+    test('no swap when the featured restaurant does not fit', () async {
+      // 700 minutes: nothing else of the day fits around it.
+      final day = [sight('a', visit: 150), regular('lunchy')];
+      final base = await plan(day);
+      final out = await apply(base, day, [restaurant('marathon', km: 0.3, visit: 700)]);
+      expect(out.wasInserted, isFalse);
+      expect(out.wasSwap, isFalse);
+      expect(identical(out.route, base), isTrue);
+      expect(ids(out.route), ['a', 'lunchy']);
+    });
+
+    test('no swap when removing the regular restaurant would still leave the day too long', () async {
+      final day = [sight('p1', visit: 90), sight('p2', visit: 90), regular('lunchy', visit: 30)];
+      final base = await plan(day, start: hm(18));
+      // Evening start: whatever the featured one does, it must not push anything past 21:30.
+      final out = await apply(base, day, [restaurant('late', km: 0.3, visit: 240)], start: hm(18));
+      expect(out.route.stops.every((s) => s.leaveMin <= hm(21, 30)), isTrue);
+      if (!out.wasInserted) expect(identical(out.route, base), isTrue);
+    });
+
+    test('never when the trip is premium (noFeatured)', () async {
+      final day = [sight('a', visit: 150), regular('lunchy')];
+      final base = await plan(day);
+      final out = await apply(base, day, [restaurant('terrace', km: 0.3)], noFeatured: true);
+      expect(out.wasInserted, isFalse);
+      expect(out.wasSwap, isFalse);
+      expect(identical(out.route, base), isTrue);
+      expect(ids(out.route), ['a', 'lunchy']);
+    });
+
+    test('never when the user is premium', () async {
+      final day = [sight('a', visit: 150), regular('lunchy')];
+      final base = await plan(day);
+      final out = await apply(base, day, [restaurant('terrace', km: 0.3)], isPremium: true);
+      expect(out.wasSwap, isFalse);
+      expect(identical(out.route, base), isTrue);
+    });
+
+    test('a regular restaurant is not touched when the featured one fits without a swap', () async {
+      final day = [sight('a', visit: 150), sight('b', km: 0.5)];
+      final out = await apply(await plan(day), day, [restaurant('terrace', km: 0.3)]);
+      expect(out.wasInserted, isTrue);
+      expect(out.wasSwap, isFalse);
+    });
+
+    test('a featured restaurant on the route is never swapped out', () async {
+      final day = [sight('a', visit: 150), restaurant('already', km: 0.2, visit: 40)];
+      final base = await plan(day);
+      final out = await apply(base, day, [restaurant('terrace', km: 0.3)]);
+      expect(out.wasSwap, isFalse);
+      expect(ids(out.route), contains('already'));
+    });
+
+    test('the same input always gives the same swap', () async {
+      final day = [sight('a', visit: 150), regular('lunchy')];
+      final base = await plan(day);
+      final first = await apply(base, day, [restaurant('terrace', km: 0.3)]);
+      final second = await apply(base, day, [restaurant('terrace', km: 0.3)]);
+      expect(ids(second.route), ids(first.route));
+      expect(second.replaced!.id, first.replaced!.id);
+    });
+  });
+
   group('choosing the best restaurant', () {
     test('highest taste score wins, then the nearest to the middle of the route, then id', () async {
       final far = restaurant('f1', km: 5, tags: const ['street-food', 'nile']);

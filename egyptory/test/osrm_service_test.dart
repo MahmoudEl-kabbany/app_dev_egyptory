@@ -113,6 +113,35 @@ void main() {
     });
   });
 
+  group('OsrmService.roadDistances', () {
+    test('a real answer says fromServer', () async {
+      final osrm = OsrmService(client: MockClient((req) async => _driving(req)));
+      final r = await osrm.roadDistances([_karnak, _temple]);
+      expect(r.fromServer, isTrue);
+      expect(r.meters, [
+        [0, 3245],
+        [2937, 0],
+      ]);
+    });
+
+    test('a server error, an exception and a malformed body are fallbacks', () async {
+      for (final client in [
+        MockClient((_) async => http.Response('nope', 500)),
+        MockClient((_) async => throw http.ClientException('offline')),
+        MockClient((_) async => http.Response('{"oops":1}', 200)),
+      ]) {
+        final r = await OsrmService(client: client).roadDistances([_karnak, _temple]);
+        expect(r.fromServer, isFalse);
+        expect(r.meters[0][1], Geo.meters(_karnak, _temple).round());
+      }
+    });
+
+    test('roadDistanceMatrix gives the same numbers', () async {
+      final osrm = OsrmService(client: MockClient((req) async => _driving(req)));
+      expect(await osrm.roadDistanceMatrix([_karnak, _temple]), (await osrm.roadDistances([_karnak, _temple])).meters);
+    });
+  });
+
   group('OsrmCheckResult', () {
     test('driving-like durations are flagged, walking-like ones are not', () {
       const driving = OsrmCheckResult(osrmMinutes: 4, roadMeters: 3245, straightMeters: 2700);
