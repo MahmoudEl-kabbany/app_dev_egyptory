@@ -326,6 +326,108 @@ void main() {
     });
   });
 
+  group('meal waiting', () {
+    test('a restaurant after a morning sight waits until 12:00', () async {
+      final r = await optimizer().optimize(
+        places: [
+          place('sight', visit: 90),
+          place('lunch', visit: 40, type: PlaceType.restaurant),
+        ],
+        day: monday,
+        pace: Pace.medium,
+      );
+      expect(ids(r), ['sight', 'lunch']);
+      final lunch = r.stops.last;
+      expect(lunch.arriveMin, hm(10, 30));
+      expect(lunch.startMin, hm(12));
+      expect(lunch.leaveMin, hm(12, 40));
+    });
+
+    test('the idle gap shows in waitMin', () async {
+      final r = await optimizer().optimize(
+        places: [
+          place('sight', visit: 90),
+          place('lunch', visit: 40, type: PlaceType.restaurant),
+        ],
+        day: monday,
+        pace: Pace.medium,
+      );
+      expect(r.stops.first.waitMin, 0);
+      expect(r.stops.last.waitMin, 90);
+    });
+
+    test('a cafe does not wait for a meal slot', () async {
+      final r = await optimizer().optimize(
+        places: [
+          place('sight', visit: 90),
+          place('cafe', visit: 30, type: PlaceType.cafe),
+        ],
+        day: monday,
+        pace: Pace.medium,
+      );
+      expect(r.stops.every((s) => s.waitMin == 0), isTrue);
+    });
+
+    test('a restaurant does not idle for more than 2 hours', () async {
+      // Arriving at 09:00 would mean 180 minutes of idling, so it starts at 09:00 instead.
+      final r = await optimizer().optimize(
+        places: [place('lunch', visit: 40, type: PlaceType.restaurant)],
+        day: monday,
+        pace: Pace.medium,
+      );
+      expect(r.stops.single.startMin, hm(9));
+      expect(r.stops.single.waitMin, 0);
+    });
+
+    test('a second restaurant waits until 18:30 and the day still ends by 21:30', () async {
+      final r = await optimizer().optimize(
+        places: [
+          place('a', visit: 150),
+          place('b', visit: 150),
+          place('c', visit: 90),
+          place('r1', visit: 40, type: PlaceType.restaurant),
+          place('r2', visit: 40, type: PlaceType.restaurant),
+        ],
+        day: monday,
+        pace: Pace.medium,
+      );
+      expect(r.droppedPlaceIds, isEmpty);
+      final meals = [for (final s in r.stops) if (s.place.type == PlaceType.restaurant) s]
+        ..sort((x, y) => x.startMin.compareTo(y.startMin));
+      expect(meals, hasLength(2));
+      expect(meals.first.startMin, hm(12));
+      expect(meals.last.startMin, hm(18, 30));
+      expect(meals.last.waitMin, greaterThan(0));
+      expect(meals.last.waitMin, lessThanOrEqualTo(120));
+      expect(r.stops.every((s) => s.leaveMin <= hm(21, 30)), isTrue);
+    });
+
+    test('no restaurant waits if that would pass 21:30', () async {
+      // Waiting for 18:30 would end at 21:50, so it starts straight away at 17:00.
+      final r = await optimizer().optimize(
+        places: [place('long dinner', visit: 200, type: PlaceType.restaurant)],
+        day: monday,
+        startMinute: hm(17),
+        pace: Pace.medium,
+      );
+      final s = r.stops.single;
+      expect(s.startMin, hm(17));
+      expect(s.waitMin, 0);
+      expect(s.leaveMin, lessThanOrEqualTo(hm(21, 30)));
+    });
+
+    test('a restaurant that can only wait past 21:30 is dropped, not squeezed in', () async {
+      final r = await optimizer().optimize(
+        places: [place('late', visit: 200, type: PlaceType.restaurant)],
+        day: monday,
+        startMinute: hm(18, 45),
+        pace: Pace.medium,
+      );
+      expect(r.stops, isEmpty);
+      expect(r.droppedPlaceIds, ['late']);
+    });
+  });
+
   group('pace and day end', () {
     List<Place> six() => [for (var i = 1; i <= 6; i++) place('p$i', visit: 30)];
 

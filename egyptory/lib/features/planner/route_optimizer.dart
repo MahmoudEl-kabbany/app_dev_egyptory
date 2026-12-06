@@ -31,6 +31,10 @@ const int lunchEndMinute = 14 * 60 + 30;
 const int dinnerStartMinute = 18 * 60 + 30;
 const int dinnerEndMinute = 21 * 60;
 
+/// A restaurant starting at or before this counts as lunch, after it as dinner
+/// (halfway between the two slots, 16:30), so two restaurants can't both be "lunch".
+const int mealSplitMinute = (lunchEndMinute + dinnerStartMinute) ~/ 2;
+
 /// Legs longer than this are discouraged (zig-zag), even when they are taxis.
 const int longLegMeters = 2500;
 
@@ -38,6 +42,12 @@ const int longLegMeters = 2500;
 const int heatPenaltyPerMinute = 5; // per minute of an outdoor visit inside 11:00-16:00
 const int mealPenaltyPerMinute = 2; // per minute a restaurant starts outside a meal slot
 const int longLegPenalty = 10; // per leg over [longLegMeters]
+
+/// A restaurant that arrives early may idle until its meal slot opens. Idling
+/// is much cheaper than starting off-slot ([mealPenaltyPerMinute]), but never
+/// free, and capped per stop.
+const double mealWaitCostPerMinute = 0.3;
+const int maxMealIdleMinutes = 120;
 
 /// Stops per day by pace. The model has slow / medium / fast.
 const Map<Pace, int> paceStopCap = {Pace.slow: 4, Pace.medium: 5, Pace.fast: 6};
@@ -233,6 +243,13 @@ class _Step {
   final int heatMinutes;
 }
 
+class _Placement {
+  const _Placement(this.step, this.cost, this.slots);
+  final _Step step;
+  final double cost;
+  final int slots;
+}
+
 class _Solution {
   const _Solution(this.stops, this.usedIds);
   final List<ScheduledStop> stops;
@@ -310,11 +327,11 @@ class _Solver {
 
   List<_Step>? _bestOrder(List<int> subset) {
     List<_Step>? best;
-    var bestScore = 1 << 30;
+    var bestScore = double.infinity;
     final steps = <_Step>[];
     final used = <int>{};
 
-    void dfs(int? prev, int time, int score, int slots) {
+    void dfs(int? prev, int time, double score, int slots) {
       if (steps.length == subset.length) {
         if (score < bestScore) {
           bestScore = score;
@@ -325,15 +342,15 @@ class _Solver {
       for (final c in subset) {
         // `subset` is in picker order, so the first order found wins ties.
         if (used.contains(c)) continue;
-        final next = _place(c, prev, time, slots);
-        if (next == null) continue;
-        final cost = score + next.cost;
-        if (cost >= bestScore) continue;
-        used.add(c);
-        steps.add(next.step);
-        dfs(_m(c), next.step.leave, cost, next.slots);
-        steps.removeLast();
-        used.remove(c);
+        for (final next in _placements(c, prev, time, slots)) {
+          final cost = score + next.cost;
+          if (cost >= bestScore) continue;
+          used.add(c);
+          steps.add(next.step);
+          dfs(_m(c), next.step.leave, cost, next.slots);
+          steps.removeLast();
+          used.remove(c);
+        }
       }
     }
 
@@ -341,26 +358,47 @@ class _Solver {
     return best;
   }
 
-  ({_Step step, int cost, int slots})? _place(int c, int? prev, int time, int slots) {
+  /// Every way to schedule place [c] after [prev]: at the earliest time it can
+  /// start, and for a restaurant also waiting for its meal slot to open.
+  List<_Placement> _placements(int c, int? prev, int time, int slots) {
     final place = places[c];
     final leg = prev == null ? null : _legs[prev][_m(c)];
     final arrive = time + (leg?.minutes ?? 0);
 
     // Rule 1: start and finish inside ONE window, waiting if we are early.
     final windows = [...?place.hours.week[dayKey]]..sort((a, b) => a.open.compareTo(b.open));
-    int? start;
-    for (final w in windows) {
-      final s = arrive > w.open ? arrive : w.open;
-      if (s + place.avgVisitMin <= w.close) {
-        start = s;
-        break;
+    final plain = _earliestStart(windows, place.avgVisitMin, arrive);
+    if (plain == null) return const [];
+
+    final out = <_Placement>[];
+    void add(int start) {
+      final p = _schedule(c, leg, arrive, plain, start, slots);
+      if (p != null) out.add(p);
+    }
+
+    add(plain);
+
+    // Part of rule 6: a restaurant that would arrive early may idle until its
+    // meal slot starts (lunch 12:00, dinner 18:30), up to a cap, if it still
+    // finishes in time. Cafes are flexible and never wait.
+    if (place.type == PlaceType.restaurant) {
+      final slotStart = _nextMealStart(plain);
+      if (slotStart != null && slotStart - plain <= maxMealIdleMinutes) {
+        if (_earliestStart(windows, place.avgVisitMin, slotStart) == slotStart) add(slotStart);
       }
     }
-    if (start == null) return null;
+    return out;
+  }
+
+  /// [plain] is the earliest possible start, [start] the chosen one (later when
+  /// the restaurant idles for its meal slot).
+  _Placement? _schedule(int c, _Leg? leg, int arrive, int plain, int start, int slots) {
+    final place = places[c];
     final leave = start + place.avgVisitMin;
     if (leave > dayEndMinute) return null; // rule 7
 
-    var cost = (leg?.minutes ?? 0) + (start - arrive);
+    // Waiting for the doors to open costs 1 per minute; idling for a meal slot costs less.
+    var cost = (leg?.minutes ?? 0) + (plain - arrive) + (start - plain) * mealWaitCostPerMinute;
     if (leg != null && leg.meters > longLegMeters) cost += longLegPenalty; // rule 8
 
     // Rule 5: heat, for outdoor places only.
@@ -372,31 +410,39 @@ class _Solver {
       cost += heat * heatPenaltyPerMinute;
     }
 
-    // Rule 6: a restaurant should start in a meal slot, never two in one slot.
+    // Rule 6: a restaurant should start in a meal slot, and two restaurants
+    // never share one. A restaurant belongs to the meal NEAREST its start (so
+    // a snack at 14:40 still counts as lunch, not as a loophole).
     var nextSlots = slots;
     if (place.type == PlaceType.restaurant) {
-      final slot = _mealSlot(start);
-      if (slot == 0) {
-        cost += _minutesOutsideMeals(start) * mealPenaltyPerMinute;
-      } else if (slots & slot != 0) {
-        return null;
-      } else {
-        nextSlots |= slot;
-      }
+      final meal = start <= mealSplitMinute ? 1 : 2;
+      if (slots & meal != 0) return null;
+      nextSlots |= meal;
+      cost += _minutesOutsideMeals(start) * mealPenaltyPerMinute;
     }
 
-    return (
-      step: _Step(index: c, arrive: arrive, start: start, leave: leave, leg: leg, heatMinutes: heat),
-      cost: cost,
-      slots: nextSlots,
+    return _Placement(
+      _Step(index: c, arrive: arrive, start: start, leave: leave, leg: leg, heatMinutes: heat),
+      cost,
+      nextSlots,
     );
   }
 
-  /// 1 = lunch, 2 = dinner, 0 = neither.
-  static int _mealSlot(int start) {
-    if (start >= lunchStartMinute && start <= lunchEndMinute) return 1;
-    if (start >= dinnerStartMinute && start <= dinnerEndMinute) return 2;
-    return 0;
+  /// The earliest start at or after [arrive] that lets the visit finish inside one window.
+  static int? _earliestStart(List<OpenWindow> sortedWindows, int visit, int arrive) {
+    for (final w in sortedWindows) {
+      final s = arrive > w.open ? arrive : w.open;
+      if (s + visit <= w.close) return s;
+    }
+    return null;
+  }
+
+  /// The start of the next meal slot after [start], or null if [start] is
+  /// already inside a slot or past the last one.
+  static int? _nextMealStart(int start) {
+    if (start < lunchStartMinute) return lunchStartMinute;
+    if (start > lunchEndMinute && start < dinnerStartMinute) return dinnerStartMinute;
+    return null;
   }
 
   static int _minutesOutsideMeals(int start) {

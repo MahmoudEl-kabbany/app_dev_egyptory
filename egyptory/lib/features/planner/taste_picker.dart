@@ -1,0 +1,236 @@
+import 'dart:async';
+import 'dart:convert';
+
+import 'package:firebase_ai/firebase_ai.dart' show Schema;
+
+import '../../core/models/models.dart';
+import '../../core/services/gemini_client.dart';
+import 'candidates.dart';
+import 'route_optimizer.dart' show paceStopCap;
+
+/// The most restaurants and cafes in one day's picks.
+const int maxMealPicks = 2;
+
+/// How long Gemini gets before the code picker takes over.
+const Duration geminiPickTimeout = Duration(seconds: 8);
+
+/// Who produced a pick.
+enum PickSource { gemini, code }
+
+/// What the picker is asked to choose.
+class PickRequest {
+  PickRequest({
+    required this.candidates,
+    this.mergedTastes = const [],
+    this.conflicts = const [],
+    required this.pace,
+    int? count,
+  }) : count = count ?? paceStopCap[pace] ?? 5;
+
+  final List<Candidate> candidates;
+  final List<String> mergedTastes;
+  final List<String> conflicts;
+  final Pace pace;
+
+  /// How many places to choose: the pace cap (slow 4, medium 5, fast 6).
+  final int count;
+
+  /// [count] limited by what there is to choose from.
+  int get target => count < candidates.length ? count : candidates.length;
+}
+
+class PickResult {
+  const PickResult(this.ids, this.source);
+
+  /// Place ids, most important first.
+  final List<String> ids;
+  final PickSource source;
+}
+
+/// Chooses WHICH of the candidate places make today's plan, most important
+/// first. It never orders them geographically: the route optimizer does that.
+abstract class TastePicker {
+  Future<PickResult> pickWithSource(PickRequest request);
+
+  /// Place ids in priority order. Never throws.
+  Future<List<String>> pick(PickRequest request) async => (await pickWithSource(request)).ids;
+}
+
+/// Deterministic picker: the best-scoring candidates, with at most
+/// [maxMealPicks] restaurants and cafes, and at least one when there is one
+/// and the day has room for it (count >= 4).
+class CodeTastePicker extends TastePicker {
+  @override
+  Future<PickResult> pickWithSource(PickRequest request) async => PickResult(_pick(request), PickSource.code);
+
+  List<String> _pick(PickRequest request) {
+    final count = request.count;
+    if (count <= 0 || request.candidates.isEmpty) return const [];
+    final ranked = [...request.candidates]..sort(_byScore);
+
+    final chosen = <Candidate>[];
+    var meals = 0;
+    for (final c in ranked) {
+      if (chosen.length >= count) break;
+      if (c.isMeal) {
+        if (meals >= maxMealPicks) continue;
+        meals++;
+      }
+      chosen.add(c);
+    }
+
+    // A day with room for it should have a meal.
+    if (count >= 4 && meals == 0) {
+      final meal = ranked.where((c) => c.isMeal).firstOrNull;
+      if (meal != null) {
+        if (chosen.length >= count) chosen.removeLast();
+        chosen.add(meal);
+      }
+    }
+    chosen.sort(_byScore);
+    return [for (final c in chosen) c.place.id];
+  }
+
+  static int _byScore(Candidate a, Candidate b) {
+    final byScore = b.score.compareTo(a.score);
+    return byScore != 0 ? byScore : a.place.id.compareTo(b.place.id);
+  }
+}
+
+/// One Gemini call: the prompt and the response schema in, the reply text out.
+typedef GeminiCall = Future<String> Function(String prompt, Schema schema);
+
+/// Asks Gemini to choose, with structured output so it can only name our ids.
+/// Any problem (error, timeout, a reply that does not check out) is swallowed
+/// and [fallback] answers instead, so the planner never waits on or fails with
+/// the model.
+class GeminiTastePicker extends TastePicker {
+  GeminiTastePicker({required this.call, TastePicker? fallback, this.timeout = geminiPickTimeout})
+      : _fallback = fallback ?? CodeTastePicker();
+
+  /// Uses the app's [GeminiClient] (Firebase AI Logic, model from
+  /// `AppConfig.geminiModel`, temperature 0.2).
+  GeminiTastePicker.withClient(GeminiClient client, {TastePicker? fallback, Duration timeout = geminiPickTimeout})
+      : this(call: (prompt, schema) async => jsonEncode(await client.json(prompt, schema: schema)), fallback: fallback, timeout: timeout);
+
+  /// The model call; injected so tests never touch the network.
+  final GeminiCall call;
+  final TastePicker _fallback;
+  final Duration timeout;
+
+  @override
+  Future<PickResult> pickWithSource(PickRequest request) async {
+    try {
+      if (request.target > 0) {
+        return PickResult(await _ask(request), PickSource.gemini);
+      }
+    } catch (_) {
+      // fall through to the code picker
+    }
+    try {
+      return await _fallback.pickWithSource(request);
+    } catch (_) {
+      return const PickResult([], PickSource.code);
+    }
+  }
+
+  Future<List<String>> _ask(PickRequest request) async {
+    final ids = [for (final c in request.candidates) c.place.id];
+    final reply = await call(buildPickPrompt(request), pickSchema(ids, request.target)).timeout(timeout);
+    return validatePick(reply, request);
+  }
+
+  /// The response shape: `{"ids": [<candidate id>, ...]}`, each id restricted to ours.
+  static Schema pickSchema(List<String> candidateIds, int count) => Schema.object(
+        properties: {
+          'ids': Schema.array(
+            items: Schema.enumString(enumValues: candidateIds),
+            minItems: count > 1 ? count - 1 : 1,
+            maxItems: count,
+          ),
+        },
+      );
+}
+
+/// One line per candidate: `id | name | type | tags | era | minutes | outdoor`.
+String buildPickPrompt(PickRequest r) {
+  final target = r.target;
+  final lines = [
+    for (final c in r.candidates)
+      [
+        c.place.id,
+        c.place.nameEn,
+        c.place.type.name,
+        c.place.tags.join(', '),
+        c.place.eras.join(', '),
+        '${c.place.avgVisitMin} min',
+        c.place.outdoor ? 'outdoor' : 'indoor',
+      ].join(' | '),
+  ];
+  return [
+    'You are choosing places for one day of a group trip in Egypt.',
+    'Candidates (id | name | type | tags | era | minutes | outdoor):',
+    ...lines,
+    '',
+    'The group\'s tastes: ${r.mergedTastes.isEmpty ? 'none given' : r.mergedTastes.join(', ')}.',
+    if (r.conflicts.isNotEmpty) 'Where the group disagrees: ${r.conflicts.join('; ')}.',
+    'The pace allows $target places.',
+    '',
+    'Choose exactly $target ids from the candidates that best match the tastes.',
+    'Mix sights, and choose at most $maxMealPicks restaurants or cafes.',
+    'Order them by priority, most important first.',
+    'Return ids only, exactly as written in the list. Do not order them by distance or check opening hours.',
+  ].join('\n');
+}
+
+/// Parses and checks a Gemini [reply]. Returns the ids, or throws if the reply
+/// is not valid JSON, names an id that is not a candidate, repeats an id, or has
+/// the wrong number of ids (the target or one fewer).
+List<String> validatePick(String reply, PickRequest r) {
+  final decoded = jsonDecode(reply);
+  final raw = decoded is Map<String, dynamic> ? decoded['ids'] : decoded;
+  if (raw is! List) throw const FormatException('The reply has no list of ids.');
+  final ids = [
+    for (final id in raw)
+      if (id is String) id else throw FormatException('Not an id: $id'),
+  ];
+  final known = {for (final c in r.candidates) c.place.id};
+  final target = r.target;
+  final min = target > 1 ? target - 1 : 1;
+  if (ids.length < min || ids.length > target) {
+    throw FormatException('Expected $min-$target ids, got ${ids.length}.');
+  }
+  if (ids.toSet().length != ids.length) throw const FormatException('The reply repeats an id.');
+  for (final id in ids) {
+    if (!known.contains(id)) throw FormatException('Unknown id: $id');
+  }
+  return ids;
+}
+
+/// Tries [primary] and, if it throws, answers with [fallback]. The result says
+/// who produced it, for the debug screen.
+class FallbackTastePicker extends TastePicker {
+  FallbackTastePicker(this.primary, this.fallback);
+
+  final TastePicker primary;
+  final TastePicker fallback;
+
+  /// Who produced the last pick; null before the first.
+  PickSource? lastSource;
+
+  @override
+  Future<PickResult> pickWithSource(PickRequest request) async {
+    PickResult result;
+    try {
+      result = await primary.pickWithSource(request);
+    } catch (_) {
+      try {
+        result = await fallback.pickWithSource(request);
+      } catch (_) {
+        result = const PickResult([], PickSource.code);
+      }
+    }
+    lastSource = result.source;
+    return result;
+  }
+}
