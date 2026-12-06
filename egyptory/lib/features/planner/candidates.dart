@@ -1,4 +1,8 @@
+import 'package:latlong2/latlong.dart';
+
+import '../../core/firestore/converters.dart';
 import '../../core/models/models.dart';
+import '../../core/services/location_service.dart';
 
 /// The most places offered to the picker.
 const int maxCandidates = 14;
@@ -6,6 +10,10 @@ const int maxCandidates = 14;
 /// Meal places (restaurant or cafe, not featured) kept in the list when the
 /// city has them, so a day can always have a meal.
 const int minMealCandidates = 2;
+
+/// Places farther than this (km, straight line) from the city centre are not
+/// offered for a normal day plan: Esna is 55 km from Luxor.
+const double maxDistanceFromCenterKm = 25;
 
 /// Bonus for a place tagged `hidden-gems`, only when the group's tastes include
 /// the `hidden-gems` slug. Without it the tag is just another tag.
@@ -51,14 +59,18 @@ class Candidate {
 /// A restaurant or cafe.
 bool isMealPlace(Place p) => p.type == PlaceType.restaurant || p.type == PlaceType.cafe;
 
-/// Number of [place]'s tags that satisfy one of the [mergedTastes] slugs.
-/// A tag counts once, however many of the slugs it satisfies.
+/// Number of the group's taste slugs that [place] satisfies. A slug counts ONCE
+/// per place (1 or 0), however many of its mapped tags the place carries: a
+/// place tagged `pharaonic`, `tombs` and `ancient-history` is one match for the
+/// `ancient-history` slug, not three.
 int matchingTags(Place place, List<String> mergedTastes) {
-  final wanted = <String>{
-    for (final slug in mergedTastes) ...?tasteTags[slug.trim().toLowerCase()],
-    for (final slug in mergedTastes) slug.trim().toLowerCase(),
-  };
-  return {for (final t in place.tags) t.trim().toLowerCase()}.where(wanted.contains).length;
+  final tags = {for (final t in place.tags) t.trim().toLowerCase()};
+  var matched = 0;
+  for (final slug in {for (final t in mergedTastes) t.trim().toLowerCase()}) {
+    final satisfying = {slug, ...?tasteTags[slug]};
+    if (satisfying.any(tags.contains)) matched++;
+  }
+  return matched;
 }
 
 double scorePlace(Place place, List<String> mergedTastes) {
@@ -76,11 +88,15 @@ double scorePlace(Place place, List<String> mergedTastes) {
 /// never offered to the picker). Then scored, best first (ties by id), and cut
 /// to [maxCandidates], keeping at least [minMealCandidates] meal places when
 /// the city has them.
+///
+/// With a [cityCenter], places farther than [maxDistanceFromCenterKm] from it
+/// are removed too; without one nothing is filtered by distance.
 List<Candidate> buildCandidates({
   required List<Place> cityPlaces,
   required List<String> mergedTastes,
   required List<String> avoidPlaceIds,
   required DateTime day,
+  LatLng? cityCenter,
 }) {
   final avoid = avoidPlaceIds.toSet();
   final dayKey = OpeningHours.days[day.weekday - 1];
@@ -90,6 +106,7 @@ List<Candidate> buildCandidates({
   for (final p in cityPlaces) {
     if (avoid.contains(p.id) || !seen.add(p.id)) continue;
     if (p.type == PlaceType.restaurant && p.featured) continue;
+    if (cityCenter != null && Geo.meters(cityCenter, latLngFromGeo(p.location)) > maxDistanceFromCenterKm * 1000) continue;
     final windows = p.hours.week[dayKey] ?? const <OpenWindow>[];
     if (!windows.any((w) => w.close - w.open >= p.avgVisitMin)) continue; // closed, or never open long enough
     all.add(Candidate(p, scorePlace(p, mergedTastes)));

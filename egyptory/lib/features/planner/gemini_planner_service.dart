@@ -1,3 +1,5 @@
+import 'package:latlong2/latlong.dart';
+
 import '../../core/firestore/converters.dart';
 import '../../core/models/models.dart';
 import '../../core/services/gemini_client.dart';
@@ -58,6 +60,20 @@ class PlanDebug {
 
   /// The prompt sent to Gemini (null when none was).
   final String? prompt;
+
+  /// Minutes on the road (walking and taxi) between the stops.
+  int get totalTravelMin => scheduled.fold(0, (sum, s) => sum + s.travelMinFromPrev);
+
+  /// Minutes of outdoor visits that fall inside the hot hours (11:00-16:00).
+  int get totalHotMin => scheduled.fold(0, (sum, s) {
+        if (!s.place.outdoor) return sum;
+        final from = s.startMin > heatStartMinute ? s.startMin : heatStartMinute;
+        final to = s.leaveMin < heatEndMinute ? s.leaveMin : heatEndMinute;
+        return sum + (to > from ? to - from : 0);
+      });
+
+  /// Minutes spent waiting (for doors to open, or for a meal slot).
+  int get totalWaitMin => scheduled.fold(0, (sum, s) => sum + s.waitMin);
 }
 
 /// The AI day planner (proposal 4A). Gemini picks WHICH places suit the group;
@@ -161,7 +177,13 @@ class GeminiPlannerService implements PlannerService {
     final after = r.startAfter;
     final avoid = {...r.avoidPlaceIds, if (after != null) after.placeId}.toList();
 
-    final candidates = buildCandidates(cityPlaces: usable, mergedTastes: tastes, avoidPlaceIds: avoid, day: day);
+    final candidates = buildCandidates(
+      cityPlaces: usable,
+      mergedTastes: tastes,
+      avoidPlaceIds: avoid,
+      day: day,
+      cityCenter: await _cityCenter(trip.cityId),
+    );
     if (candidates.isEmpty) return const PlanDebug();
 
     final pick = await picker.pickWithSource(PickRequest(
@@ -262,6 +284,20 @@ class GeminiPlannerService implements PlannerService {
       return <Place>[];
     });
     return load;
+  }
+
+  final Map<String, LatLng?> _centers = {};
+
+  /// The city's centre from its document, or null (no filtering by distance)
+  /// when the city is missing or unreadable.
+  Future<LatLng?> _cityCenter(String cityId) async {
+    if (_centers.containsKey(cityId)) return _centers[cityId];
+    try {
+      final city = await places.getCity(cityId);
+      return _centers[cityId] = city == null ? null : latLngFromGeo(city.center);
+    } catch (_) {
+      return null; // not remembered: try again next time
+    }
   }
 
   /// placeId -> the meals its restaurant is featured for. Unreadable gives an

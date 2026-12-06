@@ -8,6 +8,7 @@ import 'package:egyptory/core/services/osrm_service.dart';
 import 'package:egyptory/core/theme/app_theme.dart';
 import 'package:egyptory/features/explore/data/places_repository.dart';
 import 'package:egyptory/features/planner/gemini_planner_service.dart';
+import 'package:egyptory/features/planner/route_optimizer.dart' show ScheduledStop;
 import 'package:egyptory/features/planner/widgets/planner_tester_tile.dart';
 import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';
 import 'package:flutter/material.dart';
@@ -78,6 +79,9 @@ void main() {
     expect(find.textContaining('Gemini fallback reason: forced'), findsOneWidget);
     expect(find.textContaining('Candidates sent to Gemini:'), findsOneWidget);
     expect(find.textContaining('No featured restaurant added'), findsOneWidget);
+    expect(find.textContaining('Totals: travel'), findsOneWidget);
+    expect(find.textContaining('in hot hours'), findsOneWidget);
+    expect(find.textContaining('waiting'), findsWidgets);
     expect(find.textContaining('Karnak'), findsWidgets);
     expect(find.textContaining('Taxi recommended'), findsOneWidget);
   });
@@ -92,5 +96,54 @@ void main() {
     expect(text, contains('Candidates sent to Gemini: 12'));
     expect(text, contains('q' * 200));
     expect(text, isNot(contains('q' * 201)));
+  });
+
+  group('plan totals', () {
+    Place spot(String id, {bool outdoor = true}) => Place(
+          id: id,
+          cityId: 'luxor',
+          nameEn: id,
+          nameAr: id,
+          location: const GeoPoint(25, 32),
+          outdoor: outdoor,
+        );
+
+    ScheduledStop stop(String id, {required int arrive, required int start, required int leave, int travel = 0, bool outdoor = true}) =>
+        ScheduledStop(place: spot(id, outdoor: outdoor), arriveMin: arrive, startMin: start, leaveMin: leave, travelMinFromPrev: travel);
+
+    test('travel minutes add up', () {
+      final d = PlanDebug(scheduled: [
+        stop('a', arrive: 540, start: 540, leave: 600),
+        stop('b', arrive: 615, start: 615, leave: 660, travel: 15),
+        stop('c', arrive: 700, start: 700, leave: 760, travel: 40),
+      ]);
+      expect(d.totalTravelMin, 55);
+    });
+
+    test('waiting minutes add up (doors opening, meal slots)', () {
+      final d = PlanDebug(scheduled: [
+        stop('a', arrive: 540, start: 540, leave: 600),
+        stop('b', arrive: 615, start: 720, leave: 780, travel: 15),
+        stop('c', arrive: 790, start: 800, leave: 860, travel: 10),
+      ]);
+      expect(d.totalWaitMin, 115);
+    });
+
+    test('hot minutes are outdoor visit time inside 11:00-16:00 only', () {
+      final d = PlanDebug(scheduled: [
+        stop('early', arrive: 540, start: 540, leave: 690), // 09:00-11:30: 30 min hot
+        stop('midday', arrive: 700, start: 700, leave: 760), // 60 hot
+        stop('late', arrive: 930, start: 930, leave: 1020), // 15:30-17:00: 30 hot
+        stop('indoors', arrive: 770, start: 770, leave: 830, outdoor: false), // indoor: none
+        stop('evening', arrive: 1080, start: 1080, leave: 1140), // 18:00: none
+      ]);
+      expect(d.totalHotMin, 120);
+    });
+
+    test('an empty plan has zero totals and prints no totals line', () {
+      const empty = PlanDebug();
+      expect([empty.totalTravelMin, empty.totalHotMin, empty.totalWaitMin], [0, 0, 0]);
+      expect(describePlan(empty), isNot(contains('Totals:')));
+    });
   });
 }

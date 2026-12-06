@@ -16,6 +16,14 @@ const int dayEndMinute = 21 * 60 + 30;
 /// A leg that takes longer than this on foot is a taxi leg.
 const int taxiWalkThresholdMin = 20;
 
+/// A taxi hop longer than this is never accepted: an order that contains one
+/// is infeasible, like a closed place.
+const int maxTaxiHopMinutes = 45;
+
+/// The note for a place dropped because no order can reach it within
+/// [maxTaxiHopMinutes].
+const String tooFarNote = 'Too far for a day plan';
+
 /// Taxi minutes = [taxiBaseMin] + ceil(meters / [taxiMetersPerMin]).
 const int taxiBaseMin = 5;
 const int taxiMetersPerMin = 500;
@@ -173,8 +181,25 @@ class RouteOptimizer {
     }
 
     var stops = <ScheduledStop>[];
+    var matrix = <List<int>>[];
     if (kept.isNotEmpty) {
-      final matrix = await _loadMatrix(startPoint, kept);
+      matrix = await _loadMatrix(startPoint, kept);
+      final hasStart = startPoint != null;
+
+      // Hard cap on taxi hops: while no order of the places avoids a hop over
+      // [maxTaxiHopMinutes], drop the farthest place.
+      while (kept.isNotEmpty && !_Solver.hasReachableOrder(matrix, kept.length, hasStart)) {
+        final far = _Solver.farthest(matrix, kept.length, hasStart);
+        final gone = kept.removeAt(far);
+        reasons[gone.id] = '${gone.nameEn}: $tooFarNote';
+        final cut = far + (hasStart ? 1 : 0);
+        matrix = [
+          for (var i = 0; i < matrix.length; i++)
+            if (i != cut) [for (var j = 0; j < matrix.length; j++) if (j != cut) matrix[i][j]],
+        ];
+      }
+    }
+    if (kept.isNotEmpty) {
       final solver = _Solver(
         places: kept,
         meters: matrix,
@@ -294,6 +319,56 @@ class _Solver {
   /// Matrix row/column of place [i].
   int _m(int i) => hasStart ? i + 1 : i;
 
+  static bool _hopOk(List<List<int>> meters, int from, int to) {
+    final leg = _leg(meters[from][to]);
+    return !(leg.taxi && leg.minutes > maxTaxiHopMinutes);
+  }
+
+  /// Whether some order of the [n] places (matrix index 0 is the start point
+  /// when [hasStart]) uses no taxi hop over [maxTaxiHopMinutes].
+  static bool hasReachableOrder(List<List<int>> meters, int n, bool hasStart) {
+    if (n == 0) return true;
+    final off = hasStart ? 1 : 0;
+    // reach[mask] = the set (bits) of places a valid order of `mask` can end at.
+    final reach = List<int>.filled(1 << n, 0);
+    for (var i = 0; i < n; i++) {
+      if (!hasStart || _hopOk(meters, 0, i + off)) reach[1 << i] |= 1 << i;
+    }
+    for (var mask = 1; mask < (1 << n); mask++) {
+      final ends = reach[mask];
+      if (ends == 0) continue;
+      for (var last = 0; last < n; last++) {
+        if (ends & (1 << last) == 0) continue;
+        for (var next = 0; next < n; next++) {
+          if (mask & (1 << next) != 0) continue;
+          if (_hopOk(meters, last + off, next + off)) reach[mask | (1 << next)] |= 1 << next;
+        }
+      }
+    }
+    return reach[(1 << n) - 1] != 0;
+  }
+
+  /// Index (among the [n] places) of the place farthest from the others (and
+  /// from the start point): the largest total distance; the later one in
+  /// picker order wins a tie.
+  static int farthest(List<List<int>> meters, int n, bool hasStart) {
+    final off = hasStart ? 1 : 0;
+    var worst = 0;
+    var worstTotal = -1;
+    for (var i = 0; i < n; i++) {
+      var total = 0;
+      for (var j = 0; j < meters.length; j++) {
+        if (j == i + off) continue;
+        total += meters[i + off][j] + meters[j][i + off];
+      }
+      if (total >= worstTotal) {
+        worst = i;
+        worstTotal = total;
+      }
+    }
+    return worst;
+  }
+
   _Solution solve() {
     final n = places.length;
     // Rule 7 and 9: try to keep everything; if that is impossible, drop the
@@ -400,6 +475,7 @@ class _Solver {
     final place = places[c];
     final leave = start + place.avgVisitMin;
     if (leave > dayEndMinute) return null; // rule 7
+    if (leg != null && leg.taxi && leg.minutes > maxTaxiHopMinutes) return null; // too far for a day plan
 
     // Waiting for the doors to open costs 1 per minute; idling for a meal slot costs less.
     var cost = (leg?.minutes ?? 0) + (plain - arrive) + (start - plain) * mealWaitCostPerMinute;

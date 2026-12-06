@@ -621,4 +621,104 @@ void main() {
       expect(ids(r), ['x', 'y', 'z']);
     });
   });
+
+  group('taxi hop cap', () {
+    test('the cap is 45 minutes and the note is "Too far for a day plan"', () {
+      expect(maxTaxiHopMinutes, 45);
+      expect(tooFarNote, 'Too far for a day plan');
+    });
+
+    // Matrix with exact meters between named points, in the order asked for.
+    DistanceMatrix fixed(Map<String, int> pairs, List<String> names) => (pts) async => [
+          for (var i = 0; i < pts.length; i++)
+            [for (var j = 0; j < pts.length; j++) i == j ? 0 : pairs['${names[i]}-${names[j]}'] ?? pairs['${names[j]}-${names[i]}']!],
+        ];
+
+    test('a hop of exactly 45 minutes (20 km) is still allowed', () async {
+      // 5 + ceil(20000 / 500) = 45
+      final r = await optimizer(fixed({'a-b': 20000}, ['a', 'b'])).optimize(
+        places: [place('a', visit: 30), place('b', visit: 30)],
+        day: monday,
+        pace: Pace.medium,
+      );
+      expect(ids(r), hasLength(2));
+      expect(r.stops.last.travelMinFromPrev, 45);
+      expect(r.droppedPlaceIds, isEmpty);
+    });
+
+    test('a hop of 46 minutes makes every order infeasible, so the farthest place is dropped', () async {
+      final r = await optimizer(fixed({'a-b': 20001}, ['a', 'b'])).optimize(
+        places: [place('a', visit: 30), place('b', visit: 30)],
+        day: monday,
+        pace: Pace.medium,
+      );
+      expect(r.stops, hasLength(1));
+      expect(r.droppedPlaceIds, hasLength(1));
+      expect(r.notes.single, contains('Too far for a day plan'));
+    });
+
+    test('every order has a long hop: the farthest place goes, whatever its priority', () async {
+      // The picker's first choice is 30 km out; the other two are together.
+      final r = await optimizer().optimize(
+        places: [place('far', km: 30, visit: 30), place('a', km: 0, visit: 30), place('b', km: 0.5, visit: 30)],
+        day: monday,
+        pace: Pace.medium,
+      );
+      expect(ids(r), ['a', 'b']);
+      expect(r.droppedPlaceIds, ['far']);
+      expect(r.notes.single, 'FAR: Too far for a day plan');
+      expect(r.stops.every((s) => s.travelMinFromPrev <= maxTaxiHopMinutes), isTrue);
+    });
+
+    test('an order with a long hop is skipped when another order avoids it', () async {
+      // a - c - b along a line: a-b is 30 km (65 min), but a-c and c-b are 15 km (35 min).
+      final r = await optimizer().optimize(
+        places: [place('a', km: 0, visit: 30), place('b', km: 30, visit: 30), place('c', km: 15, visit: 30)],
+        day: monday,
+        pace: Pace.medium,
+      );
+      expect(r.droppedPlaceIds, isEmpty);
+      expect(ids(r).toSet(), {'a', 'b', 'c'});
+      expect(ids(r)[1], 'c'); // c is in the middle: neither end hops 30 km
+      expect(r.stops.every((s) => s.travelMinFromPrev <= maxTaxiHopMinutes), isTrue);
+    });
+
+    test('a place too far from the start point is dropped', () async {
+      final r = await optimizer().optimize(
+        places: [place('near', km: 1, visit: 30), place('esna', km: 55, visit: 30)],
+        day: monday,
+        pace: Pace.medium,
+        startPoint: const LatLng(25.0, 32.0),
+      );
+      expect(ids(r), ['near']);
+      expect(r.droppedPlaceIds, ['esna']);
+      expect(r.notes.single, contains('Too far for a day plan'));
+    });
+
+    test('a single place too far from the start point leaves an empty day', () async {
+      final r = await optimizer().optimize(
+        places: [place('esna', km: 55, visit: 30)],
+        day: monday,
+        pace: Pace.medium,
+        startPoint: const LatLng(25.0, 32.0),
+      );
+      expect(r.stops, isEmpty);
+      expect(r.droppedPlaceIds, ['esna']);
+    });
+
+    test('a single place with no start point has no hop, so it stays', () async {
+      final r = await optimizer().optimize(places: [place('esna', km: 55, visit: 30)], day: monday, pace: Pace.medium);
+      expect(ids(r), ['esna']);
+    });
+
+    test('short taxi hops are unaffected', () async {
+      final r = await optimizer().optimize(
+        places: [place('a', km: 0, visit: 30), place('b', km: 18, visit: 30)],
+        day: monday,
+        pace: Pace.medium,
+      );
+      expect(ids(r), hasLength(2));
+      expect(r.stops.last.taxi, isTrue);
+    });
+  });
 }

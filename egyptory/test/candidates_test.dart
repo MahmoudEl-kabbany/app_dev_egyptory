@@ -3,6 +3,7 @@ import 'package:egyptory/core/models/models.dart';
 import 'package:egyptory/features/planner/candidates.dart';
 import 'package:egyptory/features/planner/taste_merger.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:latlong2/latlong.dart';
 
 /// 2026-01-05 is a Monday.
 final monday = DateTime(2026, 1, 5);
@@ -18,13 +19,14 @@ Place place(
   double rating = 0,
   int visit = 60,
   OpeningHours? hours,
+  GeoPoint location = const GeoPoint(25, 32),
 }) =>
     Place(
       id: id,
       cityId: 'luxor',
       nameEn: id,
       nameAr: id,
-      location: const GeoPoint(25, 32),
+      location: location,
       type: type,
       tags: tags,
       featured: featured,
@@ -33,8 +35,8 @@ Place place(
       hours: hours ?? daily(9 * 60, 17 * 60),
     );
 
-List<Candidate> build(List<Place> places, {List<String> tastes = const [], List<String> avoid = const [], DateTime? day}) =>
-    buildCandidates(cityPlaces: places, mergedTastes: tastes, avoidPlaceIds: avoid, day: day ?? monday);
+List<Candidate> build(List<Place> places, {List<String> tastes = const [], List<String> avoid = const [], DateTime? day, LatLng? center}) =>
+    buildCandidates(cityPlaces: places, mergedTastes: tastes, avoidPlaceIds: avoid, day: day ?? monday, cityCenter: center);
 
 List<String> ids(List<Candidate> c) => [for (final x in c) x.place.id];
 
@@ -88,6 +90,41 @@ void main() {
     });
   });
 
+  group('distance from the city centre', () {
+    const center = LatLng(25.7, 32.65);
+    // One degree of latitude is about 111 km.
+    GeoPoint km(double north) => GeoPoint(25.7 + north / 111.2, 32.65);
+
+    test('a place 55 km away (Esna) is excluded', () {
+      final r = build([place('near'), place('esna', location: km(55))].map((p) => p.id == 'near' ? place('near', location: km(1)) : p).toList(), center: center);
+      expect(ids(r), ['near']);
+    });
+
+    test('a place 8 km away is kept', () {
+      expect(ids(build([place('close', location: km(8))], center: center)), ['close']);
+    });
+
+    test('the limit is 25 km', () {
+      expect(maxDistanceFromCenterKm, 25);
+      final r = build([place('in', location: km(24)), place('out', location: km(26))], center: center);
+      expect(ids(r), ['in']);
+    });
+
+    test('with no centre nothing is filtered by distance', () {
+      final r = build([place('esna', location: km(55)), place('near', location: km(1))]);
+      expect(ids(r), containsAll(['esna', 'near']));
+    });
+
+    test('the filter does not change the order of what is kept', () {
+      final r = build(
+        [place('far', tags: ['temples'], location: km(55)), place('a', tags: ['temples'], location: km(2)), place('b', location: km(3))],
+        tastes: ['temples'],
+        center: center,
+      );
+      expect(ids(r), ['a', 'b']);
+    });
+  });
+
   group('scoring', () {
     test('counts the tags that match the merged tastes', () {
       final r = build(
@@ -100,10 +137,25 @@ void main() {
 
     test('a slug matches its alternative tags (temples = temple, museums = museum)', () {
       expect(matchingTags(place('p', tags: ['temple']), ['temples']), 1);
-      expect(matchingTags(place('p', tags: ['museum', 'art']), ['museums']), 2);
-      expect(matchingTags(place('p', tags: ['pharaonic', 'pyramids', 'tombs']), ['ancient-history']), 3);
+      expect(matchingTags(place('p', tags: ['museum', 'art']), ['museums']), 1);
+      expect(matchingTags(place('p', tags: ['pharaonic']), ['ancient-history']), 1);
       expect(matchingTags(place('p', tags: ['corniche']), ['nile']), 1);
       expect(matchingTags(place('p', tags: ['shopping']), ['bazaars']), 1);
+    });
+
+    test('a slug counts once per place, however many of its mapped tags the place has', () {
+      final three = place('three', tags: ['pharaonic', 'pyramids', 'tombs']);
+      final one = place('one', tags: ['pharaonic']);
+      final all = place('all', tags: ['ancient-history', 'pharaonic', 'ptolemaic', 'pyramids', 'tombs', 'astronomy']);
+      expect(matchingTags(three, ['ancient-history']), 1);
+      expect(matchingTags(all, ['ancient-history']), 1);
+      expect(scorePlace(three, ['ancient-history']), scorePlace(one, ['ancient-history']));
+      // Two different slugs still count twice.
+      expect(matchingTags(place('p', tags: ['pharaonic', 'street-food']), ['ancient-history', 'street-food']), 2);
+    });
+
+    test('a slug listed twice by the group counts once', () {
+      expect(matchingTags(place('p', tags: ['temples']), ['temples', 'Temples ']), 1);
     });
 
     test('a tag counts once even if two slugs would match it', () {
