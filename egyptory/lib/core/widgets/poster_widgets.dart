@@ -245,6 +245,7 @@ class CityPosterCard extends StatelessWidget {
     this.width = 132,
     this.height = 196,
     this.darkText = false,
+    this.secondaryColor = AppColors.white,
     this.onTap,
   });
 
@@ -260,6 +261,10 @@ class CityPosterCard extends StatelessWidget {
 
   /// Navy text instead of white, for light art (Cairo).
   final bool darkText;
+
+  /// Colour of the [secondaryName] (Arabic) at the top. Navy on light art
+  /// (Alexandria, Aswan), white on dark art.
+  final Color secondaryColor;
   final VoidCallback? onTap;
 
   @override
@@ -283,13 +288,18 @@ class CityPosterCard extends StatelessWidget {
                 PositionedDirectional(
                   top: 10,
                   start: 12,
-                  child: ArabicText(secondaryName!, display: true, size: 17 / 0.8, color: AppColors.white),
+                  child: ArabicText(secondaryName!, display: true, size: 17 / 0.8, color: secondaryColor),
                 ),
               PositionedDirectional(
                 bottom: 10,
                 start: 12,
                 end: 8,
-                child: PosterTitle(name, size: 34, color: textColor, maxLines: 1),
+                // Long names (ALEXANDRIA) shrink to fit instead of being cut off.
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: AlignmentDirectional.centerStart,
+                  child: PosterTitle(name, size: 34, color: textColor),
+                ),
               ),
             ],
           ),

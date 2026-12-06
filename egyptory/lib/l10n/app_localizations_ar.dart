@@ -147,6 +147,46 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get explore_tapToZoom => 'اضغط للتكبير';
+
+  @override
+  String get explore_zoomOut => 'تصغير';
+
+  @override
+  String get explore_dragToBrowse => 'اسحب للتصفح';
+
+  @override
+  String get explore_legendExplored => 'تم استكشافها';
+
+  @override
+  String get explore_legendAvailable => 'متاحة';
+
+  @override
+  String get explore_legendComingSoon => 'قريبًا';
+
+  @override
+  String get explore_seaMediterranean => 'البحر المتوسط';
+
+  @override
+  String get explore_seaRed => 'البحر الأحمر';
+
+  @override
+  String get explore_mapSemantics =>
+      'خريطة مصورة لمحافظات مصر الـ27. اضغط على محافظة أو مدينة للتكبير.';
+
+  @override
+  String explore_comingSoonTitle(String city) {
+    return '$city قريبًا';
+  }
+
+  @override
+  String get explore_comingSoonBody =>
+      'ما زلنا نجمع أماكنها وحكاياتها. عاود الزيارة قريبًا.';
+
+  @override
+  String get explore_comingSoonOk => 'حسنًا';
+
+  @override
   String get snap_title => 'صوّر واستمع';
 
   @override
@@ -488,4 +528,81 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get ui_gallery_narrationAr =>
       'كان معبد الكرنك أكبر مجمع ديني في مصر القديمة، وبُني على مدى أكثر من ألفي عام.';
+
+  @override
+  String get ui_welcome_title => 'لكل حجر\nحكاية.';
+
+  @override
+  String get ui_welcome_subtitle =>
+      'خطّط رحلاتك مع أصدقائك، وتعرّف على مسافرين آخرين، واستمع إلى تاريخ مصر في مكان حدوثه.';
+
+  @override
+  String get ui_welcome_createAccount => 'إنشاء حساب';
+
+  @override
+  String get ui_welcome_tagline => 'حكاية · تاريخ · أرض';
+
+  @override
+  String get ui_auth_signInHeadline => 'أهلًا بعودتك.';
+
+  @override
+  String get ui_auth_signInSubtitle => 'سجّل الدخول لتكمل رحلاتك.';
+
+  @override
+  String get ui_auth_signUpHeadline => 'ابدأ حكايتك.';
+
+  @override
+  String get ui_auth_signUpSubtitle => 'حساب واحد لكل مدينة.';
+
+  @override
+  String get ui_auth_emailHint => 'name@email.com';
+
+  @override
+  String get ui_auth_passwordHintSignIn => 'كلمة المرور';
+
+  @override
+  String get ui_auth_passwordHintSignUp => '٨ أحرف على الأقل';
+
+  @override
+  String get ui_auth_confirmPassword => 'تأكيد كلمة المرور';
+
+  @override
+  String get ui_auth_confirmHint => 'أعد كتابة كلمة المرور';
+
+  @override
+  String get ui_auth_passwordMismatch => 'كلمتا المرور غير متطابقتين';
+
+  @override
+  String get ui_auth_newHere => 'جديد في إيجبتوري؟';
+
+  @override
+  String get ui_auth_createAccount => 'إنشاء حساب';
+
+  @override
+  String get ui_auth_alreadyExploring => 'تستكشف بالفعل؟';
+
+  @override
+  String get ui_auth_onboardingKicker => 'خطوة أخيرة';
+
+  @override
+  String get ui_auth_onboardingHeadline => 'أعدّ ملفك\nالشخصي.';
+
+  @override
+  String get ui_auth_nameHint => 'بماذا نناديك؟';
+
+  @override
+  String get ui_auth_iAm => 'أنا';
+
+  @override
+  String get ui_auth_roleTravelerTitle => 'مسافر';
+
+  @override
+  String get ui_auth_roleTravelerBody =>
+      'خطّط رحلات، وانضم إلى مجموعات، واستمع إلى حكايات مصر.';
+
+  @override
+  String get ui_auth_roleOwnerTitle => 'صاحب مطعم';
+
+  @override
+  String get ui_auth_roleOwnerBody => 'اطلب أن يظهر مطعمك في خطط المسافرين.';
 }

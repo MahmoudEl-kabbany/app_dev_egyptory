@@ -147,6 +147,46 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get explore_tapToZoom => 'Tap to zoom in';
+
+  @override
+  String get explore_zoomOut => 'Zoom out';
+
+  @override
+  String get explore_dragToBrowse => 'Drag to browse';
+
+  @override
+  String get explore_legendExplored => 'Explored';
+
+  @override
+  String get explore_legendAvailable => 'Available';
+
+  @override
+  String get explore_legendComingSoon => 'Coming soon';
+
+  @override
+  String get explore_seaMediterranean => 'Mediterranean Sea';
+
+  @override
+  String get explore_seaRed => 'Red Sea';
+
+  @override
+  String get explore_mapSemantics =>
+      'Illustrated map of Egypt\'s 27 governorates. Tap a governorate or a city to zoom in.';
+
+  @override
+  String explore_comingSoonTitle(String city) {
+    return '$city is coming soon';
+  }
+
+  @override
+  String get explore_comingSoonBody =>
+      'We are still collecting its places and stories. Check back soon.';
+
+  @override
+  String get explore_comingSoonOk => 'Got it';
+
+  @override
   String get snap_title => 'Snap and Listen';
 
   @override
@@ -485,4 +525,82 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get ui_gallery_narrationAr =>
       'كان معبد الكرنك أكبر مجمع ديني في مصر القديمة، وبُني على مدى أكثر من ألفي عام.';
+
+  @override
+  String get ui_welcome_title => 'Every stone\nhas a story.';
+
+  @override
+  String get ui_welcome_subtitle =>
+      'Plan trips with friends, meet fellow travelers and hear Egypt\'s history right where it happened.';
+
+  @override
+  String get ui_welcome_createAccount => 'Create account';
+
+  @override
+  String get ui_welcome_tagline => 'STORY · HISTORY · TERRITORY';
+
+  @override
+  String get ui_auth_signInHeadline => 'Welcome back.';
+
+  @override
+  String get ui_auth_signInSubtitle => 'Sign in to pick up your trips.';
+
+  @override
+  String get ui_auth_signUpHeadline => 'Start your story.';
+
+  @override
+  String get ui_auth_signUpSubtitle => 'One account for every city.';
+
+  @override
+  String get ui_auth_emailHint => 'name@email.com';
+
+  @override
+  String get ui_auth_passwordHintSignIn => 'Your password';
+
+  @override
+  String get ui_auth_passwordHintSignUp => 'At least 8 characters';
+
+  @override
+  String get ui_auth_confirmPassword => 'Confirm password';
+
+  @override
+  String get ui_auth_confirmHint => 'Repeat your password';
+
+  @override
+  String get ui_auth_passwordMismatch => 'Passwords don\'t match';
+
+  @override
+  String get ui_auth_newHere => 'New to Egyptory?';
+
+  @override
+  String get ui_auth_createAccount => 'Create account';
+
+  @override
+  String get ui_auth_alreadyExploring => 'Already exploring?';
+
+  @override
+  String get ui_auth_onboardingKicker => 'One last step';
+
+  @override
+  String get ui_auth_onboardingHeadline => 'Set up your\nprofile.';
+
+  @override
+  String get ui_auth_nameHint => 'What should we call you?';
+
+  @override
+  String get ui_auth_iAm => 'I am a';
+
+  @override
+  String get ui_auth_roleTravelerTitle => 'Traveler';
+
+  @override
+  String get ui_auth_roleTravelerBody =>
+      'Plan trips, join groups and hear Egypt\'s stories.';
+
+  @override
+  String get ui_auth_roleOwnerTitle => 'Restaurant owner';
+
+  @override
+  String get ui_auth_roleOwnerBody =>
+      'Request to be featured in travelers\' plans.';
 }

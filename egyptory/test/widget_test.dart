@@ -19,17 +19,17 @@ void main() {
         notifications: NoopNotificationService(),
       );
 
-  testWidgets('signed-out user lands on sign-in', (tester) async {
+  testWidgets('signed-out user lands on the welcome screen', (tester) async {
     await tester.pumpWidget(app(auth: MockFirebaseAuth()));
     await tester.pumpAndSettle();
-    expect(find.text('Welcome back'), findsOneWidget);
+    expect(find.text('EVERY STONE\nHAS A STORY.'), findsOneWidget);
   });
 
   testWidgets('signed-in user without profile lands on onboarding', (tester) async {
     final auth = MockFirebaseAuth(signedIn: true, mockUser: MockUser(uid: 'u1', email: 'a@b.c'));
     await tester.pumpWidget(app(auth: auth));
     await tester.pumpAndSettle();
-    expect(find.text('TELL US ABOUT YOU'), findsOneWidget);
+    expect(find.text('SET UP YOUR\nPROFILE.'), findsOneWidget);
   });
 
   testWidgets('signed-in traveler sees the Trips tab', (tester) async {

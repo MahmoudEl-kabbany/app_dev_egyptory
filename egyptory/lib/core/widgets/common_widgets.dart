@@ -15,6 +15,7 @@ export 'l10n_x.dart';
 export 'logo.dart';
 export 'pills.dart';
 export 'poster_art.dart';
+export 'poster_page.dart';
 export 'poster_widgets.dart';
 export 'ratings.dart';
 export 'states.dart';

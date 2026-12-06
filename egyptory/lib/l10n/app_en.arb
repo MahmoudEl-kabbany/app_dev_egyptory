@@ -63,6 +63,23 @@
       "total": {"type": "int"}
     }
   },
+  "explore_tapToZoom": "Tap to zoom in",
+  "explore_zoomOut": "Zoom out",
+  "explore_dragToBrowse": "Drag to browse",
+  "explore_legendExplored": "Explored",
+  "explore_legendAvailable": "Available",
+  "explore_legendComingSoon": "Coming soon",
+  "explore_seaMediterranean": "Mediterranean Sea",
+  "explore_seaRed": "Red Sea",
+  "explore_mapSemantics": "Illustrated map of Egypt's 27 governorates. Tap a governorate or a city to zoom in.",
+  "explore_comingSoonTitle": "{city} is coming soon",
+  "@explore_comingSoonTitle": {
+    "placeholders": {
+      "city": {"type": "String"}
+    }
+  },
+  "explore_comingSoonBody": "We are still collecting its places and stories. Check back soon.",
+  "explore_comingSoonOk": "Got it",
   "snap_title": "Snap and Listen",
 
   "@@x-section-ui": "---------------- ui kit: core/theme + core/widgets + widget gallery (Rana Ali) ----------------",
@@ -217,5 +234,30 @@
   "ui_gallery_shortcutFood": "Local food",
   "ui_gallery_askHint": "Ask about this place",
   "ui_gallery_karnakAr": "معبد الكرنك",
-  "ui_gallery_narrationAr": "كان معبد الكرنك أكبر مجمع ديني في مصر القديمة، وبُني على مدى أكثر من ألفي عام."
+  "ui_gallery_narrationAr": "كان معبد الكرنك أكبر مجمع ديني في مصر القديمة، وبُني على مدى أكثر من ألفي عام.",
+  "ui_welcome_title": "Every stone\nhas a story.",
+  "ui_welcome_subtitle": "Plan trips with friends, meet fellow travelers and hear Egypt's history right where it happened.",
+  "ui_welcome_createAccount": "Create account",
+  "ui_welcome_tagline": "STORY · HISTORY · TERRITORY",
+  "ui_auth_signInHeadline": "Welcome back.",
+  "ui_auth_signInSubtitle": "Sign in to pick up your trips.",
+  "ui_auth_signUpHeadline": "Start your story.",
+  "ui_auth_signUpSubtitle": "One account for every city.",
+  "ui_auth_emailHint": "name@email.com",
+  "ui_auth_passwordHintSignIn": "Your password",
+  "ui_auth_passwordHintSignUp": "At least 8 characters",
+  "ui_auth_confirmPassword": "Confirm password",
+  "ui_auth_confirmHint": "Repeat your password",
+  "ui_auth_passwordMismatch": "Passwords don't match",
+  "ui_auth_newHere": "New to Egyptory?",
+  "ui_auth_createAccount": "Create account",
+  "ui_auth_alreadyExploring": "Already exploring?",
+  "ui_auth_onboardingKicker": "One last step",
+  "ui_auth_onboardingHeadline": "Set up your\nprofile.",
+  "ui_auth_nameHint": "What should we call you?",
+  "ui_auth_iAm": "I am a",
+  "ui_auth_roleTravelerTitle": "Traveler",
+  "ui_auth_roleTravelerBody": "Plan trips, join groups and hear Egypt's stories.",
+  "ui_auth_roleOwnerTitle": "Restaurant owner",
+  "ui_auth_roleOwnerBody": "Request to be featured in travelers' plans."
 }
