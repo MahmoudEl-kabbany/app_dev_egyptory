@@ -9,6 +9,7 @@ import '../../core/state/session_state.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/widget_gallery_screen.dart';
 import '../../core/widgets/widgets.dart';
+import '../planner/widgets/osrm_check_tile.dart';
 
 /// SHARED (debug builds only). Developer tools: location simulator for the
 /// two-emulator demo, session info, language switch, and an index of every
@@ -81,6 +82,7 @@ class DevScreen extends StatelessWidget {
                 ),
               ],
             ),
+          const OsrmCheckTile(),
           const SectionTitle('Route index'),
           for (final e in _routeIndex.entries)
             ListTile(
