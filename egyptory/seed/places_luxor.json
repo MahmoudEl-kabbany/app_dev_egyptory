@@ -66,7 +66,7 @@
       "avgVisitMin": 150,
       "outdoor": true,
       "descriptionEn": "The vast temple complex of Amun-Ra, built and expanded over some 2,000 years.",
-      "ratingAvg": 0,
+      "ratingAvg": 4.8,
       "ratingCount": 0,
       "featured": false,
       "subElements": [
@@ -200,7 +200,7 @@
       "avgVisitMin": 90,
       "outdoor": true,
       "descriptionEn": "Riverside temple built mainly by Amenhotep III and Ramesses II, beautifully lit at night.",
-      "ratingAvg": 0,
+      "ratingAvg": 4.8,
       "ratingCount": 0,
       "featured": false,
       "subElements": [
@@ -309,7 +309,7 @@
       "avgVisitMin": 180,
       "outdoor": true,
       "descriptionEn": "Royal burial valley on the West Bank used during the New Kingdom.",
-      "ratingAvg": 0,
+      "ratingAvg": 4.7,
       "ratingCount": 0,
       "featured": false,
       "subElements": [
@@ -399,7 +399,7 @@
       "avgVisitMin": 90,
       "outdoor": true,
       "descriptionEn": "Terraced mortuary temple at Deir el-Bahari set against the cliffs.",
-      "ratingAvg": 0,
+      "ratingAvg": 4.7,
       "ratingCount": 0,
       "featured": false,
       "subElements": []
@@ -497,7 +497,7 @@
       "avgVisitMin": 90,
       "outdoor": false,
       "descriptionEn": "Compact museum of finds from Theban temples and tombs.",
-      "ratingAvg": 0,
+      "ratingAvg": 4.6,
       "ratingCount": 0,
       "featured": false,
       "subElements": []
@@ -567,7 +567,7 @@
       "avgVisitMin": 45,
       "outdoor": true,
       "descriptionEn": "Shaded Nile promenade between Luxor Temple and Karnak.",
-      "ratingAvg": 0,
+      "ratingAvg": 4.3,
       "ratingCount": 0,
       "featured": false,
       "subElements": []
@@ -637,7 +637,7 @@
       "avgVisitMin": 60,
       "outdoor": true,
       "descriptionEn": "Covered market for spices, lunch and souvenirs.",
-      "ratingAvg": 0,
+      "ratingAvg": 4.1,
       "ratingCount": 0,
       "featured": false,
       "subElements": []
@@ -707,7 +707,7 @@
       "avgVisitMin": 60,
       "outdoor": true,
       "descriptionEn": "A traditional sailboat trip on the Nile at golden hour.",
-      "ratingAvg": 0,
+      "ratingAvg": 4.5,
       "ratingCount": 0,
       "featured": false,
       "subElements": []
@@ -777,11 +777,576 @@
       "avgVisitMin": 75,
       "outdoor": false,
       "descriptionEn": "DEMO featured restaurant used in the wireframes.",
-      "ratingAvg": 0,
+      "ratingAvg": 4.6,
       "ratingCount": 0,
       "featured": true,
       "subElements": [],
       "restaurantId": "nile-terrace"
+    },
+    {
+      "id": "luxor-medinet-habu",
+      "cityId": "luxor",
+      "nameEn": "Medinet Habu",
+      "nameAr": "معبد مدينة هابو",
+      "type": "temple",
+      "location": {
+        "lat": 25.7196,
+        "lng": 32.6004
+      },
+      "tags": [
+        "hidden-gems",
+        "pharaonic",
+        "temple",
+        "west-bank"
+      ],
+      "eras": [
+        "new-kingdom"
+      ],
+      "openingHours": {
+        "mon": [
+          {
+            "open": 360,
+            "close": 1020
+          }
+        ],
+        "tue": [
+          {
+            "open": 360,
+            "close": 1020
+          }
+        ],
+        "wed": [
+          {
+            "open": 360,
+            "close": 1020
+          }
+        ],
+        "thu": [
+          {
+            "open": 360,
+            "close": 1020
+          }
+        ],
+        "fri": [
+          {
+            "open": 360,
+            "close": 1020
+          }
+        ],
+        "sat": [
+          {
+            "open": 360,
+            "close": 1020
+          }
+        ],
+        "sun": [
+          {
+            "open": 360,
+            "close": 1020
+          }
+        ]
+      },
+      "avgVisitMin": 90,
+      "outdoor": true,
+      "descriptionEn": "Ramesses III's mortuary temple on the West Bank, remarkably well preserved and far quieter than Karnak.",
+      "ratingAvg": 4.6,
+      "ratingCount": 0,
+      "featured": false,
+      "subElements": [
+        {
+          "id": "habu-reliefs",
+          "nameEn": "Reliefs and High Gate",
+          "nameAr": "النقوش والبوابة العالية",
+          "hintKeywords": [
+            "reliefs",
+            "sea peoples",
+            "high gate",
+            "colour"
+          ],
+          "factCard": {
+            "bulletsEn": [
+              "Ramesses III's mortuary temple, considered an architectural masterpiece for its beauty and preservation.",
+              "The walls record his battles against the Sea Peoples and Libyans.",
+              "Much original colour survives; the temple encloses an earlier Amun temple of Hatshepsut and Thutmose III."
+            ],
+            "bulletsAr": [
+              "معبد رمسيس الثالث الجنائزي، ويُعد تحفة معمارية لجماله وحالة حفظه.",
+              "تسجل جدرانه معاركه ضد شعوب البحر والليبيين.",
+              "تبقى ألوان كثيرة من الأصل، ويحتضن المعبد معبد آمون الأقدم لحتشبسوت وتحتمس الثالث."
+            ],
+            "sources": [
+              "https://egymonuments.gov.eg/monuments/the-temple-of-medinet-habu/",
+              "https://medium.com/@ancient_artefacts/ancient-medinet-habu-temple-4da2fbc25f0c",
+              "https://www.excursionmania.com/ttd/1578/medinet-habu-temple-of-ramses-iii-blg-1578",
+              "https://www.lonelyplanet.com/points-of-interest/medinat-habu/437472"
+            ],
+            "verified": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "luxor-ramesseum",
+      "cityId": "luxor",
+      "nameEn": "The Ramesseum",
+      "nameAr": "الرامسيوم",
+      "type": "temple",
+      "location": {
+        "lat": 25.72778,
+        "lng": 32.61056
+      },
+      "tags": [
+        "hidden-gems",
+        "pharaonic",
+        "temple",
+        "west-bank"
+      ],
+      "eras": [
+        "new-kingdom"
+      ],
+      "openingHours": {
+        "mon": [
+          {
+            "open": 360,
+            "close": 1020
+          }
+        ],
+        "tue": [
+          {
+            "open": 360,
+            "close": 1020
+          }
+        ],
+        "wed": [
+          {
+            "open": 360,
+            "close": 1020
+          }
+        ],
+        "thu": [
+          {
+            "open": 360,
+            "close": 1020
+          }
+        ],
+        "fri": [
+          {
+            "open": 360,
+            "close": 1020
+          }
+        ],
+        "sat": [
+          {
+            "open": 360,
+            "close": 1020
+          }
+        ],
+        "sun": [
+          {
+            "open": 360,
+            "close": 1020
+          }
+        ]
+      },
+      "avgVisitMin": 60,
+      "outdoor": true,
+      "descriptionEn": "Ramesses II's mortuary temple, calm and uncrowded, with the fallen colossus that inspired Ozymandias.",
+      "ratingAvg": 4.7,
+      "ratingCount": 0,
+      "featured": false,
+      "subElements": [
+        {
+          "id": "ramesseum-colossus",
+          "nameEn": "Fallen colossus and Kadesh reliefs",
+          "nameAr": "التمثال الساقط ونقوش قادش",
+          "hintKeywords": [
+            "colossus",
+            "kadesh",
+            "ozymandias"
+          ],
+          "factCard": {
+            "bulletsEn": [
+              "Ramesses II called it the Temple of Millions of Years; Champollion gave it the name Ramesseum in 1829.",
+              "Its colossal seated statue of Ramesses II now lies in fragments.",
+              "Reliefs show the Battle of Kadesh from year 5 of his reign."
+            ],
+            "bulletsAr": [
+              "سماه رمسيس الثاني معبد ملايين السنين، وأطلق عليه شامبليون اسم الرامسيوم عام 1829.",
+              "يرقد تمثاله الجالس الضخم لرمسيس الثاني اليوم محطماً.",
+              "تصور النقوش معركة قادش في العام الخامس من حكمه."
+            ],
+            "sources": [
+              "https://egymonuments.gov.eg/monuments/the-ramesseum-the-temple-of-ramses-ii/",
+              "https://www.nonprod.lonelyplanet.com/points-of-interest/ramesseum/1136350",
+              "https://www.egypttoursplus.com/ramesseum-temple",
+              "https://sharm-club.com/egypt/temples/ramesseum"
+            ],
+            "verified": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "luxor-tombs-of-the-nobles",
+      "cityId": "luxor",
+      "nameEn": "Tombs of the Nobles",
+      "nameAr": "مقابر النبلاء",
+      "type": "monument",
+      "location": {
+        "lat": 25.733,
+        "lng": 32.609
+      },
+      "tags": [
+        "hidden-gems",
+        "pharaonic",
+        "tombs",
+        "west-bank"
+      ],
+      "eras": [
+        "new-kingdom"
+      ],
+      "openingHours": {
+        "mon": [
+          {
+            "open": 360,
+            "close": 1020
+          }
+        ],
+        "tue": [
+          {
+            "open": 360,
+            "close": 1020
+          }
+        ],
+        "wed": [
+          {
+            "open": 360,
+            "close": 1020
+          }
+        ],
+        "thu": [
+          {
+            "open": 360,
+            "close": 1020
+          }
+        ],
+        "fri": [
+          {
+            "open": 360,
+            "close": 1020
+          }
+        ],
+        "sat": [
+          {
+            "open": 360,
+            "close": 1020
+          }
+        ],
+        "sun": [
+          {
+            "open": 360,
+            "close": 1020
+          }
+        ]
+      },
+      "avgVisitMin": 120,
+      "outdoor": true,
+      "descriptionEn": "Painted tombs of officials and artisans on the West Bank, showing daily life in vivid colour.",
+      "ratingAvg": 4.5,
+      "ratingCount": 0,
+      "featured": false,
+      "subElements": [
+        {
+          "id": "nobles-sennefer-rekhmire",
+          "nameEn": "Sennefer and Rekhmire",
+          "nameAr": "سننفر ورخمي رع",
+          "hintKeywords": [
+            "sennefer",
+            "rekhmire",
+            "vineyard",
+            "vizier"
+          ],
+          "factCard": {
+            "bulletsEn": [
+              "Sennefer (TT96) was Mayor of Thebes under Amenhotep II; his tomb is called the Tomb of the Vines.",
+              "Rekhmire (TT100) was vizier to Thutmose III and Amenhotep II.",
+              "Each cluster of tombs has its own ticket, sold at the West Bank ticket office."
+            ],
+            "bulletsAr": [
+              "سننفر (TT96) كان عمدة طيبة في عهد أمنحتب الثاني، وتسمى مقبرته مقبرة الكروم.",
+              "رخمي رع (TT100) كان وزيراً لتحتمس الثالث وأمنحتب الثاني.",
+              "لكل مجموعة مقابر تذكرتها المستقلة وتُباع في مكتب تذاكر البر الغربي."
+            ],
+            "sources": [
+              "https://egyptfuntours.com/?p=19678",
+              "https://www.flyingcarpettours.com/Egypt/Egypt-Attractions/Luxor-Attractions/Tombs-of-The-Nobles",
+              "https://www.holidify.com/places/luxor/tombs-of-the-nobles-sightseeing-1264251.html"
+            ],
+            "verified": false
+          }
+        },
+        {
+          "id": "nobles-nakht",
+          "nameEn": "Tomb of Nakht",
+          "nameAr": "مقبرة نخت",
+          "hintKeywords": [
+            "nakht",
+            "tt52",
+            "banquet",
+            "musicians"
+          ],
+          "factCard": {
+            "bulletsEn": [
+              "Nakht (TT52) was a scribe and royal astronomer.",
+              "The tomb shows banquets, musicians and farming scenes in colours that still shine.",
+              "Over 400 tombs exist here but only a few are open at a time."
+            ],
+            "bulletsAr": [
+              "نخت (TT52) كان كاتباً وفلكياً ملكياً.",
+              "تعرض المقبرة مآدب وموسيقيين ومشاهد زراعة بألوان لا تزال زاهية.",
+              "يوجد أكثر من 400 مقبرة لكن القليل منها فقط مفتوح في كل وقت."
+            ],
+            "sources": [
+              "https://exploreluxor.org/tombs-of-the-nobles"
+            ],
+            "verified": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "luxor-esna-temple",
+      "cityId": "luxor",
+      "nameEn": "Esna Temple (Temple of Khnum)",
+      "nameAr": "معبد إسنا",
+      "type": "temple",
+      "location": {
+        "lat": 25.2931,
+        "lng": 32.5546
+      },
+      "tags": [
+        "hidden-gems",
+        "ptolemaic",
+        "temple",
+        "astronomy"
+      ],
+      "eras": [
+        "ptolemaic",
+        "roman"
+      ],
+      "openingHours": {
+        "mon": [
+          {
+            "open": 420,
+            "close": 960
+          }
+        ],
+        "tue": [
+          {
+            "open": 420,
+            "close": 960
+          }
+        ],
+        "wed": [
+          {
+            "open": 420,
+            "close": 960
+          }
+        ],
+        "thu": [
+          {
+            "open": 420,
+            "close": 960
+          }
+        ],
+        "fri": [
+          {
+            "open": 420,
+            "close": 960
+          }
+        ],
+        "sat": [
+          {
+            "open": 420,
+            "close": 960
+          }
+        ],
+        "sun": [
+          {
+            "open": 420,
+            "close": 960
+          }
+        ]
+      },
+      "avgVisitMin": 45,
+      "outdoor": false,
+      "descriptionEn": "A Ptolemaic and Roman temple to ram-headed Khnum, sunk below the town, with a newly cleaned astronomical ceiling.",
+      "ratingAvg": 4.5,
+      "ratingCount": 0,
+      "featured": false,
+      "subElements": [
+        {
+          "id": "esna-ceiling",
+          "nameEn": "Astronomical ceiling",
+          "nameAr": "السقف الفلكي",
+          "hintKeywords": [
+            "ceiling",
+            "zodiac",
+            "hypostyle",
+            "khnum"
+          ],
+          "factCard": {
+            "bulletsEn": [
+              "Dedicated to Khnum, the ram-headed creator god; construction began under Ptolemy VI.",
+              "Conservation removed soot to reveal zodiac signs, planets and bright original colours.",
+              "A fully roofed hall of 24 columns, about nine metres below street level; it preserves the last known hieroglyphic inscription (AD 250)."
+            ],
+            "bulletsAr": [
+              "مُكرّس لخنوم إله الخلق برأس الكبش، وبدأ بناؤه في عهد بطلميوس السادس.",
+              "كشفت أعمال الترميم عن الأبراج والكواكب والألوان الأصلية الزاهية بعد إزالة السخام.",
+              "قاعة مسقوفة بالكامل من 24 عموداً على عمق نحو تسعة أمتار تحت مستوى الشارع، وتحفظ آخر نقش هيروغليفي معروف (250م)."
+            ],
+            "sources": [
+              "https://www.lonelyplanet.com/egypt/esna/attractions/temple-of-khnum/a/poi-sig/1073700/1298042",
+              "https://www.archaeology.org/news/11301-230322-esna-temple-ceiling",
+              "https://www.egypttoursplus.com/temple-of-khnum/",
+              "https://www.memphistours.com/Egypt/WikiTravel/The-Nile-Valley/wiki/Temple-of-Esna",
+              "https://travel2egypt.org/?p=59624"
+            ],
+            "verified": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "luxor-mummification-museum",
+      "cityId": "luxor",
+      "nameEn": "Mummification Museum",
+      "nameAr": "متحف التحنيط",
+      "type": "museum",
+      "location": {
+        "lat": 25.704,
+        "lng": 32.6385
+      },
+      "tags": [
+        "hidden-gems",
+        "pharaonic",
+        "museum",
+        "corniche"
+      ],
+      "eras": [
+        "pharaonic"
+      ],
+      "openingHours": {
+        "mon": [
+          {
+            "open": 540,
+            "close": 840
+          },
+          {
+            "open": 1020,
+            "close": 1260
+          }
+        ],
+        "tue": [
+          {
+            "open": 540,
+            "close": 840
+          },
+          {
+            "open": 1020,
+            "close": 1260
+          }
+        ],
+        "wed": [
+          {
+            "open": 540,
+            "close": 840
+          },
+          {
+            "open": 1020,
+            "close": 1260
+          }
+        ],
+        "thu": [
+          {
+            "open": 540,
+            "close": 840
+          },
+          {
+            "open": 1020,
+            "close": 1260
+          }
+        ],
+        "fri": [
+          {
+            "open": 540,
+            "close": 840
+          },
+          {
+            "open": 1020,
+            "close": 1260
+          }
+        ],
+        "sat": [
+          {
+            "open": 540,
+            "close": 840
+          },
+          {
+            "open": 1020,
+            "close": 1260
+          }
+        ],
+        "sun": [
+          {
+            "open": 540,
+            "close": 840
+          },
+          {
+            "open": 1020,
+            "close": 1260
+          }
+        ]
+      },
+      "avgVisitMin": 60,
+      "outdoor": false,
+      "descriptionEn": "A small, cool museum on the Corniche explaining how ancient Egyptians preserved the body, with animal mummies.",
+      "ratingAvg": 4.3,
+      "ratingCount": 0,
+      "featured": false,
+      "subElements": [
+        {
+          "id": "mummif-exhibits",
+          "nameEn": "Mummification exhibits",
+          "nameAr": "معروضات التحنيط",
+          "hintKeywords": [
+            "mummy",
+            "canopic",
+            "animal mummies",
+            "corniche"
+          ],
+          "factCard": {
+            "bulletsEn": [
+              "Opened in 1997 on the Corniche, north of Luxor Temple, in a former visitor centre.",
+              "Displays include mummified animals such as a crocodile, coffins, canopic jars and embalming tools.",
+              "Open 9:00-14:00 and 17:00-21:00; last ticket one hour before each closing."
+            ],
+            "bulletsAr": [
+              "افتُتح عام 1997 على الكورنيش شمال معبد الأقصر، في مبنى مركز الزوار السابق.",
+              "تشمل المعروضات حيوانات محنطة مثل التمساح وتوابيت وأواني كانوبية وأدوات تحنيط.",
+              "مفتوح من 9 صباحاً حتى 2 ظهراً ومن 5 حتى 9 مساءً، وآخر تذكرة قبل الإغلاق بساعة."
+            ],
+            "sources": [
+              "https://audiala.com/en/egypt/luxor/mummification-museum",
+              "https://www.lonelyplanet.com/pois/437476",
+              "https://www.egypttoursplus.com/?p=63536",
+              "https://egymonuments.gov.eg/en/museums/mummification-museum"
+            ],
+            "verified": false
+          }
+        }
+      ]
     }
   ]
 }
