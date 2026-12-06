@@ -175,6 +175,7 @@ class _PlannerTesterTileState extends State<PlannerTesterTile> {
 String describePlan(PlanDebug r) {
   final b = StringBuffer()
     ..writeln('Picked by: ${r.source == PickSource.gemini ? 'Gemini' : 'the code picker'}')
+    ..writeln(describeFallback(PickResult(const [], r.source, fallbackReason: r.fallbackReason, candidatesSent: r.candidatesSent, prompt: r.prompt)))
     ..writeln(r.featuredInserted
         ? 'Featured restaurant added: ${r.featuredId}${r.featuredReplacedId == null ? '' : ' (replacing ${r.featuredReplacedId})'}'
         : 'No featured restaurant added')
@@ -207,6 +208,11 @@ class _SwitchPicker extends TastePicker {
   final TastePicker _normal;
 
   @override
-  Future<PickResult> pickWithSource(PickRequest request) =>
-      _forceCode() ? CodeTastePicker().pickWithSource(request) : _normal.pickWithSource(request);
+  Future<PickResult> pickWithSource(PickRequest request) async {
+    if (!_forceCode()) return _normal.pickWithSource(request);
+    final result = (await CodeTastePicker().pickWithSource(request))
+        .withDiagnostics(fallbackReason: 'forced (the "force code picker" switch is on)', candidatesSent: request.candidates.length);
+    debugPrint(describeFallback(result));
+    return result;
+  }
 }

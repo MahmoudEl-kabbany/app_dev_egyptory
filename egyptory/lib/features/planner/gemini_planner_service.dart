@@ -23,6 +23,9 @@ class PlanDebug {
     this.featuredId,
     this.featuredReplacedId,
     this.pickedIds = const [],
+    this.fallbackReason,
+    this.candidatesSent,
+    this.prompt,
   });
 
   /// What [PlannerService.generatePlan] returns: ids empty, the repository assigns them.
@@ -46,6 +49,15 @@ class PlanDebug {
 
   /// What the picker chose, most important first (before ordering and dropping).
   final List<String> pickedIds;
+
+  /// Why the code picker answered instead of Gemini (null when Gemini did).
+  final String? fallbackReason;
+
+  /// How many candidates the picker was offered.
+  final int? candidatesSent;
+
+  /// The prompt sent to Gemini (null when none was).
+  final String? prompt;
 }
 
 /// The AI day planner (proposal 4A). Gemini picks WHICH places suit the group;
@@ -160,7 +172,9 @@ class GeminiPlannerService implements PlannerService {
     ));
     final byId = {for (final c in candidates) c.place.id: c.place};
     final picked = [for (final id in pick.ids) ?byId[id]];
-    if (picked.isEmpty) return PlanDebug(source: pick.source);
+    if (picked.isEmpty) {
+      return PlanDebug(source: pick.source, fallbackReason: pick.fallbackReason, candidatesSent: candidates.length, prompt: pick.prompt);
+    }
 
     // "Rebuild from here": start where the kept stop ends, from where it is.
     final startMinute = after == null ? defaultStartMinute : (_minutes(after.startTime) ?? defaultStartMinute) + after.durationMin;
@@ -212,6 +226,9 @@ class GeminiPlannerService implements PlannerService {
       featuredId: featured?.id,
       featuredReplacedId: replaced?.id,
       pickedIds: [for (final p in picked) p.id],
+      fallbackReason: pick.fallbackReason,
+      candidatesSent: candidates.length,
+      prompt: pick.prompt,
     );
   }
 

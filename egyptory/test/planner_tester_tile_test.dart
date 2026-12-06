@@ -75,6 +75,8 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.textContaining('Picked by: the code picker'), findsOneWidget);
+    expect(find.textContaining('Gemini fallback reason: forced'), findsOneWidget);
+    expect(find.textContaining('Candidates sent to Gemini:'), findsOneWidget);
     expect(find.textContaining('No featured restaurant added'), findsOneWidget);
     expect(find.textContaining('Karnak'), findsWidgets);
     expect(find.textContaining('Taxi recommended'), findsOneWidget);
@@ -82,5 +84,13 @@ void main() {
 
   test('describePlan with nothing planned says so', () {
     expect(describePlan(const PlanDebug()), contains('No stops.'));
+  });
+
+  test('describePlan prints the fallback reason, the candidate count and the first 200 characters of the prompt', () {
+    final text = describePlan(PlanDebug(fallbackReason: 'timeout (no reply within 8s)', candidatesSent: 12, prompt: 'q' * 500));
+    expect(text, contains('Gemini fallback reason: timeout (no reply within 8s)'));
+    expect(text, contains('Candidates sent to Gemini: 12'));
+    expect(text, contains('q' * 200));
+    expect(text, isNot(contains('q' * 201)));
   });
 }

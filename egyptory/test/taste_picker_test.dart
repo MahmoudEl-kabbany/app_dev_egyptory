@@ -5,6 +5,7 @@ import 'package:egyptory/core/models/models.dart';
 import 'package:egyptory/features/planner/candidates.dart';
 import 'package:egyptory/features/planner/taste_picker.dart';
 import 'package:firebase_ai/firebase_ai.dart' show Schema;
+import 'package:flutter/foundation.dart' show debugPrint;
 import 'package:flutter_test/flutter_test.dart';
 
 Candidate cand(String id, double score, {PlaceType type = PlaceType.monument, List<String> tags = const ['temples'], bool outdoor = true}) =>
@@ -225,6 +226,112 @@ void main() {
       final r = PickRequest(candidates: pool(), pace: Pace.medium);
       expect(buildPickPrompt(r), contains('none given'));
       expect(buildPickPrompt(r), isNot(contains('disagrees')));
+    });
+  });
+
+  group('fallback reason', () {
+    Future<PickResult> run(GeminiCall call, {Duration timeout = const Duration(seconds: 2)}) =>
+        gemini(call, timeout: timeout).pickWithSource(request());
+
+    test('none when Gemini picked, but the candidates and prompt are recorded', () async {
+      final r = await run(reply('{"ids":["a","b","c","d","e"]}'));
+      expect(r.source, PickSource.gemini);
+      expect(r.fallbackReason, isNull);
+      expect(r.candidatesSent, 9);
+      expect(r.prompt, contains('Candidates (id | name'));
+    });
+
+    test('timeout', () async {
+      final r = await run((_, _) => Completer<String>().future, timeout: const Duration(milliseconds: 20));
+      expect(r.source, PickSource.code);
+      expect(r.fallbackReason, startsWith('timeout'));
+      expect(r.candidatesSent, 9);
+      expect(r.prompt, isNotNull);
+    });
+
+    test('exception: type and message', () async {
+      final r = await run((_, _) async => throw StateError('quota exceeded'));
+      expect(r.fallbackReason, startsWith('exception StateError'));
+      expect(r.fallbackReason, contains('quota exceeded'));
+    });
+
+    test('a synchronous exception too', () async {
+      final r = await run((_, _) => throw ArgumentError('no model'));
+      expect(r.fallbackReason, contains('ArgumentError'));
+      expect(r.fallbackReason, contains('no model'));
+    });
+
+    test('an exception message is trimmed to 300 characters', () async {
+      final r = await run((_, _) async => throw StateError('x' * 1000));
+      expect(r.fallbackReason!.length, lessThan(340));
+      expect(r.fallbackReason, endsWith('…'));
+    });
+
+    test('invalid reply: unparseable, with the raw reply', () async {
+      final r = await run(reply('here you go: a, b, c'));
+      expect(r.fallbackReason, contains('invalid reply (unparseable'));
+      expect(r.fallbackReason, contains('raw reply: here you go: a, b, c'));
+    });
+
+    test('invalid reply: JSON without a list of ids is unparseable', () async {
+      expect((await run(reply('{"places":["a"]}'))).fallbackReason, contains('unparseable'));
+    });
+
+    test('invalid reply: unknown id', () async {
+      final r = await run(reply('{"ids":["a","b","c","d","zzz"]}'));
+      expect(r.fallbackReason, contains('invalid reply (unknown id'));
+      expect(r.fallbackReason, contains('zzz'));
+      expect(r.fallbackReason, contains('raw reply: {"ids":["a","b","c","d","zzz"]}'));
+    });
+
+    test('invalid reply: duplicate', () async {
+      final r = await run(reply('{"ids":["a","a","b","c","d"]}'));
+      expect(r.fallbackReason, contains('invalid reply (duplicate'));
+    });
+
+    test('invalid reply: wrong count', () async {
+      expect((await run(reply('{"ids":["a","b"]}'))).fallbackReason, contains('invalid reply (wrong count'));
+      expect((await run(reply('{"ids":["a","b","c","d","e","f"]}'))).fallbackReason, contains('wrong count'));
+    });
+
+    test('the raw reply is trimmed to 300 characters', () async {
+      final r = await run(reply('z' * 1000));
+      expect(r.fallbackReason, contains('z' * 300));
+      expect(r.fallbackReason, isNot(contains('z' * 301)));
+    });
+
+    test('no candidates: no prompt, and the reason says so', () async {
+      final r = await gemini(reply('{"ids":[]}')).pickWithSource(request(candidates: const []));
+      expect(r.fallbackReason, contains('nothing to choose'));
+      expect(r.prompt, isNull);
+    });
+
+    test('a bad reply is still a FormatException for validatePick callers', () {
+      expect(() => validatePick('nope', request()), throwsFormatException);
+    });
+
+    test('FallbackTastePicker passes the reason on, and records one when its primary throws', () async {
+      final viaGemini = await FallbackTastePicker(gemini(reply('garbage')), CodeTastePicker()).pickWithSource(request());
+      expect(viaGemini.fallbackReason, contains('unparseable'));
+      final viaThrow = await FallbackTastePicker(_Throwing(), CodeTastePicker()).pickWithSource(request());
+      expect(viaThrow.fallbackReason, contains('exception'));
+    });
+
+    test('the reason is printed to the console', () async {
+      final lines = <String>[];
+      final old = debugPrint;
+      debugPrint = (String? m, {int? wrapWidth}) => lines.add(m ?? '');
+      addTearDown(() => debugPrint = old);
+      await run((_, _) async => throw StateError('boom'));
+      expect(lines.join('\n'), contains('Gemini fallback reason: exception StateError'));
+      expect(lines.join('\n'), contains('Candidates sent to Gemini: 9'));
+      expect(lines.join('\n'), contains('Prompt (first 200 chars): You are choosing places'));
+    });
+
+    test('describeFallback shows only 200 characters of the prompt', () {
+      final text = describeFallback(PickResult(const [], PickSource.code, fallbackReason: 'forced', candidatesSent: 3, prompt: 'p' * 500));
+      expect(text, contains('p' * 200));
+      expect(text, isNot(contains('p' * 201)));
     });
   });
 

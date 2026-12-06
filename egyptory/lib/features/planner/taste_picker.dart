@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:firebase_ai/firebase_ai.dart' show Schema;
+import 'package:flutter/foundation.dart' show debugPrint;
 
 import '../../core/models/models.dart';
 import '../../core/services/gemini_client.dart';
@@ -40,11 +41,58 @@ class PickRequest {
 }
 
 class PickResult {
-  const PickResult(this.ids, this.source);
+  const PickResult(this.ids, this.source, {this.fallbackReason, this.candidatesSent, this.prompt});
 
   /// Place ids, most important first.
   final List<String> ids;
   final PickSource source;
+
+  /// Why Gemini did not make this pick (forced, timeout, exception, invalid
+  /// reply); null when Gemini picked or was never involved.
+  final String? fallbackReason;
+
+  /// How many candidates were offered to the picker.
+  final int? candidatesSent;
+
+  /// The full prompt sent to Gemini; null when no prompt was built.
+  final String? prompt;
+
+  PickResult withDiagnostics({String? fallbackReason, int? candidatesSent, String? prompt}) => PickResult(
+        ids,
+        source,
+        fallbackReason: fallbackReason ?? this.fallbackReason,
+        candidatesSent: candidatesSent ?? this.candidatesSent,
+        prompt: prompt ?? this.prompt,
+      );
+}
+
+/// [text] cut to [max] characters (with an ellipsis when cut).
+String trimText(String text, [int max = 300]) => text.length > max ? '${text.substring(0, max)}…' : text;
+
+/// The diagnostics as plain text, for the debug tile and the console.
+String describeFallback(PickResult r) {
+  final b = StringBuffer('Gemini fallback reason: ${r.fallbackReason ?? 'none (Gemini picked)'}');
+  if (r.candidatesSent != null) b.write('\nCandidates sent to Gemini: ${r.candidatesSent}');
+  b.write('\nPrompt (first 200 chars): ${r.prompt == null ? '(no prompt was sent)' : trimText(r.prompt!, 200)}');
+  return b.toString();
+}
+
+/// Why a Gemini reply was refused. Still a [FormatException] for callers that
+/// only care that it was bad.
+class PickRejected implements FormatException {
+  const PickRejected(this.kind, this.message);
+
+  /// `unparseable`, `unknown id`, `duplicate` or `wrong count`.
+  final String kind;
+  @override
+  final String message;
+  @override
+  int? get offset => null;
+  @override
+  dynamic get source => null;
+
+  @override
+  String toString() => 'PickRejected($kind): $message';
 }
 
 /// Chooses WHICH of the candidate places make today's plan, most important
@@ -120,24 +168,34 @@ class GeminiTastePicker extends TastePicker {
 
   @override
   Future<PickResult> pickWithSource(PickRequest request) async {
-    try {
-      if (request.target > 0) {
-        return PickResult(await _ask(request), PickSource.gemini);
+    String? reason;
+    String? prompt;
+    if (request.target <= 0) {
+      reason = 'nothing to choose from (no candidates)';
+    } else {
+      String? reply;
+      try {
+        final ids = [for (final c in request.candidates) c.place.id];
+        prompt = buildPickPrompt(request);
+        reply = await call(prompt, pickSchema(ids, request.target)).timeout(timeout);
+        return PickResult(validatePick(reply, request), PickSource.gemini, candidatesSent: request.candidates.length, prompt: prompt);
+      } on TimeoutException {
+        reason = 'timeout (no reply within ${timeout.inSeconds}s)';
+      } on PickRejected catch (e) {
+        reason = 'invalid reply (${e.kind}: ${e.message}); raw reply: ${trimText(reply ?? '')}';
+      } catch (e) {
+        reason = 'exception ${e.runtimeType}: ${trimText('$e')}';
       }
-    } catch (_) {
-      // fall through to the code picker
     }
+    PickResult result;
     try {
-      return await _fallback.pickWithSource(request);
+      result = await _fallback.pickWithSource(request);
     } catch (_) {
-      return const PickResult([], PickSource.code);
+      result = const PickResult([], PickSource.code);
     }
-  }
-
-  Future<List<String>> _ask(PickRequest request) async {
-    final ids = [for (final c in request.candidates) c.place.id];
-    final reply = await call(buildPickPrompt(request), pickSchema(ids, request.target)).timeout(timeout);
-    return validatePick(reply, request);
+    result = result.withDiagnostics(fallbackReason: reason, candidatesSent: request.candidates.length, prompt: prompt);
+    debugPrint(describeFallback(result));
+    return result;
   }
 
   /// The response shape: `{"ids": [<candidate id>, ...]}`, each id restricted to ours.
@@ -187,22 +245,27 @@ String buildPickPrompt(PickRequest r) {
 /// is not valid JSON, names an id that is not a candidate, repeats an id, or has
 /// the wrong number of ids (the target or one fewer).
 List<String> validatePick(String reply, PickRequest r) {
-  final decoded = jsonDecode(reply);
+  final Object? decoded;
+  try {
+    decoded = jsonDecode(reply);
+  } on FormatException catch (e) {
+    throw PickRejected('unparseable', 'not valid JSON (${e.message})');
+  }
   final raw = decoded is Map<String, dynamic> ? decoded['ids'] : decoded;
-  if (raw is! List) throw const FormatException('The reply has no list of ids.');
+  if (raw is! List) throw const PickRejected('unparseable', 'the reply has no list of ids');
   final ids = [
     for (final id in raw)
-      if (id is String) id else throw FormatException('Not an id: $id'),
+      if (id is String) id else throw PickRejected('unparseable', 'not an id: $id'),
   ];
   final known = {for (final c in r.candidates) c.place.id};
   final target = r.target;
   final min = target > 1 ? target - 1 : 1;
   if (ids.length < min || ids.length > target) {
-    throw FormatException('Expected $min-$target ids, got ${ids.length}.');
+    throw PickRejected('wrong count', 'expected $min-$target ids, got ${ids.length}');
   }
-  if (ids.toSet().length != ids.length) throw const FormatException('The reply repeats an id.');
+  if (ids.toSet().length != ids.length) throw const PickRejected('duplicate', 'the reply repeats an id');
   for (final id in ids) {
-    if (!known.contains(id)) throw FormatException('Unknown id: $id');
+    if (!known.contains(id)) throw PickRejected('unknown id', 'unknown id: $id');
   }
   return ids;
 }
@@ -223,12 +286,14 @@ class FallbackTastePicker extends TastePicker {
     PickResult result;
     try {
       result = await primary.pickWithSource(request);
-    } catch (_) {
+    } catch (e) {
       try {
-        result = await fallback.pickWithSource(request);
+        result = (await fallback.pickWithSource(request))
+            .withDiagnostics(fallbackReason: 'exception ${e.runtimeType}: ${trimText('$e')}', candidatesSent: request.candidates.length);
       } catch (_) {
         result = const PickResult([], PickSource.code);
       }
+      debugPrint(describeFallback(result));
     }
     lastSource = result.source;
     return result;

@@ -240,6 +240,24 @@ void main() {
       expect(debug.stops, isNotEmpty);
     });
 
+    test('PlanDebug carries the fallback reason, the candidate count and the prompt', () async {
+      await seed(city());
+      final picker = FallbackTastePicker(GeminiTastePicker(call: (_, _) async => 'not json'), CodeTastePicker());
+      final debug = await service(picker: picker).generateDetailed(request());
+      expect(debug.source, PickSource.code);
+      expect(debug.fallbackReason, contains('invalid reply (unparseable'));
+      expect(debug.candidatesSent, greaterThan(0));
+      expect(debug.prompt, contains('You are choosing places'));
+    });
+
+    test('PlanDebug has no fallback reason when Gemini picked', () async {
+      await seed(city());
+      final picker = FallbackTastePicker(GeminiTastePicker(call: (_, _) async => '{"ids":["a","b","c","d"]}'), CodeTastePicker());
+      final debug = await service(picker: picker).generateDetailed(request());
+      expect(debug.source, PickSource.gemini);
+      expect(debug.fallbackReason, isNull);
+    });
+
     test('a picker that throws still gives a plan (code picker)', () async {
       await seed(city());
       final debug = await service(picker: ThrowingPicker()).generateDetailed(request());
