@@ -368,6 +368,78 @@ abstract class AppLocalizations {
   /// **'{count} of {total} explored'**
   String explore_explored(int count, int total);
 
+  /// No description provided for @explore_tapToZoom.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to zoom in'**
+  String get explore_tapToZoom;
+
+  /// No description provided for @explore_zoomOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom out'**
+  String get explore_zoomOut;
+
+  /// No description provided for @explore_dragToBrowse.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag to browse'**
+  String get explore_dragToBrowse;
+
+  /// No description provided for @explore_legendExplored.
+  ///
+  /// In en, this message translates to:
+  /// **'Explored'**
+  String get explore_legendExplored;
+
+  /// No description provided for @explore_legendAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Available'**
+  String get explore_legendAvailable;
+
+  /// No description provided for @explore_legendComingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming soon'**
+  String get explore_legendComingSoon;
+
+  /// No description provided for @explore_seaMediterranean.
+  ///
+  /// In en, this message translates to:
+  /// **'Mediterranean Sea'**
+  String get explore_seaMediterranean;
+
+  /// No description provided for @explore_seaRed.
+  ///
+  /// In en, this message translates to:
+  /// **'Red Sea'**
+  String get explore_seaRed;
+
+  /// No description provided for @explore_mapSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Illustrated map of Egypt\'s 27 governorates. Tap a governorate or a city to zoom in.'**
+  String get explore_mapSemantics;
+
+  /// No description provided for @explore_comingSoonTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{city} is coming soon'**
+  String explore_comingSoonTitle(String city);
+
+  /// No description provided for @explore_comingSoonBody.
+  ///
+  /// In en, this message translates to:
+  /// **'We are still collecting its places and stories. Check back soon.'**
+  String get explore_comingSoonBody;
+
+  /// No description provided for @explore_comingSoonOk.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get explore_comingSoonOk;
+
   /// No description provided for @snap_title.
   ///
   /// In en, this message translates to:
@@ -991,6 +1063,156 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'كان معبد الكرنك أكبر مجمع ديني في مصر القديمة، وبُني على مدى أكثر من ألفي عام.'**
   String get ui_gallery_narrationAr;
+
+  /// No description provided for @ui_welcome_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Every stone\nhas a story.'**
+  String get ui_welcome_title;
+
+  /// No description provided for @ui_welcome_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan trips with friends, meet fellow travelers and hear Egypt\'s history right where it happened.'**
+  String get ui_welcome_subtitle;
+
+  /// No description provided for @ui_welcome_createAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Create account'**
+  String get ui_welcome_createAccount;
+
+  /// No description provided for @ui_welcome_tagline.
+  ///
+  /// In en, this message translates to:
+  /// **'STORY · HISTORY · TERRITORY'**
+  String get ui_welcome_tagline;
+
+  /// No description provided for @ui_auth_signInHeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome back.'**
+  String get ui_auth_signInHeadline;
+
+  /// No description provided for @ui_auth_signInSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to pick up your trips.'**
+  String get ui_auth_signInSubtitle;
+
+  /// No description provided for @ui_auth_signUpHeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Start your story.'**
+  String get ui_auth_signUpHeadline;
+
+  /// No description provided for @ui_auth_signUpSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'One account for every city.'**
+  String get ui_auth_signUpSubtitle;
+
+  /// No description provided for @ui_auth_emailHint.
+  ///
+  /// In en, this message translates to:
+  /// **'name@email.com'**
+  String get ui_auth_emailHint;
+
+  /// No description provided for @ui_auth_passwordHintSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Your password'**
+  String get ui_auth_passwordHintSignIn;
+
+  /// No description provided for @ui_auth_passwordHintSignUp.
+  ///
+  /// In en, this message translates to:
+  /// **'At least 8 characters'**
+  String get ui_auth_passwordHintSignUp;
+
+  /// No description provided for @ui_auth_confirmPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm password'**
+  String get ui_auth_confirmPassword;
+
+  /// No description provided for @ui_auth_confirmHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat your password'**
+  String get ui_auth_confirmHint;
+
+  /// No description provided for @ui_auth_passwordMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Passwords don\'t match'**
+  String get ui_auth_passwordMismatch;
+
+  /// No description provided for @ui_auth_newHere.
+  ///
+  /// In en, this message translates to:
+  /// **'New to Egyptory?'**
+  String get ui_auth_newHere;
+
+  /// No description provided for @ui_auth_createAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Create account'**
+  String get ui_auth_createAccount;
+
+  /// No description provided for @ui_auth_alreadyExploring.
+  ///
+  /// In en, this message translates to:
+  /// **'Already exploring?'**
+  String get ui_auth_alreadyExploring;
+
+  /// No description provided for @ui_auth_onboardingKicker.
+  ///
+  /// In en, this message translates to:
+  /// **'One last step'**
+  String get ui_auth_onboardingKicker;
+
+  /// No description provided for @ui_auth_onboardingHeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up your\nprofile.'**
+  String get ui_auth_onboardingHeadline;
+
+  /// No description provided for @ui_auth_nameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What should we call you?'**
+  String get ui_auth_nameHint;
+
+  /// No description provided for @ui_auth_iAm.
+  ///
+  /// In en, this message translates to:
+  /// **'I am a'**
+  String get ui_auth_iAm;
+
+  /// No description provided for @ui_auth_roleTravelerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Traveler'**
+  String get ui_auth_roleTravelerTitle;
+
+  /// No description provided for @ui_auth_roleTravelerBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan trips, join groups and hear Egypt\'s stories.'**
+  String get ui_auth_roleTravelerBody;
+
+  /// No description provided for @ui_auth_roleOwnerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Restaurant owner'**
+  String get ui_auth_roleOwnerTitle;
+
+  /// No description provided for @ui_auth_roleOwnerBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Request to be featured in travelers\' plans.'**
+  String get ui_auth_roleOwnerBody;
 }
 
 class _AppLocalizationsDelegate

@@ -83,18 +83,21 @@ class _LogoPainter extends CustomPainter {
 /// sign-in screens, 28px white on Welcome. The brand name is Latin in both
 /// languages, so it is not translated.
 class LogoWordmark extends StatelessWidget {
-  const LogoWordmark({super.key, this.fontSize = 22, this.onDark = false});
+  const LogoWordmark({super.key, this.fontSize = 22, this.onDark = false, this.markSize});
 
   final double fontSize;
   final bool onDark;
+
+  /// Pin size. The wireframes use 32 beside the 22px wordmark and 38 beside 28.
+  final double? markSize;
 
   @override
   Widget build(BuildContext context) {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        LogoMark(size: fontSize * 1.9, onDark: onDark),
-        SizedBox(width: fontSize * 0.4),
+        LogoMark(size: markSize ?? fontSize * 1.45, onDark: onDark),
+        const SizedBox(width: 8),
         ExcludeSemantics(
           child: Text(
             'EGYPTORY',
@@ -105,3 +108,7 @@ class LogoWordmark extends StatelessWidget {
     );
   }
 }
+
+/// The Egyptory logo lockup (mark + EGYPTORY wordmark). Same widget as
+/// [LogoWordmark]; use [LogoMark] when only the pin is needed.
+typedef EgyptoryLogo = LogoWordmark;
