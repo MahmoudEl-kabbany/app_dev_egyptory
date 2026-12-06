@@ -9,6 +9,7 @@ import '../../../core/widgets/widgets.dart';
 import '../../explore/data/places_repository.dart';
 import '../gemini_planner_service.dart';
 import '../planner_service.dart';
+import '../stop_reasons.dart';
 import '../taste_merger.dart';
 import '../taste_picker.dart';
 
@@ -52,6 +53,7 @@ class _PlannerTesterTileState extends State<PlannerTesterTile> {
           FallbackTastePicker(GeminiTastePicker.withClient(context.read<GeminiClient>()), CodeTastePicker()),
         ),
         isPremium: () => _premium,
+        reasoner: StopReasoner.withClient(context.read<GeminiClient>()),
       );
 
   Future<void> _pickDate() async {
@@ -188,9 +190,16 @@ String describePlan(PlanDebug r) {
     if (i > 0 || stop.walkMinFromPrev != null) {
       b.writeln('    ${s.taxi ? 'taxi' : 'walk'} ${s.travelMinFromPrev} min from the previous stop');
     }
-    if (stop.note != null) b.writeln('    ${stop.note}');
+    if (stop.note != null) b.writeln('    ${stop.note!.replaceAll('\n', '\n    ')}');
   }
   if (r.scheduled.isNotEmpty) {
+    b
+      ..writeln()
+      ..writeln(r.reasons.isNotEmpty ? 'AI reasons: ${r.reasons.length} of ${r.scheduled.length} stops' : 'AI reasons: none (${r.reasonsFailure ?? 'not requested'})');
+    for (final s in r.scheduled) {
+      final reason = r.reasons[s.place.id];
+      if (reason != null) b.writeln('  ${s.place.nameEn}: $reason');
+    }
     b
       ..writeln()
       ..writeln('Totals: travel ${r.totalTravelMin} min · in hot hours ${r.totalHotMin} min · waiting ${r.totalWaitMin} min · area switches ${r.areaSwitches}');

@@ -10,6 +10,7 @@ import 'featured_rule.dart';
 import 'matrix_cache.dart';
 import 'planner_service.dart';
 import 'route_optimizer.dart';
+import 'stop_reasons.dart';
 import 'taste_merger.dart';
 import 'taste_picker.dart';
 
@@ -28,6 +29,8 @@ class PlanDebug {
     this.fallbackReason,
     this.candidatesSent,
     this.prompt,
+    this.reasons = const {},
+    this.reasonsFailure,
   });
 
   /// What [PlannerService.generatePlan] returns: ids empty, the repository assigns them.
@@ -72,6 +75,14 @@ class PlanDebug {
         return sum + (to > from ? to - from : 0);
       });
 
+  /// The AI reason for each stop (placeId -> one sentence). Also stored as the
+  /// first line of each `Stop.note`. Empty when there are none.
+  final Map<String, String> reasons;
+
+  /// Why [reasons] is empty: a failure, or why the call was skipped. Null when
+  /// there are reasons (or nothing was planned).
+  final String? reasonsFailure;
+
   /// How many times the day moves between areas (e.g. across the Nile).
   int get areaSwitches => countAreaSwitches(scheduled);
 
@@ -93,6 +104,7 @@ class GeminiPlannerService implements PlannerService {
     CheckedDistanceMatrix? checkedMatrix,
     this.isPremium,
     Future<List<Restaurant>> Function(String cityId)? restaurants,
+    this.reasoner,
   })  : _picker = picker ?? CodeTastePicker(),
         _matrix = checkedMatrix != null
             ? CachingMatrix.checked(checkedMatrix)
@@ -114,10 +126,14 @@ class GeminiPlannerService implements PlannerService {
         picker: FallbackTastePicker(GeminiTastePicker.withClient(gemini), CodeTastePicker()),
         checkedMatrix: osrm.roadDistances,
         isPremium: isPremium,
+        reasoner: StopReasoner.withClient(gemini),
       );
 
   final PlacesRepository places;
   final TastePicker _picker;
+
+  /// Writes the one-line reasons; null means none are written.
+  final StopReasoner? reasoner;
   final CachingMatrix _matrix;
   /// Whether the signed-in user is premium (premium users never get featured places).
   final bool Function()? isPremium;
@@ -238,10 +254,32 @@ class GeminiPlannerService implements PlannerService {
     }
 
     final firstOrder = after == null ? 0 : after.order + 1;
-    final stops = [
+    var stops = [
       for (var i = 0; i < route.stops.length; i++) _toStop(route.stops[i], r.dayIndex, firstOrder + i, hasPrev: i > 0 || after != null),
     ];
+    // One extra Gemini call for a reason per stop, only when Gemini made the picks.
+    var reasons = const <String, String>{};
+    String? reasonsFailure;
+    if (stops.isNotEmpty) {
+      final writer = reasoner;
+      if (writer == null) {
+        reasonsFailure = 'skipped: no reasoner is set up';
+      } else if (pick.source != PickSource.gemini) {
+        reasonsFailure = 'skipped: the code picker chose the places (Gemini was forced off or failed)';
+      } else {
+        final result = await writer.explain(stops: route.stops, tastes: tastes, conflicts: merged.conflicts);
+        if (result.hasReasons) {
+          reasons = result.reasons;
+          stops = [for (final s in stops) reasons.containsKey(s.placeId) ? attachReason(s, reasons[s.placeId]!) : s];
+        } else {
+          reasonsFailure = result.failure;
+        }
+      }
+    }
+
     return PlanDebug(
+      reasons: reasons,
+      reasonsFailure: reasonsFailure,
       stops: stops,
       scheduled: route.stops,
       dropped: route.droppedPlaceIds,
