@@ -6,8 +6,8 @@ import '../../core/config/app_config.dart';
 import '../../core/router/routes.dart';
 import '../../core/services/location_service.dart';
 import '../../core/state/session_state.dart';
-import '../../core/state/settings_state.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/widget_gallery_screen.dart';
 import '../../core/widgets/widgets.dart';
 
 /// SHARED (debug builds only). Developer tools: location simulator for the
@@ -16,12 +16,19 @@ import '../../core/widgets/widgets.dart';
 /// Open it from Settings → Developer tools, or `context.push(AppRoutes.dev)`.
 final List<RouteBase> devRoutes = [
   GoRoute(path: AppRoutes.dev, builder: (_, _) => const DevScreen()),
+  // Widget gallery (Rana): every theme token, widget and button state, EN/AR.
+  GoRoute(path: widgetGalleryPath, builder: (_, _) => const WidgetGalleryScreen()),
 ];
+
+/// Location of the widget gallery. Kept here (not in AppRoutes) so adding the
+/// debug gallery doesn't touch the shared routes file.
+const widgetGalleryPath = '/dev/gallery';
 
 class DevScreen extends StatelessWidget {
   const DevScreen({super.key});
 
   static final _routeIndex = <String, String>{
+    'Widget gallery': widgetGalleryPath,
     'Explore (map)': AppRoutes.explore,
     'City hub: Luxor': AppRoutes.city('luxor'),
     'Place: Karnak': AppRoutes.place('luxor-karnak'),
@@ -44,7 +51,6 @@ class DevScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final loc = context.watch<LocationService>();
     final session = context.watch<SessionState>();
-    final settings = context.watch<SettingsState>();
     return Scaffold(
       appBar: AppBar(title: const Text('Developer tools')),
       body: ListView(
@@ -53,12 +59,6 @@ class DevScreen extends StatelessWidget {
           const SectionTitle('Session'),
           Text('status: ${session.status.name}\nuid: ${session.uid}\nrole: ${session.role?.name}\n'
               'emulators: ${AppConfig.useEmulators}'),
-          const SectionTitle('Language'),
-          SwitchListTile(
-            title: const Text('Arabic (RTL)'),
-            value: settings.isArabic,
-            onChanged: (_) => settings.toggleLanguage(),
-          ),
           const SectionTitle('Location (demo mode)'),
           SwitchListTile(
             title: const Text('Simulated location'),

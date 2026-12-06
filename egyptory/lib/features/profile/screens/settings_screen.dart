@@ -5,33 +5,20 @@ import 'package:provider/provider.dart';
 
 import '../../../core/router/routes.dart';
 import '../../../core/state/session_state.dart';
-import '../../../core/state/settings_state.dart';
 import '../../../core/widgets/widgets.dart';
 
-/// OWNER: Mahmoud Magdy. Language switch (Arabic flips the app to RTL).
+/// OWNER: Mahmoud Magdy. The UI is English only, so there is no language option.
 /// TODO(magdy): premium toggle, notification preferences.
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final settings = context.watch<SettingsState>();
     final l10n = context.l10n;
     return Scaffold(
       appBar: AppBar(title: Text(l10n.settings_title)),
       body: ListView(
         children: [
-          ListTile(title: Text(l10n.settings_language)),
-          RadioGroup<String>(
-            groupValue: settings.languageCode,
-            onChanged: (v) => settings.setLocale(Locale(v ?? 'en')),
-            child: Column(
-              children: [
-                RadioListTile(value: 'en', title: Text(l10n.settings_english)),
-                RadioListTile(value: 'ar', title: Text(l10n.settings_arabic)),
-              ],
-            ),
-          ),
           const Divider(),
           if (kDebugMode)
             ListTile(

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../theme/app_colors.dart';
-import '../theme/app_theme.dart';
+import '../theme/app_spacing.dart';
 import 'common_widgets.dart';
 
 /// Stand-in for a screen that hasn't been built yet. Every route in the app
@@ -51,8 +51,8 @@ class PlaceholderScreen extends StatelessWidget {
           spacing: AppSpacing.sm,
           runSpacing: AppSpacing.xs,
           children: [
-            Pill('Owner: $owner', icon: Icons.person_outline),
-            if (figure != null) Pill(figure!, background: AppColors.lapisTint, icon: Icons.image_outlined),
+            Pill(context.l10n.ui_owner(owner), icon: Icons.person_outline),
+            if (figure != null) Pill(figure!, background: AppColors.skyTint, icon: Icons.image_outlined),
             Pill(context.l10n.common_comingSoon, background: AppColors.goldTint),
           ],
         ),
@@ -62,16 +62,16 @@ class PlaceholderScreen extends StatelessWidget {
         ],
         if (params.isNotEmpty) ...[
           const SizedBox(height: AppSpacing.md),
-          const SectionTitle('Route params'),
+          SectionTitle(context.l10n.ui_routeParams),
           for (final e in params.entries) Text('${e.key} = ${e.value ?? '(none)'}'),
         ],
         if (links.isNotEmpty) ...[
           const SizedBox(height: AppSpacing.md),
-          const SectionTitle('Go to'),
+          SectionTitle(context.l10n.ui_goTo),
           for (final e in links.entries)
             Padding(
               padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-              child: OutlinedButton(onPressed: () => context.push(e.value), child: Text(e.key)),
+              child: AppButton(e.key, onPressed: () => context.push(e.value), variant: AppButtonVariant.outline, size: AppButtonSize.medium),
             ),
         ],
       ],
