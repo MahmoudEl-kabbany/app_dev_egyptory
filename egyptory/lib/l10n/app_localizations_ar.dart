@@ -148,4 +148,344 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get snap_title => 'صوّر واستمع';
+
+  @override
+  String get ui_show => 'إظهار';
+
+  @override
+  String get ui_hide => 'إخفاء';
+
+  @override
+  String get ui_ai => 'ذكاء اصطناعي';
+
+  @override
+  String ui_percent(int percent) {
+    return '$percent٪';
+  }
+
+  @override
+  String ui_matchPill(int percent) {
+    return 'تطابق $percent٪';
+  }
+
+  @override
+  String ui_localCity(String city) {
+    return 'محلي · $city';
+  }
+
+  @override
+  String ui_ratingOutOf(String rating) {
+    return '$rating من 5';
+  }
+
+  @override
+  String ui_owner(String name) {
+    return 'المسؤول: $name';
+  }
+
+  @override
+  String get ui_routeParams => 'معاملات المسار';
+
+  @override
+  String get ui_goTo => 'انتقل إلى';
+
+  @override
+  String get ui_gallery_title => 'معرض المكوّنات';
+
+  @override
+  String get ui_gallery_colors => 'الألوان';
+
+  @override
+  String get ui_gallery_type => 'الخطوط';
+
+  @override
+  String get ui_gallery_buttons => 'الأزرار';
+
+  @override
+  String get ui_gallery_chips => 'الشارات والوسوم';
+
+  @override
+  String get ui_gallery_avatars => 'الصور الرمزية والتقييم';
+
+  @override
+  String get ui_gallery_inputs => 'حقول الإدخال';
+
+  @override
+  String get ui_gallery_options => 'بطاقات الخيارات';
+
+  @override
+  String get ui_gallery_cards => 'البطاقات والتنبيهات';
+
+  @override
+  String get ui_gallery_tabs => 'التبويبات والمفاتيح';
+
+  @override
+  String get ui_gallery_posters => 'الملصقات';
+
+  @override
+  String get ui_gallery_overlays => 'النوافذ والصفحات السفلية والإشعارات';
+
+  @override
+  String get ui_gallery_controls => 'عناصر التحكم';
+
+  @override
+  String get ui_gallery_states => 'الحالات';
+
+  @override
+  String get ui_gallery_headline => 'إلى أين في مصر بعد ذلك؟';
+
+  @override
+  String get ui_gallery_subtitle => 'حساب واحد لكل مدينة.';
+
+  @override
+  String get ui_gallery_body =>
+      'خطّط لرحلاتك مع أصدقائك، وتعرّف على مسافرين آخرين، واستمع إلى تاريخ مصر في المكان الذي حدث فيه.';
+
+  @override
+  String get ui_gallery_primary => 'أنشئ خطتي';
+
+  @override
+  String get ui_gallery_disabled => 'معطّل';
+
+  @override
+  String get ui_gallery_lockPlan => 'تثبيت الخطة (المنظّم)';
+
+  @override
+  String get ui_gallery_requestJoin => 'اطلب الانضمام';
+
+  @override
+  String get ui_gallery_viewPlan => 'عرض الخطة';
+
+  @override
+  String get ui_gallery_accept => 'قبول';
+
+  @override
+  String get ui_gallery_reject => 'رفض';
+
+  @override
+  String get ui_gallery_boost => 'تعزيز';
+
+  @override
+  String get ui_gallery_veto => 'اعتراض';
+
+  @override
+  String get ui_gallery_edit => 'تعديل';
+
+  @override
+  String get ui_gallery_taste1 => 'التاريخ القديم';
+
+  @override
+  String get ui_gallery_taste2 => 'أكل الشارع';
+
+  @override
+  String get ui_gallery_taste3 => 'كنوز خفية';
+
+  @override
+  String get ui_gallery_all => 'الكل';
+
+  @override
+  String get ui_gallery_french => 'الفرنسيون';
+
+  @override
+  String get ui_gallery_german => 'الألمان';
+
+  @override
+  String get ui_gallery_posterBadge => 'دليل معمّق';
+
+  @override
+  String get ui_gallery_stepOf => 'الخطوة 1 من 2';
+
+  @override
+  String get ui_gallery_live => 'مباشر';
+
+  @override
+  String get ui_gallery_luxor => 'الأقصر';
+
+  @override
+  String get ui_gallery_cairo => 'القاهرة';
+
+  @override
+  String get ui_gallery_aswan => 'أسوان';
+
+  @override
+  String get ui_gallery_luxorOther => 'Luxor';
+
+  @override
+  String get ui_gallery_cairoOther => 'Cairo';
+
+  @override
+  String get ui_gallery_aswanOther => 'Aswan';
+
+  @override
+  String get ui_gallery_karnak => 'معبد الكرنك';
+
+  @override
+  String get ui_gallery_tileSubtitle => 'اليوم 1 · 3 ساعات';
+
+  @override
+  String get ui_gallery_nameRana => 'رنا';
+
+  @override
+  String get ui_gallery_nameSalma => 'سلمى';
+
+  @override
+  String get ui_gallery_nameOmar => 'عمر';
+
+  @override
+  String get ui_gallery_emailHint => 'name@email.com';
+
+  @override
+  String get ui_gallery_passwordHint => '8 أحرف على الأقل';
+
+  @override
+  String get ui_gallery_errorText => 'أدخل بريدًا إلكترونيًا صالحًا';
+
+  @override
+  String get ui_gallery_roleTraveler => 'مسافر';
+
+  @override
+  String get ui_gallery_roleTravelerSub =>
+      'خطّط لرحلاتك وانضم إلى المجموعات واستمع إلى قصص مصر.';
+
+  @override
+  String get ui_gallery_roleOwner => 'صاحب مطعم';
+
+  @override
+  String get ui_gallery_roleOwnerSub => 'اطلب أن يظهر مطعمك في خطط المسافرين.';
+
+  @override
+  String get ui_gallery_visOnlyMe => 'أنا فقط';
+
+  @override
+  String get ui_gallery_visOnlyMeSub => 'خاص بحسابك';
+
+  @override
+  String get ui_gallery_visGroup => 'مجموعتي';
+
+  @override
+  String get ui_gallery_visGroupSub => 'سلمى وعمر وأنت في هذه الرحلة';
+
+  @override
+  String get ui_gallery_aiReason =>
+      'اخترتما معًا أكل الشارع والتاريخ الفاطمي والإيقاع الهادئ.';
+
+  @override
+  String get ui_gallery_summaryTitle => 'ماذا يقول المسافرون الفرنسيون';
+
+  @override
+  String get ui_gallery_summaryCaption => 'ذكاء اصطناعي · 38 مراجعة';
+
+  @override
+  String get ui_gallery_summaryText =>
+      'اذهب في السابعة صباحًا قبل الحافلات السياحية. قاعة الأعمدة هي الأجمل. لا تنسَ القبعة.';
+
+  @override
+  String get ui_gallery_bannerText =>
+      'من يمكنه الطلب: الجميع · من 20 إلى 40 سنة';
+
+  @override
+  String get ui_gallery_statPlans => 'خطط انضم إليها';
+
+  @override
+  String get ui_gallery_statRating => 'تقييم رفاق الرحلة';
+
+  @override
+  String get ui_gallery_statCities => 'مدن تم استكشافها';
+
+  @override
+  String get ui_gallery_tabReviews => 'المراجعات';
+
+  @override
+  String get ui_gallery_tabTips => 'نصائح المحليين (12)';
+
+  @override
+  String get ui_gallery_tabAbout => 'نبذة';
+
+  @override
+  String get ui_gallery_thirty => '30 ثانية';
+
+  @override
+  String get ui_gallery_deeper => 'تعمّق أكثر';
+
+  @override
+  String get ui_gallery_boostedBy => 'عزّزه عمر';
+
+  @override
+  String get ui_gallery_womenOnly => 'للنساء فقط';
+
+  @override
+  String get ui_gallery_showDialog => 'عرض نافذة';
+
+  @override
+  String get ui_gallery_showSheet => 'عرض صفحة سفلية';
+
+  @override
+  String get ui_gallery_showSnack => 'عرض إشعار';
+
+  @override
+  String get ui_gallery_dialogTitle => 'حذف هذه الخطة؟';
+
+  @override
+  String get ui_gallery_dialogBody => 'لا يمكن التراجع عن هذا.';
+
+  @override
+  String get ui_gallery_snack => 'تم حفظ الخطة';
+
+  @override
+  String get ui_gallery_sheetTitle => 'من يمكنه رؤية هذه الصورة؟';
+
+  @override
+  String get ui_gallery_switchLabel =>
+      'بريميوم: بدون أماكن مميّزة، تُختار المحطات حسب التقييم والملاءمة فقط';
+
+  @override
+  String ui_daysCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count يوم',
+      many: '$count يومًا',
+      few: '$count أيام',
+      two: 'يومان',
+      one: 'يوم واحد',
+      zero: '0 يوم',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ui_dayN(int n) {
+    return 'اليوم $n';
+  }
+
+  @override
+  String get ui_increase => 'أيام أكثر';
+
+  @override
+  String get ui_decrease => 'أيام أقل';
+
+  @override
+  String get ui_voiceInput => 'إدخال صوتي';
+
+  @override
+  String get ui_gallery_more => 'عناصر المخطط والمدينة';
+
+  @override
+  String get ui_gallery_shortcutPlan => 'خطط رحلة';
+
+  @override
+  String get ui_gallery_shortcutSnap => 'صوّر';
+
+  @override
+  String get ui_gallery_shortcutFood => 'أكل محلي';
+
+  @override
+  String get ui_gallery_askHint => 'اسأل عن هذا المكان';
+
+  @override
+  String get ui_gallery_karnakAr => 'معبد الكرنك';
+
+  @override
+  String get ui_gallery_narrationAr =>
+      'كان معبد الكرنك أكبر مجمع ديني في مصر القديمة، وبُني على مدى أكثر من ألفي عام.';
 }

@@ -373,6 +373,624 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Snap and Listen'**
   String get snap_title;
+
+  /// No description provided for @ui_show.
+  ///
+  /// In en, this message translates to:
+  /// **'Show'**
+  String get ui_show;
+
+  /// No description provided for @ui_hide.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide'**
+  String get ui_hide;
+
+  /// No description provided for @ui_ai.
+  ///
+  /// In en, this message translates to:
+  /// **'AI'**
+  String get ui_ai;
+
+  /// No description provided for @ui_percent.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}%'**
+  String ui_percent(int percent);
+
+  /// No description provided for @ui_matchPill.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% match'**
+  String ui_matchPill(int percent);
+
+  /// No description provided for @ui_localCity.
+  ///
+  /// In en, this message translates to:
+  /// **'Local · {city}'**
+  String ui_localCity(String city);
+
+  /// No description provided for @ui_ratingOutOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{rating} out of 5'**
+  String ui_ratingOutOf(String rating);
+
+  /// No description provided for @ui_owner.
+  ///
+  /// In en, this message translates to:
+  /// **'Owner: {name}'**
+  String ui_owner(String name);
+
+  /// No description provided for @ui_routeParams.
+  ///
+  /// In en, this message translates to:
+  /// **'Route params'**
+  String get ui_routeParams;
+
+  /// No description provided for @ui_goTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to'**
+  String get ui_goTo;
+
+  /// No description provided for @ui_gallery_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Widget gallery'**
+  String get ui_gallery_title;
+
+  /// No description provided for @ui_gallery_colors.
+  ///
+  /// In en, this message translates to:
+  /// **'Colors'**
+  String get ui_gallery_colors;
+
+  /// No description provided for @ui_gallery_type.
+  ///
+  /// In en, this message translates to:
+  /// **'Typography'**
+  String get ui_gallery_type;
+
+  /// No description provided for @ui_gallery_buttons.
+  ///
+  /// In en, this message translates to:
+  /// **'Buttons'**
+  String get ui_gallery_buttons;
+
+  /// No description provided for @ui_gallery_chips.
+  ///
+  /// In en, this message translates to:
+  /// **'Chips and badges'**
+  String get ui_gallery_chips;
+
+  /// No description provided for @ui_gallery_avatars.
+  ///
+  /// In en, this message translates to:
+  /// **'Avatars and ratings'**
+  String get ui_gallery_avatars;
+
+  /// No description provided for @ui_gallery_inputs.
+  ///
+  /// In en, this message translates to:
+  /// **'Inputs'**
+  String get ui_gallery_inputs;
+
+  /// No description provided for @ui_gallery_options.
+  ///
+  /// In en, this message translates to:
+  /// **'Option cards'**
+  String get ui_gallery_options;
+
+  /// No description provided for @ui_gallery_cards.
+  ///
+  /// In en, this message translates to:
+  /// **'Cards and callouts'**
+  String get ui_gallery_cards;
+
+  /// No description provided for @ui_gallery_tabs.
+  ///
+  /// In en, this message translates to:
+  /// **'Tabs and toggles'**
+  String get ui_gallery_tabs;
+
+  /// No description provided for @ui_gallery_posters.
+  ///
+  /// In en, this message translates to:
+  /// **'Posters'**
+  String get ui_gallery_posters;
+
+  /// No description provided for @ui_gallery_overlays.
+  ///
+  /// In en, this message translates to:
+  /// **'Dialogs, sheets, snackbars'**
+  String get ui_gallery_overlays;
+
+  /// No description provided for @ui_gallery_controls.
+  ///
+  /// In en, this message translates to:
+  /// **'Controls'**
+  String get ui_gallery_controls;
+
+  /// No description provided for @ui_gallery_states.
+  ///
+  /// In en, this message translates to:
+  /// **'States'**
+  String get ui_gallery_states;
+
+  /// No description provided for @ui_gallery_headline.
+  ///
+  /// In en, this message translates to:
+  /// **'Where in Egypt next?'**
+  String get ui_gallery_headline;
+
+  /// No description provided for @ui_gallery_subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'One account for every city.'**
+  String get ui_gallery_subtitle;
+
+  /// No description provided for @ui_gallery_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan trips with friends, meet fellow travelers and hear Egypt\'s history right where it happened.'**
+  String get ui_gallery_body;
+
+  /// No description provided for @ui_gallery_primary.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate my plan'**
+  String get ui_gallery_primary;
+
+  /// No description provided for @ui_gallery_disabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Disabled'**
+  String get ui_gallery_disabled;
+
+  /// No description provided for @ui_gallery_lockPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Lock plan (organizer)'**
+  String get ui_gallery_lockPlan;
+
+  /// No description provided for @ui_gallery_requestJoin.
+  ///
+  /// In en, this message translates to:
+  /// **'Request to join'**
+  String get ui_gallery_requestJoin;
+
+  /// No description provided for @ui_gallery_viewPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'View plan'**
+  String get ui_gallery_viewPlan;
+
+  /// No description provided for @ui_gallery_accept.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept'**
+  String get ui_gallery_accept;
+
+  /// No description provided for @ui_gallery_reject.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject'**
+  String get ui_gallery_reject;
+
+  /// No description provided for @ui_gallery_boost.
+  ///
+  /// In en, this message translates to:
+  /// **'Boost'**
+  String get ui_gallery_boost;
+
+  /// No description provided for @ui_gallery_veto.
+  ///
+  /// In en, this message translates to:
+  /// **'Veto'**
+  String get ui_gallery_veto;
+
+  /// No description provided for @ui_gallery_edit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get ui_gallery_edit;
+
+  /// No description provided for @ui_gallery_taste1.
+  ///
+  /// In en, this message translates to:
+  /// **'Ancient history'**
+  String get ui_gallery_taste1;
+
+  /// No description provided for @ui_gallery_taste2.
+  ///
+  /// In en, this message translates to:
+  /// **'Street food'**
+  String get ui_gallery_taste2;
+
+  /// No description provided for @ui_gallery_taste3.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden gems'**
+  String get ui_gallery_taste3;
+
+  /// No description provided for @ui_gallery_all.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get ui_gallery_all;
+
+  /// No description provided for @ui_gallery_french.
+  ///
+  /// In en, this message translates to:
+  /// **'French'**
+  String get ui_gallery_french;
+
+  /// No description provided for @ui_gallery_german.
+  ///
+  /// In en, this message translates to:
+  /// **'German'**
+  String get ui_gallery_german;
+
+  /// No description provided for @ui_gallery_posterBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Deep guide'**
+  String get ui_gallery_posterBadge;
+
+  /// No description provided for @ui_gallery_stepOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Step 1 of 2'**
+  String get ui_gallery_stepOf;
+
+  /// No description provided for @ui_gallery_live.
+  ///
+  /// In en, this message translates to:
+  /// **'LIVE'**
+  String get ui_gallery_live;
+
+  /// No description provided for @ui_gallery_luxor.
+  ///
+  /// In en, this message translates to:
+  /// **'Luxor'**
+  String get ui_gallery_luxor;
+
+  /// No description provided for @ui_gallery_cairo.
+  ///
+  /// In en, this message translates to:
+  /// **'Cairo'**
+  String get ui_gallery_cairo;
+
+  /// No description provided for @ui_gallery_aswan.
+  ///
+  /// In en, this message translates to:
+  /// **'Aswan'**
+  String get ui_gallery_aswan;
+
+  /// No description provided for @ui_gallery_luxorOther.
+  ///
+  /// In en, this message translates to:
+  /// **'الأقصر'**
+  String get ui_gallery_luxorOther;
+
+  /// No description provided for @ui_gallery_cairoOther.
+  ///
+  /// In en, this message translates to:
+  /// **'القاهرة'**
+  String get ui_gallery_cairoOther;
+
+  /// No description provided for @ui_gallery_aswanOther.
+  ///
+  /// In en, this message translates to:
+  /// **'أسوان'**
+  String get ui_gallery_aswanOther;
+
+  /// No description provided for @ui_gallery_karnak.
+  ///
+  /// In en, this message translates to:
+  /// **'Karnak Temple'**
+  String get ui_gallery_karnak;
+
+  /// No description provided for @ui_gallery_tileSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Day 1 · 3 h'**
+  String get ui_gallery_tileSubtitle;
+
+  /// No description provided for @ui_gallery_nameRana.
+  ///
+  /// In en, this message translates to:
+  /// **'Rana'**
+  String get ui_gallery_nameRana;
+
+  /// No description provided for @ui_gallery_nameSalma.
+  ///
+  /// In en, this message translates to:
+  /// **'Salma'**
+  String get ui_gallery_nameSalma;
+
+  /// No description provided for @ui_gallery_nameOmar.
+  ///
+  /// In en, this message translates to:
+  /// **'Omar'**
+  String get ui_gallery_nameOmar;
+
+  /// No description provided for @ui_gallery_emailHint.
+  ///
+  /// In en, this message translates to:
+  /// **'name@email.com'**
+  String get ui_gallery_emailHint;
+
+  /// No description provided for @ui_gallery_passwordHint.
+  ///
+  /// In en, this message translates to:
+  /// **'At least 8 characters'**
+  String get ui_gallery_passwordHint;
+
+  /// No description provided for @ui_gallery_errorText.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email address'**
+  String get ui_gallery_errorText;
+
+  /// No description provided for @ui_gallery_roleTraveler.
+  ///
+  /// In en, this message translates to:
+  /// **'Traveler'**
+  String get ui_gallery_roleTraveler;
+
+  /// No description provided for @ui_gallery_roleTravelerSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan trips, join groups and hear Egypt\'s stories.'**
+  String get ui_gallery_roleTravelerSub;
+
+  /// No description provided for @ui_gallery_roleOwner.
+  ///
+  /// In en, this message translates to:
+  /// **'Restaurant owner'**
+  String get ui_gallery_roleOwner;
+
+  /// No description provided for @ui_gallery_roleOwnerSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Request to be featured in travelers\' plans.'**
+  String get ui_gallery_roleOwnerSub;
+
+  /// No description provided for @ui_gallery_visOnlyMe.
+  ///
+  /// In en, this message translates to:
+  /// **'Only me'**
+  String get ui_gallery_visOnlyMe;
+
+  /// No description provided for @ui_gallery_visOnlyMeSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Private to your account'**
+  String get ui_gallery_visOnlyMeSub;
+
+  /// No description provided for @ui_gallery_visGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'My group'**
+  String get ui_gallery_visGroup;
+
+  /// No description provided for @ui_gallery_visGroupSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Salma, Omar and you in this trip'**
+  String get ui_gallery_visGroupSub;
+
+  /// No description provided for @ui_gallery_aiReason.
+  ///
+  /// In en, this message translates to:
+  /// **'You both picked street food, Fatimid history and a slow pace.'**
+  String get ui_gallery_aiReason;
+
+  /// No description provided for @ui_gallery_summaryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What French travelers say'**
+  String get ui_gallery_summaryTitle;
+
+  /// No description provided for @ui_gallery_summaryCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'AI · 38 reviews'**
+  String get ui_gallery_summaryCaption;
+
+  /// No description provided for @ui_gallery_summaryText.
+  ///
+  /// In en, this message translates to:
+  /// **'Go at 7 am before the tour buses. The hypostyle hall is the highlight. Bring a hat.'**
+  String get ui_gallery_summaryText;
+
+  /// No description provided for @ui_gallery_bannerText.
+  ///
+  /// In en, this message translates to:
+  /// **'Who can request: everyone · ages 20 to 40'**
+  String get ui_gallery_bannerText;
+
+  /// No description provided for @ui_gallery_statPlans.
+  ///
+  /// In en, this message translates to:
+  /// **'plans joined'**
+  String get ui_gallery_statPlans;
+
+  /// No description provided for @ui_gallery_statRating.
+  ///
+  /// In en, this message translates to:
+  /// **'trip-mate rating'**
+  String get ui_gallery_statRating;
+
+  /// No description provided for @ui_gallery_statCities.
+  ///
+  /// In en, this message translates to:
+  /// **'cities explored'**
+  String get ui_gallery_statCities;
+
+  /// No description provided for @ui_gallery_tabReviews.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviews'**
+  String get ui_gallery_tabReviews;
+
+  /// No description provided for @ui_gallery_tabTips.
+  ///
+  /// In en, this message translates to:
+  /// **'Local tips (12)'**
+  String get ui_gallery_tabTips;
+
+  /// No description provided for @ui_gallery_tabAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get ui_gallery_tabAbout;
+
+  /// No description provided for @ui_gallery_thirty.
+  ///
+  /// In en, this message translates to:
+  /// **'30 s'**
+  String get ui_gallery_thirty;
+
+  /// No description provided for @ui_gallery_deeper.
+  ///
+  /// In en, this message translates to:
+  /// **'Go deeper'**
+  String get ui_gallery_deeper;
+
+  /// No description provided for @ui_gallery_boostedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Boosted by Omar'**
+  String get ui_gallery_boostedBy;
+
+  /// No description provided for @ui_gallery_womenOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Women only'**
+  String get ui_gallery_womenOnly;
+
+  /// No description provided for @ui_gallery_showDialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Show dialog'**
+  String get ui_gallery_showDialog;
+
+  /// No description provided for @ui_gallery_showSheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Show bottom sheet'**
+  String get ui_gallery_showSheet;
+
+  /// No description provided for @ui_gallery_showSnack.
+  ///
+  /// In en, this message translates to:
+  /// **'Show snackbar'**
+  String get ui_gallery_showSnack;
+
+  /// No description provided for @ui_gallery_dialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this plan?'**
+  String get ui_gallery_dialogTitle;
+
+  /// No description provided for @ui_gallery_dialogBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This can\'t be undone.'**
+  String get ui_gallery_dialogBody;
+
+  /// No description provided for @ui_gallery_snack.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan saved'**
+  String get ui_gallery_snack;
+
+  /// No description provided for @ui_gallery_sheetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Who can see this photo?'**
+  String get ui_gallery_sheetTitle;
+
+  /// No description provided for @ui_gallery_switchLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium: no featured places, stops are chosen by rating and fit only'**
+  String get ui_gallery_switchLabel;
+
+  /// No description provided for @ui_daysCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day} other{{count} days}}'**
+  String ui_daysCount(int count);
+
+  /// No description provided for @ui_dayN.
+  ///
+  /// In en, this message translates to:
+  /// **'Day {n}'**
+  String ui_dayN(int n);
+
+  /// No description provided for @ui_increase.
+  ///
+  /// In en, this message translates to:
+  /// **'More days'**
+  String get ui_increase;
+
+  /// No description provided for @ui_decrease.
+  ///
+  /// In en, this message translates to:
+  /// **'Fewer days'**
+  String get ui_decrease;
+
+  /// No description provided for @ui_voiceInput.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice input'**
+  String get ui_voiceInput;
+
+  /// No description provided for @ui_gallery_more.
+  ///
+  /// In en, this message translates to:
+  /// **'Planner and city pieces'**
+  String get ui_gallery_more;
+
+  /// No description provided for @ui_gallery_shortcutPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan a trip'**
+  String get ui_gallery_shortcutPlan;
+
+  /// No description provided for @ui_gallery_shortcutSnap.
+  ///
+  /// In en, this message translates to:
+  /// **'Snap'**
+  String get ui_gallery_shortcutSnap;
+
+  /// No description provided for @ui_gallery_shortcutFood.
+  ///
+  /// In en, this message translates to:
+  /// **'Local food'**
+  String get ui_gallery_shortcutFood;
+
+  /// No description provided for @ui_gallery_askHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask about this place'**
+  String get ui_gallery_askHint;
+
+  /// No description provided for @ui_gallery_karnakAr.
+  ///
+  /// In en, this message translates to:
+  /// **'معبد الكرنك'**
+  String get ui_gallery_karnakAr;
+
+  /// No description provided for @ui_gallery_narrationAr.
+  ///
+  /// In en, this message translates to:
+  /// **'كان معبد الكرنك أكبر مجمع ديني في مصر القديمة، وبُني على مدى أكثر من ألفي عام.'**
+  String get ui_gallery_narrationAr;
 }
 
 class _AppLocalizationsDelegate
