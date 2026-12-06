@@ -112,6 +112,8 @@ class RouteOptimizer {
 
   final DistanceMatrix _matrix;
 
+  /// [maxStops] overrides the pace's stop cap (the featured rule allows one more).
+  ///
   /// Never throws. If the matrix fails it falls back to straight-line meters,
   /// and if anything else goes wrong it returns an empty route with a note.
   Future<OptimizedRoute> optimize({
@@ -120,9 +122,10 @@ class RouteOptimizer {
     int startMinute = defaultStartMinute,
     required Pace pace,
     LatLng? startPoint,
+    int? maxStops,
   }) async {
     try {
-      return await _optimize(places, day, startMinute, pace, startPoint);
+      return await _optimize(places, day, startMinute, pace, startPoint, maxStops);
     } catch (_) {
       return OptimizedRoute(
         droppedPlaceIds: [for (final p in places) p.id],
@@ -137,6 +140,7 @@ class RouteOptimizer {
     int startMinute,
     Pace pace,
     LatLng? startPoint,
+    int? maxStops,
   ) async {
     // Same place twice from the picker: keep the first.
     final seen = <String>{};
@@ -162,7 +166,7 @@ class RouteOptimizer {
     }
 
     // Rule 4: pace cap, keeping the first N in picker order.
-    final cap = paceStopCap[pace] ?? paceStopCap[Pace.medium]!;
+    final cap = maxStops ?? paceStopCap[pace] ?? paceStopCap[Pace.medium]!;
     final kept = open.take(cap).toList();
     for (final p in open.skip(cap)) {
       reasons[p.id] = '${p.nameEn} was left out: the ${pace.name} pace allows $cap stops a day.';

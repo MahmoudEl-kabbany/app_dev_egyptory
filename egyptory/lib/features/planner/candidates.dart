@@ -7,7 +7,8 @@ const int maxCandidates = 14;
 /// city has them, so a day can always have a meal.
 const int minMealCandidates = 2;
 
-/// Bonus for a place tagged `hidden-gems`, whether or not the group picked it.
+/// Bonus for a place tagged `hidden-gems`, only when the group's tastes include
+/// the `hidden-gems` slug. Without it the tag is just another tag.
 const double hiddenGemBonus = 0.5;
 const String hiddenGemTag = 'hidden-gems';
 
@@ -61,7 +62,9 @@ int matchingTags(Place place, List<String> mergedTastes) {
 }
 
 double scorePlace(Place place, List<String> mergedTastes) {
-  final hidden = place.tags.any((t) => t.trim().toLowerCase() == hiddenGemTag) ? hiddenGemBonus : 0.0;
+  final wantsGems = mergedTastes.any((t) => t.trim().toLowerCase() == hiddenGemTag);
+  final isGem = place.tags.any((t) => t.trim().toLowerCase() == hiddenGemTag);
+  final hidden = wantsGems && isGem ? hiddenGemBonus : 0.0;
   return matchingTags(place, mergedTastes) + hidden + place.ratingAvg / 10;
 }
 

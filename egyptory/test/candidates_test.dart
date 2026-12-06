@@ -119,15 +119,29 @@ void main() {
       expect(matchingTags(place('p', tags: [' Temples ']), [' TEMPLES']), 1);
     });
 
-    test('hidden-gems adds 0.5 even when the group did not ask for it', () {
+    test('hidden-gems adds nothing when the group did not ask for it', () {
       final r = build([place('plain', tags: ['temples']), place('gem', tags: ['temples', 'hidden-gems'])], tastes: ['temples']);
+      expect([for (final c in r) c.score], [1.0, 1.0]);
+      expect(ids(r), ['gem', 'plain']); // equal scores: by id
+    });
+
+    test('hidden-gems adds 0.5 when the group asked for it, on top of the tag match', () {
+      final r = build(
+        [place('plain', tags: ['temples']), place('gem', tags: ['temples', 'hidden-gems'])],
+        tastes: ['temples', 'hidden-gems'],
+      );
       expect(ids(r), ['gem', 'plain']);
-      expect(r.first.score, 1.5);
+      expect(r.first.score, 2.5); // temples 1 + hidden-gems tag 1 + bonus 0.5
       expect(r.last.score, 1.0);
     });
 
-    test('hidden-gems asked for scores 1.5: the tag match plus the bonus', () {
-      final r = build([place('gem', tags: ['hidden-gems'])], tastes: ['hidden-gems']);
+    test('the bonus only goes to places that carry the tag', () {
+      final r = build([place('plain', tags: ['temples'])], tastes: ['hidden-gems']);
+      expect(r.single.score, 0);
+    });
+
+    test('the hidden-gems slug is matched ignoring case and spaces', () {
+      final r = build([place('gem', tags: ['hidden-gems'])], tastes: [' Hidden-Gems ']);
       expect(r.single.score, 1.5);
     });
 
@@ -138,9 +152,9 @@ void main() {
       expect(r.last.score, 0);
     });
 
-    test('no tastes at all still ranks by hidden gems and rating', () {
+    test('no tastes at all ranks by rating only (no hidden-gems bonus)', () {
       final r = build([place('a'), place('b', rating: 5), place('c', tags: ['hidden-gems'])]);
-      expect(ids(r), ['b', 'c', 'a']); // 0.5, 0.5, 0.0 -> the tie goes by id
+      expect(ids(r), ['b', 'a', 'c']); // 0.5, then 0 and 0 by id
     });
   });
 
