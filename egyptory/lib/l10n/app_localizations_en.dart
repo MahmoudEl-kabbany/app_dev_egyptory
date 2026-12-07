@@ -187,6 +187,109 @@ class AppLocalizationsEn extends AppLocalizations {
   String get explore_comingSoonOk => 'Got it';
 
   @override
+  String explore_hubPlaceCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count places',
+      one: '1 place',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String explore_hubPlacesIn(String city) {
+    return 'Places in $city';
+  }
+
+  @override
+  String explore_hubStartTrip(String city) {
+    return 'Start a $city trip with friends';
+  }
+
+  @override
+  String get explore_hubPlanTrip => 'Plan trip';
+
+  @override
+  String get explore_hubSnap => 'Snap';
+
+  @override
+  String get explore_hubToday => 'Explore today';
+
+  @override
+  String explore_hubEmpty(String city) {
+    return 'No places here yet. $city is coming soon.';
+  }
+
+  @override
+  String get explore_hubHiddenGem => 'Hidden gem';
+
+  @override
+  String get explore_hubOpenNow => 'Open now';
+
+  @override
+  String get explore_hubClosedNow => 'Closed now';
+
+  @override
+  String get explore_hubClosedToday => 'Closed today';
+
+  @override
+  String explore_hubVisit(int minutes) {
+    return '~$minutes min';
+  }
+
+  @override
+  String get explore_themeIslamic => 'Islamic';
+
+  @override
+  String get explore_themeCoptic => 'Coptic';
+
+  @override
+  String get explore_themePharaonic => 'Pharaonic';
+
+  @override
+  String get explore_themeNile => 'Nile';
+
+  @override
+  String get explore_themeHiddenGems => 'Hidden gems';
+
+  @override
+  String get explore_themeFood => 'Food';
+
+  @override
+  String get explore_typeMonument => 'Monument';
+
+  @override
+  String get explore_typeMuseum => 'Museum';
+
+  @override
+  String get explore_typeMosque => 'Mosque';
+
+  @override
+  String get explore_typeChurch => 'Church';
+
+  @override
+  String get explore_typeTemple => 'Temple';
+
+  @override
+  String get explore_typeMarket => 'Market';
+
+  @override
+  String get explore_typeNature => 'Nature';
+
+  @override
+  String get explore_typeViewpoint => 'Viewpoint';
+
+  @override
+  String get explore_typeRestaurant => 'Restaurant';
+
+  @override
+  String get explore_typeCafe => 'Cafe';
+
+  @override
+  String get explore_typeOther => 'Place';
+
+  @override
   String get snap_title => 'Snap and Listen';
 
   @override

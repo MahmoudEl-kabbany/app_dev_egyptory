@@ -80,6 +80,60 @@
   },
   "explore_comingSoonBody": "We are still collecting its places and stories. Check back soon.",
   "explore_comingSoonOk": "Got it",
+  "explore_hubPlaceCount": "{count, plural, =1{1 place} other{{count} places}}",
+  "@explore_hubPlaceCount": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "explore_hubPlacesIn": "Places in {city}",
+  "@explore_hubPlacesIn": {
+    "placeholders": {
+      "city": {"type": "String"}
+    }
+  },
+  "explore_hubStartTrip": "Start a {city} trip with friends",
+  "@explore_hubStartTrip": {
+    "placeholders": {
+      "city": {"type": "String"}
+    }
+  },
+  "explore_hubPlanTrip": "Plan trip",
+  "explore_hubSnap": "Snap",
+  "explore_hubToday": "Explore today",
+  "explore_hubEmpty": "No places here yet. {city} is coming soon.",
+  "@explore_hubEmpty": {
+    "placeholders": {
+      "city": {"type": "String"}
+    }
+  },
+  "explore_hubHiddenGem": "Hidden gem",
+  "explore_hubOpenNow": "Open now",
+  "explore_hubClosedNow": "Closed now",
+  "explore_hubClosedToday": "Closed today",
+  "explore_hubVisit": "~{minutes} min",
+  "@explore_hubVisit": {
+    "placeholders": {
+      "minutes": {"type": "int"}
+    }
+  },
+  "explore_themeIslamic": "Islamic",
+  "explore_themeCoptic": "Coptic",
+  "explore_themePharaonic": "Pharaonic",
+  "explore_themeNile": "Nile",
+  "explore_themeHiddenGems": "Hidden gems",
+  "explore_themeFood": "Food",
+  "explore_typeMonument": "Monument",
+  "explore_typeMuseum": "Museum",
+  "explore_typeMosque": "Mosque",
+  "explore_typeChurch": "Church",
+  "explore_typeTemple": "Temple",
+  "explore_typeMarket": "Market",
+  "explore_typeNature": "Nature",
+  "explore_typeViewpoint": "Viewpoint",
+  "explore_typeRestaurant": "Restaurant",
+  "explore_typeCafe": "Cafe",
+  "explore_typeOther": "Place",
   "snap_title": "Snap and Listen",
 
   "@@x-section-ui": "---------------- ui kit: core/theme + core/widgets + widget gallery (Rana Ali) ----------------",
