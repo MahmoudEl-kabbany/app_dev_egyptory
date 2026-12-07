@@ -92,7 +92,7 @@ class DevScreen extends StatelessWidget {
               title: Text(e.key),
               subtitle: Text(e.value),
               trailing: const Icon(Icons.chevron_right),
-              onTap: () => context.push(e.value),
+              onTap: () => context.go(e.value),
             ),
         ],
       ),

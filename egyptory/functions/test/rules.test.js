@@ -147,14 +147,15 @@ test("votes: one per user per stop, only members", async () => {
 test("reviews: require a verified check-in", async () => {
   const review = { authorId: "bob", targetType: "place", targetId: "karnak", rating: 5, text: "Wow", hidden: false, tripId: null };
   await assertFails(setDoc(doc(as("bob"), "reviews/r1"), review));
-  await assertSucceeds(setDoc(doc(as("bob"), "checkIns/bob_karnak"), { uid: "bob", placeId: "karnak", verified: true }));
+  await seed((db) => setDoc(doc(db, "checkIns/bob_karnak"), { uid: "bob", placeId: "karnak", verified: true }));
   await assertSucceeds(setDoc(doc(as("bob"), "reviews/r1"), review));
 });
 
 test("tips: the Local badge must match the author's home city", async () => {
   await seed((db) => setDoc(doc(db, "users/bob"), { role: "traveler", homeCityId: "luxor" }));
-  await assertSucceeds(setDoc(doc(as("bob"), "tips/t1"), { authorId: "bob", cityId: "luxor", placeId: "p", text: "x", isLocal: true }));
-  await assertFails(setDoc(doc(as("bob"), "tips/t2"), { authorId: "bob", cityId: "cairo", placeId: "p", text: "x", isLocal: true }));
+  await seed((db) => setDoc(doc(db, "places/p"), { cityId: "luxor" }));
+  await assertSucceeds(setDoc(doc(as("bob"), "tips/t1"), { authorId: "bob", cityId: "luxor", placeId: "p", text: "x", isLocal: true, hidden: false }));
+  await assertFails(setDoc(doc(as("bob"), "tips/t2"), { authorId: "bob", cityId: "cairo", placeId: "p", text: "x", isLocal: true, hidden: false }));
 });
 
 test("places are read-only for clients", async () => {
@@ -166,4 +167,34 @@ test("aiUsage: daily snap counter can only go up by one, max 20", async () => {
   await assertSucceeds(updateDoc(doc(as("alice"), "aiUsage/alice_20261203"), { count: 2 }));
   await assertFails(updateDoc(doc(as("alice"), "aiUsage/alice_20261203"), { count: 10 }));
   await assertFails(setDoc(doc(as("bob"), "aiUsage/alice_20261204"), { count: 1 }));
+});
+
+test("check-ins and history: server writes only, history private", async () => {
+  await assertFails(setDoc(doc(as("bob"), "checkIns/bob_karnak"), {uid: "bob", placeId: "karnak", verified: true}));
+  await seed((db) => setDoc(doc(db, "users/bob/visits/v1"), {uid: "bob", placeId: "karnak"}));
+  await assertSucceeds(getDoc(doc(as("bob"), "users/bob/visits/v1")));
+  await assertFails(getDoc(doc(as("alice"), "users/bob/visits/v1")));
+  await assertFails(setDoc(doc(as("bob"), "users/bob/visits/v2"), {uid: "bob"}));
+});
+
+test("feedback: trip reviews and reserved IDs require the server", async () => {
+  await seed(async (db) => {
+    await setDoc(doc(db, "trips/t1"), {status: "completed", cityId: "luxor", memberIds: ["bob", "alice"]});
+    await setDoc(doc(db, "checkIns/bob_karnak"), {uid: "bob", placeId: "karnak", verified: true});
+  });
+  const row = {authorId: "bob", targetType: "place", targetId: "karnak", rating: 5, text: "Good", hidden: false};
+  await assertFails(setDoc(doc(as("bob"), "reviews/auto"), {...row, tripId: "t1"}));
+  await assertFails(setDoc(doc(as("bob"), "reviews/feedback_fake"), row));
+  await assertSucceeds(getDoc(doc(as("bob"), "reviews/new-draft")));
+});
+
+test("tips: reject a mismatched city and hide moderated tips from others", async () => {
+  await seed(async (db) => {
+    await setDoc(doc(db, "users/bob"), {homeCityId: "luxor"});
+    await setDoc(doc(db, "places/p"), {cityId: "cairo"});
+    await setDoc(doc(db, "tips/hidden"), {authorId: "bob", hidden: true});
+  });
+  await assertFails(setDoc(doc(as("bob"), "tips/forged"), {authorId: "bob", placeId: "p", cityId: "luxor", text: "x", isLocal: true, hidden: false}));
+  await assertFails(getDoc(doc(as("alice"), "tips/hidden")));
+  await assertSucceeds(getDoc(doc(as("bob"), "tips/hidden")));
 });

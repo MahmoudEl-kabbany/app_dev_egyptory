@@ -242,6 +242,12 @@ abstract class AppLocalizations {
   /// **'Sign in'**
   String get auth_signIn;
 
+  /// No description provided for @auth_sessionExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session expired. Sign in again to finish setting up your profile.'**
+  String get auth_sessionExpired;
+
   /// No description provided for @auth_signUp.
   ///
   /// In en, this message translates to:
@@ -1603,6 +1609,216 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Rated {rating} out of 5'**
   String place_ratingLabel(String rating);
+
+  /// No description provided for @passport_checkIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Check in'**
+  String get passport_checkIn;
+
+  /// No description provided for @passport_nearby.
+  ///
+  /// In en, this message translates to:
+  /// **'Move within 250 metres to check in.'**
+  String get passport_nearby;
+
+  /// No description provided for @passport_verified.
+  ///
+  /// In en, this message translates to:
+  /// **'Visit verified'**
+  String get passport_verified;
+
+  /// No description provided for @passport_location.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow location access and try again.'**
+  String get passport_location;
+
+  /// No description provided for @passport_retry.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save. Try again.'**
+  String get passport_retry;
+
+  /// No description provided for @passport_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Egypt'**
+  String get passport_title;
+
+  /// No description provided for @passport_history.
+  ///
+  /// In en, this message translates to:
+  /// **'Your visits'**
+  String get passport_history;
+
+  /// No description provided for @passport_empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Check in to unlock your first city.'**
+  String get passport_empty;
+
+  /// No description provided for @passport_locked.
+  ///
+  /// In en, this message translates to:
+  /// **'Locked'**
+  String get passport_locked;
+
+  /// No description provided for @passport_simulated.
+  ///
+  /// In en, this message translates to:
+  /// **'Simulated visit'**
+  String get passport_simulated;
+
+  /// No description provided for @reviews_all.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get reviews_all;
+
+  /// No description provided for @reviews_write.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a review'**
+  String get reviews_write;
+
+  /// No description provided for @reviews_tips.
+  ///
+  /// In en, this message translates to:
+  /// **'Local tips'**
+  String get reviews_tips;
+
+  /// No description provided for @reviews_addTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a tip'**
+  String get reviews_addTip;
+
+  /// No description provided for @reviews_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Your experience'**
+  String get reviews_text;
+
+  /// No description provided for @reviews_post.
+  ///
+  /// In en, this message translates to:
+  /// **'Post'**
+  String get reviews_post;
+
+  /// No description provided for @reviews_saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Posted'**
+  String get reviews_saved;
+
+  /// No description provided for @reviews_eligible.
+  ///
+  /// In en, this message translates to:
+  /// **'Check in here before writing a review.'**
+  String get reviews_eligible;
+
+  /// No description provided for @reviews_localPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Your tip will show a Local badge for this city.'**
+  String get reviews_localPreview;
+
+  /// No description provided for @reviews_feedback.
+  ///
+  /// In en, this message translates to:
+  /// **'How was your trip?'**
+  String get reviews_feedback;
+
+  /// No description provided for @reviews_city.
+  ///
+  /// In en, this message translates to:
+  /// **'The city overall'**
+  String get reviews_city;
+
+  /// No description provided for @reviews_places.
+  ///
+  /// In en, this message translates to:
+  /// **'Places you visited'**
+  String get reviews_places;
+
+  /// No description provided for @reviews_mates.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate your trip mates'**
+  String get reviews_mates;
+
+  /// No description provided for @reviews_shownAs.
+  ///
+  /// In en, this message translates to:
+  /// **'Shown as'**
+  String get reviews_shownAs;
+
+  /// No description provided for @reviews_feedbackPost.
+  ///
+  /// In en, this message translates to:
+  /// **'Post feedback'**
+  String get reviews_feedbackPost;
+
+  /// No description provided for @reviews_completedOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Feedback opens for members after the trip is completed.'**
+  String get reviews_completedOnly;
+
+  /// No description provided for @reviews_edit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get reviews_edit;
+
+  /// No description provided for @reviews_summary.
+  ///
+  /// In en, this message translates to:
+  /// **'What these travelers say'**
+  String get reviews_summary;
+
+  /// No description provided for @reviews_summaryCount.
+  ///
+  /// In en, this message translates to:
+  /// **'AI · {count} reviews'**
+  String reviews_summaryCount(int count);
+
+  /// No description provided for @passport_progress.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of 27'**
+  String passport_progress(int count);
+
+  /// No description provided for @reviews_posted.
+  ///
+  /// In en, this message translates to:
+  /// **'Already posted'**
+  String get reviews_posted;
+
+  /// No description provided for @reviews_chooseStars.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a city rating to post feedback.'**
+  String get reviews_chooseStars;
+
+  /// No description provided for @passport_unlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'{city} unlocked'**
+  String passport_unlocked(String city);
+
+  /// No description provided for @passport_gem.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden gem · {name}'**
+  String passport_gem(String name);
+
+  /// No description provided for @reviews_visitDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Day {day} · {minutes} min'**
+  String reviews_visitDetail(int day, int minutes);
 }
 
 class _AppLocalizationsDelegate

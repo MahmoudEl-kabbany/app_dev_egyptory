@@ -69,6 +69,11 @@ service cloud.firestore {
       allow delete: if false;
     }
 
+    match /users/{userId}/visits/{visitId} {
+      allow read: if isSelf(userId);
+      allow write: if false;
+    }
+
     // Public projection: anyone signed in can read; owner writes, but never
     // the rating/stats (maintained by Cloud Functions).
     match /publicProfiles/{userId} {
@@ -214,25 +219,29 @@ service cloud.firestore {
     // =========================================================================
     // A review can only be posted after a check-in or a completed trip (3B / 5C).
     match /reviews/{reviewId} {
+      allow get: if signedIn() && resource == null;
       allow read: if signedIn() && (existing().hidden == false || existing().authorId == uid());
       allow create: if signedIn()
         && incoming().authorId == uid()
         && incoming().rating is int && incoming().rating >= 1 && incoming().rating <= 5
         && incoming().hidden == false
-        && (
-          (incoming().get('tripId', null) != null && completedTripMember(incoming().tripId))
-          || (incoming().targetType == 'place' && visitedPlace(incoming().targetId))
-        )
-        && (incoming().targetType != 'tripMate'
-            || (incoming().targetId != uid() && incoming().targetId in trip(incoming().tripId).memberIds));
-      allow update: if signedIn() && existing().authorId == uid() && onlyChanges(['text', 'rating']);
+        && incoming().get('tripId', null) == null
+        && !reviewId.matches('feedback_.*')
+        && incoming().targetType == 'place' && visitedPlace(incoming().targetId);
+      allow update: if signedIn() && existing().authorId == uid() && onlyChanges(['text', 'rating'])
+        && incoming().rating is int && incoming().rating >= 1 && incoming().rating <= 5
+        && incoming().text is string && incoming().text.size() <= 4000;
       allow delete: if signedIn() && existing().authorId == uid();
     }
 
     // Local tips: the "Local" badge is verified against the author's home city.
     match /tips/{tipId} {
-      allow read: if signedIn();
+      allow get: if signedIn() && resource == null;
+      allow read: if signedIn() && (existing().hidden == false || existing().authorId == uid());
       allow create: if signedIn()
+        && incoming().hidden == false
+        && incoming().text is string && incoming().text.size() > 0 && incoming().text.size() <= 4000
+        && incoming().cityId == get(/databases/$(database)/documents/places/$(incoming().placeId)).data.cityId
         && incoming().authorId == uid()
         && incoming().isLocal == (myUser().get('homeCityId', '') == incoming().cityId);
       allow update: if signedIn() && existing().authorId == uid() && onlyChanges(['text']);
@@ -242,10 +251,7 @@ service cloud.firestore {
     // Check-ins: doc id = uid_placeId (one marker per place, latest wins).
     match /checkIns/{checkInId} {
       allow read: if signedIn() && existing().uid == uid();
-      allow create, update: if signedIn()
-        && incoming().uid == uid()
-        && checkInId == uid() + '_' + incoming().placeId;
-      allow delete: if signedIn() && existing().uid == uid();
+      allow write: if false;
     }
 
     match /restaurants/{restaurantId} {

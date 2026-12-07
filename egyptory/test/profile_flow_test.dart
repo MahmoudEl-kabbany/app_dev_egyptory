@@ -9,6 +9,7 @@ import 'package:egyptory/features/profile/data/profile_repository.dart';
 import 'package:egyptory/features/profile/widgets/profile_card.dart';
 import 'package:egyptory/l10n/app_localizations.dart';
 import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_auth_mocks/firebase_auth_mocks.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -16,8 +17,49 @@ import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 
+// The auth mock inherits mutable fields from MockUser.
+// ignore: must_be_immutable
+class _ExpiredUser extends MockUser {
+  _ExpiredUser() : super(uid: 'expired-account');
+
+  @override
+  Future<String> getIdToken([bool forceRefresh = false]) {
+    if (!forceRefresh) return super.getIdToken();
+    throw FirebaseAuthException(
+      code: 'unknown',
+      message: 'An internal error has occurred. [ INVALID_REFRESH_TOKEN ]',
+    );
+  }
+}
+
 void main() {
   setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
+
+  testWidgets('Finish offers sign-in when Firebase rejects the restored session', (tester) async {
+    final firestore = FakeFirebaseFirestore();
+    final auth = MockFirebaseAuth(signedIn: true, mockUser: _ExpiredUser());
+    await tester.pumpWidget(EgyptoryApp(
+      auth: auth,
+      firestore: firestore,
+      cache: MemoryLocalCache(),
+      notifications: NoopNotificationService(),
+    ));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextFormField), 'Salma');
+    await tester.ensureVisible(find.text('Continue'));
+    await tester.tap(find.text('Continue'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Finish'));
+    await tester.tap(find.text('Finish'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Your session expired'), findsOneWidget);
+    expect((await firestore.doc('users/expired-account').get()).exists, isFalse);
+    await tester.ensureVisible(find.text('Sign in'));
+    await tester.tap(find.text('Sign in'));
+    await tester.pumpAndSettle();
+    expect(auth.currentUser, isNull);
+    expect(find.byType(TextFormField), findsNWidgets(2));
+  });
 
   testWidgets('a viewer sees home city appear and disappear on another profile card', (tester) async {
     final db = Db(FakeFirebaseFirestore());

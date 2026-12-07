@@ -5,7 +5,7 @@
  *
  * Owners:
  *   - Mahmoud Ashraf: push notifications (onStopWritten, onVoteWritten, onJoinRequestWritten)
- *   - Mahmoud Magdy:  moderation + ratings + passport (onReportCreated, onReviewCreated, onCheckInWritten, setRole)
+ *   - Mahmoud Magdy:  moderation + ratings + passport (onReportCreated, onReviewWritten, onCheckInWritten, setRole)
  *
  * Run locally:  npm run build && firebase emulators:start
  * Deploy:       firebase deploy --only functions   (needs the Blaze plan)
@@ -147,27 +147,23 @@ export const onReportCreated = onDocumentCreated(`${Col.reports}/{reportId}`, as
   });
 });
 
-/** Keeps place ratings and trip-mate ratings aggregated (avg + count). */
-export const onReviewCreated = onDocumentCreated(`${Col.reviews}/{reviewId}`, async (event) => {
-  const r = event.data?.data();
-  if (!r) return;
-  const target =
-    r.targetType === "place" ? db().doc(`${Col.places}/${r.targetId}`) :
-    r.targetType === "tripMate" ? db().doc(`${Col.publicProfiles}/${r.targetId}`) : null;
-  if (!target) return;
+
+/** Recalculate source ratings so retries, edits and deletes converge. */
+export const onReviewWritten = onDocumentWritten(`${Col.reviews}/{reviewId}`, async (event) => {
+  const review = event.data?.after.data() ?? event.data?.before.data();
+  if (!review || !["place", "tripMate"].includes(review.targetType)) return;
+  const target = db().doc(`${review.targetType === "place" ? Col.places : Col.publicProfiles}/${review.targetId}`);
   await db().runTransaction(async (tx) => {
-    const snap = await tx.get(target);
-    if (r.targetType === "place") {
-      const count = (snap.get("ratingCount") ?? 0) + 1;
-      const avg = ((snap.get("ratingAvg") ?? 0) * (count - 1) + r.rating) / count;
-      tx.set(target, { ratingAvg: avg, ratingCount: count }, { merge: true });
-    } else {
-      const prev = snap.get("tripMateRating") ?? { avg: 0, count: 0 };
-      const count = prev.count + 1;
-      tx.set(target, { tripMateRating: { avg: (prev.avg * prev.count + r.rating) / count, count } }, { merge: true });
-    }
+    const previous = await tx.get(target);
+    if (!previous.exists) return;
+    const rows = await tx.get(db().collection(Col.reviews).where("targetType", "==", review.targetType).where("targetId", "==", review.targetId).where("hidden", "==", false));
+    const ratings = rows.docs.map(r => r.get("rating") as number);
+    const count = ratings.length;
+    const avg = count ? ratings.reduce((a,b) => a+b,0)/count : 0;
+    tx.update(target, review.targetType === "place" ? {ratingAvg:avg,ratingCount:count} : {tripMateRating:{avg,count}});
   });
 });
+export { checkIn, submitTripFeedback } from "./visits";
 
 /** Verified check-in → unlock the city on the passport. */
 export const onCheckInWritten = onDocumentWritten(`${Col.checkIns}/{checkInId}`, async (event) => {

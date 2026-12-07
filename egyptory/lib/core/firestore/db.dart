@@ -31,6 +31,8 @@ class Db {
   // ---- Accounts --------------------------------------------------------------
   CollectionReference<AppUser> get users => _col(Col.users, AppUser.fromFirestore, (u) => u.toMap());
   DocumentReference<AppUser> user(String uid) => users.doc(uid);
+  Future<AppUser?> readCommittedUser(String uid) =>
+      raw.runTransaction<AppUser?>((tx) async => (await tx.get(user(uid))).data());
 
   CollectionReference<PublicProfile> get publicProfiles =>
       _col(Col.publicProfiles, PublicProfile.fromFirestore, (p) => p.toMap());
@@ -70,6 +72,8 @@ class Db {
         FeaturingRequest.fromFirestore,
         (f) => f.toMap(),
       );
+  CollectionReference<CheckIn> visits(String uid) =>
+      _col('${Col.users}/$uid/${Col.visits}', CheckIn.fromFirestore, (c) => c.toMap());
   CollectionReference<CheckIn> get checkIns => _col(Col.checkIns, CheckIn.fromFirestore, (c) => c.toMap());
   CollectionReference<Report> get reports => _col(Col.reports, Report.fromFirestore, (r) => r.toMap());
   CollectionReference<Block> get blocks => _col(Col.blocks, Block.fromFirestore, (b) => b.toMap());

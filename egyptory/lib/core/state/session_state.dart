@@ -55,6 +55,30 @@ class SessionState extends ChangeNotifier {
   bool get isSignedIn => _firebaseUser != null;
   bool get isPremium => _user?.isPremium ?? false;
 
+  /// A restored account can still have a rejected refresh token, particularly
+  /// after switching between the Firebase emulator and the real project.
+  Future<bool> canFinishOnboarding(String uid) async {
+    final account = _auth.currentUser;
+    if (account == null || account.uid != uid) return false;
+    try {
+      final token = await account.getIdToken(true).timeout(const Duration(seconds: 15));
+      return token != null && _auth.currentUser?.uid == uid;
+    } on FirebaseAuthException catch (e) {
+      if (const {
+            'invalid-refresh-token',
+            'invalid-user-token',
+            'user-token-expired',
+            'user-disabled',
+            'user-not-found',
+            'no-current-user',
+          }.contains(e.code) ||
+          (e.message?.contains('INVALID_REFRESH_TOKEN') ?? false)) {
+        return false;
+      }
+      rethrow;
+    }
+  }
+
   void _onAuthChanged(User? fbUser) {
     _userSub?.cancel();
     _firebaseUser = fbUser;
@@ -63,16 +87,42 @@ class SessionState extends ChangeNotifier {
       _set(SessionStatus.signedOut);
       return;
     }
-    _userSub = _db.user(fbUser.uid).snapshots().listen(
-      (snap) {
-        _user = snap.exists ? snap.data() : null;
+    _watchProfile(fbUser.uid);
+  }
+
+  void _watchProfile(String accountId) {
+    final ref = _db.user(accountId);
+    _userSub = ref.snapshots(includeMetadataChanges: true).asyncMap<AppUser?>((snap) {
+      if (snap.exists) return snap.data();
+      if (snap.metadata.isFromCache) return _user;
+      // A document listener can still report a missing local view after the
+      // onboarding transaction has already read the committed profile.
+      return _db.readCommittedUser(accountId);
+    }).listen(
+      (profile) {
+        if (uid != accountId) return;
+        _user = profile;
         _set(_user == null ? SessionStatus.needsProfile : SessionStatus.ready);
       },
       onError: (Object e) {
+        if (uid != accountId) return;
         debugPrint('SessionState: profile stream error $e');
         _set(SessionStatus.needsProfile);
       },
     );
+  }
+
+  /// An existing profile makes onboarding's transaction a no-op, so there
+  /// may be no write event to advance a session that still shows onboarding.
+  Future<void> refreshAfterOnboarding(String accountId) async {
+    if (uid != accountId || status == SessionStatus.ready) return;
+    final profile = await _db.readCommittedUser(accountId);
+    if (uid != accountId || status == SessionStatus.ready) return;
+    if (profile == null) throw StateError('The saved profile could not be found');
+    _userSub?.cancel();
+    _user = profile;
+    _watchProfile(accountId);
+    _set(SessionStatus.ready);
   }
 
   void _set(SessionStatus s) {

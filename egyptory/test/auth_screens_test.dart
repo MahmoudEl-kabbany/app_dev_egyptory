@@ -57,6 +57,16 @@ class _FlakyProfileRepository extends ProfileRepository {
   }
 }
 
+/// The listener sees an empty local view while transactions see the server.
+class _StaleProfileDb extends Db {
+  _StaleProfileDb(this.server) : super(FakeFirebaseFirestore());
+
+  final Db server;
+
+  @override
+  Future<AppUser?> readCommittedUser(String uid) => server.readCommittedUser(uid);
+}
+
 /// Screens tests for the restyled auth flow. The point of the restyle is that
 /// logic did not change, so these pin what each screen sends to the repositories.
 void main() {
@@ -264,9 +274,9 @@ void main() {
       auth = MockFirebaseAuth(signedIn: true, mockUser: MockUser(uid: 'u1', email: 'a@b.c'));
     });
 
-    Future<void> open(WidgetTester tester, {ProfileRepository? profiles}) async {
+    Future<void> open(WidgetTester tester, {ProfileRepository? profiles, Db? sessionDb}) async {
       final db = Db(firestore);
-      final session = SessionState(auth: auth, db: db);
+      final session = SessionState(auth: auth, db: sessionDb ?? db);
       addTearDown(session.dispose);
       await pump(tester, const OnboardingScreen(), extra: [
         ChangeNotifierProvider<SessionState>.value(value: session),
@@ -276,6 +286,37 @@ void main() {
       await tester.pump();
       await tester.pump();
     }
+
+    for (final action in ['Finish', 'Skip optional details']) {
+      testWidgets('$action resumes the committed profile when the listener still sees it missing', (tester) async {
+        final server = Db(firestore);
+        await open(tester, sessionDb: _StaleProfileDb(server));
+        final session = tester.element(find.byType(OnboardingScreen)).read<SessionState>();
+        await tester.enterText(field(0), 'New draft');
+        await tester.tap(find.text('Continue'));
+        await tester.pumpAndSettle();
+        await ProfileRepository(server).saveProfile(
+          const AppUser(uid: 'u1', displayName: 'Saved name', role: UserRole.restaurantOwner),
+        );
+        expect(session.status, SessionStatus.needsProfile);
+        await tester.ensureVisible(find.text(action));
+        await tester.tap(find.text(action));
+        await tester.pumpAndSettle();
+        expect(session.status, SessionStatus.ready);
+        expect(session.user!.displayName, 'Saved name');
+        expect(session.role, UserRole.restaurantOwner);
+      });
+    }
+
+    testWidgets('a restored account loads its existing profile despite a missing listener snapshot', (tester) async {
+      final server = Db(firestore);
+      await ProfileRepository(server).saveProfile(const AppUser(uid: 'u1', displayName: 'Saved name'));
+      await open(tester, sessionDb: _StaleProfileDb(server));
+      await tester.pumpAndSettle();
+      final session = tester.element(find.byType(OnboardingScreen)).read<SessionState>();
+      expect(session.status, SessionStatus.ready);
+      expect(session.user!.displayName, 'Saved name');
+    });
 
     testWidgets('shows the name field and both role cards, Traveler selected', (tester) async {
       await open(tester);

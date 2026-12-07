@@ -29,6 +29,7 @@ abstract final class Col {
   static const tips = 'tips';
   static const restaurants = 'restaurants';
   static const featuringRequests = 'featuringRequests'; // restaurants/{id}/featuringRequests
+  static const visits = 'visits';
   static const checkIns = 'checkIns';
   static const reports = 'reports';
   static const blocks = 'blocks';

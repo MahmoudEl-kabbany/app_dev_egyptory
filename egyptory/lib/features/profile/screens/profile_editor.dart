@@ -7,6 +7,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
 
 import '../../../core/models/models.dart';
+import '../../../core/router/routes.dart';
 import '../../../core/state/session_state.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/widgets/widgets.dart';
@@ -65,6 +66,7 @@ class _ProfileEditorState extends State<ProfileEditor> {
   bool _needsCleanup = false;
   Reference? _discardUpload;
   bool _retrySkip = false;
+  bool _requiresSignIn = false;
   String? _error;
   bool get _onboarding => widget.mode == ProfileMode.onboarding;
   bool get _privacy => widget.mode == ProfileMode.privacy;
@@ -122,6 +124,20 @@ class _ProfileEditorState extends State<ProfileEditor> {
     }
   }
 
+  Future<void> _signInAgain() async {
+    if (_busy) return;
+    final router = GoRouter.of(context);
+    setState(() => _busy = true);
+    try {
+      await context.read<SessionState>().signOut();
+      router.go(AppRoutes.signIn);
+    } on FirebaseException {
+      if (mounted) setState(() => _error = context.l10n.common_error);
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
   Future<void> _save({bool skip = false}) async {
     if (_busy) return;
     if (!skip && !_needsCleanup) {
@@ -141,6 +157,17 @@ class _ProfileEditorState extends State<ProfileEditor> {
       _error = null;
     });
     try {
+      if (_onboarding) {
+        final authenticated = await context.read<SessionState>().canFinishOnboarding(base.uid);
+        if (!mounted) return;
+        if (!authenticated) {
+          setState(() {
+            _requiresSignIn = true;
+            _error = context.l10n.auth_sessionExpired;
+          });
+          return;
+        }
+      }
       if (_discardUpload != null || (!skip && (_photo != null || _removePhoto || _needsCleanup))) {
         photos = ProfilePhotos(context.read<FirebaseStorage>());
       }
@@ -179,8 +206,15 @@ class _ProfileEditorState extends State<ProfileEditor> {
         await repository.removePendingPhotos(base.uid, (url) => photos!.removePrevious(base.uid, url));
         _needsCleanup = false;
       }
-      if (mounted && !_onboarding) context.pop();
-    } catch (_) {
+      if (!mounted) return;
+      if (_onboarding) {
+        await context.read<SessionState>().refreshAfterOnboarding(base.uid);
+      } else {
+        context.pop();
+      }
+    } catch (error, stack) {
+      debugPrint('Profile save failed: ${error is FirebaseException ? error.code : error.runtimeType}');
+      debugPrintStack(stackTrace: stack, maxFrames: 6);
       if (mounted) {
         setState(() {
           _retrySkip = skip;
@@ -411,14 +445,17 @@ class _ProfileEditorState extends State<ProfileEditor> {
                       liveRegion: true,
                       child: Text(_error!, style: TextStyle(color: Theme.of(context).colorScheme.error)),
                     ),
-                  AppButton(
-                    _error != null ? l.common_retry : (_onboarding ? l.auth_finish : l.common_save),
-                    loading: _busy,
-                    onPressed: _busy ? null : () => _save(skip: _error != null && _retrySkip),
-                  ),
-                  if (_onboarding)
-                    TextButton(onPressed: _busy ? null : () => _save(skip: true), child: Text(l.auth_skip))
+                  if (_requiresSignIn)
+                    AppButton(l.auth_signIn, loading: _busy, onPressed: _signInAgain)
                   else
+                    AppButton(
+                      _error != null ? l.common_retry : (_onboarding ? l.auth_finish : l.common_save),
+                      loading: _busy,
+                      onPressed: _busy ? null : () => _save(skip: _error != null && _retrySkip),
+                    ),
+                  if (_onboarding && !_requiresSignIn)
+                    TextButton(onPressed: _busy ? null : () => _save(skip: true), child: Text(l.auth_skip))
+                  else if (!_onboarding)
                     TextButton(onPressed: _busy ? null : () => context.pop(), child: Text(l.common_cancel)),
                 ],
               ),
