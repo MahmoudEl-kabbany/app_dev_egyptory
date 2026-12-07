@@ -5,10 +5,12 @@ import 'package:provider/provider.dart';
 import '../../../core/models/models.dart';
 import '../../../core/router/routes.dart';
 import '../../../core/state/session_state.dart';
+import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../planner/planner_service.dart';
 import '../data/trip_repository.dart';
+import '../widgets/place_art.dart';
 import '../widgets/trip_widgets.dart';
 
 /// The single join flow, for typed codes, scanned QR codes and
@@ -81,38 +83,47 @@ class _InviteLandingScreenState extends State<InviteLandingScreen> {
             return EmptyState(message: l10n.trips_invalidCode, icon: Icons.link_off);
           }
           final alreadyIn = trip != null && trip.memberIds.contains(uid);
+          final text = Theme.of(context).textTheme;
           return ListView(
-            padding: const EdgeInsets.all(AppSpacing.lg),
+            padding: const EdgeInsets.fromLTRB(AppSpacing.screen, 0, AppSpacing.screen, AppSpacing.lg),
             children: [
-              PosterTitle(l10n.trips_youreInvited),
+              PosterTitle(l10n.trips_youreInvited, size: 46, maxLines: 2),
               const SizedBox(height: AppSpacing.md),
-              if (trip != null)
+              // The preview only exists when the trip is readable (public, or
+              // you're already in it); private trips show just the code card.
+              if (trip != null) ...[
                 ClipRRect(
-                  borderRadius: BorderRadius.circular(AppRadius.card),
+                  borderRadius: BorderRadius.circular(AppRadius.poster),
                   child: PosterHeader(
                     title: trip.title,
                     subtitle: '${tripDateRange(trip, context.lang)} · ${l10n.trips_dayCount(trip.dayCount)}',
+                    art: artForCity(trip.cityId),
                     height: 180,
+                    titleSize: 40,
                   ),
                 ),
-              const SizedBox(height: AppSpacing.md),
-              Text(l10n.trips_joinedAs(accessLabel(context, invite.access))),
-              Text('${l10n.trips_inviteCode}: ${invite.code}', style: Theme.of(context).textTheme.bodySmall),
+                const SizedBox(height: AppSpacing.md),
+              ],
+              AppCard(
+                tone: AppCardTone.soft,
+                child: Row(children: [
+                  const Icon(Icons.how_to_reg_outlined, color: AppColors.lapisBlue),
+                  const SizedBox(width: AppSpacing.md),
+                  Expanded(
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      Text(l10n.trips_joinedAs(accessLabel(context, invite.access)), style: text.titleMedium),
+                      Text('${l10n.trips_inviteCode}: ${invite.code}', style: text.bodySmall),
+                    ]),
+                  ),
+                ]),
+              ),
               const SizedBox(height: AppSpacing.lg),
               if (alreadyIn) ...[
-                Text(l10n.trips_alreadyMember),
-                const SizedBox(height: AppSpacing.sm),
-                FilledButton(
-                  onPressed: () => context.pushReplacement(AppRoutes.trip(trip.id)),
-                  child: Text(l10n.trips_openTrip),
-                ),
+                InfoBanner(text: l10n.trips_alreadyMember, icon: Icons.check_circle_outline),
+                const SizedBox(height: AppSpacing.md),
+                AppButton(l10n.trips_openTrip, onPressed: () => context.pushReplacement(AppRoutes.trip(trip.id))),
               ] else
-                FilledButton(
-                  onPressed: _busy ? null : () => _join(invite),
-                  child: _busy
-                      ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))
-                      : Text(l10n.trips_join),
-                ),
+                AppButton(l10n.trips_join, loading: _busy, onPressed: () => _join(invite)),
             ],
           );
         }),

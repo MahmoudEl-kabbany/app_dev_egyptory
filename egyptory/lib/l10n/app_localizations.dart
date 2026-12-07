@@ -908,6 +908,36 @@ abstract class AppLocalizations {
   /// **'Plan your trip'**
   String get trips_planTrip;
 
+  /// No description provided for @trips_copied.
+  ///
+  /// In en, this message translates to:
+  /// **'Code copied'**
+  String get trips_copied;
+
+  /// No description provided for @trips_copyCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy code'**
+  String get trips_copyCode;
+
+  /// No description provided for @trips_joinCodeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the organizer for the 6-character code, or scan their QR.'**
+  String get trips_joinCodeHint;
+
+  /// No description provided for @trips_scanHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Point the camera at the organizer\'s QR code.'**
+  String get trips_scanHint;
+
+  /// No description provided for @trips_inviteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Friends scan the QR or type the code in Trips → Join with a code.'**
+  String get trips_inviteHint;
+
   /// No description provided for @trips_public.
   ///
   /// In en, this message translates to:

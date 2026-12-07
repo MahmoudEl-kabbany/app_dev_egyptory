@@ -484,6 +484,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get trips_planTrip => 'Plan your trip';
 
   @override
+  String get trips_copied => 'Code copied';
+
+  @override
+  String get trips_copyCode => 'Copy code';
+
+  @override
+  String get trips_joinCodeHint =>
+      'Ask the organizer for the 6-character code, or scan their QR.';
+
+  @override
+  String get trips_scanHint => 'Point the camera at the organizer\'s QR code.';
+
+  @override
+  String get trips_inviteHint =>
+      'Friends scan the QR or type the code in Trips → Join with a code.';
+
+  @override
   String get trips_public => 'Public plan';
 
   @override

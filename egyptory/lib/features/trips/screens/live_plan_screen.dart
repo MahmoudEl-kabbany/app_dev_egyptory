@@ -13,6 +13,7 @@ import '../data/trip_repository.dart';
 import '../logic/group_match.dart';
 import '../logic/plan_timeline.dart';
 import '../logic/vote_tally.dart';
+import '../widgets/place_art.dart';
 import '../widgets/stop_card.dart';
 import '../widgets/trip_live_builder.dart';
 import '../widgets/trip_settings_sheet.dart';
@@ -86,15 +87,34 @@ class _LivePlanScreenState extends State<LivePlanScreen> {
       ..sort((a, b) => a.name(context.lang).compareTo(b.name(context.lang)));
     final place = await showModalBottomSheet<Place>(
       context: context,
-      builder: (ctx) => SafeArea(
-        child: ListView(
+      isScrollControlled: true,
+      builder: (ctx) => DraggableScrollableSheet(
+        expand: false,
+        initialChildSize: 0.6,
+        builder: (ctx, scroll) => ListView(
+          controller: scroll,
+          padding: const EdgeInsets.fromLTRB(AppSpacing.screen, AppSpacing.sm, AppSpacing.screen, AppSpacing.lg),
           children: [
+            PosterTitle(ctx.l10n.trips_addStop, size: 30),
+            const SizedBox(height: AppSpacing.sm),
             for (final p in candidates)
-              ListTile(
-                title: Text(p.name(ctx.lang)),
-                subtitle: Text(p.type.name),
-                trailing: p.featured ? const FeaturedBadge() : null,
+              InkWell(
+                borderRadius: BorderRadius.circular(AppRadius.card),
                 onTap: () => Navigator.pop(ctx, p),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
+                  child: Row(children: [
+                    PosterThumb(size: 46, image: imageForPlace(p), art: artForPlace(p)),
+                    const SizedBox(width: AppSpacing.md),
+                    Expanded(
+                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                        Text(p.name(ctx.lang), style: Theme.of(ctx).textTheme.titleMedium),
+                        Text(durationLabel(p.avgVisitMin), style: Theme.of(ctx).textTheme.bodySmall),
+                      ]),
+                    ),
+                    if (p.featured) const FeaturedBadge(),
+                  ]),
+                ),
               ),
           ],
         ),

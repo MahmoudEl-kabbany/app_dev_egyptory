@@ -489,6 +489,23 @@ class AppLocalizationsAr extends AppLocalizations {
   String get trips_planTrip => 'خطط لرحلتك';
 
   @override
+  String get trips_copied => 'تم نسخ الرمز';
+
+  @override
+  String get trips_copyCode => 'انسخ الرمز';
+
+  @override
+  String get trips_joinCodeHint =>
+      'اطلب من المنظّم الرمز المكوّن من 6 أحرف، أو امسح رمز QR الخاص به.';
+
+  @override
+  String get trips_scanHint => 'وجّه الكاميرا إلى رمز QR الخاص بالمنظّم.';
+
+  @override
+  String get trips_inviteHint =>
+      'يمسح أصدقاؤك رمز QR أو يكتبون الرمز في الرحلات ← الانضمام برمز.';
+
+  @override
   String get trips_public => 'خطة عامة';
 
   @override

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../../core/models/models.dart';
+import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/widgets.dart';
 import '../data/trip_repository.dart';
@@ -70,68 +71,90 @@ class _TripSettingsSheetState extends State<_TripSettingsSheet> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final text = Theme.of(context).textTheme;
     final members = widget.trip.memberIds.length;
+    Widget switchRow(String title, String? subtitle, bool value, ValueChanged<bool> onChanged) => Row(children: [
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(title, style: text.titleMedium),
+              if (subtitle != null) Text(subtitle, style: text.bodySmall),
+            ]),
+          ),
+          Switch(value: value, onChanged: onChanged),
+        ]);
     return SafeArea(
       child: SingleChildScrollView(
-        padding: const EdgeInsets.all(AppSpacing.lg),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            PosterTitle(l10n.trips_settings, size: 28),
-            const SizedBox(height: AppSpacing.sm),
-            LabeledTextField(label: l10n.trips_titleLabel, controller: _title, leadingIcon: Icons.edit_outlined),
-            SwitchListTile(
-              contentPadding: EdgeInsets.zero,
-              title: Text(l10n.trips_public),
-              subtitle: Text(l10n.trips_publicHint),
-              value: _public,
-              onChanged: (v) => setState(() => _public = v),
-            ),
-            const Divider(),
-            SectionTitle(l10n.trips_limits),
-            SwitchListTile(
-              contentPadding: EdgeInsets.zero,
-              title: Text(l10n.trips_womenOnly),
-              value: _womenOnly,
-              onChanged: (v) => setState(() => _womenOnly = v),
-            ),
-            SwitchListTile(
-              contentPadding: EdgeInsets.zero,
-              title: Text(l10n.trips_anyAge),
-              value: _anyAge,
-              onChanged: (v) => setState(() => _anyAge = v),
-            ),
-            if (!_anyAge) ...[
-              Text('${l10n.trips_ageRange}: ${_ages.start.round()}–${_ages.end.round()}'),
-              RangeSlider(
-                values: _ages,
-                min: _minAge.toDouble(),
-                max: _maxAge.toDouble(),
-                divisions: _maxAge - _minAge,
-                labels: RangeLabels('${_ages.start.round()}', '${_ages.end.round()}'),
-                onChanged: (v) => setState(() => _ages = v),
-              ),
-            ],
-            Row(
-              children: [
-                Expanded(child: Text(l10n.trips_maxMembers)),
-                IconButton(
-                  onPressed: _maxMembers == null
-                      ? null
-                      : () => setState(() => _maxMembers = _maxMembers! <= members + 1 ? null : _maxMembers! - 1),
-                  icon: const Icon(Icons.remove_circle_outline),
-                ),
-                Text(_maxMembers?.toString() ?? l10n.trips_noLimit),
-                IconButton(
-                  onPressed: () => setState(() => _maxMembers = (_maxMembers ?? members) + 1),
-                  icon: const Icon(Icons.add_circle_outline),
-                ),
-              ],
-            ),
+        padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
+        child: PosterSheet(
+          showHandle: false, // the sheet theme draws the handle
+          padding: const EdgeInsets.fromLTRB(AppSpacing.screen, AppSpacing.sm, AppSpacing.screen, AppSpacing.md),
+          child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            PosterTitle(l10n.trips_settings, size: 30),
             const SizedBox(height: AppSpacing.md),
-            FilledButton(onPressed: _saving ? null : _save, child: Text(l10n.common_save)),
-          ],
+            LabeledTextField(label: l10n.trips_titleLabel, controller: _title, leadingIcon: Icons.edit_outlined),
+            const SizedBox(height: AppSpacing.md),
+            AppCard(
+              tone: AppCardTone.soft,
+              child: switchRow(l10n.trips_public, l10n.trips_publicHint, _public, (v) => setState(() => _public = v)),
+            ),
+            SectionTitle(l10n.trips_limits),
+            AppCard(
+              tone: AppCardTone.soft,
+              child: Column(children: [
+                switchRow(l10n.trips_womenOnly, null, _womenOnly, (v) => setState(() => _womenOnly = v)),
+                const Divider(height: AppSpacing.lg),
+                switchRow(l10n.trips_anyAge, null, _anyAge, (v) => setState(() => _anyAge = v)),
+                if (!_anyAge) ...[
+                  const SizedBox(height: AppSpacing.sm),
+                  Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: Pill(
+                      '${l10n.trips_ageRange}: ${_ages.start.round()}–${_ages.end.round()}',
+                      background: AppColors.white,
+                    ),
+                  ),
+                  RangeSlider(
+                    values: _ages,
+                    min: _minAge.toDouble(),
+                    max: _maxAge.toDouble(),
+                    divisions: _maxAge - _minAge,
+                    labels: RangeLabels('${_ages.start.round()}', '${_ages.end.round()}'),
+                    onChanged: (v) => setState(() => _ages = v),
+                  ),
+                ],
+                const Divider(height: AppSpacing.lg),
+                Row(children: [
+                  Expanded(child: Text(l10n.trips_maxMembers, style: text.titleMedium)),
+                  CircleIconButton(
+                    icon: Icons.remove_rounded,
+                    size: 34,
+                    background: AppColors.white,
+                    semanticLabel: '−',
+                    onPressed: _maxMembers == null
+                        ? null
+                        : () => setState(() => _maxMembers = _maxMembers! <= members + 1 ? null : _maxMembers! - 1),
+                  ),
+                  SizedBox(
+                    width: 72,
+                    child: Text(
+                      _maxMembers?.toString() ?? l10n.trips_noLimit,
+                      textAlign: TextAlign.center,
+                      style: text.titleMedium,
+                    ),
+                  ),
+                  CircleIconButton(
+                    icon: Icons.add_rounded,
+                    size: 34,
+                    background: AppColors.white,
+                    semanticLabel: '+',
+                    onPressed: () => setState(() => _maxMembers = (_maxMembers ?? members) + 1),
+                  ),
+                ]),
+              ]),
+            ),
+            const SizedBox(height: AppSpacing.lg),
+            AppButton(l10n.common_save, loading: _saving, onPressed: _save),
+          ]),
         ),
       ),
     );

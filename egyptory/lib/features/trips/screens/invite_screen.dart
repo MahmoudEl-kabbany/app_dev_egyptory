@@ -8,13 +8,15 @@ import '../../../core/config/app_config.dart';
 import '../../../core/models/models.dart';
 import '../../../core/state/session_state.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_text_styles.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../explore/data/places_repository.dart';
 import '../data/trip_repository.dart';
 import '../widgets/trip_widgets.dart';
 
-/// Invite friends: big code, QR, share link. The organizer can choose the
+/// Invite friends (same visual language as the wireframes): big code, QR,
+/// share link. The organizer can choose the
 /// access level the code grants (edit / vote / view).
 class InviteScreen extends StatefulWidget {
   const InviteScreen({super.key, required this.tripId});
@@ -44,12 +46,18 @@ class _InviteScreenState extends State<InviteScreen> {
     }
   }
 
+  void _copy(String code) {
+    Clipboard.setData(ClipboardData(text: code));
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.l10n.trips_copied)));
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final uid = context.watch<SessionState>().uid;
+    final text = Theme.of(context).textTheme;
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.trips_invite)),
+      appBar: AppBar(),
       body: StreamBuilder<Trip?>(
         stream: context.read<TripRepository>().watchTrip(widget.tripId),
         builder: (context, snap) => asyncView(snap, (trip) {
@@ -58,56 +66,79 @@ class _InviteScreenState extends State<InviteScreen> {
           final link = '${AppConfig.inviteScheme}://invite/$code';
           final isOrganizer = trip.isOrganizer(uid ?? '');
           return ListView(
-            padding: const EdgeInsets.all(AppSpacing.lg),
+            padding: const EdgeInsets.fromLTRB(AppSpacing.screen, 0, AppSpacing.screen, AppSpacing.lg),
             children: [
+              PosterTitle(l10n.trips_invite, size: 46, maxLines: 2),
+              Text(trip.title, style: text.bodyMedium?.copyWith(color: AppColors.inkMuted)),
               if (isOrganizer) ...[
-                Text(l10n.trips_accessLabel, style: Theme.of(context).textTheme.titleSmall),
-                const SizedBox(height: AppSpacing.sm),
-                SegmentedButton<MemberAccess>(
-                  segments: [
-                    for (final a in [MemberAccess.edit, MemberAccess.vote, MemberAccess.view])
-                      ButtonSegment(value: a, label: Text(accessLabel(context, a))),
-                  ],
-                  selected: {_access},
-                  onSelectionChanged: _busy ? null : (s) => _selectAccess(trip, s.first),
-                ),
-                const SizedBox(height: AppSpacing.lg),
-              ],
-              Center(child: Text(l10n.trips_inviteCode, style: Theme.of(context).textTheme.titleSmall)),
-              Center(
-                child: GestureDetector(
-                  onLongPress: () => Clipboard.setData(ClipboardData(text: code)),
-                  child: Text(
-                    code.isEmpty ? '…' : code,
-                    style: Theme.of(context).textTheme.displayMedium
-                        ?.copyWith(letterSpacing: 6, color: AppColors.lapisBlue),
+                SectionTitle(l10n.trips_accessLabel),
+                // Scales down instead of overflowing with long labels / big text.
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: AlignmentDirectional.centerStart,
+                  child: SegmentedPill<MemberAccess>(
+                    background: AppColors.skyTint,
+                    items: [
+                      for (final a in [MemberAccess.edit, MemberAccess.vote, MemberAccess.view])
+                        SegmentedItem(value: a, label: accessLabel(context, a)),
+                    ],
+                    value: _access,
+                    onChanged: (a) {
+                      if (!_busy && a != _access) _selectAccess(trip, a);
+                    },
                   ),
+                ),
+              ],
+              const SizedBox(height: AppSpacing.md),
+              AppCard(
+                tone: AppCardTone.soft,
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            AppTextStyles.upper(context.lang, l10n.trips_inviteCode),
+                            style: AppTextStyles.label(context.lang),
+                          ),
+                          Text(
+                            code.isEmpty ? '…' : code,
+                            style: text.displaySmall?.copyWith(letterSpacing: 6, color: AppColors.lapisBlue),
+                          ),
+                        ],
+                      ),
+                    ),
+                    CircleIconButton(
+                      icon: Icons.copy_rounded,
+                      semanticLabel: l10n.trips_copyCode,
+                      onPressed: code.isEmpty ? null : () => _copy(code),
+                    ),
+                  ],
                 ),
               ),
               const SizedBox(height: AppSpacing.md),
-              if (code.isNotEmpty && !_busy)
-                Center(
-                  child: Container(
-                    padding: const EdgeInsets.all(AppSpacing.md),
-                    decoration: BoxDecoration(
-                      color: AppColors.white,
-                      borderRadius: BorderRadius.circular(AppRadius.card),
-                      border: Border.all(color: AppColors.divider),
-                    ),
-                    child: QrImageView(
-                      data: link,
-                      size: 220,
-                      eyeStyle: const QrEyeStyle(color: AppColors.nileNavy),
-                      dataModuleStyle: const QrDataModuleStyle(color: AppColors.nileNavy),
-                    ),
-                  ),
-                )
-              else
-                const SizedBox(height: 240, child: LoadingView()),
+              AppCard(
+                padding: const EdgeInsets.all(AppSpacing.lg),
+                child: Center(
+                  child: code.isNotEmpty && !_busy
+                      ? QrImageView(
+                          data: link,
+                          size: 220,
+                          eyeStyle: const QrEyeStyle(eyeShape: QrEyeShape.square, color: AppColors.nileNavy),
+                          dataModuleStyle: const QrDataModuleStyle(color: AppColors.nileNavy),
+                        )
+                      : const SizedBox(height: 220, child: LoadingView()),
+                ),
+              ),
+              const SizedBox(height: AppSpacing.sm),
+              Text(l10n.trips_inviteHint, textAlign: TextAlign.center, style: text.bodySmall),
               const SizedBox(height: AppSpacing.lg),
               FutureBuilder<City?>(
                 future: context.read<PlacesRepository>().getCity(trip.cityId),
-                builder: (context, citySnap) => FilledButton.icon(
+                builder: (context, citySnap) => AppButton(
+                  l10n.trips_shareInvite,
+                  icon: Icons.share_rounded,
                   onPressed: code.isEmpty
                       ? null
                       : () => SharePlus.instance.share(
@@ -115,8 +146,6 @@ class _InviteScreenState extends State<InviteScreen> {
                             text: l10n.trips_shareText(citySnap.data?.name(context.lang) ?? trip.cityId, link, code),
                           ),
                         ),
-                  icon: const Icon(Icons.share),
-                  label: Text(l10n.trips_shareInvite),
                 ),
               ),
             ],
