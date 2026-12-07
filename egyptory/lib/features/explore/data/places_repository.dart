@@ -29,6 +29,27 @@ class PlacesRepository {
   Future<List<Place>> getPlacesInCity(String cityId) async =>
       (await _db.places.where('cityId', isEqualTo: cityId).get()).docs.map((d) => d.data()).toList();
 
+  /// The `restaurants/` docs of a city: the planner reads `featuredSlots` from
+  /// them for featured restaurants. Readable by any signed-in user.
+  Future<List<Restaurant>> getRestaurantsInCity(String cityId) async =>
+      (await _db.restaurants.where('cityId', isEqualTo: cityId).get()).docs.map((d) => d.data()).toList();
+
+  Future<Set<String>>? _availableCityIds;
+
+  /// Ids of the cities that have at least one place ("available" on the Egypt
+  /// map). Read once and cached: places are seeded, not written by clients.
+  /// Pass [refresh] to read again (pull to refresh, after a re-seed).
+  Future<Set<String>> availableCityIds({bool refresh = false}) {
+    if (refresh) _availableCityIds = null;
+    final load = _availableCityIds ??= _db.places.get().then((q) => {for (final d in q.docs) d.data().cityId});
+    // A failed read must not be cached, or the map would stay empty until restart.
+    load.catchError((Object _) {
+      if (identical(_availableCityIds, load)) _availableCityIds = null;
+      return <String>{};
+    });
+    return load;
+  }
+
   Future<Place?> getPlace(String placeId) async => (await _db.place(placeId).get()).data();
 
   Stream<Place?> watchPlace(String placeId) => _db.place(placeId).snapshots().map((s) => s.data());

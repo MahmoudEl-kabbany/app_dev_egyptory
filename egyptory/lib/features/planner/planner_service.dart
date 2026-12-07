@@ -2,6 +2,7 @@ import '../../core/firestore/converters.dart';
 import '../../core/models/models.dart';
 import '../../core/services/location_service.dart';
 import '../explore/data/places_repository.dart';
+import 'taste_merger.dart';
 
 /// Input to the day planner.
 class PlanRequest {
@@ -14,7 +15,18 @@ class PlanRequest {
   /// Optional starting point (e.g. "Rebuild from here").
   final Stop? startAfter;
 
-  const PlanRequest({required this.trip, required this.dayIndex, this.memberTastes = const [], this.startAfter});
+  /// Place ids the planner must not pick again, e.g. places already used on
+  /// other days of the trip or already kept earlier in the day ("Rebuild from
+  /// here"). Optional: callers that don't know about it keep working.
+  final List<String> avoidPlaceIds;
+
+  const PlanRequest({
+    required this.trip,
+    required this.dayIndex,
+    this.memberTastes = const [],
+    this.startAfter,
+    this.avoidPlaceIds = const [],
+  });
 }
 
 /// CONTRACT, provided by Rana Ali (day planner + route ordering).
@@ -83,8 +95,6 @@ class StubPlannerService implements PlannerService {
   }
 
   @override
-  ({List<String> merged, List<String> conflicts}) mergeTastes(List<List<String>> memberTastes) {
-    final merged = <String>{for (final t in memberTastes) ...t}.toList();
-    return (merged: merged, conflicts: const <String>[]);
-  }
+  ({List<String> merged, List<String> conflicts}) mergeTastes(List<List<String>> memberTastes) =>
+      mergeMemberTastes(memberTastes);
 }

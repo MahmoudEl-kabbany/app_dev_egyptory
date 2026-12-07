@@ -15,7 +15,7 @@
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>egyptory</string>
+	<string>Egyptory</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
@@ -81,7 +81,7 @@
 		<dict>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>egyptory</string>
+				<string>Egyptory</string>
 			</array>
 		</dict>
 	</array>

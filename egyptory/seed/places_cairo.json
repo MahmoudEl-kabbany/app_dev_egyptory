@@ -66,7 +66,7 @@
       "avgVisitMin": 150,
       "outdoor": false,
       "descriptionEn": "Tahrir Square museum housing a vast collection of Pharaonic antiquities.",
-      "ratingAvg": 0,
+      "ratingAvg": 4.5,
       "ratingCount": 0,
       "featured": false,
       "subElements": []
@@ -136,7 +136,7 @@
       "avgVisitMin": 90,
       "outdoor": true,
       "descriptionEn": "Historic bazaar dating back to the 14th century.",
-      "ratingAvg": 0,
+      "ratingAvg": 4.3,
       "ratingCount": 0,
       "featured": false,
       "subElements": []
@@ -206,7 +206,7 @@
       "avgVisitMin": 45,
       "outdoor": false,
       "descriptionEn": "Fatimid mosque founded in 970, home of one of the world's oldest universities.",
-      "ratingAvg": 0,
+      "ratingAvg": 4.6,
       "ratingCount": 0,
       "featured": false,
       "subElements": [
@@ -296,7 +296,7 @@
       "avgVisitMin": 90,
       "outdoor": true,
       "descriptionEn": "Open-air museum street of Fatimid and Mamluk monuments.",
-      "ratingAvg": 0,
+      "ratingAvg": 4.7,
       "ratingCount": 0,
       "featured": false,
       "subElements": []
@@ -366,7 +366,7 @@
       "avgVisitMin": 120,
       "outdoor": true,
       "descriptionEn": "Medieval fortress with the Mosque of Muhammad Ali and city views.",
-      "ratingAvg": 0,
+      "ratingAvg": 4.6,
       "ratingCount": 0,
       "featured": false,
       "subElements": [
@@ -455,7 +455,7 @@
       "avgVisitMin": 45,
       "outdoor": false,
       "descriptionEn": "Coptic church built above the gatehouse of the Roman Babylon Fortress.",
-      "ratingAvg": 0,
+      "ratingAvg": 4.6,
       "ratingCount": 0,
       "featured": false,
       "subElements": []
@@ -525,10 +525,423 @@
       "avgVisitMin": 40,
       "outdoor": false,
       "descriptionEn": "Famous koshary spot downtown.",
-      "ratingAvg": 0,
+      "ratingAvg": 4.5,
       "ratingCount": 0,
       "featured": false,
       "subElements": []
+    },
+    {
+      "id": "cairo-beit-el-suhaymi",
+      "cityId": "cairo",
+      "nameEn": "Beit El-Suhaymi",
+      "nameAr": "بيت السحيمي",
+      "type": "museum",
+      "location": {
+        "lat": 30.0527,
+        "lng": 31.2625
+      },
+      "tags": [
+        "hidden-gems",
+        "islamic",
+        "architecture",
+        "history"
+      ],
+      "eras": [
+        "ottoman"
+      ],
+      "openingHours": {
+        "mon": [
+          {
+            "open": 540,
+            "close": 1020
+          }
+        ],
+        "tue": [
+          {
+            "open": 540,
+            "close": 1020
+          }
+        ],
+        "wed": [
+          {
+            "open": 540,
+            "close": 1020
+          }
+        ],
+        "thu": [
+          {
+            "open": 540,
+            "close": 1020
+          }
+        ],
+        "fri": [
+          {
+            "open": 540,
+            "close": 1020
+          }
+        ],
+        "sat": [
+          {
+            "open": 540,
+            "close": 1020
+          }
+        ],
+        "sun": [
+          {
+            "open": 540,
+            "close": 1020
+          }
+        ]
+      },
+      "avgVisitMin": 45,
+      "outdoor": false,
+      "descriptionEn": "A restored Ottoman merchant house on Darb al-Asfar, just off Muizz Street, among the finest surviving examples of Cairo domestic architecture.",
+      "ratingAvg": 4.5,
+      "ratingCount": 0,
+      "featured": false,
+      "subElements": [
+        {
+          "id": "suhaymi-house",
+          "nameEn": "The house",
+          "nameAr": "البيت",
+          "hintKeywords": [
+            "house",
+            "courtyard",
+            "mashrabiya",
+            "suhaymi"
+          ],
+          "factCard": {
+            "bulletsEn": [
+              "Built in 1648 AD by Sheikh Abdul Wahhab al-Tablawi, off al-Muizz Street in the Gamaliyya district.",
+              "It is a complex of two houses, from the 17th and 18th centuries, joined together and restored in the 1990s-2000s.",
+              "Entry is typically 9:00 to 17:00 daily; foreigners pay about EGP 80 (check current price)."
+            ],
+            "bulletsAr": [
+              "بُني عام 1648م على يد الشيخ عبد الوهاب الطبلاوي في حارة الدرب الأصفر المتفرعة من شارع المعز بحي الجمالية.",
+              "هو مجمع من بيتين من القرنين السابع عشر والثامن عشر ضُمّا معاً وتم ترميمهما.",
+              "مواعيد الزيارة عادةً من 9 صباحاً حتى 5 مساءً يومياً، وتذكرة الأجانب نحو 80 جنيهاً (راجع السعر الحالي)."
+            ],
+            "sources": [
+              "https://cairo.gov.eg/en/culture/cultural-destinations/culture-houses-and-palaces/el-suhaymi-house/",
+              "https://www.cairo360.com/?p=1243288",
+              "https://egymonuments.gov.eg/monuments/bayt-al-suhaymi-house-of-suhaymi/",
+              "https://hurghadalovers.com/?p=154296"
+            ],
+            "verified": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "cairo-islamic-ceramics-museum",
+      "cityId": "cairo",
+      "nameEn": "Museum of Islamic Ceramics",
+      "nameAr": "متحف الخزف الإسلامي",
+      "type": "museum",
+      "location": {
+        "lat": 30.0455,
+        "lng": 31.2237
+      },
+      "tags": [
+        "hidden-gems",
+        "islamic",
+        "art",
+        "museum"
+      ],
+      "eras": [
+        "islamic"
+      ],
+      "openingHours": {
+        "mon": [
+          {
+            "open": 540,
+            "close": 1020
+          }
+        ],
+        "tue": [
+          {
+            "open": 540,
+            "close": 1020
+          }
+        ],
+        "wed": [
+          {
+            "open": 540,
+            "close": 1020
+          }
+        ],
+        "thu": [
+          {
+            "open": 540,
+            "close": 1020
+          }
+        ],
+        "fri": [
+          {
+            "open": 540,
+            "close": 1020
+          }
+        ],
+        "sat": [
+          {
+            "open": 540,
+            "close": 1020
+          }
+        ],
+        "sun": [
+          {
+            "open": 540,
+            "close": 1020
+          }
+        ]
+      },
+      "avgVisitMin": 60,
+      "outdoor": false,
+      "descriptionEn": "A ceramics museum inside the Prince Amr Ibrahim palace at the Gezira Art Center in Zamalek, reopened to the public in late 2024.",
+      "ratingAvg": 4.4,
+      "ratingCount": 0,
+      "featured": false,
+      "subElements": [
+        {
+          "id": "ceramics-palace",
+          "nameEn": "The palace and collection",
+          "nameAr": "القصر والمجموعة",
+          "hintKeywords": [
+            "palace",
+            "ceramics",
+            "tiles",
+            "zamalek"
+          ],
+          "factCard": {
+            "bulletsEn": [
+              "The museum occupies the first and second floors of the Prince Amr Ibrahim palace at the Gezira Art Center, Zamalek.",
+              "It reopened to the public in October 2024 after about 14 years of closure and restoration.",
+              "The collection holds over 1,200 ceramic artifacts from Fatimid pottery to Ottoman tiles."
+            ],
+            "bulletsAr": [
+              "يقع المتحف في الطابقين الأول والثاني من قصر الأمير عمرو إبراهيم بمركز الجزيرة للفنون في الزمالك.",
+              "أُعيد افتتاحه للجمهور في أكتوبر 2024 بعد نحو 14 عاماً من الإغلاق والترميم.",
+              "تضم المجموعة أكثر من 1200 قطعة خزفية من الفخار الفاطمي حتى البلاط العثماني."
+            ],
+            "sources": [
+              "https://egyptianstreets.com/2024/09/17/islamic-ceramics-museum-to-open-its-doors-to-the-public-in-october/",
+              "https://egyptindependent.com/culture-minister-orders-reopening-of-museum-of-islamic-ceramics-after-14-years/",
+              "https://audiala.com/en/egypt/cairo/museum-of-islamic-ceramics/",
+              "https://www.ask-aladdin.com/all-destinations/egypt/category/egypt-islamic-monuments/page/the-museum-of-islamic-pottery"
+            ],
+            "verified": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "cairo-coptic-museum",
+      "cityId": "cairo",
+      "nameEn": "Coptic Museum",
+      "nameAr": "المتحف القبطي",
+      "type": "museum",
+      "location": {
+        "lat": 30.00563,
+        "lng": 31.23055
+      },
+      "tags": [
+        "hidden-gems",
+        "coptic",
+        "history",
+        "museum"
+      ],
+      "eras": [
+        "roman",
+        "coptic"
+      ],
+      "openingHours": {
+        "mon": [
+          {
+            "open": 540,
+            "close": 1020
+          }
+        ],
+        "tue": [
+          {
+            "open": 540,
+            "close": 1020
+          }
+        ],
+        "wed": [
+          {
+            "open": 540,
+            "close": 1020
+          }
+        ],
+        "thu": [
+          {
+            "open": 540,
+            "close": 1020
+          }
+        ],
+        "fri": [
+          {
+            "open": 540,
+            "close": 1020
+          }
+        ],
+        "sat": [
+          {
+            "open": 540,
+            "close": 1020
+          }
+        ],
+        "sun": [
+          {
+            "open": 540,
+            "close": 1020
+          }
+        ]
+      },
+      "avgVisitMin": 90,
+      "outdoor": false,
+      "descriptionEn": "The world's largest collection of Coptic Christian art, set inside the walls of the Roman fortress of Babylon in Old Cairo.",
+      "ratingAvg": 4.6,
+      "ratingCount": 0,
+      "featured": false,
+      "subElements": [
+        {
+          "id": "coptic-collection",
+          "nameEn": "The collection and building",
+          "nameAr": "المجموعة والمبنى",
+          "hintKeywords": [
+            "icons",
+            "manuscripts",
+            "woodwork",
+            "fortress",
+            "babylon"
+          ],
+          "factCard": {
+            "bulletsEn": [
+              "Founded in 1908 by Marcus Simaika Pasha and inaugurated on 14 March 1910.",
+              "Two wings: the old wing of 1910 and the new wing opened in 1947; 26 halls plus a hall of Old Cairo churches.",
+              "The facade echoes the 12th-century Al-Aqmar Mosque; the last ticket is sold at 16:00."
+            ],
+            "bulletsAr": [
+              "أسسه مرقس سميكة باشا عام 1908 وافتُتح في 14 مارس 1910.",
+              "له جناحان: القديم (1910) والجديد (افتُتح 1947)، ويضم 26 قاعة وقاعة لكنائس مصر القديمة.",
+              "تحاكي واجهته جامع الأقمر من القرن الثاني عشر، وآخر تذكرة تُباع الساعة 4 مساءً."
+            ],
+            "sources": [
+              "https://en.wikipedia.org/wiki/Coptic_Museum",
+              "https://copticorthodox.church/en/?p=23116",
+              "https://egymonuments.gov.eg/en/subportals-group/coptic-museum/coptic-museum-1-visit",
+              "https://www.egypttoursplus.com/?p=63307",
+              "https://traveltriangle.com/blog/coptic-museum"
+            ],
+            "verified": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "cairo-ben-ezra-synagogue",
+      "cityId": "cairo",
+      "nameEn": "Ben Ezra Synagogue",
+      "nameAr": "معبد بن عزرا",
+      "type": "other",
+      "location": {
+        "lat": 30.00583,
+        "lng": 31.23087
+      },
+      "tags": [
+        "hidden-gems",
+        "jewish-heritage",
+        "history",
+        "old-cairo"
+      ],
+      "eras": [
+        "fatimid",
+        "medieval"
+      ],
+      "openingHours": {
+        "mon": [
+          {
+            "open": 540,
+            "close": 960
+          }
+        ],
+        "tue": [
+          {
+            "open": 540,
+            "close": 960
+          }
+        ],
+        "wed": [
+          {
+            "open": 540,
+            "close": 960
+          }
+        ],
+        "thu": [
+          {
+            "open": 540,
+            "close": 960
+          }
+        ],
+        "fri": [
+          {
+            "open": 540,
+            "close": 960
+          }
+        ],
+        "sat": [
+          {
+            "open": 540,
+            "close": 960
+          }
+        ],
+        "sun": [
+          {
+            "open": 540,
+            "close": 960
+          }
+        ]
+      },
+      "avgVisitMin": 30,
+      "outdoor": false,
+      "descriptionEn": "A medieval synagogue in Old Cairo, famous for the Cairo Geniza, a hoard of manuscripts that transformed the study of Jewish history.",
+      "ratingAvg": 4.5,
+      "ratingCount": 0,
+      "featured": false,
+      "subElements": [
+        {
+          "id": "ben-ezra-geniza",
+          "nameEn": "The Geniza",
+          "nameAr": "الجنيزا",
+          "hintKeywords": [
+            "geniza",
+            "manuscripts",
+            "cambridge",
+            "maimonides"
+          ],
+          "factCard": {
+            "bulletsEn": [
+              "Documents accumulated in the synagogue's geniza for about 850 years.",
+              "Estimates of the Cairo Geniza range from about 250,000 to 400,000 fragments, now mostly in Cambridge University Library.",
+              "The current building dates from the 1890s; Maimonides lived nearby and worshipped here."
+            ],
+            "bulletsAr": [
+              "تراكمت الوثائق في جنيزا المعبد على مدى نحو 850 عاماً.",
+              "تتراوح تقديرات الجنيزا بين نحو 250 ألفاً و400 ألف قطعة، وأغلبها اليوم في مكتبة جامعة كامبريدج.",
+              "يعود المبنى الحالي إلى تسعينيات القرن التاسع عشر، وقد عاش موسى بن ميمون قريباً منه وصلّى فيه."
+            ],
+            "sources": [
+              "https://egymonuments.gov.eg/en/monuments/ben-ezra-synagogue",
+              "https://en.wikipedia.org/wiki/Ben_Ezra_Synagogue",
+              "https://www.wikiwand.com/en/articles/Ben_Ezra_Synagogue",
+              "https://amp.cnn.com/cnn/style/article/egypt-synagogue-restoration-mime-intl",
+              "https://www.nonprod.lonelyplanet.com/points-of-interest/ben-ezra-synagogue/406234"
+            ],
+            "verified": false
+          }
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,27 @@
+{
+  "cairo": {
+    "asset": "assets/images/posters/cairo.png",
+    "arabicColor": "#FFFFFF",
+    "nameColor": "#0B2A5B"
+  },
+  "giza": {
+    "asset": "assets/images/posters/giza.png",
+    "arabicColor": "#FFFFFF",
+    "nameColor": "#0B2A5B"
+  },
+  "luxor": {
+    "asset": "assets/images/posters/luxor.png",
+    "arabicColor": "#FFFFFF",
+    "nameColor": "#FFFFFF"
+  },
+  "alexandria": {
+    "asset": "assets/images/posters/alexandria.png",
+    "arabicColor": "#0B2A5B",
+    "nameColor": "#FFFFFF"
+  },
+  "aswan": {
+    "asset": "assets/images/posters/aswan.png",
+    "arabicColor": "#0B2A5B",
+    "nameColor": "#FFFFFF"
+  }
+}

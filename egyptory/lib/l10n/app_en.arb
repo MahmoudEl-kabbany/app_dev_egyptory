@@ -400,5 +400,201 @@
       }
     }
   },
-  "snap_title": "Snap and Listen"
+  "explore_tapToZoom": "Tap to zoom in",
+  "explore_zoomOut": "Zoom out",
+  "explore_dragToBrowse": "Drag to browse",
+  "explore_legendExplored": "Explored",
+  "explore_legendAvailable": "Available",
+  "explore_legendComingSoon": "Coming soon",
+  "explore_seaMediterranean": "Mediterranean Sea",
+  "explore_seaRed": "Red Sea",
+  "explore_mapSemantics": "Illustrated map of Egypt's 27 governorates. Tap a governorate or a city to zoom in.",
+  "explore_comingSoonTitle": "{city} is coming soon",
+  "@explore_comingSoonTitle": {
+    "placeholders": {
+      "city": {"type": "String"}
+    }
+  },
+  "explore_comingSoonBody": "We are still collecting its places and stories. Check back soon.",
+  "explore_comingSoonOk": "Got it",
+  "snap_title": "Snap and Listen",
+
+  "@@x-section-ui": "---------------- ui kit: core/theme + core/widgets + widget gallery (Rana Ali) ----------------",
+  "ui_show": "Show",
+  "ui_hide": "Hide",
+  "ui_ai": "AI",
+  "ui_percent": "{percent}%",
+  "@ui_percent": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "ui_matchPill": "{percent}% match",
+  "@ui_matchPill": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "ui_localCity": "Local · {city}",
+  "@ui_localCity": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "ui_ratingOutOf": "{rating} out of 5",
+  "@ui_ratingOutOf": {
+    "placeholders": {
+      "rating": {
+        "type": "String"
+      }
+    }
+  },
+  "ui_owner": "Owner: {name}",
+  "@ui_owner": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ui_routeParams": "Route params",
+  "ui_goTo": "Go to",
+  "ui_gallery_title": "Widget gallery",
+  "ui_gallery_colors": "Colors",
+  "ui_gallery_type": "Typography",
+  "ui_gallery_buttons": "Buttons",
+  "ui_gallery_chips": "Chips and badges",
+  "ui_gallery_avatars": "Avatars and ratings",
+  "ui_gallery_inputs": "Inputs",
+  "ui_gallery_options": "Option cards",
+  "ui_gallery_cards": "Cards and callouts",
+  "ui_gallery_tabs": "Tabs and toggles",
+  "ui_gallery_posters": "Posters",
+  "ui_gallery_overlays": "Dialogs, sheets, snackbars",
+  "ui_gallery_controls": "Controls",
+  "ui_gallery_states": "States",
+  "ui_gallery_headline": "Where in Egypt next?",
+  "ui_gallery_subtitle": "One account for every city.",
+  "ui_gallery_body": "Plan trips with friends, meet fellow travelers and hear Egypt's history right where it happened.",
+  "ui_gallery_primary": "Generate my plan",
+  "ui_gallery_disabled": "Disabled",
+  "ui_gallery_lockPlan": "Lock plan (organizer)",
+  "ui_gallery_requestJoin": "Request to join",
+  "ui_gallery_viewPlan": "View plan",
+  "ui_gallery_accept": "Accept",
+  "ui_gallery_reject": "Reject",
+  "ui_gallery_boost": "Boost",
+  "ui_gallery_veto": "Veto",
+  "ui_gallery_edit": "Edit",
+  "ui_gallery_taste1": "Ancient history",
+  "ui_gallery_taste2": "Street food",
+  "ui_gallery_taste3": "Hidden gems",
+  "ui_gallery_all": "All",
+  "ui_gallery_french": "French",
+  "ui_gallery_german": "German",
+  "ui_gallery_posterBadge": "Deep guide",
+  "ui_gallery_stepOf": "Step 1 of 2",
+  "ui_gallery_live": "LIVE",
+  "ui_gallery_luxor": "Luxor",
+  "ui_gallery_cairo": "Cairo",
+  "ui_gallery_aswan": "Aswan",
+  "ui_gallery_luxorOther": "الأقصر",
+  "ui_gallery_cairoOther": "القاهرة",
+  "ui_gallery_aswanOther": "أسوان",
+  "ui_gallery_karnak": "Karnak Temple",
+  "ui_gallery_tileSubtitle": "Day 1 · 3 h",
+  "ui_gallery_nameRana": "Rana",
+  "ui_gallery_nameSalma": "Salma",
+  "ui_gallery_nameOmar": "Omar",
+  "ui_gallery_emailHint": "name@email.com",
+  "ui_gallery_passwordHint": "At least 8 characters",
+  "ui_gallery_errorText": "Enter a valid email address",
+  "ui_gallery_roleTraveler": "Traveler",
+  "ui_gallery_roleTravelerSub": "Plan trips, join groups and hear Egypt's stories.",
+  "ui_gallery_roleOwner": "Restaurant owner",
+  "ui_gallery_roleOwnerSub": "Request to be featured in travelers' plans.",
+  "ui_gallery_visOnlyMe": "Only me",
+  "ui_gallery_visOnlyMeSub": "Private to your account",
+  "ui_gallery_visGroup": "My group",
+  "ui_gallery_visGroupSub": "Salma, Omar and you in this trip",
+  "ui_gallery_aiReason": "You both picked street food, Fatimid history and a slow pace.",
+  "ui_gallery_summaryTitle": "What French travelers say",
+  "ui_gallery_summaryCaption": "AI · 38 reviews",
+  "ui_gallery_summaryText": "Go at 7 am before the tour buses. The hypostyle hall is the highlight. Bring a hat.",
+  "ui_gallery_bannerText": "Who can request: everyone · ages 20 to 40",
+  "ui_gallery_statPlans": "plans joined",
+  "ui_gallery_statRating": "trip-mate rating",
+  "ui_gallery_statCities": "cities explored",
+  "ui_gallery_tabReviews": "Reviews",
+  "ui_gallery_tabTips": "Local tips (12)",
+  "ui_gallery_tabAbout": "About",
+  "ui_gallery_thirty": "30 s",
+  "ui_gallery_deeper": "Go deeper",
+  "ui_gallery_boostedBy": "Boosted by Omar",
+  "ui_gallery_womenOnly": "Women only",
+  "ui_gallery_showDialog": "Show dialog",
+  "ui_gallery_showSheet": "Show bottom sheet",
+  "ui_gallery_showSnack": "Show snackbar",
+  "ui_gallery_dialogTitle": "Delete this plan?",
+  "ui_gallery_dialogBody": "This can't be undone.",
+  "ui_gallery_snack": "Plan saved",
+  "ui_gallery_sheetTitle": "Who can see this photo?",
+  "ui_gallery_switchLabel": "Premium: no featured places, stops are chosen by rating and fit only",
+  "ui_daysCount": "{count, plural, =1{1 day} other{{count} days}}",
+  "@ui_daysCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ui_dayN": "Day {n}",
+  "@ui_dayN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "ui_increase": "More days",
+  "ui_decrease": "Fewer days",
+  "ui_voiceInput": "Voice input",
+  "ui_gallery_more": "Planner and city pieces",
+  "ui_gallery_shortcutPlan": "Plan a trip",
+  "ui_gallery_shortcutSnap": "Snap",
+  "ui_gallery_shortcutFood": "Local food",
+  "ui_gallery_askHint": "Ask about this place",
+  "ui_gallery_karnakAr": "معبد الكرنك",
+  "ui_gallery_narrationAr": "كان معبد الكرنك أكبر مجمع ديني في مصر القديمة، وبُني على مدى أكثر من ألفي عام.",
+  "ui_welcome_title": "Every stone\nhas a story.",
+  "ui_welcome_subtitle": "Plan trips with friends, meet fellow travelers and hear Egypt's history right where it happened.",
+  "ui_welcome_createAccount": "Create account",
+  "ui_welcome_tagline": "STORY · HISTORY · TERRITORY",
+  "ui_auth_signInHeadline": "Welcome back.",
+  "ui_auth_signInSubtitle": "Sign in to pick up your trips.",
+  "ui_auth_signUpHeadline": "Start your story.",
+  "ui_auth_signUpSubtitle": "One account for every city.",
+  "ui_auth_emailHint": "name@email.com",
+  "ui_auth_passwordHintSignIn": "Your password",
+  "ui_auth_passwordHintSignUp": "At least 8 characters",
+  "ui_auth_confirmPassword": "Confirm password",
+  "ui_auth_confirmHint": "Repeat your password",
+  "ui_auth_passwordMismatch": "Passwords don't match",
+  "ui_auth_newHere": "New to Egyptory?",
+  "ui_auth_createAccount": "Create account",
+  "ui_auth_alreadyExploring": "Already exploring?",
+  "ui_auth_onboardingKicker": "One last step",
+  "ui_auth_onboardingHeadline": "Set up your\nprofile.",
+  "ui_auth_nameHint": "What should we call you?",
+  "ui_auth_iAm": "I am a",
+  "ui_auth_roleTravelerTitle": "Traveler",
+  "ui_auth_roleTravelerBody": "Plan trips, join groups and hear Egypt's stories.",
+  "ui_auth_roleOwnerTitle": "Restaurant owner",
+  "ui_auth_roleOwnerBody": "Request to be featured in travelers' plans."
 }

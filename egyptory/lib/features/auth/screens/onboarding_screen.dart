@@ -4,11 +4,12 @@ import 'package:provider/provider.dart';
 import '../../../core/models/models.dart';
 import '../../../core/state/session_state.dart';
 import '../../../core/state/settings_state.dart';
-import '../../../core/theme/app_theme.dart';
+import '../../../core/theme/app_text_styles.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../profile/data/profile_repository.dart';
 
-/// OWNER: Mahmoud Magdy. STARTER: creates `users/{uid}` + `publicProfiles/{uid}`
+/// OWNER: Mahmoud Magdy. Styled after Onboarding.png (poster header, name field,
+/// role cards). The save logic is unchanged. Creates `users/{uid}` + `publicProfiles/{uid}`
 /// with a name and role. TODO(magdy): photo, gender, birth year, nationality,
 /// languages, home city, and a "show this?" toggle for each (Fig. 8 profile card).
 class OnboardingScreen extends StatefulWidget {
@@ -53,31 +54,46 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return Scaffold(
-      body: SafeArea(
-        child: ListView(
-          padding: const EdgeInsets.all(AppSpacing.lg),
-          children: [
-            PosterTitle(l10n.auth_onboardingTitle),
-            const SizedBox(height: AppSpacing.lg),
-            TextField(controller: _name, decoration: InputDecoration(labelText: l10n.auth_displayName)),
-            const SizedBox(height: AppSpacing.lg),
-            RadioGroup<UserRole>(
-              groupValue: _role,
-              onChanged: (v) => setState(() => _role = v ?? UserRole.traveler),
-              child: Column(
-                children: [
-                  RadioListTile(value: UserRole.traveler, title: Text(l10n.auth_roleTraveler)),
-                  RadioListTile(value: UserRole.restaurantOwner, title: Text(l10n.auth_roleOwner)),
-                ],
-              ),
-            ),
-            const SizedBox(height: AppSpacing.lg),
-            FilledButton(onPressed: _busy ? null : _save, child: Text(l10n.auth_continue)),
-            TextButton(onPressed: () => context.read<SessionState>().signOut(), child: Text(l10n.auth_signOut)),
-          ],
+    final lang = context.lang;
+    return PosterSheetPage(
+      art: PosterArtStyle.nileDawn,
+      children: [
+        Text(
+          AppTextStyles.upper(lang, l10n.ui_auth_onboardingKicker),
+          style: AppTextStyles.label(lang).copyWith(letterSpacing: 1.6),
         ),
-      ),
+        const SizedBox(height: 6),
+        PosterTitle(l10n.ui_auth_onboardingHeadline, size: 46),
+        const SizedBox(height: 12),
+        LabeledTextField(
+          label: l10n.auth_displayName,
+          hint: l10n.ui_auth_nameHint,
+          leadingIcon: Icons.person_outline_rounded,
+          controller: _name,
+        ),
+        Padding(
+          padding: const EdgeInsetsDirectional.only(start: 4, top: 16, bottom: 8),
+          child: Text(AppTextStyles.upper(lang, l10n.ui_auth_iAm), style: AppTextStyles.label(lang)),
+        ),
+        OptionCard(
+          icon: Icons.explore_outlined,
+          title: l10n.ui_auth_roleTravelerTitle,
+          subtitle: l10n.ui_auth_roleTravelerBody,
+          selected: _role == UserRole.traveler,
+          onTap: () => setState(() => _role = UserRole.traveler),
+        ),
+        const SizedBox(height: 10),
+        OptionCard(
+          icon: Icons.restaurant_rounded,
+          title: l10n.ui_auth_roleOwnerTitle,
+          subtitle: l10n.ui_auth_roleOwnerBody,
+          selected: _role == UserRole.restaurantOwner,
+          onTap: () => setState(() => _role = UserRole.restaurantOwner),
+        ),
+        const SizedBox(height: 20),
+        AppButton(l10n.auth_continue, loading: _busy, onPressed: _busy ? null : _save),
+        Center(child: TextButton(onPressed: () => context.read<SessionState>().signOut(), child: Text(l10n.auth_signOut))),
+      ],
     );
   }
 }

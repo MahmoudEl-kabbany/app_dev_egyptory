@@ -1,0 +1,16 @@
+# New Explore home map (replaces the old map in Main.png; Main.png here is the new design)
+Data: data/egypt_governorates.geojson = Natural Earth admin-1, 27 Egyptian governorates (public domain). Properties: name (English, Natural Earth spelling), name_ar. Source: https://github.com/nvkelso/natural-earth-vector (ne_10m_admin_1_states_provinces.geojson, filtered to Egypt).
+Build: a Dart/Node/Python script (committed in tools/) converts the GeoJSON to features/explore/data/egypt_paths.dart: one simplified path per governorate (Douglas-Peucker, ~0.3 px at 366 px width), equirectangular projection with longitude scaled by cos(27 deg), bounds lon 24.6..36.95, lat 21.9..31.75. Map each governorate to the cityId used in seed/cities.json (verify all 27 map).
+Widget: EgyptMap (features/explore/widgets/egypt_map.dart): CustomPainter + InteractiveViewer + hit-testing (Path.contains) per governorate. Colors: sea #DCE8FB, unexplored land #FFF3C4, explored #FFC72C with navy #0B2A5B 1.1 outline, white 1.4 borders, Nile + delta in lapis #1F4FBF (stroke 3 / 2 for branches), italic sea labels (#7C93BE), city markers: explored = gold circle r8 with navy ring and dot, other = white circle r4.5 navy ring, labels Manrope 800 12px navy with white halo.
+Interaction: tap a governorate -> animate zoom into it (scale + translate, ~400 ms), then open /explore/city/:cityId; "Tap to zoom in" chip disappears after the first tap (LocalCache). Explored state from CheckInService.watchUnlockedCityIds(uid). "X of 27 explored" pill and the legend as in Main.png.
+Below the map: Featured posters strip (city.featured), existing fallback poster art, horizontally scrollable.
+Attribution: add Natural Earth to the README credits.
+
+## Destination markers (added)
+Besides the 5 available cities, the map shows muted COMING SOON destinations so it feels full: Marsa Matruh, Siwa, Port Said, Fayoum, Hurghada, Sharm, Marsa Alam. They are a small curated list in features/explore/data/map_destinations.dart (name, lat, lng, label offset, governorate cityId) and are display-only: sand dot with #C98A00 ring, #8A6A1F 10.5px label with sand halo. Tapping one behaves like tapping its governorate (zoom, then the Coming soon sheet). Adding a destination or making a city available is data only (add places to the seed), no widget change.
+
+## Labels and legend (updated)
+Only cities with content are labelled on the map: Cairo, Giza, Alexandria, "Luxor · Qena", Aswan (from cities.json featured + seeded places). Other governorates show their name only when zoomed in (scale > 2). Legend sits below the map card: Explored (gold), Available (white dot, navy ring), Coming soon (sand). Keep label halos (white stroke 3.2) so text stays readable on land.
+
+## Posters
+posters/*.png are ART ONLY (no text): cairo, giza, luxor, alexandria, aswan, 600x800. The poster card widget draws the Arabic name (top, Reem Kufi) and the English name (bottom, Bebas Neue) on top; colors per poster are in posters/posters.json (arabicColor, nameColor). Copy them to assets/images/posters/ and declare assets/images/posters/ in pubspec (shared file: tell me). Cities without a poster use the existing fallback art. The featured strip shows only cities with featured:true (cairo, alexandria, luxor, aswan).

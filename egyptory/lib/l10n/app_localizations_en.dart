@@ -720,5 +720,460 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get explore_tapToZoom => 'Tap to zoom in';
+
+  @override
+  String get explore_zoomOut => 'Zoom out';
+
+  @override
+  String get explore_dragToBrowse => 'Drag to browse';
+
+  @override
+  String get explore_legendExplored => 'Explored';
+
+  @override
+  String get explore_legendAvailable => 'Available';
+
+  @override
+  String get explore_legendComingSoon => 'Coming soon';
+
+  @override
+  String get explore_seaMediterranean => 'Mediterranean Sea';
+
+  @override
+  String get explore_seaRed => 'Red Sea';
+
+  @override
+  String get explore_mapSemantics =>
+      'Illustrated map of Egypt\'s 27 governorates. Tap a governorate or a city to zoom in.';
+
+  @override
+  String explore_comingSoonTitle(String city) {
+    return '$city is coming soon';
+  }
+
+  @override
+  String get explore_comingSoonBody =>
+      'We are still collecting its places and stories. Check back soon.';
+
+  @override
+  String get explore_comingSoonOk => 'Got it';
+
+  @override
   String get snap_title => 'Snap and Listen';
+
+  @override
+  String get ui_show => 'Show';
+
+  @override
+  String get ui_hide => 'Hide';
+
+  @override
+  String get ui_ai => 'AI';
+
+  @override
+  String ui_percent(int percent) {
+    return '$percent%';
+  }
+
+  @override
+  String ui_matchPill(int percent) {
+    return '$percent% match';
+  }
+
+  @override
+  String ui_localCity(String city) {
+    return 'Local · $city';
+  }
+
+  @override
+  String ui_ratingOutOf(String rating) {
+    return '$rating out of 5';
+  }
+
+  @override
+  String ui_owner(String name) {
+    return 'Owner: $name';
+  }
+
+  @override
+  String get ui_routeParams => 'Route params';
+
+  @override
+  String get ui_goTo => 'Go to';
+
+  @override
+  String get ui_gallery_title => 'Widget gallery';
+
+  @override
+  String get ui_gallery_colors => 'Colors';
+
+  @override
+  String get ui_gallery_type => 'Typography';
+
+  @override
+  String get ui_gallery_buttons => 'Buttons';
+
+  @override
+  String get ui_gallery_chips => 'Chips and badges';
+
+  @override
+  String get ui_gallery_avatars => 'Avatars and ratings';
+
+  @override
+  String get ui_gallery_inputs => 'Inputs';
+
+  @override
+  String get ui_gallery_options => 'Option cards';
+
+  @override
+  String get ui_gallery_cards => 'Cards and callouts';
+
+  @override
+  String get ui_gallery_tabs => 'Tabs and toggles';
+
+  @override
+  String get ui_gallery_posters => 'Posters';
+
+  @override
+  String get ui_gallery_overlays => 'Dialogs, sheets, snackbars';
+
+  @override
+  String get ui_gallery_controls => 'Controls';
+
+  @override
+  String get ui_gallery_states => 'States';
+
+  @override
+  String get ui_gallery_headline => 'Where in Egypt next?';
+
+  @override
+  String get ui_gallery_subtitle => 'One account for every city.';
+
+  @override
+  String get ui_gallery_body =>
+      'Plan trips with friends, meet fellow travelers and hear Egypt\'s history right where it happened.';
+
+  @override
+  String get ui_gallery_primary => 'Generate my plan';
+
+  @override
+  String get ui_gallery_disabled => 'Disabled';
+
+  @override
+  String get ui_gallery_lockPlan => 'Lock plan (organizer)';
+
+  @override
+  String get ui_gallery_requestJoin => 'Request to join';
+
+  @override
+  String get ui_gallery_viewPlan => 'View plan';
+
+  @override
+  String get ui_gallery_accept => 'Accept';
+
+  @override
+  String get ui_gallery_reject => 'Reject';
+
+  @override
+  String get ui_gallery_boost => 'Boost';
+
+  @override
+  String get ui_gallery_veto => 'Veto';
+
+  @override
+  String get ui_gallery_edit => 'Edit';
+
+  @override
+  String get ui_gallery_taste1 => 'Ancient history';
+
+  @override
+  String get ui_gallery_taste2 => 'Street food';
+
+  @override
+  String get ui_gallery_taste3 => 'Hidden gems';
+
+  @override
+  String get ui_gallery_all => 'All';
+
+  @override
+  String get ui_gallery_french => 'French';
+
+  @override
+  String get ui_gallery_german => 'German';
+
+  @override
+  String get ui_gallery_posterBadge => 'Deep guide';
+
+  @override
+  String get ui_gallery_stepOf => 'Step 1 of 2';
+
+  @override
+  String get ui_gallery_live => 'LIVE';
+
+  @override
+  String get ui_gallery_luxor => 'Luxor';
+
+  @override
+  String get ui_gallery_cairo => 'Cairo';
+
+  @override
+  String get ui_gallery_aswan => 'Aswan';
+
+  @override
+  String get ui_gallery_luxorOther => 'الأقصر';
+
+  @override
+  String get ui_gallery_cairoOther => 'القاهرة';
+
+  @override
+  String get ui_gallery_aswanOther => 'أسوان';
+
+  @override
+  String get ui_gallery_karnak => 'Karnak Temple';
+
+  @override
+  String get ui_gallery_tileSubtitle => 'Day 1 · 3 h';
+
+  @override
+  String get ui_gallery_nameRana => 'Rana';
+
+  @override
+  String get ui_gallery_nameSalma => 'Salma';
+
+  @override
+  String get ui_gallery_nameOmar => 'Omar';
+
+  @override
+  String get ui_gallery_emailHint => 'name@email.com';
+
+  @override
+  String get ui_gallery_passwordHint => 'At least 8 characters';
+
+  @override
+  String get ui_gallery_errorText => 'Enter a valid email address';
+
+  @override
+  String get ui_gallery_roleTraveler => 'Traveler';
+
+  @override
+  String get ui_gallery_roleTravelerSub =>
+      'Plan trips, join groups and hear Egypt\'s stories.';
+
+  @override
+  String get ui_gallery_roleOwner => 'Restaurant owner';
+
+  @override
+  String get ui_gallery_roleOwnerSub =>
+      'Request to be featured in travelers\' plans.';
+
+  @override
+  String get ui_gallery_visOnlyMe => 'Only me';
+
+  @override
+  String get ui_gallery_visOnlyMeSub => 'Private to your account';
+
+  @override
+  String get ui_gallery_visGroup => 'My group';
+
+  @override
+  String get ui_gallery_visGroupSub => 'Salma, Omar and you in this trip';
+
+  @override
+  String get ui_gallery_aiReason =>
+      'You both picked street food, Fatimid history and a slow pace.';
+
+  @override
+  String get ui_gallery_summaryTitle => 'What French travelers say';
+
+  @override
+  String get ui_gallery_summaryCaption => 'AI · 38 reviews';
+
+  @override
+  String get ui_gallery_summaryText =>
+      'Go at 7 am before the tour buses. The hypostyle hall is the highlight. Bring a hat.';
+
+  @override
+  String get ui_gallery_bannerText =>
+      'Who can request: everyone · ages 20 to 40';
+
+  @override
+  String get ui_gallery_statPlans => 'plans joined';
+
+  @override
+  String get ui_gallery_statRating => 'trip-mate rating';
+
+  @override
+  String get ui_gallery_statCities => 'cities explored';
+
+  @override
+  String get ui_gallery_tabReviews => 'Reviews';
+
+  @override
+  String get ui_gallery_tabTips => 'Local tips (12)';
+
+  @override
+  String get ui_gallery_tabAbout => 'About';
+
+  @override
+  String get ui_gallery_thirty => '30 s';
+
+  @override
+  String get ui_gallery_deeper => 'Go deeper';
+
+  @override
+  String get ui_gallery_boostedBy => 'Boosted by Omar';
+
+  @override
+  String get ui_gallery_womenOnly => 'Women only';
+
+  @override
+  String get ui_gallery_showDialog => 'Show dialog';
+
+  @override
+  String get ui_gallery_showSheet => 'Show bottom sheet';
+
+  @override
+  String get ui_gallery_showSnack => 'Show snackbar';
+
+  @override
+  String get ui_gallery_dialogTitle => 'Delete this plan?';
+
+  @override
+  String get ui_gallery_dialogBody => 'This can\'t be undone.';
+
+  @override
+  String get ui_gallery_snack => 'Plan saved';
+
+  @override
+  String get ui_gallery_sheetTitle => 'Who can see this photo?';
+
+  @override
+  String get ui_gallery_switchLabel =>
+      'Premium: no featured places, stops are chosen by rating and fit only';
+
+  @override
+  String ui_daysCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ui_dayN(int n) {
+    return 'Day $n';
+  }
+
+  @override
+  String get ui_increase => 'More days';
+
+  @override
+  String get ui_decrease => 'Fewer days';
+
+  @override
+  String get ui_voiceInput => 'Voice input';
+
+  @override
+  String get ui_gallery_more => 'Planner and city pieces';
+
+  @override
+  String get ui_gallery_shortcutPlan => 'Plan a trip';
+
+  @override
+  String get ui_gallery_shortcutSnap => 'Snap';
+
+  @override
+  String get ui_gallery_shortcutFood => 'Local food';
+
+  @override
+  String get ui_gallery_askHint => 'Ask about this place';
+
+  @override
+  String get ui_gallery_karnakAr => 'معبد الكرنك';
+
+  @override
+  String get ui_gallery_narrationAr =>
+      'كان معبد الكرنك أكبر مجمع ديني في مصر القديمة، وبُني على مدى أكثر من ألفي عام.';
+
+  @override
+  String get ui_welcome_title => 'Every stone\nhas a story.';
+
+  @override
+  String get ui_welcome_subtitle =>
+      'Plan trips with friends, meet fellow travelers and hear Egypt\'s history right where it happened.';
+
+  @override
+  String get ui_welcome_createAccount => 'Create account';
+
+  @override
+  String get ui_welcome_tagline => 'STORY · HISTORY · TERRITORY';
+
+  @override
+  String get ui_auth_signInHeadline => 'Welcome back.';
+
+  @override
+  String get ui_auth_signInSubtitle => 'Sign in to pick up your trips.';
+
+  @override
+  String get ui_auth_signUpHeadline => 'Start your story.';
+
+  @override
+  String get ui_auth_signUpSubtitle => 'One account for every city.';
+
+  @override
+  String get ui_auth_emailHint => 'name@email.com';
+
+  @override
+  String get ui_auth_passwordHintSignIn => 'Your password';
+
+  @override
+  String get ui_auth_passwordHintSignUp => 'At least 8 characters';
+
+  @override
+  String get ui_auth_confirmPassword => 'Confirm password';
+
+  @override
+  String get ui_auth_confirmHint => 'Repeat your password';
+
+  @override
+  String get ui_auth_passwordMismatch => 'Passwords don\'t match';
+
+  @override
+  String get ui_auth_newHere => 'New to Egyptory?';
+
+  @override
+  String get ui_auth_createAccount => 'Create account';
+
+  @override
+  String get ui_auth_alreadyExploring => 'Already exploring?';
+
+  @override
+  String get ui_auth_onboardingKicker => 'One last step';
+
+  @override
+  String get ui_auth_onboardingHeadline => 'Set up your\nprofile.';
+
+  @override
+  String get ui_auth_nameHint => 'What should we call you?';
+
+  @override
+  String get ui_auth_iAm => 'I am a';
+
+  @override
+  String get ui_auth_roleTravelerTitle => 'Traveler';
+
+  @override
+  String get ui_auth_roleTravelerBody =>
+      'Plan trips, join groups and hear Egypt\'s stories.';
+
+  @override
+  String get ui_auth_roleOwnerTitle => 'Restaurant owner';
+
+  @override
+  String get ui_auth_roleOwnerBody =>
+      'Request to be featured in travelers\' plans.';
 }

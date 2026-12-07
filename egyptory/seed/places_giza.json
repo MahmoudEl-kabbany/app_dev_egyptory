@@ -66,7 +66,7 @@
       "avgVisitMin": 180,
       "outdoor": true,
       "descriptionEn": "The Great Pyramid of Khufu, the pyramids of Khafre and Menkaure, and the Sphinx.",
-      "ratingAvg": 0,
+      "ratingAvg": 4.7,
       "ratingCount": 0,
       "featured": false,
       "subElements": [
@@ -104,6 +104,262 @@
             ],
             "bulletsAr": [],
             "sources": [],
+            "verified": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "giza-saqqara-step-pyramid",
+      "cityId": "giza",
+      "nameEn": "Saqqara (Step Pyramid of Djoser)",
+      "nameAr": "سقارة (هرم زوسر المدرج)",
+      "type": "monument",
+      "location": {
+        "lat": 29.8713,
+        "lng": 31.2164
+      },
+      "tags": [
+        "hidden-gems",
+        "pharaonic",
+        "pyramids",
+        "history"
+      ],
+      "eras": [
+        "old-kingdom"
+      ],
+      "openingHours": {
+        "mon": [
+          {
+            "open": 480,
+            "close": 960
+          }
+        ],
+        "tue": [
+          {
+            "open": 480,
+            "close": 960
+          }
+        ],
+        "wed": [
+          {
+            "open": 480,
+            "close": 960
+          }
+        ],
+        "thu": [
+          {
+            "open": 480,
+            "close": 960
+          }
+        ],
+        "fri": [
+          {
+            "open": 480,
+            "close": 960
+          }
+        ],
+        "sat": [
+          {
+            "open": 480,
+            "close": 960
+          }
+        ],
+        "sun": [
+          {
+            "open": 480,
+            "close": 960
+          }
+        ]
+      },
+      "avgVisitMin": 150,
+      "outdoor": true,
+      "descriptionEn": "Egypt's oldest large stone monument, designed by Imhotep for Djoser, in a necropolis far quieter than the Giza Plateau.",
+      "ratingAvg": 4.7,
+      "ratingCount": 0,
+      "featured": false,
+      "subElements": [
+        {
+          "id": "saqqara-step-pyramid",
+          "nameEn": "Step Pyramid",
+          "nameAr": "الهرم المدرج",
+          "hintKeywords": [
+            "step pyramid",
+            "djoser",
+            "imhotep"
+          ],
+          "factCard": {
+            "bulletsEn": [
+              "Built around 2670 BCE in the Third Dynasty as the tomb of Pharaoh Djoser.",
+              "Designed by Imhotep, who was later deified as patron of architects and doctors.",
+              "The oldest pyramid in Egypt; it predates Giza by roughly a century."
+            ],
+            "bulletsAr": [
+              "بُني نحو 2670 ق.م في الأسرة الثالثة كمقبرة للملك زوسر.",
+              "صممه إمحوتب الذي أُلّه لاحقاً وصار راعياً للمعماريين والأطباء.",
+              "هو أقدم أهرام مصر ويسبق أهرامات الجيزة بنحو قرن."
+            ],
+            "sources": [
+              "https://pureniletours.com/saqqara-step-pyramid-facts-history-complete-visitor-guide/",
+              "https://www.sacred-destinations.com/egypt/saqqara-step-pyramid-of-djoser",
+              "https://audiala.com/en/egypt/giza/pyramid-of-djoser"
+            ],
+            "verified": false
+          }
+        },
+        {
+          "id": "saqqara-heb-sed",
+          "nameEn": "Heb-Sed court and Imhotep Museum",
+          "nameAr": "ساحة الحب سد ومتحف إمحوتب",
+          "hintKeywords": [
+            "heb sed",
+            "imhotep museum",
+            "southern tomb"
+          ],
+          "factCard": {
+            "bulletsEn": [
+              "The Heb-Sed court was for a jubilee ritual in the king's 30th year, where he ran between thrones.",
+              "The Southern Tomb has blue faience tiles; the Imhotep Museum sits at the site entrance.",
+              "Site hours 8:00-17:00, last ticket 16:00 at the museum."
+            ],
+            "bulletsAr": [
+              "ساحة الحب سد خُصصت لطقس اليوبيل في العام الثلاثين من حكم الملك حيث كان يركض بين العرشين.",
+              "في المقبرة الجنوبية بلاط من الفاينس الأزرق، ويقع متحف إمحوتب عند مدخل الموقع.",
+              "مواعيد الموقع من 8 صباحاً حتى 5 مساءً وآخر تذكرة للمتحف الساعة 4 مساءً."
+            ],
+            "sources": [
+              "https://www.sacred-destinations.com/egypt/saqqara-step-pyramid-of-djoser",
+              "https://audiala.com/en/egypt/giza/pyramid-of-djoser",
+              "https://egymonuments.gov.eg/museums/imhotep-museum"
+            ],
+            "verified": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "giza-dahshur-pyramids",
+      "cityId": "giza",
+      "nameEn": "Dahshur (Bent and Red Pyramids)",
+      "nameAr": "دهشور (الهرم المنحني والهرم الأحمر)",
+      "type": "monument",
+      "location": {
+        "lat": 29.8,
+        "lng": 31.208
+      },
+      "tags": [
+        "hidden-gems",
+        "pharaonic",
+        "pyramids",
+        "history"
+      ],
+      "eras": [
+        "old-kingdom"
+      ],
+      "openingHours": {
+        "mon": [
+          {
+            "open": 480,
+            "close": 1020
+          }
+        ],
+        "tue": [
+          {
+            "open": 480,
+            "close": 1020
+          }
+        ],
+        "wed": [
+          {
+            "open": 480,
+            "close": 1020
+          }
+        ],
+        "thu": [
+          {
+            "open": 480,
+            "close": 1020
+          }
+        ],
+        "fri": [
+          {
+            "open": 480,
+            "close": 1020
+          }
+        ],
+        "sat": [
+          {
+            "open": 480,
+            "close": 1020
+          }
+        ],
+        "sun": [
+          {
+            "open": 480,
+            "close": 1020
+          }
+        ]
+      },
+      "avgVisitMin": 120,
+      "outdoor": true,
+      "descriptionEn": "Sneferu's two pyramids in open desert south of Cairo; you can go inside both, with a fraction of Giza's crowds.",
+      "ratingAvg": 4.6,
+      "ratingCount": 0,
+      "featured": false,
+      "subElements": [
+        {
+          "id": "dahshur-bent",
+          "nameEn": "Bent Pyramid",
+          "nameAr": "الهرم المنحني",
+          "hintKeywords": [
+            "bent pyramid",
+            "sneferu",
+            "angle"
+          ],
+          "factCard": {
+            "bulletsEn": [
+              "Built around 2600 BC by Sneferu; its angle changes partway up because of an engineering problem.",
+              "Reopened to visitors in July 2019 for the first time since 1965.",
+              "About 101 m high; one ticket covers both pyramids."
+            ],
+            "bulletsAr": [
+              "بناه سنفرو نحو 2600 ق.م، وتتغير زاويته في منتصفه بسبب مشكلة هندسية.",
+              "أُعيد فتحه للزوار في يوليو 2019 لأول مرة منذ 1965.",
+              "ارتفاعه نحو 101 متر، وتذكرة واحدة تشمل الهرمين."
+            ],
+            "sources": [
+              "https://egymonuments.gov.eg/monuments/the-bent-pyramid/",
+              "https://www.gulftoday.ae/Lifestyle/2019/07/13/Egypt-opens-Sneferu-Bent-Pyramid-in-Dahshur-to-public",
+              "https://www.geo.tv/latest/242990-egypt-opens-sneferus-bent-pyramid-in-dahshur-to-public",
+              "https://www.aaa.com/tripcanvas/attraction/dahshur-VA21694"
+            ],
+            "verified": false
+          }
+        },
+        {
+          "id": "dahshur-red",
+          "nameEn": "Red Pyramid",
+          "nameAr": "الهرم الأحمر",
+          "hintKeywords": [
+            "red pyramid",
+            "north pyramid"
+          ],
+          "factCard": {
+            "bulletsEn": [
+              "Third-largest Egyptian pyramid after Khufu's and Khafre's, named for its reddish stone.",
+              "Egypt's first true smooth-sided pyramid, about 105 m high at roughly 43 degrees.",
+              "Open 8:00-17:00 daily; you can enter the chambers."
+            ],
+            "bulletsAr": [
+              "ثالث أكبر هرم في مصر بعد خوفو وخفرع، وسُمّي بالأحمر للون حجارته المائلة للحمرة.",
+              "أول هرم حقيقي أملس الجوانب في مصر، بارتفاع نحو 105 أمتار وزاوية قرابة 43 درجة.",
+              "مفتوح من 8 صباحاً حتى 5 مساءً ويمكن دخول حجراته."
+            ],
+            "sources": [
+              "https://egymonuments.gov.eg/en/monuments/the-red-pyramid",
+              "https://www.egypttoursplus.com/dahshur-pyramids",
+              "https://www.lonelyplanet.com/egypt/saqqara-memphis-dahshur/attractions/dahshur/a/poi-sig/1556972/1330429"
+            ],
             "verified": false
           }
         }
