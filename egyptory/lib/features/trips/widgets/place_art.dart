@@ -6,6 +6,7 @@ import '../../../core/models/models.dart';
 import '../../../core/services/location_service.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../explore/data/poster_looks.dart';
+import '../../explore/widgets/art/poster_art_kind.dart';
 import '../../planner/route_optimizer.dart' show taxiWalkThresholdMin;
 
 /// The illustrated scene for a place when it has no photo: temples and old
@@ -22,7 +23,12 @@ PosterArtStyle artForPlace(Place? place, {String? cityId}) {
 
 /// A city's poster scene, from Rana's poster looks (Luxor columns, Cairo
 /// pyramids, Aswan Nile, ...).
-PosterArtStyle artForCity(String? cityId) => (posterLooks[cityId] ?? defaultPosterLook).art;
+PosterArtStyle artForCity(String? cityId) {
+  final look = posterLooks[cityId] ?? defaultPosterLook;
+  // Cities with a landmark drawing (Giza, Qena) have no shared scene: use
+  // the closest one (Rana's landmark drawings live in her explore widgets).
+  return look.art ?? (look.landmarkKind == PosterArtKind.temple ? PosterArtStyle.temple : PosterArtStyle.pyramids);
+}
 
 /// The place's photo, when it has one.
 ImageProvider? imageForPlace(Place? place) {
