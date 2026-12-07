@@ -29,6 +29,11 @@ class PlacesRepository {
   Future<List<Place>> getPlacesInCity(String cityId) async =>
       (await _db.places.where('cityId', isEqualTo: cityId).get()).docs.map((d) => d.data()).toList();
 
+  /// The `restaurants/` docs of a city: the planner reads `featuredSlots` from
+  /// them for featured restaurants. Readable by any signed-in user.
+  Future<List<Restaurant>> getRestaurantsInCity(String cityId) async =>
+      (await _db.restaurants.where('cityId', isEqualTo: cityId).get()).docs.map((d) => d.data()).toList();
+
   Future<Set<String>>? _availableCityIds;
 
   /// Ids of the cities that have at least one place ("available" on the Egypt

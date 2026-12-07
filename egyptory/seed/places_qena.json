@@ -1,0 +1,136 @@
+{
+  "_note": "Fact cards are DRAFTS (verified:false). A teammate must check each bullet, then set verified:true.",
+  "places": [
+    {
+      "id": "qena-dendera-temple",
+      "cityId": "qena",
+      "nameEn": "Dendera Temple (Temple of Hathor)",
+      "nameAr": "معبد دندرة",
+      "type": "temple",
+      "location": {
+        "lat": 26.1417,
+        "lng": 32.67
+      },
+      "tags": [
+        "hidden-gems",
+        "ptolemaic",
+        "temple",
+        "astronomy"
+      ],
+      "eras": [
+        "ptolemaic",
+        "roman"
+      ],
+      "openingHours": {
+        "mon": [
+          {
+            "open": 420,
+            "close": 1020
+          }
+        ],
+        "tue": [
+          {
+            "open": 420,
+            "close": 1020
+          }
+        ],
+        "wed": [
+          {
+            "open": 420,
+            "close": 1020
+          }
+        ],
+        "thu": [
+          {
+            "open": 420,
+            "close": 1020
+          }
+        ],
+        "fri": [
+          {
+            "open": 420,
+            "close": 1020
+          }
+        ],
+        "sat": [
+          {
+            "open": 420,
+            "close": 1020
+          }
+        ],
+        "sun": [
+          {
+            "open": 420,
+            "close": 1020
+          }
+        ]
+      },
+      "avgVisitMin": 120,
+      "outdoor": true,
+      "descriptionEn": "One of Egypt's best-preserved temples, dedicated to Hathor, with a richly coloured astronomical ceiling; a day trip from Luxor.",
+      "ratingAvg": 4.8,
+      "ratingCount": 0,
+      "featured": false,
+      "subElements": [
+        {
+          "id": "dendera-ceiling",
+          "nameEn": "Zodiac and ceiling",
+          "nameAr": "البروج والسقف",
+          "hintKeywords": [
+            "zodiac",
+            "ceiling",
+            "nut",
+            "crypt"
+          ],
+          "factCard": {
+            "bulletsEn": [
+              "Dedicated to Hathor, goddess of music, joy and motherhood, known as lady of the sky.",
+              "The famous Dendera Zodiac is now in the Louvre; a replica is in the temple.",
+              "Its restored ceiling shows Nut, the hours and the boats of sun and moon in deep blue, yellow and red."
+            ],
+            "bulletsAr": [
+              "مُكرّس لحتحور ربة الموسيقى والفرح والأمومة وسيدة السماء.",
+              "يوجد زودياك دندرة الشهير في اللوفر اليوم، وفي المعبد نسخة منه.",
+              "يُظهر سقفه المرمم نوت وساعات الليل والنهار ومركبي الشمس والقمر بالأزرق والأصفر والأحمر."
+            ],
+            "sources": [
+              "https://egymonuments.gov.eg/monuments/temple-of-dendera/",
+              "https://www.atlasobscura.com/places/hathor-temple",
+              "https://pureniletours.com/?p=21317",
+              "https://www.traveldojo.com/dendera"
+            ],
+            "verified": false
+          }
+        },
+        {
+          "id": "dendera-complex",
+          "nameEn": "Complex and visit",
+          "nameAr": "المجمع والزيارة",
+          "hintKeywords": [
+            "birth house",
+            "sacred lake",
+            "complex"
+          ],
+          "factCard": {
+            "bulletsEn": [
+              "The complex covers 40,000 square metres and includes a birth house, chapels, crypts and a sacred lake.",
+              "About 60 km north of Luxor, roughly 1 hour 15 minutes by car.",
+              "Open 7:00-17:00; go early to avoid tour groups."
+            ],
+            "bulletsAr": [
+              "يمتد المجمع على 40 ألف متر مربع ويضم بيت الولادة وكنائس صغيرة وسراديب وبحيرة مقدسة.",
+              "يقع على بعد نحو 60 كم شمال الأقصر، وحوالي ساعة وربع بالسيارة.",
+              "مفتوح من 7 صباحاً حتى 5 مساءً، والأفضل الذهاب مبكراً لتجنب المجموعات السياحية."
+            ],
+            "sources": [
+              "https://www.egypttoursportal.com/en-us/egypt-tourist-attractions/dendera-temple/",
+              "https://pureniletours.com/?p=21317",
+              "https://m.memphistours.co.uk/egypt/dendera-qena-egypt"
+            ],
+            "verified": false
+          }
+        }
+      ]
+    }
+  ]
+}
