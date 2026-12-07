@@ -107,7 +107,11 @@ class _PublicPlansScreenState extends State<PublicPlansScreen> {
 
   Future<List<String>?> _editTastes() async {
     final cache = context.read<LocalCache>();
-    final picked = await showTastePickerSheet(context, initial: _tastes.toSet(), confirmLabel: context.l10n.common_save);
+    final picked = await showTastePickerSheet(
+      context,
+      initial: _tastes.toSet(),
+      confirmLabel: context.l10n.common_save,
+    );
     if (picked == null || !mounted) return null;
     await cache.put(LocalCache.settingsBox, _tastesKey, picked);
     if (!mounted) return picked;
@@ -130,13 +134,20 @@ class _PublicPlansScreenState extends State<PublicPlansScreen> {
       if (!mounted) return;
       // The card's score was computed without tastes; score this plan again.
       if (me != null && tastes.isNotEmpty) {
-        final again = await matching.rankPlans(me: me, myTastes: tastes, plans: [m.item]).catchError((Object _) => <MatchResult<Trip>>[]);
+        final again = await matching
+            .rankPlans(me: me, myTastes: tastes, plans: [m.item])
+            .catchError((Object _) => <MatchResult<Trip>>[]);
         if (again.isNotEmpty) match = again.first;
       }
     }
     try {
-      await repo.sendRequest(match.item.id, uid,
-          matchScore: match.score, matchReason: match.reason.isEmpty ? null : match.reason, tastes: tastes);
+      await repo.sendRequest(
+        match.item.id,
+        uid,
+        matchScore: match.score,
+        matchReason: match.reason.isEmpty ? null : match.reason,
+        tastes: tastes,
+      );
       messenger.showSnackBar(SnackBar(content: Text(l10n.join_requestSent)));
     } catch (e) {
       showErrorSnackBar(messenger, e);
@@ -161,46 +172,59 @@ class _PublicPlansScreenState extends State<PublicPlansScreen> {
                 });
               }
               final cityNames = {for (final c in cities) c.id: c.name(context.lang)};
-              return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(AppSpacing.xs, AppSpacing.xs, AppSpacing.screen, 0),
-                  child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    if (Navigator.of(context).canPop()) const BackButton(),
-                    Expanded(
-                      child: Padding(
-                        padding: EdgeInsetsDirectional.only(
-                          start: Navigator.of(context).canPop() ? 0 : AppSpacing.screen - AppSpacing.xs,
-                          top: AppSpacing.sm,
-                        ),
-                        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                          PosterTitle(l10n.join_title, size: 46, maxLines: 1),
-                          Text(
-                            l10n.join_publicPlansIn(cityNames[_cityId] ?? '…'),
-                            style: text.bodyMedium?.copyWith(color: AppColors.inkMuted),
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(AppSpacing.xs, AppSpacing.xs, AppSpacing.screen, 0),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        if (Navigator.of(context).canPop()) const BackButton(),
+                        Expanded(
+                          child: Padding(
+                            padding: EdgeInsetsDirectional.only(
+                              start: Navigator.of(context).canPop() ? 0 : AppSpacing.screen - AppSpacing.xs,
+                              top: AppSpacing.sm,
+                            ),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                PosterTitle(l10n.join_title, size: 46, maxLines: 1),
+                                Text(
+                                  l10n.join_publicPlansIn(cityNames[_cityId] ?? '…'),
+                                  style: text.bodyMedium?.copyWith(color: AppColors.inkMuted),
+                                ),
+                              ],
+                            ),
                           ),
-                        ]),
-                      ),
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.only(top: AppSpacing.sm),
+                          child: CircleIconButton(
+                            icon: Icons.language_rounded,
+                            size: 44,
+                            background: AppColors.skyTint,
+                            semanticLabel: l10n.join_filters,
+                            onPressed: () => _showFilters(cities),
+                          ),
+                        ),
+                      ],
                     ),
-                    Padding(
-                      padding: const EdgeInsets.only(top: AppSpacing.sm),
-                      child: CircleIconButton(
-                        icon: Icons.language_rounded,
-                        size: 44,
-                        background: AppColors.skyTint,
-                        semanticLabel: l10n.join_filters,
-                        onPressed: () => _showFilters(cities),
-                      ),
-                    ),
-                  ]),
-                ),
-                TabBar(
-                  isScrollable: true,
-                  tabAlignment: TabAlignment.start,
-                  padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
-                  tabs: [Tab(text: l10n.join_forYou), Tab(text: l10n.join_all), Tab(text: l10n.join_solo)],
-                ),
-                Expanded(child: _body(cityNames)),
-              ]);
+                  ),
+                  TabBar(
+                    isScrollable: true,
+                    tabAlignment: TabAlignment.start,
+                    padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
+                    tabs: [
+                      Tab(text: l10n.join_forYou),
+                      Tab(text: l10n.join_all),
+                      Tab(text: l10n.join_solo),
+                    ],
+                  ),
+                  Expanded(child: _body(cityNames)),
+                ],
+              );
             },
           ),
         ),
@@ -210,17 +234,22 @@ class _PublicPlansScreenState extends State<PublicPlansScreen> {
 
   /// The globe: pick the city and your tastes (tastes drive the match %).
   Future<void> _showFilters(List<City> cities) => showModalBottomSheet<void>(
-        context: context,
-        isScrollControlled: true,
-        builder: (ctx) => StatefulBuilder(
-          builder: (ctx, setSheet) => SafeArea(
-            child: PosterSheet(
-              child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                PosterTitle(ctx.l10n.join_filters, size: 28),
-                const SizedBox(height: AppSpacing.md),
-                SingleChildScrollView(
-                  scrollDirection: Axis.horizontal,
-                  child: Row(children: [
+    context: context,
+    isScrollControlled: true,
+    builder: (ctx) => StatefulBuilder(
+      builder: (ctx, setSheet) => SafeArea(
+        child: PosterSheet(
+          showHandle: false, // the sheet theme draws the handle
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              PosterTitle(ctx.l10n.join_filters, size: 28),
+              const SizedBox(height: AppSpacing.md),
+              SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: Row(
+                  children: [
                     for (final c in cities)
                       Padding(
                         padding: const EdgeInsetsDirectional.only(end: AppSpacing.md),
@@ -234,38 +263,42 @@ class _PublicPlansScreenState extends State<PublicPlansScreen> {
                           },
                         ),
                       ),
-                  ]),
+                  ],
                 ),
-                SectionTitle(
-                  ctx.l10n.join_myTastes,
-                  action: TextButton(
-                    onPressed: () async {
-                      await _editTastes();
-                      setSheet(() {});
-                    },
-                    child: Text(ctx.l10n.join_edit),
-                  ),
+              ),
+              SectionTitle(
+                ctx.l10n.join_myTastes,
+                action: TextButton(
+                  onPressed: () async {
+                    await _editTastes();
+                    setSheet(() {});
+                  },
+                  child: Text(ctx.l10n.join_edit),
                 ),
-                Text(
-                  _tastes.isEmpty ? ctx.l10n.join_pickTastesHint : _tastes.map(TasteCatalog.label).join(' · '),
-                  style: Theme.of(ctx).textTheme.bodyMedium,
-                ),
-                const SizedBox(height: AppSpacing.lg),
-              ]),
-            ),
+              ),
+              Text(
+                _tastes.isEmpty ? ctx.l10n.join_pickTastesHint : _tastes.map(TasteCatalog.label).join(' · '),
+                style: Theme.of(ctx).textTheme.bodyMedium,
+              ),
+              const SizedBox(height: AppSpacing.lg),
+            ],
           ),
         ),
-      );
+      ),
+    ),
+  );
 
   Widget _body(Map<String, String> cityNames) {
     if (_error != null) return ErrorView(error: _error);
     if (_plans == null) return const LoadingView();
     final byDate = [..._ranked]..sort((a, b) => a.item.startDate.compareTo(b.item.startDate));
-    return TabBarView(children: [
-      _list(_ranked, cityNames, showScore: true),
-      _list(byDate, cityNames, showScore: false),
-      _list(_ranked.where((m) => isSoloPlan(m.item)).toList(), cityNames, showScore: true),
-    ]);
+    return TabBarView(
+      children: [
+        _list(_ranked, cityNames, showScore: true),
+        _list(byDate, cityNames, showScore: false),
+        _list(_ranked.where((m) => isSoloPlan(m.item)).toList(), cityNames, showScore: true),
+      ],
+    );
   }
 
   Widget _list(List<MatchResult<Trip>> items, Map<String, String> cityNames, {required bool showScore}) {
@@ -282,10 +315,13 @@ class _PublicPlansScreenState extends State<PublicPlansScreen> {
           )
         : null;
     if (items.isEmpty) {
-      return ListView(padding: const EdgeInsets.all(AppSpacing.screen), children: [
-        ?nudge,
-        EmptyState(message: context.l10n.join_noPlans, icon: Icons.travel_explore),
-      ]);
+      return ListView(
+        padding: const EdgeInsets.all(AppSpacing.screen),
+        children: [
+          ?nudge,
+          EmptyState(message: context.l10n.join_noPlans, icon: Icons.travel_explore),
+        ],
+      );
     }
     final uid = context.read<SessionState>().uid ?? '';
     final repo = context.read<JoinRequestRepository>();

@@ -1334,6 +1334,114 @@ abstract class AppLocalizations {
   /// **'Location permission is off. Turn it on in Settings to share.'**
   String get meet_permissionDenied;
 
+  /// No description provided for @meet_sharingOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharing location: on'**
+  String get meet_sharingOn;
+
+  /// No description provided for @meet_sharingOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharing location: off'**
+  String get meet_sharingOff;
+
+  /// No description provided for @meet_meetHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Meet here'**
+  String get meet_meetHere;
+
+  /// No description provided for @meet_meetAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Meet at {place}'**
+  String meet_meetAt(String place);
+
+  /// No description provided for @meet_pickPoint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a meeting point'**
+  String get meet_pickPoint;
+
+  /// No description provided for @meet_distanceMin.
+  ///
+  /// In en, this message translates to:
+  /// **'{distance} · {min} min'**
+  String meet_distanceMin(String distance, int min);
+
+  /// No description provided for @meet_nearbyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{place} is {distance} away'**
+  String meet_nearbyTitle(String place, String distance);
+
+  /// No description provided for @meet_nearbyAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add it to today\'s plan?'**
+  String get meet_nearbyAdd;
+
+  /// No description provided for @meet_add.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get meet_add;
+
+  /// No description provided for @meet_added.
+  ///
+  /// In en, this message translates to:
+  /// **'Added {place} to day {day}'**
+  String meet_added(String place, int day);
+
+  /// No description provided for @album_titleCity.
+  ///
+  /// In en, this message translates to:
+  /// **'{city} Egyptures'**
+  String album_titleCity(String city);
+
+  /// No description provided for @album_photoCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 photo} other{{count} photos}}'**
+  String album_photoCount(int count);
+
+  /// No description provided for @album_tagged.
+  ///
+  /// In en, this message translates to:
+  /// **'Tagged: {place} · you can change it any time'**
+  String album_tagged(String place);
+
+  /// No description provided for @album_untagged.
+  ///
+  /// In en, this message translates to:
+  /// **'You can change it any time'**
+  String get album_untagged;
+
+  /// No description provided for @album_visGroupNames.
+  ///
+  /// In en, this message translates to:
+  /// **'{names} and you in this trip'**
+  String album_visGroupNames(String names);
+
+  /// No description provided for @album_visEveryonePlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Shown on the {place} place page. Reportable.'**
+  String album_visEveryonePlace(String place);
+
+  /// No description provided for @album_you.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get album_you;
+
+  /// No description provided for @album_whoCanSeeShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Who can see?'**
+  String get album_whoCanSeeShort;
+
   /// No description provided for @album_title.
   ///
   /// In en, this message translates to:
@@ -1403,7 +1511,7 @@ abstract class AppLocalizations {
   /// No description provided for @album_visOnlyMeHint.
   ///
   /// In en, this message translates to:
-  /// **'Only you.'**
+  /// **'Private to your account'**
   String get album_visOnlyMeHint;
 
   /// No description provided for @album_visGroup.

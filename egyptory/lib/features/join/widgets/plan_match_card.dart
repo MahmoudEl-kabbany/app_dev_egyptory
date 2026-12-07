@@ -171,7 +171,6 @@ Future<void> showPlanPreviewSheet(BuildContext context, Trip trip) => showModalB
               controller: scroll,
               padding: const EdgeInsets.fromLTRB(AppSpacing.screen, AppSpacing.sm, AppSpacing.screen, AppSpacing.lg),
               children: [
-                const SheetHandle(),
                 PosterTitle(l10n.join_preview, size: 30),
                 Text(trip.title, style: text.titleMedium),
                 if (stops.isEmpty) EmptyState(message: l10n.trips_noStops, icon: Icons.map_outlined),

@@ -11,7 +11,9 @@ enum AlbumTab { all, group, onlyMe }
 /// Newest first; a photo still being written (no createdAt yet) counts as newest.
 List<TripPhoto> albumPhotos(AlbumTab tab, {required List<TripPhoto> shared, required List<TripPhoto> mine}) {
   final list = switch (tab) {
-    AlbumTab.all => {for (final p in [...shared, ...mine]) p.id: p}.values.toList(),
+    AlbumTab.all => {
+      for (final p in [...shared, ...mine]) p.id: p,
+    }.values.toList(),
     AlbumTab.group => [...shared],
     AlbumTab.onlyMe => mine.where((p) => p.visibility == PhotoVisibility.onlyMe).toList(),
   };

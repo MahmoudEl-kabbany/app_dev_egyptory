@@ -762,6 +762,84 @@ class AppLocalizationsAr extends AppLocalizations {
       'إذن الموقع متوقف. فعّله من الإعدادات للمشاركة.';
 
   @override
+  String get meet_sharingOn => 'مشاركة الموقع: مفعّلة';
+
+  @override
+  String get meet_sharingOff => 'مشاركة الموقع: متوقفة';
+
+  @override
+  String get meet_meetHere => 'نلتقي هنا';
+
+  @override
+  String meet_meetAt(String place) {
+    return 'نلتقي عند $place';
+  }
+
+  @override
+  String get meet_pickPoint => 'اختر نقطة لقاء';
+
+  @override
+  String meet_distanceMin(String distance, int min) {
+    return '$distance · $min دقيقة';
+  }
+
+  @override
+  String meet_nearbyTitle(String place, String distance) {
+    return '$place على بعد $distance';
+  }
+
+  @override
+  String get meet_nearbyAdd => 'أضفه إلى خطة اليوم؟';
+
+  @override
+  String get meet_add => 'أضف';
+
+  @override
+  String meet_added(String place, int day) {
+    return 'تمت إضافة $place إلى اليوم $day';
+  }
+
+  @override
+  String album_titleCity(String city) {
+    return 'صور $city';
+  }
+
+  @override
+  String album_photoCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count صور',
+      one: 'صورة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String album_tagged(String place) {
+    return 'المكان: $place · يمكنك تغييره في أي وقت';
+  }
+
+  @override
+  String get album_untagged => 'يمكنك تغييرها في أي وقت';
+
+  @override
+  String album_visGroupNames(String names) {
+    return '$names وأنت في هذه الرحلة';
+  }
+
+  @override
+  String album_visEveryonePlace(String place) {
+    return 'تظهر في صفحة $place. يمكن الإبلاغ عنها.';
+  }
+
+  @override
+  String get album_you => 'أنت';
+
+  @override
+  String get album_whoCanSeeShort => 'من يراها؟';
+
+  @override
   String get album_title => 'صور مصرية';
 
   @override
@@ -805,7 +883,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get album_whoCanSee => 'من يمكنه رؤية هذه الصورة؟';
 
   @override
-  String get album_visOnlyMeHint => 'أنت فقط.';
+  String get album_visOnlyMeHint => 'خاصة بحسابك';
 
   @override
   String get album_visGroup => 'مجموعتي';

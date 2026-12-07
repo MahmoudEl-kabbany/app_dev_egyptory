@@ -63,6 +63,11 @@ void main() {
     await f.doc('photos/b1').set(doc('bob', 'group', 1));
     await f.doc('photos/b2').set(doc('bob', 'onlyMe', 1)); // Bob's private photo: never shown to Alice
 
+    // a tall phone, so the whole grid is built (it's lazy)
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 2;
+    addTearDown(tester.view.reset);
+
     await tester.pumpWidget(EgyptoryApp(
       auth: MockFirebaseAuth(signedIn: true, mockUser: MockUser(uid: 'alice')),
       firestore: f,
@@ -80,22 +85,26 @@ void main() {
     await tester.pumpAndSettle();
 
     // All: my 2 + Bob's group photo (each tile shows its visibility icon)
-    expect(find.byIcon(Icons.public), findsOneWidget);
-    expect(find.byIcon(Icons.lock_outline), findsOneWidget);
-    expect(find.byIcon(Icons.groups_2_outlined), findsOneWidget);
+    // (the same icons also appear in the legend above the grid)
+    Finder inGrid(IconData icon) => find.descendant(of: find.byType(GridView), matching: find.byIcon(icon));
+    expect(inGrid(Icons.public), findsOneWidget);
+    expect(inGrid(Icons.lock_outline), findsOneWidget);
+    expect(inGrid(Icons.groups_2_outlined), findsOneWidget);
 
     // My public photo → make it Only me
-    await tester.tap(find.byIcon(Icons.public));
+    await tester.tap(inGrid(Icons.public));
     await tester.pumpAndSettle();
     expect(find.text('by Alice'), findsOneWidget);
-    await tester.tap(find.text('Who can see this photo?'));
+    await tester.tap(find.text('Who can see?'));
     await tester.pumpAndSettle();
     await tester.tap(find.descendant(of: find.byType(BottomSheet), matching: find.text('Only me')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.descendant(of: find.byType(BottomSheet), matching: find.text('Save')));
     await tester.pumpAndSettle();
     expect((await f.doc('photos/a1').get()).data()!['visibility'], 'onlyMe');
 
     // Bob's photo → no edit controls, only Report
-    await tester.tap(find.byIcon(Icons.groups_2_outlined));
+    await tester.tap(inGrid(Icons.groups_2_outlined));
     await tester.pumpAndSettle();
     expect(find.text('by Bob'), findsOneWidget);
     expect(find.text('Delete photo'), findsNothing);

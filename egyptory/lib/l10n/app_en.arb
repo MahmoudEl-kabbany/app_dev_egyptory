@@ -476,6 +476,96 @@
   "meet_you": "You",
   "meet_simulated": "Simulated",
   "meet_permissionDenied": "Location permission is off. Turn it on in Settings to share.",
+  "meet_sharingOn": "Sharing location: on",
+  "meet_sharingOff": "Sharing location: off",
+  "meet_meetHere": "Meet here",
+  "meet_meetAt": "Meet at {place}",
+  "@meet_meetAt": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "meet_pickPoint": "Pick a meeting point",
+  "meet_distanceMin": "{distance} · {min} min",
+  "@meet_distanceMin": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      },
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "meet_nearbyTitle": "{place} is {distance} away",
+  "@meet_nearbyTitle": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      },
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "meet_nearbyAdd": "Add it to today's plan?",
+  "meet_add": "Add",
+  "meet_added": "Added {place} to day {day}",
+  "@meet_added": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      },
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "album_titleCity": "{city} Egyptures",
+  "@album_titleCity": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "album_photoCount": "{count, plural, =1{1 photo} other{{count} photos}}",
+  "@album_photoCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "album_tagged": "Tagged: {place} · you can change it any time",
+  "@album_tagged": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "album_untagged": "You can change it any time",
+  "album_visGroupNames": "{names} and you in this trip",
+  "@album_visGroupNames": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "album_visEveryonePlace": "Shown on the {place} place page. Reportable.",
+  "@album_visEveryonePlace": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "album_you": "You",
+  "album_whoCanSeeShort": "Who can see?",
   "album_title": "Egyptures",
   "album_all": "All",
   "album_group": "Group",
@@ -504,7 +594,7 @@
     }
   },
   "album_whoCanSee": "Who can see this photo?",
-  "album_visOnlyMeHint": "Only you.",
+  "album_visOnlyMeHint": "Private to your account",
   "album_visGroup": "My group",
   "album_visGroupHint": "Everyone in this trip.",
   "album_visEveryone": "Everyone",

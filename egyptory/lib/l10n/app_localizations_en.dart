@@ -759,6 +759,84 @@ class AppLocalizationsEn extends AppLocalizations {
       'Location permission is off. Turn it on in Settings to share.';
 
   @override
+  String get meet_sharingOn => 'Sharing location: on';
+
+  @override
+  String get meet_sharingOff => 'Sharing location: off';
+
+  @override
+  String get meet_meetHere => 'Meet here';
+
+  @override
+  String meet_meetAt(String place) {
+    return 'Meet at $place';
+  }
+
+  @override
+  String get meet_pickPoint => 'Pick a meeting point';
+
+  @override
+  String meet_distanceMin(String distance, int min) {
+    return '$distance · $min min';
+  }
+
+  @override
+  String meet_nearbyTitle(String place, String distance) {
+    return '$place is $distance away';
+  }
+
+  @override
+  String get meet_nearbyAdd => 'Add it to today\'s plan?';
+
+  @override
+  String get meet_add => 'Add';
+
+  @override
+  String meet_added(String place, int day) {
+    return 'Added $place to day $day';
+  }
+
+  @override
+  String album_titleCity(String city) {
+    return '$city Egyptures';
+  }
+
+  @override
+  String album_photoCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count photos',
+      one: '1 photo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String album_tagged(String place) {
+    return 'Tagged: $place · you can change it any time';
+  }
+
+  @override
+  String get album_untagged => 'You can change it any time';
+
+  @override
+  String album_visGroupNames(String names) {
+    return '$names and you in this trip';
+  }
+
+  @override
+  String album_visEveryonePlace(String place) {
+    return 'Shown on the $place place page. Reportable.';
+  }
+
+  @override
+  String get album_you => 'You';
+
+  @override
+  String get album_whoCanSeeShort => 'Who can see?';
+
+  @override
   String get album_title => 'Egyptures';
 
   @override
@@ -802,7 +880,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get album_whoCanSee => 'Who can see this photo?';
 
   @override
-  String get album_visOnlyMeHint => 'Only you.';
+  String get album_visOnlyMeHint => 'Private to your account';
 
   @override
   String get album_visGroup => 'My group';

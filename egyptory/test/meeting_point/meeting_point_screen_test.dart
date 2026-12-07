@@ -55,7 +55,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Bob'), findsOneWidget);
-    expect(find.text('Simulated'), findsNWidgets(2));
+    expect(find.text('Sharing location: on'), findsOneWidget);
 
     await tester.tap(find.text('AI fair point'));
     await tester.pumpAndSettle();
@@ -65,6 +65,6 @@ void main() {
     expect(point['label'], 'Karnak Temple');
     expect(point['setBy'], 'alice');
     // with a meeting point, each sharing member shows distance + walk time
-    expect(find.textContaining('min walk'), findsNWidgets(2));
+    expect(find.textContaining(RegExp(r'\d+ m · \d+ min')), findsNWidgets(2));
   });
 }
