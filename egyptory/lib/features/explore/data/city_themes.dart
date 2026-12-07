@@ -1,54 +1,75 @@
-import 'package:flutter/material.dart';
-
 import '../../../core/models/models.dart';
+import '../widgets/art/poster_art_kind.dart';
 
-/// OWNER: Rana Ali. The "theme" circles of the city hub, built from the city's
-/// own places: nothing is configured per city.
+/// OWNER: Rana Ali. The "theme" circles and chips of the city hub, built from
+/// the city's own places: nothing is configured per city.
 ///
-/// A theme is a family of place tags and eras (the seed's vocabulary is loose:
-/// `islamic`, `islamic-history` and `fatimid` all mean "Islamic"). A place is
-/// in a theme when it carries one of the theme's tags or eras.
+/// A circle theme (Islamic, Coptic, Pharaonic, Nile) holds each place ONCE,
+/// in its main theme ([primaryTheme]), so Luxor Temple (pharaonic, with a later
+/// mosque inside) is not "Islamic" and the Mummification Museum (on the
+/// corniche) is not "Nile". Hidden gems and Food are chips: plain tag filters
+/// that sit on top of a circle.
 enum CityTheme {
   islamic(
-    icon: Icons.mosque_outlined,
     tags: {'islamic', 'islamic-history', 'fatimid'},
     eras: {'islamic', 'fatimid'},
   ),
   coptic(
-    icon: Icons.church_outlined,
-    tags: {'coptic', 'coptic-history', 'old-cairo'},
+    tags: {'coptic', 'coptic-history'},
     eras: {'coptic'},
   ),
   pharaonic(
-    icon: Icons.account_balance_outlined,
     tags: {'ancient-history', 'pharaonic', 'ptolemaic', 'pyramids', 'tombs', 'astronomy'},
     eras: {'pharaonic', 'old-kingdom', 'middle-kingdom', 'new-kingdom', 'ptolemaic'},
   ),
   nile(
-    icon: Icons.sailing_outlined,
-    tags: {'nile', 'corniche'},
+    tags: {'nile', 'corniche', 'felucca'},
     eras: {},
   ),
   hiddenGems(
-    icon: Icons.diamond_outlined,
     tags: {hiddenGemTag},
     eras: {},
   ),
   food(
-    icon: Icons.restaurant_outlined,
     tags: {'street-food'},
     eras: {},
   );
 
-  const CityTheme({required this.icon, required this.tags, required this.eras});
+  const CityTheme({required this.tags, required this.eras});
 
-  final IconData icon;
   final Set<String> tags;
   final Set<String> eras;
 
-  /// Whether [place] belongs to this theme.
-  bool matches(Place place) =>
-      place.tags.any((t) => tags.contains(_norm(t))) || place.eras.any((e) => eras.contains(_norm(e)));
+  /// Hidden gems and Food are filter chips under "Places in `City`"; the rest are circles.
+  bool get isChip => this == CityTheme.hiddenGems || this == CityTheme.food;
+
+  /// Whether [place] is in this theme: its main theme for a circle, a tag for a chip.
+  bool matches(Place place) => isChip ? place.tags.any((t) => tags.contains(_norm(t))) : primaryTheme(place) == this;
+}
+
+/// Kinds of place an Islamic era alone can make "Islamic" (not a synagogue or
+/// a church that dates from the Fatimid period).
+const Set<PlaceType> _islamicByEraTypes = {PlaceType.mosque, PlaceType.monument, PlaceType.market, PlaceType.museum};
+
+/// The ONE circle theme of a place, or null. First match wins:
+///
+/// 1. Coptic: a coptic tag or era.
+/// 2. Islamic: an Islamic tag, or an Islamic / Fatimid MAIN era (the first one)
+///    on a mosque, monument, market or museum.
+/// 3. Pharaonic: an ancient tag or era.
+/// 4. Nile: a nile / corniche / felucca tag.
+CityTheme? primaryTheme(Place place) {
+  final tags = {for (final t in place.tags) _norm(t)};
+  final eras = [for (final e in place.eras) _norm(e)];
+  bool tagged(CityTheme t) => tags.any(t.tags.contains);
+  if (tagged(CityTheme.coptic) || eras.any(CityTheme.coptic.eras.contains)) return CityTheme.coptic;
+  final mainEra = eras.isEmpty ? null : eras.first;
+  if (tagged(CityTheme.islamic) || (CityTheme.islamic.eras.contains(mainEra) && _islamicByEraTypes.contains(place.type))) {
+    return CityTheme.islamic;
+  }
+  if (tagged(CityTheme.pharaonic) || eras.any(CityTheme.pharaonic.eras.contains)) return CityTheme.pharaonic;
+  if (tagged(CityTheme.nile)) return CityTheme.nile;
+  return null;
 }
 
 /// The tag a place carries to be called a "Hidden gem".
@@ -62,11 +83,12 @@ String _norm(String s) => s.trim().toLowerCase();
 /// Whether [place] gets the "Hidden gem" chip.
 bool isHiddenGem(Place place) => place.tags.any((t) => _norm(t) == hiddenGemTag);
 
-/// The themes that have at least one place, the most places first (ties in the
-/// order of [CityTheme]), at most [maxCityThemes].
+/// The circle themes (not Hidden gems or Food) that have at least one place,
+/// the most places first (ties in the order of [CityTheme]), at most
+/// [maxCityThemes].
 List<CityTheme> themesFor(List<Place> places) {
-  final counts = {for (final t in CityTheme.values) t: places.where(t.matches).length};
-  final themes = [for (final t in CityTheme.values) if (counts[t]! > 0) t];
+  final counts = {for (final t in CityTheme.values) if (!t.isChip) t: places.where(t.matches).length};
+  final themes = [for (final t in counts.keys) if (counts[t]! > 0) t];
   // List.sort is not stable, so break ties by the enum order explicitly.
   themes.sort((a, b) {
     final byCount = counts[b]!.compareTo(counts[a]!);
@@ -74,6 +96,27 @@ List<CityTheme> themesFor(List<Place> places) {
   });
   return themes.take(maxCityThemes).toList();
 }
+
+/// The chip themes (Hidden gems, Food) that at least one place has, in that order.
+List<CityTheme> chipThemesFor(List<Place> places) =>
+    [for (final t in CityTheme.values) if (t.isChip && places.any(t.matches)) t];
+
+/// The places that match the selected circle and chip (either may be null; both must match).
+List<Place> filterForHub(Iterable<Place> places, {CityTheme? circle, CityTheme? chip}) => [
+      for (final p in places)
+        if ((circle == null || circle.matches(p)) && (chip == null || chip.matches(p))) p,
+    ];
+
+/// The art inside a theme circle. Pharaonic shows a temple in temple cities
+/// (Luxor, Qena) and pyramids elsewhere.
+PosterArtKind artForTheme(CityTheme theme, String cityId) => switch (theme) {
+      CityTheme.islamic => PosterArtKind.minaret,
+      CityTheme.coptic => PosterArtKind.coptic,
+      CityTheme.pharaonic => artForCity(cityId) == PosterArtKind.temple ? PosterArtKind.temple : PosterArtKind.pyramids,
+      CityTheme.nile => PosterArtKind.nile,
+      CityTheme.hiddenGems => PosterArtKind.pyramids,
+      CityTheme.food => PosterArtKind.market,
+    };
 
 /// Featured first, then the best rated, then by name.
 List<Place> orderForHub(Iterable<Place> places) => [...places]
@@ -96,18 +139,3 @@ OpenStatus openStatus(Place place, DateTime now) {
   final today = place.hours.week[OpeningHours.days[now.weekday - 1]] ?? const <OpenWindow>[];
   return today.isEmpty ? OpenStatus.closedToday : OpenStatus.closedNow;
 }
-
-/// The icon of a place type (the thumbnail on the hub's place cards).
-IconData iconForPlaceType(PlaceType type) => switch (type) {
-      PlaceType.monument => Icons.account_balance_outlined,
-      PlaceType.museum => Icons.museum_outlined,
-      PlaceType.mosque => Icons.mosque_outlined,
-      PlaceType.church => Icons.church_outlined,
-      PlaceType.temple => Icons.account_balance_outlined,
-      PlaceType.market => Icons.storefront_outlined,
-      PlaceType.nature => Icons.park_outlined,
-      PlaceType.viewpoint => Icons.landscape_outlined,
-      PlaceType.restaurant => Icons.restaurant_outlined,
-      PlaceType.cafe => Icons.local_cafe_outlined,
-      PlaceType.other => Icons.place_outlined,
-    };

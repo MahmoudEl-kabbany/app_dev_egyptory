@@ -26,6 +26,13 @@ const double _heroHeight = 362;
 /// How far the white card slides up over the hero.
 const double _cardOverlap = 30;
 
+/// Where the hero title starts, below the status bar.
+const double _titleTop = 52;
+
+/// The title's glyphs end about this far below [_titleTop] (Bebas 150 at
+/// height 0.9). The navy fade behind the title reaches a little past it.
+const double _titleGlyphHeight = 124;
+
 /// What the hub shows: the city document (may be missing) and its places.
 class _HubData {
   const _HubData(this.city, this.places);
@@ -56,6 +63,7 @@ class CityHubScreen extends StatefulWidget {
 class _CityHubScreenState extends State<CityHubScreen> {
   late Future<_HubData> _data;
   CityTheme? _theme;
+  CityTheme? _chip;
 
   @override
   void initState() {
@@ -123,14 +131,16 @@ class _CityHubScreenState extends State<CityHubScreen> {
   Widget _content(BuildContext context, _HubData data, String name, String nameAr) {
     final l10n = context.l10n;
     final themes = themesFor(data.places);
-    // A theme chosen earlier that this city no longer has (after a retry) is dropped.
+    final chips = chipThemesFor(data.places);
+    // A filter chosen earlier that this city no longer has (after a retry) is dropped.
     final selected = themes.contains(_theme) ? _theme : null;
-    final shown = orderForHub(selected == null ? data.places : data.places.where(selected.matches));
+    final chip = chips.contains(_chip) ? _chip : null;
+    final shown = orderForHub(filterForHub(data.places, circle: selected, chip: chip));
     final now = (widget.now ?? DateTime.now)();
-    final posterAsset = data.city?.posterAsset;
-    final look = posterLooks[widget.cityId] ?? defaultPosterLook;
     final inset = MediaQuery.paddingOf(context).top;
     final heroHeight = _heroHeight + inset;
+    // The navy fade is solid behind the title and gone a little below it.
+    final titleEnd = ((inset + _titleTop + _titleGlyphHeight) / heroHeight).clamp(0.0, 0.8);
 
     return Scaffold(
       backgroundColor: AppColors.white,
@@ -150,11 +160,27 @@ class _CityHubScreenState extends State<CityHubScreen> {
                   child: Stack(
                     fit: StackFit.expand,
                     children: [
-                      PosterBackdrop(image: posterAsset == null ? null : AssetImage(posterAsset), art: look.art),
+                      KeyedSubtree(key: const ValueKey('hubHeroArt'), child: posterLookFor(widget.cityId).scene()),
+                      // Keeps the gold title readable on any poster (the Luxor poster has a gold sun up there).
+                      DecoratedBox(
+                        key: const ValueKey('hubHeroScrim'),
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+                            stops: [0, titleEnd * 0.75, titleEnd + 0.15],
+                            colors: [
+                              AppColors.nileNavy.withValues(alpha: 0.9),
+                              AppColors.nileNavy.withValues(alpha: 0.75),
+                              AppColors.nileNavy.withValues(alpha: 0),
+                            ],
+                          ),
+                        ),
+                      ),
                       PositionedDirectional(
                         start: 18,
                         end: 18,
-                        top: inset + 52,
+                        top: inset + _titleTop,
                         child: FittedBox(
                           fit: BoxFit.scaleDown,
                           alignment: AlignmentDirectional.centerStart,
@@ -204,6 +230,7 @@ class _CityHubScreenState extends State<CityHubScreen> {
                     if (themes.isNotEmpty) ...[
                       const SizedBox(height: AppSpacing.md),
                       _ThemeRow(
+                        cityId: widget.cityId,
                         themes: themes,
                         selected: selected,
                         onChanged: (t) => setState(() => _theme = t),
@@ -220,6 +247,29 @@ class _CityHubScreenState extends State<CityHubScreen> {
                     ),
                     const SizedBox(height: AppSpacing.md),
                     SectionTitle(l10n.explore_hubPlacesIn(name)),
+                    if (chips.isNotEmpty) ...[
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 8,
+                        children: [
+                          for (final c in chips)
+                            _FilterChip(
+                              label: c == CityTheme.food ? l10n.explore_themeFood : l10n.explore_themeHiddenGems,
+                              selected: c == chip,
+                              onTap: () => setState(() => _chip = c == chip ? null : c),
+                            ),
+                        ],
+                      ),
+                      const SizedBox(height: AppSpacing.md),
+                    ],
+                    if (shown.isEmpty)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: AppSpacing.md),
+                        child: Text(
+                          l10n.explore_hubNoMatch,
+                          style: AppTextStyles.body(context.lang, size: 13, weight: FontWeight.w600, color: AppColors.inkMuted),
+                        ),
+                      ),
                     for (final p in shown) ...[
                       HubPlaceCard(
                         key: ValueKey(p.id),
@@ -227,7 +277,7 @@ class _CityHubScreenState extends State<CityHubScreen> {
                         status: openStatus(p, now),
                         onTap: () => context.push(AppRoutes.place(p.id)),
                       ),
-                      const SizedBox(height: 12),
+                      const SizedBox(height: AppSpacing.md),
                     ],
                     const SizedBox(height: 4),
                     AppButton(l10n.explore_hubStartTrip(name), onPressed: _planTrip),
@@ -245,8 +295,9 @@ class _CityHubScreenState extends State<CityHubScreen> {
 /// Up to four theme circles spread like the wireframe's row (76px each, equal
 /// gaps); tapping the selected one clears the filter.
 class _ThemeRow extends StatelessWidget {
-  const _ThemeRow({required this.themes, required this.selected, required this.onChanged});
+  const _ThemeRow({required this.cityId, required this.themes, required this.selected, required this.onChanged});
 
+  final String cityId;
   final List<CityTheme> themes;
   final CityTheme? selected;
   final ValueChanged<CityTheme?> onChanged;
@@ -273,7 +324,7 @@ class _ThemeRow extends StatelessWidget {
               for (var i = 0; i < themes.length; i++) ...[
                 if (i > 0) SizedBox(width: gap),
                 ThemeCircle(
-                  icon: themes[i].icon,
+                  art: artForTheme(themes[i], cityId),
                   label: _label(themes[i], context),
                   selected: themes[i] == selected,
                   onTap: () => onChanged(themes[i] == selected ? null : themes[i]),
@@ -283,6 +334,42 @@ class _ThemeRow extends StatelessWidget {
           );
         },
       );
+}
+
+/// A Hidden gems / Food filter: a pill chip, gold-outlined while on. Tapping
+/// the one that is on clears it.
+class _FilterChip extends StatelessWidget {
+  const _FilterChip({required this.label, required this.selected, required this.onTap});
+
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final shape = StadiumBorder(side: BorderSide(color: selected ? AppColors.sunGold : AppColors.skyTint, width: 2));
+    return Semantics(
+      button: true,
+      selected: selected,
+      label: label,
+      excludeSemantics: true,
+      child: Material(
+        color: selected ? AppColors.goldTint : AppColors.skyTint,
+        shape: shape,
+        child: InkWell(
+          customBorder: shape,
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
+            child: Text(
+              label,
+              style: AppTextStyles.body(context.lang, size: 12, weight: FontWeight.w800, color: AppColors.nileNavy),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }
 
 /// Loading, error and empty states: centred content with only the back button.

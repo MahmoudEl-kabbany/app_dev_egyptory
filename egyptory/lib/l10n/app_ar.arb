@@ -105,6 +105,14 @@
       "minutes": {"type": "int"}
     }
   },
+  "explore_hubMeta": "{type} · ~{minutes} دقيقة",
+  "@explore_hubMeta": {
+    "placeholders": {
+      "type": {"type": "String"},
+      "minutes": {"type": "int"}
+    }
+  },
+  "explore_hubNoMatch": "لا توجد أماكن تطابق هذه الفلاتر.",
   "explore_themeIslamic": "إسلامي",
   "explore_themeCoptic": "قبطي",
   "explore_themePharaonic": "فرعوني",
@@ -252,5 +260,12 @@
   "ui_auth_roleTravelerTitle": "مسافر",
   "ui_auth_roleTravelerBody": "خطّط رحلات، وانضم إلى مجموعات، واستمع إلى حكايات مصر.",
   "ui_auth_roleOwnerTitle": "صاحب مطعم",
-  "ui_auth_roleOwnerBody": "اطلب أن يظهر مطعمك في خطط المسافرين."
+  "ui_auth_roleOwnerBody": "اطلب أن يظهر مطعمك في خطط المسافرين.",
+  "place_about": "نبذة",
+  "place_inside": "داخل هذا المكان",
+  "place_snapListen": "صوّر واستمع",
+  "place_addToPlan": "أضف إلى الخطة",
+  "place_reviews": "التقييمات",
+  "place_notFound": "تعذّر العثور على هذا المكان.",
+  "place_ratingLabel": "التقييم {rating} من 5"
 }

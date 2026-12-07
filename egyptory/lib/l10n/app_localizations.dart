@@ -512,6 +512,18 @@ abstract class AppLocalizations {
   /// **'~{minutes} min'**
   String explore_hubVisit(int minutes);
 
+  /// No description provided for @explore_hubMeta.
+  ///
+  /// In en, this message translates to:
+  /// **'{type} · ~{minutes} min'**
+  String explore_hubMeta(String type, int minutes);
+
+  /// No description provided for @explore_hubNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No places match these filters.'**
+  String get explore_hubNoMatch;
+
   /// No description provided for @explore_themeIslamic.
   ///
   /// In en, this message translates to:
@@ -1387,6 +1399,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Request to be featured in travelers\' plans.'**
   String get ui_auth_roleOwnerBody;
+
+  /// No description provided for @place_about.
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get place_about;
+
+  /// No description provided for @place_inside.
+  ///
+  /// In en, this message translates to:
+  /// **'Inside this place'**
+  String get place_inside;
+
+  /// No description provided for @place_snapListen.
+  ///
+  /// In en, this message translates to:
+  /// **'Snap & Listen'**
+  String get place_snapListen;
+
+  /// No description provided for @place_addToPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to plan'**
+  String get place_addToPlan;
+
+  /// No description provided for @place_reviews.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviews'**
+  String get place_reviews;
+
+  /// No description provided for @place_notFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This place could not be found.'**
+  String get place_notFound;
+
+  /// No description provided for @place_ratingLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Rated {rating} out of 5'**
+  String place_ratingLabel(String rating);
 }
 
 class _AppLocalizationsDelegate

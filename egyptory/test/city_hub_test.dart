@@ -8,7 +8,10 @@ import 'package:egyptory/core/widgets/widgets.dart';
 import 'package:egyptory/features/explore/data/city_themes.dart';
 import 'package:egyptory/features/explore/data/places_repository.dart';
 import 'package:egyptory/features/explore/screens/city_hub_screen.dart';
+import 'package:egyptory/features/explore/widgets/art/place_art.dart';
+import 'package:egyptory/features/explore/widgets/art/poster_art_kind.dart';
 import 'package:egyptory/features/explore/widgets/hub_place_card.dart';
+import 'package:egyptory/features/explore/widgets/place_photo.dart';
 import 'package:egyptory/features/explore/widgets/theme_circle.dart';
 import 'package:egyptory/l10n/app_localizations.dart';
 import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';
@@ -158,7 +161,12 @@ void main() {
   group('what the hub shows', () {
     testWidgets('the hero with the big city name, the Arabic name and the number of places', (tester) async {
       await pumpHub(tester, FakeRepo(places: luxorPlaces()));
-      expect(find.byType(PosterBackdrop), findsOneWidget);
+      // Luxor's own original poster, with a navy fade behind the gold title.
+      final hero = find.byKey(const ValueKey('hubHeroArt'));
+      expect(tester.widget<PosterArt>(find.descendant(of: hero, matching: find.byType(PosterArt))).style, PosterArtStyle.temple);
+      expect(find.byKey(const ValueKey('hubHeroScrim')), findsOneWidget);
+      final title = tester.widget<Text>(find.text('LUXOR'));
+      expect(title.style!.color, const Color(0xFFFFC72C));
       expect(find.text('LUXOR'), findsOneWidget);
       expect(find.text('الأقصر'), findsOneWidget);
       expect(find.text('6 places'), findsOneWidget);
@@ -196,13 +204,41 @@ void main() {
   });
 
   group('themes', () {
-    testWidgets('only the themes that have a place are shown, the most places first, at most four', (tester) async {
+    testWidgets('circles: only themes with a place, never Hidden gems or Food, art not icons', (tester) async {
       await pumpHub(tester, FakeRepo(places: luxorPlaces()));
-      final labels = [for (final c in tester.widgetList<ThemeCircle>(find.byType(ThemeCircle))) c.label];
-      // Food 2, then one each in enum order: Islamic, Pharaonic, Nile (Hidden gems is the fifth: cut).
-      expect(labels, ['Food', 'Islamic', 'Pharaonic', 'Nile']);
+      final circles = tester.widgetList<ThemeCircle>(find.byType(ThemeCircle)).toList();
+      // One place each, so enum order: Islamic, Pharaonic, Nile. Food and Hidden gems are chips now.
+      expect([for (final c in circles) c.label], ['Islamic', 'Pharaonic', 'Nile']);
+      expect([for (final c in circles) c.art], [PosterArtKind.minaret, PosterArtKind.temple, PosterArtKind.nile]);
+      expect(find.descendant(of: find.byType(ThemeCircle), matching: find.byType(Icon)), findsNothing);
+      expect(find.descendant(of: find.byType(ThemeCircle), matching: find.byType(PlaceArt)), findsNWidgets(3));
       expect(find.text('Coptic'), findsNothing);
-      expect(find.text('Hidden gems'), findsNothing);
+    });
+
+    testWidgets('Qena and Giza use their landmark drawings for the hero', (tester) async {
+      await pumpHub(tester, FakeRepo(places: [place('a', 'A', tags: ['pharaonic'])]), cityId: 'qena');
+      final qena = tester.widget<PlaceArt>(find.descendant(of: find.byKey(const ValueKey('hubHeroArt')), matching: find.byType(PlaceArt)));
+      expect(qena.landmarkId, 'qena-dendera-temple');
+      await pumpHub(tester, FakeRepo(places: [place('a', 'A', tags: ['pharaonic'])]), cityId: 'giza');
+      final giza = tester.widget<PlaceArt>(find.descendant(of: find.byKey(const ValueKey('hubHeroArt')), matching: find.byType(PlaceArt)));
+      expect(giza.landmarkId, 'giza-pyramids');
+    });
+
+    testWidgets('a place is in ONE circle: Luxor Temple is Pharaonic, not Islamic; a corniche museum is not Nile', (tester) async {
+      await pumpHub(tester, FakeRepo(places: [
+        place('luxor-temple', 'Luxor Temple', type: PlaceType.temple, tags: ['ancient-history', 'temples'], eras: ['pharaonic', 'roman', 'islamic']),
+        place('mummy', 'Mummification Museum', type: PlaceType.museum, tags: ['hidden-gems', 'pharaonic', 'museum', 'corniche'], eras: ['pharaonic']),
+        place('felucca', 'Felucca at sunset', type: PlaceType.viewpoint, tags: ['sunsets', 'nile']),
+      ]));
+      expect([for (final c in tester.widgetList<ThemeCircle>(find.byType(ThemeCircle))) c.label], ['Pharaonic', 'Nile']);
+      await tester.tap(find.text('Nile'));
+      await tester.pumpAndSettle();
+      expect(cardOrder(tester), ['Felucca at sunset']);
+    });
+
+    testWidgets('Pharaonic shows pyramids outside the temple cities', (tester) async {
+      await pumpHub(tester, FakeRepo(places: [place('a', 'A', tags: ['pharaonic'])]), cityId: 'giza');
+      expect(tester.widget<ThemeCircle>(find.byType(ThemeCircle)).art, PosterArtKind.pyramids);
     });
 
     testWidgets('a city with one kind of place shows one circle', (tester) async {
@@ -211,31 +247,33 @@ void main() {
       expect(find.text('Pharaonic'), findsOneWidget);
     });
 
-    testWidgets('a city whose places match no theme shows no theme row', (tester) async {
+    testWidgets('a city whose places match no theme shows no theme row and no chips', (tester) async {
       await pumpHub(tester, FakeRepo(places: [place('a', 'A', tags: ['free'])]));
       expect(find.byType(ThemeCircle), findsNothing);
+      expect(find.text('Food'), findsNothing);
+      expect(find.text('Hidden gems'), findsNothing);
       expect(find.byType(HubPlaceCard), findsOneWidget);
     });
 
-    testWidgets('tapping a theme filters the list, tapping it again clears it', (tester) async {
+    testWidgets('tapping a circle filters the list, tapping it again clears it', (tester) async {
       await pumpHub(tester, FakeRepo(places: luxorPlaces()));
       expect(find.byType(HubPlaceCard), findsNWidgets(6));
 
-      await tester.tap(find.text('Food'));
+      await tester.tap(find.text('Nile'));
       await tester.pumpAndSettle();
-      expect(cardOrder(tester), ['Nile Terrace', 'Luxor Souk']);
-      expect(tester.widget<ThemeCircle>(find.widgetWithText(ThemeCircle, 'Food')).selected, isTrue);
-      expect(tester.widget<ThemeCircle>(find.widgetWithText(ThemeCircle, 'Nile')).selected, isFalse);
+      expect(cardOrder(tester), ['Felucca at sunset']);
+      expect(tester.widget<ThemeCircle>(find.widgetWithText(ThemeCircle, 'Nile')).selected, isTrue);
+      expect(tester.widget<ThemeCircle>(find.widgetWithText(ThemeCircle, 'Islamic')).selected, isFalse);
 
-      await tester.tap(find.text('Food'));
+      await tester.tap(find.text('Nile'));
       await tester.pumpAndSettle();
       expect(find.byType(HubPlaceCard), findsNWidgets(6));
       expect(tester.widgetList<ThemeCircle>(find.byType(ThemeCircle)).any((c) => c.selected), isFalse);
     });
 
-    testWidgets('choosing another theme replaces the filter', (tester) async {
+    testWidgets('choosing another circle replaces the filter', (tester) async {
       await pumpHub(tester, FakeRepo(places: luxorPlaces()));
-      await tester.tap(find.text('Food'));
+      await tester.tap(find.text('Nile'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Islamic'));
       await tester.pumpAndSettle();
@@ -248,24 +286,106 @@ void main() {
       await tester.pumpAndSettle();
       final label = tester.widget<Text>(find.descendant(of: find.widgetWithText(ThemeCircle, 'Nile'), matching: find.text('Nile')));
       expect(label.style!.fontWeight, FontWeight.w800);
-      final other = tester.widget<Text>(find.descendant(of: find.widgetWithText(ThemeCircle, 'Food'), matching: find.text('Food')));
+      final other = tester.widget<Text>(find.descendant(of: find.widgetWithText(ThemeCircle, 'Islamic'), matching: find.text('Islamic')));
       expect(other.style!.fontWeight, FontWeight.w600);
     });
   });
 
+  group('filter chips', () {
+    /// Hidden gems and Food chips are under the "Places in" heading.
+    double headingY(WidgetTester tester) => tester.getTopLeft(find.text('Places in Luxor')).dy;
+
+    testWidgets('Hidden gems and Food are chips under "Places in <City>", only when a place has the tag', (tester) async {
+      await pumpHub(tester, FakeRepo(places: luxorPlaces()));
+      expect(find.text('Hidden gems'), findsOneWidget);
+      expect(find.text('Food'), findsOneWidget);
+      expect(tester.getTopLeft(find.text('Food')).dy, greaterThan(headingY(tester)));
+      expect(tester.getTopLeft(find.text('Food')).dy, lessThan(tester.getTopLeft(find.byType(HubPlaceCard).first).dy));
+
+      await pumpHub(tester, FakeRepo(places: [place('a', 'A', tags: ['street-food'])]));
+      expect(find.text('Food'), findsOneWidget);
+      expect(find.text('Hidden gems'), findsNothing);
+    });
+
+    testWidgets('a chip filters, is gold-outlined while on, and tapping it again clears it', (tester) async {
+      await pumpHub(tester, FakeRepo(places: luxorPlaces()));
+      await tester.tap(find.text('Food'));
+      await tester.pumpAndSettle();
+      expect(cardOrder(tester), ['Nile Terrace', 'Luxor Souk']);
+      final shape = tester.widget<Material>(find.ancestor(of: find.text('Food'), matching: find.byType(Material)).first).shape! as StadiumBorder;
+      expect(shape.side.color, const Color(0xFFFFC72C));
+      expect(find.byType(ThemeCircle), findsNWidgets(3), reason: 'the circles stay');
+
+      await tester.tap(find.text('Food'));
+      await tester.pumpAndSettle();
+      expect(find.byType(HubPlaceCard), findsNWidgets(6));
+    });
+
+    testWidgets('choosing the other chip replaces it', (tester) async {
+      await pumpHub(tester, FakeRepo(places: luxorPlaces()));
+      await tester.tap(find.text('Food'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Hidden gems'));
+      await tester.pumpAndSettle();
+      expect(cardOrder(tester), ['Luxor Souk']);
+    });
+
+    testWidgets('a circle and a chip combine: both must match', (tester) async {
+      final places = [
+        ...luxorPlaces(),
+        place('gem-temple', 'Medinet Habu', type: PlaceType.temple, tags: ['pharaonic', 'hidden-gems'], rating: 4.7),
+      ];
+      await pumpHub(tester, FakeRepo(places: places));
+      await tester.tap(find.text('Pharaonic'));
+      await tester.pumpAndSettle();
+      expect(cardOrder(tester), ['Karnak Temple', 'Medinet Habu']);
+      await tester.tap(find.text('Hidden gems'));
+      await tester.pumpAndSettle();
+      expect(cardOrder(tester), ['Medinet Habu']);
+      // Nothing is both Pharaonic and Food: a short message instead of cards.
+      await tester.tap(find.text('Food'));
+      await tester.pumpAndSettle();
+      expect(find.byType(HubPlaceCard), findsNothing);
+      expect(find.text('No places match these filters.'), findsOneWidget);
+      expect(find.text('Start a Luxor trip with friends'), findsOneWidget);
+    });
+  });
+
   group('place cards', () {
-    testWidgets('names, type chip, visit time', (tester) async {
+    testWidgets('names and a "Type · ~N min" line', (tester) async {
       await pumpHub(tester, FakeRepo(places: luxorPlaces()));
       expect(find.text('Karnak Temple'), findsOneWidget);
-      expect(find.text('Temple'), findsOneWidget);
-      expect(find.text('~150 min'), findsOneWidget);
-      expect(find.text('Market'), findsOneWidget);
-      expect(find.text('Restaurant'), findsOneWidget);
+      expect(find.text('Temple · ~150 min'), findsOneWidget);
+      expect(find.text('Market · ~60 min'), findsOneWidget);
+      expect(find.text('Restaurant · ~75 min'), findsOneWidget);
+    });
+
+    testWidgets('a 130px photo on top; a place with no photo shows its kind scene', (tester) async {
+      await pumpHub(tester, FakeRepo(places: luxorPlaces()));
+      final karnak = find.widgetWithText(HubPlaceCard, 'Karnak Temple');
+      final photo = find.descendant(of: karnak, matching: find.byType(PlacePhoto));
+      expect(tester.widget<PlacePhoto>(photo).card, isTrue);
+      expect(tester.getSize(photo).height, 130);
+      expect(tester.getTopLeft(photo).dy, tester.getTopLeft(karnak).dy);
+      expect(tester.getTopLeft(find.text('Karnak Temple')).dy, greaterThan(tester.getBottomLeft(photo).dy));
+      // The fake ids ('karnak') have no photo file, so the fallback scene is drawn.
+      final art = find.descendant(of: karnak, matching: find.byType(PlaceArt));
+      expect(tester.widget<PlaceArt>(art).kind, PosterArtKind.temple);
     });
 
     testWidgets('the Arabic name is drawn small under the English one', (tester) async {
       await pumpHub(tester, FakeRepo(places: [place('a', 'Karnak Temple', nameAr: 'معبد الكرنك', tags: ['free'])]));
       expect(find.text('معبد الكرنك'), findsOneWidget);
+    });
+
+    testWidgets('a long name wraps to two lines instead of being cut on one', (tester) async {
+      await pumpHub(tester, FakeRepo(places: [place('t', 'Nile Terrace (demo restaurant)', type: PlaceType.restaurant, featured: true)]));
+      final name = find.text('Nile Terrace (demo restaurant)');
+      expect(tester.widget<Text>(name).maxLines, 2);
+      // One line of 17px text (line height 1.25) is about 21px: two lines are clearly taller.
+      expect(tester.getSize(name).height, greaterThan(30));
+      expect(find.descendant(of: find.byType(HubPlaceCard), matching: find.byType(Text)).evaluate(), isNotEmpty);
+      expect(tester.takeException(), isNull);
     });
 
     testWidgets('the Hidden gem chip is only on places with the hidden-gems tag', (tester) async {
@@ -275,14 +395,37 @@ void main() {
       expect(find.descendant(of: find.widgetWithText(HubPlaceCard, 'Karnak Temple'), matching: find.text('Hidden gem')), findsNothing);
     });
 
-    testWidgets('stars are shown only when the rating is above 0', (tester) async {
+    testWidgets('the gold rating pill is shown only when the rating is above 0', (tester) async {
       await pumpHub(tester, FakeRepo(places: luxorPlaces()));
+      Finder rating(String card) => find.descendant(of: find.widgetWithText(HubPlaceCard, card), matching: find.byKey(const ValueKey('hubCardRating')));
       // Four of the six places are rated.
-      expect(find.byType(RatingStars), findsNWidgets(4));
-      expect(find.descendant(of: find.widgetWithText(HubPlaceCard, 'Nile Terrace'), matching: find.byType(RatingStars)), findsNothing);
-      expect(find.descendant(of: find.widgetWithText(HubPlaceCard, 'Abu Haggag Mosque'), matching: find.byType(RatingStars)), findsNothing);
-      final karnak = tester.widget<RatingStars>(find.descendant(of: find.widgetWithText(HubPlaceCard, 'Karnak Temple'), matching: find.byType(RatingStars)));
-      expect(karnak.rating, 4.8);
+      expect(find.byKey(const ValueKey('hubCardRating')), findsNWidgets(4));
+      expect(rating('Nile Terrace'), findsNothing);
+      expect(rating('Abu Haggag Mosque'), findsNothing);
+      final karnak = tester.widget<Pill>(rating('Karnak Temple'));
+      expect(karnak.label, '4.8');
+      expect(karnak.icon, Icons.star_rounded);
+      expect(karnak.background, const Color(0xFFFFC72C));
+    });
+
+    testWidgets('chips sit on the poster: rating and Hidden gem top-left, Featured top-right, status bottom-right', (tester) async {
+      await pumpHub(tester, FakeRepo(places: [
+        place('s', 'Souk', type: PlaceType.market, tags: ['hidden-gems'], rating: 4.1, featured: true),
+      ]));
+      final art = tester.getRect(find.byType(PlaceArt).last);
+      final ratingBox = tester.getRect(find.byKey(const ValueKey('hubCardRating')));
+      final gem = tester.getRect(find.text('Hidden gem'));
+      final featured = tester.getRect(find.byType(FeaturedBadge));
+      final status = tester.getRect(find.text('Open now'));
+      for (final r in [ratingBox, gem, featured, status]) {
+        expect(art.contains(r.center), isTrue);
+      }
+      expect(ratingBox.center.dx, lessThan(art.center.dx));
+      expect(gem.left, greaterThan(ratingBox.right));
+      expect(featured.center.dx, greaterThan(art.center.dx));
+      expect(featured.center.dy, lessThan(art.center.dy));
+      expect(status.center.dx, greaterThan(art.center.dx));
+      expect(status.center.dy, greaterThan(art.center.dy));
     });
 
     testWidgets('Open now, Closed now (has hours today, not now) and Closed today (no hours today)', (tester) async {
@@ -297,6 +440,7 @@ void main() {
       await pumpHub(tester, FakeRepo(places: luxorPlaces()));
       expect(find.byType(FeaturedBadge), findsOneWidget);
       expect(find.descendant(of: find.widgetWithText(HubPlaceCard, 'Nile Terrace'), matching: find.byType(FeaturedBadge)), findsOneWidget);
+      expect(find.text('Featured'), findsOneWidget);
     });
 
     testWidgets('order: featured first, then rating (high to low), then name', (tester) async {
@@ -492,7 +636,15 @@ void main() {
 
     test('themesFor: none, one, ties in enum order, max four', () {
       expect(themesFor(const []), isEmpty);
-      expect(themesFor(all), [CityTheme.food, CityTheme.islamic, CityTheme.pharaonic, CityTheme.nile]);
+      expect(themesFor(all), [CityTheme.islamic, CityTheme.pharaonic, CityTheme.nile]);
+      final five = [
+        place('a', 'A', tags: ['islamic']),
+        place('b', 'B', tags: ['coptic']),
+        place('c', 'C', tags: ['pharaonic']),
+        place('d', 'D', tags: ['nile']),
+        place('e', 'E', tags: ['hidden-gems', 'street-food']),
+      ];
+      expect(themesFor(five), [CityTheme.islamic, CityTheme.coptic, CityTheme.pharaonic, CityTheme.nile]);
       expect(themesFor([place('a', 'A', tags: ['nile'])]), [CityTheme.nile]);
       expect(maxCityThemes, 4);
     });
@@ -531,10 +683,45 @@ void main() {
       expect(isHiddenGem(place('a', 'A', tags: ['nile'])), isFalse);
     });
 
-    test('every place type has an icon', () {
-      for (final t in PlaceType.values) {
-        expect(iconForPlaceType(t), isA<IconData>());
-      }
+    test('themesFor never returns Hidden gems or Food; chipThemesFor returns only those', () {
+      final gemsAndFood = [place('a', 'A', tags: ['hidden-gems']), place('b', 'B', tags: ['street-food']), place('c', 'C', tags: ['street-food'])];
+      expect(themesFor(gemsAndFood), isEmpty);
+      expect(chipThemesFor(gemsAndFood), [CityTheme.hiddenGems, CityTheme.food]);
+      expect(chipThemesFor([place('a', 'A', tags: ['nile'])]), isEmpty);
+      expect(chipThemesFor(all), [CityTheme.hiddenGems, CityTheme.food]);
+    });
+
+    test('filterForHub: circle and chip must both match', () {
+      List<String> ids(List<Place> ps) => [for (final p in ps) p.id];
+      expect(ids(filterForHub(all)), ids(all));
+      expect(ids(filterForHub(all, chip: CityTheme.food)), ['souk', 'terrace']);
+      expect(ids(filterForHub(all, chip: CityTheme.hiddenGems)), ['souk']);
+      expect(ids(filterForHub(all, circle: CityTheme.nile)), ['felucca']);
+      expect(ids(filterForHub(all, circle: CityTheme.nile, chip: CityTheme.food)), isEmpty);
+    });
+
+    test('primaryTheme: one theme per place, first match wins', () {
+      // Coptic first; an Islamic era alone only counts on a mosque, monument, market or museum.
+      expect(primaryTheme(place('a', 'A', type: PlaceType.church, tags: ['coptic-history'], eras: ['coptic'])), CityTheme.coptic);
+      expect(primaryTheme(place('a', 'A', type: PlaceType.other, tags: ['old-cairo', 'jewish-heritage'], eras: ['fatimid'])), isNull);
+      expect(primaryTheme(place('a', 'A', type: PlaceType.mosque, eras: ['fatimid'])), CityTheme.islamic);
+      // Only the main era: Luxor Temple is pharaonic.
+      expect(primaryTheme(place('a', 'A', type: PlaceType.temple, eras: ['pharaonic', 'roman', 'islamic'])), CityTheme.pharaonic);
+      // Pharaonic before Nile: the Mummification Museum on the corniche.
+      expect(primaryTheme(place('a', 'A', type: PlaceType.museum, tags: ['pharaonic', 'corniche'])), CityTheme.pharaonic);
+      expect(primaryTheme(place('a', 'A', type: PlaceType.viewpoint, tags: ['nile'])), CityTheme.nile);
+      expect(primaryTheme(place('a', 'A', tags: ['street-food'])), isNull);
+      expect(CityTheme.islamic.matches(place('a', 'A', type: PlaceType.temple, eras: ['pharaonic', 'islamic'])), isFalse);
+    });
+
+    test('artForTheme: pharaonic is a temple in Luxor and Qena, pyramids elsewhere', () {
+      expect(artForTheme(CityTheme.islamic, 'cairo'), PosterArtKind.minaret);
+      expect(artForTheme(CityTheme.coptic, 'cairo'), PosterArtKind.coptic);
+      expect(artForTheme(CityTheme.nile, 'aswan'), PosterArtKind.nile);
+      expect(artForTheme(CityTheme.pharaonic, 'luxor'), PosterArtKind.temple);
+      expect(artForTheme(CityTheme.pharaonic, 'qena'), PosterArtKind.temple);
+      expect(artForTheme(CityTheme.pharaonic, 'giza'), PosterArtKind.pyramids);
+      expect(artForTheme(CityTheme.pharaonic, 'cairo'), PosterArtKind.pyramids);
     });
   });
 }

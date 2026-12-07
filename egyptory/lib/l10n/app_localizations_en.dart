@@ -239,6 +239,14 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String explore_hubMeta(String type, int minutes) {
+    return '$type · ~$minutes min';
+  }
+
+  @override
+  String get explore_hubNoMatch => 'No places match these filters.';
+
+  @override
   String get explore_themeIslamic => 'Islamic';
 
   @override
@@ -706,4 +714,27 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get ui_auth_roleOwnerBody =>
       'Request to be featured in travelers\' plans.';
+
+  @override
+  String get place_about => 'About';
+
+  @override
+  String get place_inside => 'Inside this place';
+
+  @override
+  String get place_snapListen => 'Snap & Listen';
+
+  @override
+  String get place_addToPlan => 'Add to plan';
+
+  @override
+  String get place_reviews => 'Reviews';
+
+  @override
+  String get place_notFound => 'This place could not be found.';
+
+  @override
+  String place_ratingLabel(String rating) {
+    return 'Rated $rating out of 5';
+  }
 }

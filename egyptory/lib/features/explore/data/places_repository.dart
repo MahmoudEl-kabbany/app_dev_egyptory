@@ -34,21 +34,33 @@ class PlacesRepository {
   Future<List<Restaurant>> getRestaurantsInCity(String cityId) async =>
       (await _db.restaurants.where('cityId', isEqualTo: cityId).get()).docs.map((d) => d.data()).toList();
 
-  Future<Set<String>>? _availableCityIds;
+  Future<Map<String, int>>? _placeCounts;
 
-  /// Ids of the cities that have at least one place ("available" on the Egypt
-  /// map). Read once and cached: places are seeded, not written by clients.
-  /// Pass [refresh] to read again (pull to refresh, after a re-seed).
-  Future<Set<String>> availableCityIds({bool refresh = false}) {
-    if (refresh) _availableCityIds = null;
-    final load = _availableCityIds ??= _db.places.get().then((q) => {for (final d in q.docs) d.data().cityId});
+  /// How many places each city has (cities without places are absent). Read
+  /// once and cached: places are seeded, not written by clients. Pass
+  /// [refresh] to read again (pull to refresh, after a re-seed).
+  Future<Map<String, int>> placeCountsByCity({bool refresh = false}) {
+    if (refresh) _placeCounts = null;
+    final load = _placeCounts ??= _db.places.get().then((q) {
+      final counts = <String, int>{};
+      for (final d in q.docs) {
+        final id = d.data().cityId;
+        counts[id] = (counts[id] ?? 0) + 1;
+      }
+      return counts;
+    });
     // A failed read must not be cached, or the map would stay empty until restart.
     load.catchError((Object _) {
-      if (identical(_availableCityIds, load)) _availableCityIds = null;
-      return <String>{};
+      if (identical(_placeCounts, load)) _placeCounts = null;
+      return <String, int>{};
     });
     return load;
   }
+
+  /// Ids of the cities that have at least one place ("available" on the Egypt
+  /// map). Same cached read as [placeCountsByCity].
+  Future<Set<String>> availableCityIds({bool refresh = false}) async =>
+      (await placeCountsByCity(refresh: refresh)).keys.toSet();
 
   Future<Place?> getPlace(String placeId) async => (await _db.place(placeId).get()).data();
 

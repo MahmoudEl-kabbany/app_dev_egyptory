@@ -3,15 +3,17 @@ import 'package:flutter/material.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../../core/widgets/widgets.dart';
+import 'art/place_art.dart';
+import 'art/poster_art_kind.dart';
 
-/// OWNER: Rana Ali. A city hub theme filter: a 64px sky circle with an icon and
-/// a label under it, like the wireframe's circles (`CityCircle`) but drawn with
-/// an icon instead of a picture. The selected one gets the white 3px then gold
-/// 6px ring and a bold navy label.
+/// OWNER: Rana Ali. A city hub theme filter: a 64px circle with the theme's
+/// art clipped to it and a label under it, like the wireframe's circles
+/// (`CityCircle`). The selected one gets the white 3px then gold 6px ring and a
+/// bold navy label.
 class ThemeCircle extends StatelessWidget {
-  const ThemeCircle({super.key, required this.icon, required this.label, this.selected = false, this.onTap});
+  const ThemeCircle({super.key, required this.art, required this.label, this.selected = false, this.onTap});
 
-  final IconData icon;
+  final PosterArtKind art;
   final String label;
   final bool selected;
   final VoidCallback? onTap;
@@ -44,12 +46,7 @@ class ThemeCircle extends StatelessWidget {
                           ]
                         : null,
                   ),
-                  child: Container(
-                    width: 64,
-                    height: 64,
-                    decoration: const BoxDecoration(color: AppColors.skyTint, shape: BoxShape.circle),
-                    child: Icon(icon, size: 30, color: selected ? AppColors.nileNavy : AppColors.lapisBlue),
-                  ),
+                  child: SizedBox(width: 64, height: 64, child: ClipOval(child: PlaceArt(art))),
                 ),
               ),
               const SizedBox(height: 4),

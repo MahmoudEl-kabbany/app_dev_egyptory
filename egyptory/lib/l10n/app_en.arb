@@ -117,6 +117,14 @@
       "minutes": {"type": "int"}
     }
   },
+  "explore_hubMeta": "{type} · ~{minutes} min",
+  "@explore_hubMeta": {
+    "placeholders": {
+      "type": {"type": "String"},
+      "minutes": {"type": "int"}
+    }
+  },
+  "explore_hubNoMatch": "No places match these filters.",
   "explore_themeIslamic": "Islamic",
   "explore_themeCoptic": "Coptic",
   "explore_themePharaonic": "Pharaonic",
@@ -313,5 +321,17 @@
   "ui_auth_roleTravelerTitle": "Traveler",
   "ui_auth_roleTravelerBody": "Plan trips, join groups and hear Egypt's stories.",
   "ui_auth_roleOwnerTitle": "Restaurant owner",
-  "ui_auth_roleOwnerBody": "Request to be featured in travelers' plans."
+  "ui_auth_roleOwnerBody": "Request to be featured in travelers' plans.",
+  "place_about": "About",
+  "place_inside": "Inside this place",
+  "place_snapListen": "Snap & Listen",
+  "place_addToPlan": "Add to plan",
+  "place_reviews": "Reviews",
+  "place_notFound": "This place could not be found.",
+  "place_ratingLabel": "Rated {rating} out of 5",
+  "@place_ratingLabel": {
+    "placeholders": {
+      "rating": {"type": "String"}
+    }
+  }
 }

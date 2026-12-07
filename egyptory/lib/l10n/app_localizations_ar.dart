@@ -239,6 +239,14 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String explore_hubMeta(String type, int minutes) {
+    return '$type · ~$minutes دقيقة';
+  }
+
+  @override
+  String get explore_hubNoMatch => 'لا توجد أماكن تطابق هذه الفلاتر.';
+
+  @override
   String get explore_themeIslamic => 'إسلامي';
 
   @override
@@ -708,4 +716,27 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get ui_auth_roleOwnerBody => 'اطلب أن يظهر مطعمك في خطط المسافرين.';
+
+  @override
+  String get place_about => 'نبذة';
+
+  @override
+  String get place_inside => 'داخل هذا المكان';
+
+  @override
+  String get place_snapListen => 'صوّر واستمع';
+
+  @override
+  String get place_addToPlan => 'أضف إلى الخطة';
+
+  @override
+  String get place_reviews => 'التقييمات';
+
+  @override
+  String get place_notFound => 'تعذّر العثور على هذا المكان.';
+
+  @override
+  String place_ratingLabel(String rating) {
+    return 'التقييم $rating من 5';
+  }
 }
