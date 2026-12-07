@@ -36,17 +36,28 @@ async function getTrip(tripId: string) {
   return snap.exists ? snap : null;
 }
 
-/** True if we may send another "plan changed" push for this trip now. */
-async function claimPlanPushSlot(tripId: string): Promise<boolean> {
+/**
+ * True if we may send another push of this [kind] for the trip now (at most
+ * one per trip per kind per PLAN_PUSH_THROTTLE_SECONDS). Plan edits and votes
+ * have separate windows, so a vote right after an edit still notifies.
+ * Only claim a slot when there is someone to notify.
+ */
+async function claimPushSlot(tripId: string, kind: "plan" | "votes"): Promise<boolean> {
+  const field = kind === "plan" ? "lastPlanPushAt" : "lastVotePushAt";
   const ref = db().doc(`${Col.trips}/${tripId}`);
   return db().runTransaction(async (tx) => {
     const t = await tx.get(ref);
-    const last = t.get("lastPlanPushAt") as Timestamp | undefined;
+    const last = t.get(field) as Timestamp | undefined;
     const now = Timestamp.now();
     if (last && now.seconds - last.seconds < PLAN_PUSH_THROTTLE_SECONDS) return false;
-    tx.update(ref, { lastPlanPushAt: now });
+    tx.update(ref, { [field]: now });
     return true;
   });
+}
+
+/** Everyone in the trip except whoever made the change. */
+export function otherMembers(memberIds: string[] | undefined, actorId: string | undefined): string[] {
+  return (memberIds ?? []).filter((u) => u && u !== actorId);
 }
 
 // =============================================================================
@@ -65,8 +76,10 @@ export const onStopWritten = onDocumentWrittenWithAuthContext(
     const after = event.data?.after.data();
     if (before && after && before.placeId === after.placeId && before.order === after.order &&
         before.startTime === after.startTime && before.dayIndex === after.dayIndex) return;
-    if (!(await claimPlanPushSlot(tripId))) return;
-    const others = (trip.get("memberIds") as string[]).filter((u) => u !== event.authId);
+    const others = otherMembers(trip.get("memberIds"), event.authId);
+    // Nobody else to tell (e.g. the organizer's own plan while creating the
+    // trip): don't use up the throttle window.
+    if (others.length === 0 || !(await claimPushSlot(tripId, "plan"))) return;
     await notifyUsers(others, {
       title: `${trip.get("title") ?? "Your trip"}: plan updated`,
       body: "Someone changed the plan. Tap to see it.",
@@ -87,12 +100,21 @@ export const onVoteWritten = onDocumentWrittenWithAuthContext(
     let boost = 0;
     let veto = 0;
     votes.forEach((v) => (v.get("type") === "veto" ? veto++ : boost++));
-    await db().doc(`${Col.trips}/${tripId}/${Col.stops}/${vote.stopId}`)
-      .set({ boostCount: boost, vetoCount: veto }, { merge: true });
+    // update, not set: a vote on a stop that was removed must not recreate
+    // it as an empty stop (which would also look like a plan change).
+    try {
+      await db().doc(`${Col.trips}/${tripId}/${Col.stops}/${vote.stopId}`)
+        .update({ boostCount: boost, vetoCount: veto });
+    } catch (e) {
+      if ((e as { code?: number }).code !== 5) throw e; // 5 = NOT_FOUND
+    }
 
     const trip = await getTrip(tripId);
-    if (!trip || !(await claimPlanPushSlot(tripId))) return;
-    const others = (trip.get("memberIds") as string[]).filter((u) => u !== event.authId);
+    if (!trip) return;
+    // The rules make a vote's uid its writer, so that is who voted; the event's
+    // auth info can be missing or a service identity (emulator, admin writes).
+    const others = otherMembers(trip.get("memberIds"), (vote.uid as string | undefined) ?? event.authId);
+    if (others.length === 0 || !(await claimPushSlot(tripId, "votes"))) return;
     await notifyUsers(others, {
       title: `${trip.get("title") ?? "Your trip"}: new votes`,
       body: "Your group is voting on stops.",

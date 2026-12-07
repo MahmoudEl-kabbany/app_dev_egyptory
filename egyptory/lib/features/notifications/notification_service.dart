@@ -62,9 +62,8 @@ void openPushRoute(GoRouter router, String route) {
   if (route.startsWith('/')) router.go(route);
 }
 
-/// Firebase Cloud Messaging implementation.
-/// TODO(ashraf): Android notification channel (background pushes use the
-/// default channel for now).
+/// Firebase Cloud Messaging implementation. Background pushes use FCM's
+/// default Android channel.
 class FcmNotificationService implements NotificationService {
   FcmNotificationService(this._messaging, this._profiles, this._session);
 
@@ -77,31 +76,32 @@ class FcmNotificationService implements NotificationService {
   @override
   Future<void> attach(GoRouter router) async {
     _router = router;
+    // Listen first: nothing here waits for the permission dialog.
+    FirebaseMessaging.onMessageOpenedApp.listen(_open); // app in background, tapped
+    // App open: Android shows nothing by itself, so show an in-app banner.
+    FirebaseMessaging.onMessage.listen((m) => showPushBanner(
+          rootNavigatorKey.currentContext,
+          title: m.notification?.title,
+          body: m.notification?.body,
+          route: m.data['route'] as String?,
+          open: (r) {
+            if (_router != null) openPushRoute(_router!, r);
+          },
+        ));
+    // Classic FCM registration tokens: Cloud Functions send with
+    // admin.messaging().sendEachForMulticast({tokens}). firebase_messaging 17
+    // also offers register()/onRegistered (FID); switch once the Admin SDK
+    // path for FIDs is confirmed.
+    // ignore: deprecated_member_use
+    _messaging.onTokenRefresh.listen((_) => _registerToken(force: true));
+    _session.addListener(_registerToken);
+    _registerToken(); // a token doesn't need the permission on Android
     try {
-      await _messaging.requestPermission();
       // App opened from a terminated state by tapping a notification.
       final initial = await _messaging.getInitialMessage();
       if (initial != null) _open(initial);
-      // App in background, notification tapped.
-      FirebaseMessaging.onMessageOpenedApp.listen(_open);
-      // App open: Android shows nothing by itself, so show an in-app banner.
-      FirebaseMessaging.onMessage.listen((m) => showPushBanner(
-            rootNavigatorKey.currentContext,
-            title: m.notification?.title,
-            body: m.notification?.body,
-            route: m.data['route'] as String?,
-            open: (r) {
-              if (_router != null) openPushRoute(_router!, r);
-            },
-          ));
-      // Classic FCM registration tokens: Cloud Functions send with
-      // admin.messaging().sendEachForMulticast({tokens}). firebase_messaging 17
-      // also offers register()/onRegistered (FID); switch once the Admin SDK
-      // path for FIDs is confirmed.
-      // ignore: deprecated_member_use
-      _messaging.onTokenRefresh.listen((_) => _registerToken(force: true));
-      _session.addListener(_registerToken);
-      _registerToken();
+      // Android 13+ asks the user; until then pushes arrive but aren't shown.
+      await _messaging.requestPermission();
     } catch (e) {
       debugPrint('NotificationService: $e');
     }
@@ -132,8 +132,14 @@ class FcmNotificationService implements NotificationService {
     }
     if (!force && _registeredFor == uid) return;
     _registeredFor = uid;
-    // ignore: deprecated_member_use
-    final token = await _messaging.getToken();
-    if (token != null) await _profiles.addFcmToken(uid, token);
+    try {
+      // ignore: deprecated_member_use
+      final token = await _messaging.getToken();
+      if (token != null) await _profiles.addFcmToken(uid, token);
+    } catch (e) {
+      // e.g. offline at start: forget it so the next session change retries.
+      if (_registeredFor == uid) _registeredFor = null;
+      debugPrint('NotificationService: token registration failed: $e');
+    }
   }
 }
