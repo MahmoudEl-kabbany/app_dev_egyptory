@@ -51,9 +51,9 @@ class _FlakyProfileRepository extends ProfileRepository {
   int calls = 0;
 
   @override
-  Future<void> saveProfile(AppUser user, {AppUser? original}) async {
+  Future<bool> saveProfile(AppUser user, {AppUser? original}) async {
     if (++calls == 1) throw StateError('connection interrupted');
-    await super.saveProfile(user, original: original);
+    return super.saveProfile(user, original: original);
   }
 }
 

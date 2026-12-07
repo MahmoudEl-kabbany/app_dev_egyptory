@@ -23,11 +23,13 @@ class ProfileRepository {
 
   /// Merge edits against the latest private document before projecting it.
   /// A stale editor must never republish a field another device just hid.
-  Future<void> saveProfile(AppUser user, {AppUser? original}) async {
+  /// Returns false when another onboarding attempt already created this profile.
+  Future<bool> saveProfile(AppUser user, {AppUser? original}) async {
     final private = _db.user(user.uid);
     final public = _db.publicProfile(user.uid);
-    await _db.raw.runTransaction((tx) async {
+    return _db.raw.runTransaction<bool>((tx) async {
       final current = (await tx.get(private)).data();
+      if (current != null && original == null) return false;
       final publicExists = (await tx.get(public)).exists;
       void publish(AppUser profile) {
         final fields = PublicProfile.projectionOf(profile);
@@ -42,13 +44,13 @@ class ProfileRepository {
         if (original != null) throw StateError('Profile no longer exists');
         tx.set(private, user);
         publish(user);
-        return;
+        return true;
       }
-      final before = original?.toMap();
+      final baseline = original!;
+      final before = baseline.toMap();
       final after = user.toMap();
-      if (original != null &&
-          original.photoUrl != user.photoUrl &&
-          current.photoUrl != original.photoUrl &&
+      if (baseline.photoUrl != user.photoUrl &&
+          current.photoUrl != baseline.photoUrl &&
           current.photoUrl != user.photoUrl) {
         throw StateError('The profile photo changed on another device');
       }
@@ -62,17 +64,17 @@ class ProfileRepository {
         'languages',
         'homeCityId',
       ]) {
-        final previous = before?[key];
+        final previous = before[key];
         final next = after[key];
         final unchanged = previous is List && next is List ? listEquals(previous, next) : previous == next;
-        if (before == null || !unchanged) {
+        if (!unchanged) {
           patch[key] = after[key];
         }
       }
       final visibility = current.visibility.toMap();
-      final oldVisibility = original?.visibility.toMap();
+      final oldVisibility = baseline.visibility.toMap();
       for (final entry in user.visibility.toMap().entries) {
-        if (oldVisibility?[entry.key] != entry.value) visibility[entry.key] = entry.value;
+        if (oldVisibility[entry.key] != entry.value) visibility[entry.key] = entry.value;
       }
       patch['visibility'] = visibility;
       final merged = AppUser.fromMap(user.uid, {...current.toMap(), ...patch});
@@ -81,6 +83,7 @@ class ProfileRepository {
       }
       tx.update(private, patch);
       publish(merged);
+      return true;
     });
   }
 

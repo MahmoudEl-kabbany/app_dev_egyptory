@@ -5,19 +5,21 @@ import 'package:firebase_storage/firebase_storage.dart';
 
 import '../../../core/firestore/firestore_paths.dart';
 
-/// Replacements get a fresh object so a failed Firestore save can be rolled back
+/// Every attempt gets a fresh object so a failed Firestore save can be rolled back
 /// without touching the photo currently displayed on other devices.
 class ProfilePhotos {
   ProfilePhotos(this.storage);
 
   final FirebaseStorage storage;
 
-  Future<Reference> upload(String uid, Uint8List bytes, String contentType, {required bool creating}) async {
+  static String newUploadPath(String uid) {
     final random = Random.secure();
-    final revision = creating
-        ? null
-        : List.generate(16, (_) => random.nextInt(256).toRadixString(16).padLeft(2, '0')).join();
-    final ref = storage.ref(StoragePaths.profilePhoto(uid, revision: revision));
+    final revision = List.generate(16, (_) => random.nextInt(256).toRadixString(16).padLeft(2, '0')).join();
+    return StoragePaths.profilePhoto(uid, revision: revision);
+  }
+
+  Future<Reference> upload(String uid, Uint8List bytes, String contentType) async {
+    final ref = storage.ref(newUploadPath(uid));
     await ref.putData(bytes, SettableMetadata(contentType: contentType));
     return ref;
   }

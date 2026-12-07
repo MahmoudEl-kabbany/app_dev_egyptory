@@ -1,15 +1,17 @@
 # Onboarding and profile handoff
 
-Mahmoud Magdy’s implementation is local on `magdy/onboarding-profile`, based on `8846eec`. The [branch plan](plan.md) records completed work and the remaining Android device check.
+Mahmoud Magdy’s implementation is on `magdy/onboarding-profile`. The [branch plan](plan.md) records feature and Android acceptance checks.
 
 ## Implementation
 
 - `OnboardingScreen` retains the name, role, and optional details across Back and Continue. Skip saves the required fields with default visibility. Finish validates and saves the completed draft. The session redirect selects Explore or Owner Listing.
 - `ProfileEditor` supplies the optional step and both roles’ Edit and Privacy screens. Spoken languages and nationality are stored as codes. Home city uses Rana’s city repository. The public card resolves the city name only when the profile shares it. Ashraf’s `ProfileCard(uid, trailing, onTap)` constructor is unchanged.
 - `ProfileRepository.saveProfile` merges changes against the latest private document in a transaction and writes the public projection in that transaction. A stale form therefore preserves intervening edits to other fields, including visibility changes. Birth year and email remain private.
-- An initial photo uses `users/{uid}/profile.jpg`. Replacements get a revision-specific filename so a failed save can discard the new upload while the old photo remains visible. A committed removal queues the old URL in the private document until Storage deletion succeeds. Opening Edit again resumes pending cleanup.
+- Each photo upload gets a revision-specific filename. If another onboarding attempt already created the profile, the transaction keeps the winning documents and the editor discards its own upload. Cleanup still supports legacy `profile.jpg` objects. A committed removal queues the old URL in the private document until Storage deletion succeeds.
 
 ## Verification
+
+- After the concurrency fixes, Flutter analysis was clean and all 412 Flutter tests passed. The rebuilt emulator-configured APK completed the Android gallery, relaunch, two-account privacy and role checks described in the plan.
 
 - Flutter analysis reported no issues. All 109 Flutter tests passed, including draft retention, Skip and Finish, retry after a failed save, navigation for both roles, concurrent edits, clearing fields, and hiding the home city on a public card.
 - All 16 Firestore rules tests and both Storage emulator tests passed. The Storage checks read the replacement, verified that deleted objects no longer existed, and checked owner-only deletion.

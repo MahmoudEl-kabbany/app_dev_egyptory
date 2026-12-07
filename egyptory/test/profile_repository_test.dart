@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:egyptory/core/firestore/db.dart';
 import 'package:egyptory/core/models/models.dart';
+import 'package:egyptory/features/profile/data/profile_photos.dart';
 import 'package:egyptory/features/profile/data/profile_repository.dart';
 import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -11,6 +12,36 @@ void main() {
   setUp(() {
     firestore = FakeFirebaseFirestore();
     repo = ProfileRepository(Db(firestore));
+  });
+
+  test('a second onboarding finish preserves both winning documents and their photo', () async {
+    const winner = AppUser(
+      uid: 'u1',
+      displayName: 'First',
+      nationality: 'EG',
+      photoUrl: 'winner',
+      visibility: ProfileVisibility(nationality: false),
+    );
+    expect(await repo.saveProfile(winner), isTrue);
+    final private = firestore.doc('users/u1');
+    final public = firestore.doc('publicProfiles/u1');
+    final originalPrivate = (await private.get()).data();
+    final originalPublic = (await public.get()).data();
+    expect(
+      await repo.saveProfile(
+        const AppUser(uid: 'u1', displayName: 'Second', nationality: 'EG', photoUrl: 'loser'),
+      ),
+      isFalse,
+    );
+    expect((await private.get()).data(), originalPrivate);
+    expect((await public.get()).data(), originalPublic);
+    expect(originalPublic!['nationality'], isNull);
+  });
+
+  test('each photo upload has its own owner-deletable revision', () {
+    final paths = List.generate(2, (_) => ProfilePhotos.newUploadPath('u1'));
+    expect(paths.toSet(), hasLength(2));
+    expect(paths, everyElement(matches(r'^users/u1/profile-[0-9a-f]{32}\.jpg$')));
   });
 
   test('saving an old form preserves tokens, creation date, premium and public stats', () async {
@@ -98,8 +129,14 @@ void main() {
     expect([public.age, public.photoUrl, public.homeCityId, public.nationality], everyElement(isNull));
     expect(user.languages, isEmpty);
     expect(public.languages, isEmpty);
-    expect((await firestore.doc('publicProfiles/u1').get()).data()!.containsKey('pendingPhotoRemovals'), false);
-    await expectLater(repo.removePendingPhotos('u1', (_) async => throw StateError('offline')), throwsStateError);
+    expect(
+      (await firestore.doc('publicProfiles/u1').get()).data()!.containsKey('pendingPhotoRemovals'),
+      false,
+    );
+    await expectLater(
+      repo.removePendingPhotos('u1', (_) async => throw StateError('offline')),
+      throwsStateError,
+    );
     final removed = <String>[];
     final relaunched = ProfileRepository(Db(firestore));
     await relaunched.removePendingPhotos('u1', (url) async => removed.add(url));

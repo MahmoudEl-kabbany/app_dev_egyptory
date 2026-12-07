@@ -151,7 +151,7 @@ class _ProfileEditorState extends State<ProfileEditor> {
       if (!_needsCleanup) {
         String? url = _removePhoto ? null : base.photoUrl;
         if (!skip && _photo != null) {
-          uploaded = await photos!.upload(base.uid, _photo!, _contentType, creating: _onboarding);
+          uploaded = await photos!.upload(base.uid, _photo!, _contentType);
           url = await uploaded.getDownloadURL();
         }
         final user = skip
@@ -170,8 +170,9 @@ class _ProfileEditorState extends State<ProfileEditor> {
                 homeCityId: _city,
                 visibility: _visibility,
               );
-        await repository.saveProfile(user, original: _onboarding ? null : _initial);
-        uploaded = null; // The public document now references the uploaded object.
+        final saved = await repository.saveProfile(user, original: _onboarding ? null : _initial);
+        if (!saved && uploaded != null) await photos!.remove(uploaded);
+        uploaded = null;
         _needsCleanup = !skip && base.photoUrl != null && base.photoUrl != url;
       }
       if (_needsCleanup) {

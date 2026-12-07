@@ -27,7 +27,7 @@
 - [x] In repository tests, add a notification token after the edit form's snapshot is read and verify that saving the edit preserves it. Cover premium status, creation date, public stats, clearing optional values, and edits to older name-and-role-only profiles. Exercise photo replacement and removal against Storage rules, including owner-only deletion.
 - [x] Run `flutter analyze` and `flutter test` from `egyptory/`, plus `npm run test:rules` from `egyptory/functions/` for Firestore rules coverage. Verify Storage behavior separately with the Storage emulator.
 - [x] Verify both role destinations, relaunch, Edit, Privacy, and the public card in Flutter widget tests. Verify a minimal traveler and a detailed owner with two signed-in accounts on the Auth and Firestore emulators, including show/hide for all five fields and private-document access.
-- [ ] Exercise the native gallery, relaunch the installed APK, and repeat the two-account flow on Android. The available ADB devices reported unauthorized or offline.
+- [x] Verified on Android emulator-5554 with the rebuilt debug APK and local Firebase services. A traveler selected a native gallery photo, finished onboarding, relaunched, and hid their age. A second authenticated account saw the public age change from 28 to null, then completed owner onboarding with Skip on the same device.
 - [x] Compare onboarding at the wireframe’s 390 logical pixels and save local Flutter-rendered screenshots of [Onboarding](screenshots/onboarding.png), [Edit Profile](screenshots/edit-profile.png), and [Privacy](screenshots/privacy.png).
 
 ## 5. Coordinate with parallel branches
