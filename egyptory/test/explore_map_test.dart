@@ -7,11 +7,14 @@ import 'package:egyptory/core/router/routes.dart';
 import 'package:egyptory/core/services/local_cache.dart';
 import 'package:egyptory/core/state/session_state.dart';
 import 'package:egyptory/core/theme/app_theme.dart';
+import 'package:egyptory/core/widgets/widgets.dart';
 import 'package:egyptory/features/explore/data/city_status.dart';
 import 'package:egyptory/features/explore/data/egypt_paths.dart';
+import 'package:egyptory/features/explore/data/featured_cities.dart';
 import 'package:egyptory/features/explore/data/map_destinations.dart';
 import 'package:egyptory/features/explore/data/places_repository.dart';
 import 'package:egyptory/features/explore/screens/explore_home_screen.dart';
+import 'package:egyptory/features/explore/widgets/city_art_poster.dart';
 import 'package:egyptory/features/explore/widgets/egypt_map.dart';
 import 'package:egyptory/features/explore/widgets/egypt_map_geometry.dart';
 import 'package:egyptory/features/passport/data/check_in_service.dart';
@@ -126,6 +129,23 @@ void main() {
     });
   });
 
+  group('featured posters', () {
+    City city(String id, {bool featured = false, int order = 0}) =>
+        City(id: id, nameEn: id, nameAr: id, center: const GeoPoint(0, 0), featured: featured, order: order);
+
+    test('featuredCityIds: the featured cities and every city with places, Cairo, Giza, Luxor, Qena first', () {
+      final featured = [city('cairo', featured: true), city('alexandria', featured: true, order: 2), city('luxor', featured: true, order: 3), city('aswan', featured: true, order: 4), city('giza', order: 1), city('qena', order: 24)];
+      // As seeded today: places only in Cairo, Giza, Luxor and Qena.
+      expect(featuredCityIds(const {'cairo': 11, 'giza': 3, 'luxor': 14, 'qena': 1}, featured), ['cairo', 'giza', 'luxor', 'qena', 'alexandria', 'aswan']);
+      // Other cities with places follow the featured ones, the most places first.
+      expect(
+        featuredCityIds(const {'cairo': 1, 'fayoum': 2, 'siwa': 5, 'minya': 0}, featured),
+        ['cairo', 'luxor', 'alexandria', 'aswan', 'siwa', 'fayoum'],
+      );
+      expect(featuredCityIds(const {}, const []), isEmpty);
+    });
+  });
+
   group('PlacesRepository.availableCityIds', () {
     test('lists cities that have a place, caches, and refreshes on demand', () async {
       final firestore = FakeFirebaseFirestore();
@@ -142,6 +162,7 @@ void main() {
       await addPlace('d', 'aswan');
       expect(await repo.availableCityIds(), {'cairo', 'luxor'}, reason: 'cached');
       expect(await repo.availableCityIds(refresh: true), {'cairo', 'luxor', 'aswan'});
+      expect(await repo.placeCountsByCity(), {'cairo': 2, 'luxor': 1, 'aswan': 1}, reason: 'the same cached read');
     });
   });
 
@@ -236,6 +257,64 @@ void main() {
       expect(find.text('Featured posters'), findsOneWidget);
       expect(find.text('CAIRO'), findsOneWidget);
       expect(find.text('LUXOR'), findsOneWidget);
+    });
+
+    testWidgets('the posters strip is data-driven: every city with places, Cairo, Giza, Luxor, Qena first', (tester) async {
+      // Giza and Qena are NOT featured in their city docs (as in seed/cities.json): they still get a poster.
+      await db.cities.doc('giza').set(const City(id: 'giza', nameEn: 'Giza', nameAr: 'الجيزة', center: GeoPoint(30.01, 31.21), order: 1));
+      await db.cities.doc('qena').set(const City(id: 'qena', nameEn: 'Qena', nameAr: 'قنا', center: GeoPoint(26.16, 32.72), order: 24));
+      final extra = [('g1', 'giza'), ('g2', 'giza'), ('q1', 'qena'), ('a1', 'aswan'), ('a2', 'aswan'), ('a3', 'aswan'), ('x1', 'alexandria')];
+      for (final p in extra) {
+        await db.places.doc(p.$1).set(Place(id: p.$1, cityId: p.$2, nameEn: p.$1, nameAr: p.$1, location: const GeoPoint(0, 0)));
+      }
+      await open(tester);
+      // Wide enough for the whole strip (the list only builds what is on screen).
+      tester.view.physicalSize = const Size(1000, 1800);
+      await tester.pumpAndSettle();
+
+      final ids = ['cairo', 'giza', 'luxor', 'qena', 'aswan', 'alexandria'];
+      for (final id in ids) {
+        expect(find.byKey(ValueKey('poster-$id')), findsOneWidget, reason: id);
+      }
+      // Matrouh has a city doc but no places and is not featured: no poster (it stays on the map).
+      expect(find.byKey(const ValueKey('poster-matrouh')), findsNothing);
+      final xs = [for (final id in ids) tester.getTopLeft(find.byKey(ValueKey('poster-$id'))).dx];
+      expect(xs, [...xs]..sort(), reason: 'Cairo, Giza, Luxor, Qena, then Aswan (3 places) before Alexandria (1)');
+
+      final giza = tester.widget<CityArtPoster>(find.byKey(const ValueKey('poster-giza')));
+      expect(giza.name, 'Giza');
+      expect(giza.nameAr, 'الجيزة');
+      expect(giza.look.landmark, 'giza-pyramids');
+      expect(giza.countLabel, '2 places');
+      final qena = tester.widget<CityArtPoster>(find.byKey(const ValueKey('poster-qena')));
+      expect(qena.look.landmark, 'qena-dendera-temple');
+      expect(qena.countLabel, '1 place');
+      // Aswan has no city doc here: the name comes from the governorate list.
+      expect(tester.widget<CityArtPoster>(find.byKey(const ValueKey('poster-aswan'))).name, 'Aswan');
+      expect(tester.widget<CityArtPoster>(find.byKey(const ValueKey('poster-aswan'))).look.art, PosterArtStyle.nile);
+      // Cairo and Luxor keep their original posters.
+      expect(tester.widget<CityArtPoster>(find.byKey(const ValueKey('poster-cairo'))).look.art, PosterArtStyle.pyramids);
+      expect(tester.widget<CityArtPoster>(find.byKey(const ValueKey('poster-luxor'))).look.art, PosterArtStyle.temple);
+    });
+
+    testWidgets('a featured city with no places keeps its poster, with no count', (tester) async {
+      await db.cities.doc('alexandria').set(const City(id: 'alexandria', nameEn: 'Alexandria', nameAr: 'الإسكندرية', center: GeoPoint(31.2, 29.92), featured: true, order: 2));
+      await open(tester);
+      tester.view.physicalSize = const Size(1000, 1800);
+      await tester.pumpAndSettle();
+      final alex = tester.widget<CityArtPoster>(find.byKey(const ValueKey('poster-alexandria')));
+      expect(alex.look.art, PosterArtStyle.citadel);
+      expect(alex.countLabel, isNull);
+    });
+
+    testWidgets('tapping the Qena poster opens the Qena hub', (tester) async {
+      await db.cities.doc('qena').set(const City(id: 'qena', nameEn: 'Qena', nameAr: 'قنا', center: GeoPoint(26.16, 32.72), order: 24));
+      await db.places.doc('q1').set(const Place(id: 'q1', cityId: 'qena', nameEn: 'q1', nameAr: 'q1', location: GeoPoint(0, 0)));
+      await open(tester);
+      await tester.dragUntilVisible(find.byKey(const ValueKey('poster-qena')), find.byType(ListView), const Offset(-200, 0));
+      await tester.tap(find.byKey(const ValueKey('poster-qena')));
+      await tester.pumpAndSettle();
+      expect(visited, ['/explore/city/qena']);
     });
 
     testWidgets('the explored count follows the unlocked-cities stream', (tester) async {

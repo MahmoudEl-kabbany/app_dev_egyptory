@@ -68,6 +68,68 @@
   },
   "explore_comingSoonBody": "ما زلنا نجمع أماكنها وحكاياتها. عاود الزيارة قريبًا.",
   "explore_comingSoonOk": "حسنًا",
+  "explore_hubPlaceCount": "{count, plural, =1{مكان واحد} other{{count} أماكن}}",
+  "@explore_hubPlaceCount": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "explore_hubPlacesIn": "أماكن في {city}",
+  "@explore_hubPlacesIn": {
+    "placeholders": {
+      "city": {"type": "String"}
+    }
+  },
+  "explore_hubStartTrip": "ابدأ رحلة {city} مع أصدقائك",
+  "@explore_hubStartTrip": {
+    "placeholders": {
+      "city": {"type": "String"}
+    }
+  },
+  "explore_hubPlanTrip": "خطّط رحلة",
+  "explore_hubSnap": "صوّر",
+  "explore_hubToday": "استكشف اليوم",
+  "explore_hubEmpty": "لا توجد أماكن هنا بعد. {city} قريبًا.",
+  "@explore_hubEmpty": {
+    "placeholders": {
+      "city": {"type": "String"}
+    }
+  },
+  "explore_hubHiddenGem": "جوهرة خفية",
+  "explore_hubOpenNow": "مفتوح الآن",
+  "explore_hubClosedNow": "مغلق الآن",
+  "explore_hubClosedToday": "مغلق اليوم",
+  "explore_hubVisit": "~{minutes} دقيقة",
+  "@explore_hubVisit": {
+    "placeholders": {
+      "minutes": {"type": "int"}
+    }
+  },
+  "explore_hubMeta": "{type} · ~{minutes} دقيقة",
+  "@explore_hubMeta": {
+    "placeholders": {
+      "type": {"type": "String"},
+      "minutes": {"type": "int"}
+    }
+  },
+  "explore_hubNoMatch": "لا توجد أماكن تطابق هذه الفلاتر.",
+  "explore_themeIslamic": "إسلامي",
+  "explore_themeCoptic": "قبطي",
+  "explore_themePharaonic": "فرعوني",
+  "explore_themeNile": "النيل",
+  "explore_themeHiddenGems": "جواهر خفية",
+  "explore_themeFood": "طعام",
+  "explore_typeMonument": "معلم",
+  "explore_typeMuseum": "متحف",
+  "explore_typeMosque": "مسجد",
+  "explore_typeChurch": "كنيسة",
+  "explore_typeTemple": "معبد",
+  "explore_typeMarket": "سوق",
+  "explore_typeNature": "طبيعة",
+  "explore_typeViewpoint": "إطلالة",
+  "explore_typeRestaurant": "مطعم",
+  "explore_typeCafe": "مقهى",
+  "explore_typeOther": "مكان",
   "snap_title": "صوّر واستمع",
 
   "@@x-section-ui": "---------------- ui kit: core/theme + core/widgets + widget gallery (Rana Ali) ----------------",
@@ -198,5 +260,12 @@
   "ui_auth_roleTravelerTitle": "مسافر",
   "ui_auth_roleTravelerBody": "خطّط رحلات، وانضم إلى مجموعات، واستمع إلى حكايات مصر.",
   "ui_auth_roleOwnerTitle": "صاحب مطعم",
-  "ui_auth_roleOwnerBody": "اطلب أن يظهر مطعمك في خطط المسافرين."
+  "ui_auth_roleOwnerBody": "اطلب أن يظهر مطعمك في خطط المسافرين.",
+  "place_about": "نبذة",
+  "place_inside": "داخل هذا المكان",
+  "place_snapListen": "صوّر واستمع",
+  "place_addToPlan": "أضف إلى الخطة",
+  "place_reviews": "التقييمات",
+  "place_notFound": "تعذّر العثور على هذا المكان.",
+  "place_ratingLabel": "التقييم {rating} من 5"
 }

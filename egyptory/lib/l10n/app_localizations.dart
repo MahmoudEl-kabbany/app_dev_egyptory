@@ -440,6 +440,192 @@ abstract class AppLocalizations {
   /// **'Got it'**
   String get explore_comingSoonOk;
 
+  /// No description provided for @explore_hubPlaceCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 place} other{{count} places}}'**
+  String explore_hubPlaceCount(int count);
+
+  /// No description provided for @explore_hubPlacesIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Places in {city}'**
+  String explore_hubPlacesIn(String city);
+
+  /// No description provided for @explore_hubStartTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a {city} trip with friends'**
+  String explore_hubStartTrip(String city);
+
+  /// No description provided for @explore_hubPlanTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan trip'**
+  String get explore_hubPlanTrip;
+
+  /// No description provided for @explore_hubSnap.
+  ///
+  /// In en, this message translates to:
+  /// **'Snap'**
+  String get explore_hubSnap;
+
+  /// No description provided for @explore_hubToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore today'**
+  String get explore_hubToday;
+
+  /// No description provided for @explore_hubEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No places here yet. {city} is coming soon.'**
+  String explore_hubEmpty(String city);
+
+  /// No description provided for @explore_hubHiddenGem.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden gem'**
+  String get explore_hubHiddenGem;
+
+  /// No description provided for @explore_hubOpenNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Open now'**
+  String get explore_hubOpenNow;
+
+  /// No description provided for @explore_hubClosedNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed now'**
+  String get explore_hubClosedNow;
+
+  /// No description provided for @explore_hubClosedToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed today'**
+  String get explore_hubClosedToday;
+
+  /// No description provided for @explore_hubVisit.
+  ///
+  /// In en, this message translates to:
+  /// **'~{minutes} min'**
+  String explore_hubVisit(int minutes);
+
+  /// No description provided for @explore_hubMeta.
+  ///
+  /// In en, this message translates to:
+  /// **'{type} · ~{minutes} min'**
+  String explore_hubMeta(String type, int minutes);
+
+  /// No description provided for @explore_hubNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No places match these filters.'**
+  String get explore_hubNoMatch;
+
+  /// No description provided for @explore_themeIslamic.
+  ///
+  /// In en, this message translates to:
+  /// **'Islamic'**
+  String get explore_themeIslamic;
+
+  /// No description provided for @explore_themeCoptic.
+  ///
+  /// In en, this message translates to:
+  /// **'Coptic'**
+  String get explore_themeCoptic;
+
+  /// No description provided for @explore_themePharaonic.
+  ///
+  /// In en, this message translates to:
+  /// **'Pharaonic'**
+  String get explore_themePharaonic;
+
+  /// No description provided for @explore_themeNile.
+  ///
+  /// In en, this message translates to:
+  /// **'Nile'**
+  String get explore_themeNile;
+
+  /// No description provided for @explore_themeHiddenGems.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden gems'**
+  String get explore_themeHiddenGems;
+
+  /// No description provided for @explore_themeFood.
+  ///
+  /// In en, this message translates to:
+  /// **'Food'**
+  String get explore_themeFood;
+
+  /// No description provided for @explore_typeMonument.
+  ///
+  /// In en, this message translates to:
+  /// **'Monument'**
+  String get explore_typeMonument;
+
+  /// No description provided for @explore_typeMuseum.
+  ///
+  /// In en, this message translates to:
+  /// **'Museum'**
+  String get explore_typeMuseum;
+
+  /// No description provided for @explore_typeMosque.
+  ///
+  /// In en, this message translates to:
+  /// **'Mosque'**
+  String get explore_typeMosque;
+
+  /// No description provided for @explore_typeChurch.
+  ///
+  /// In en, this message translates to:
+  /// **'Church'**
+  String get explore_typeChurch;
+
+  /// No description provided for @explore_typeTemple.
+  ///
+  /// In en, this message translates to:
+  /// **'Temple'**
+  String get explore_typeTemple;
+
+  /// No description provided for @explore_typeMarket.
+  ///
+  /// In en, this message translates to:
+  /// **'Market'**
+  String get explore_typeMarket;
+
+  /// No description provided for @explore_typeNature.
+  ///
+  /// In en, this message translates to:
+  /// **'Nature'**
+  String get explore_typeNature;
+
+  /// No description provided for @explore_typeViewpoint.
+  ///
+  /// In en, this message translates to:
+  /// **'Viewpoint'**
+  String get explore_typeViewpoint;
+
+  /// No description provided for @explore_typeRestaurant.
+  ///
+  /// In en, this message translates to:
+  /// **'Restaurant'**
+  String get explore_typeRestaurant;
+
+  /// No description provided for @explore_typeCafe.
+  ///
+  /// In en, this message translates to:
+  /// **'Cafe'**
+  String get explore_typeCafe;
+
+  /// No description provided for @explore_typeOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Place'**
+  String get explore_typeOther;
+
   /// No description provided for @snap_title.
   ///
   /// In en, this message translates to:
@@ -1213,6 +1399,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Request to be featured in travelers\' plans.'**
   String get ui_auth_roleOwnerBody;
+
+  /// No description provided for @place_about.
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get place_about;
+
+  /// No description provided for @place_inside.
+  ///
+  /// In en, this message translates to:
+  /// **'Inside this place'**
+  String get place_inside;
+
+  /// No description provided for @place_snapListen.
+  ///
+  /// In en, this message translates to:
+  /// **'Snap & Listen'**
+  String get place_snapListen;
+
+  /// No description provided for @place_addToPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to plan'**
+  String get place_addToPlan;
+
+  /// No description provided for @place_reviews.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviews'**
+  String get place_reviews;
+
+  /// No description provided for @place_notFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This place could not be found.'**
+  String get place_notFound;
+
+  /// No description provided for @place_ratingLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Rated {rating} out of 5'**
+  String place_ratingLabel(String rating);
 }
 
 class _AppLocalizationsDelegate
