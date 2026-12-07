@@ -794,6 +794,114 @@ abstract class AppLocalizations {
   /// **'No places here yet for this city.'**
   String get trips_noPlacesCity;
 
+  /// No description provided for @trips_stepOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {step} of {total}'**
+  String trips_stepOf(int step, int total);
+
+  /// No description provided for @trips_daysAndGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Days and group'**
+  String get trips_daysAndGroup;
+
+  /// No description provided for @trips_everyonesTastes.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone\'s tastes (AI merges them)'**
+  String get trips_everyonesTastes;
+
+  /// No description provided for @trips_invitePlus.
+  ///
+  /// In en, this message translates to:
+  /// **'+ invite'**
+  String get trips_invitePlus;
+
+  /// No description provided for @trips_inviteAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite friends from the plan once it\'s ready.'**
+  String get trips_inviteAfter;
+
+  /// No description provided for @trips_startsOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Starts {date}'**
+  String trips_startsOn(String date);
+
+  /// No description provided for @trips_groupMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Group match'**
+  String get trips_groupMatch;
+
+  /// No description provided for @trips_groupHappy.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone\'s tastes fit today\'s plan.'**
+  String get trips_groupHappy;
+
+  /// No description provided for @trips_fixIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Fix it'**
+  String get trips_fixIt;
+
+  /// No description provided for @trips_boostedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Boosted by {name}'**
+  String trips_boostedBy(String name);
+
+  /// No description provided for @trips_votedOf.
+  ///
+  /// In en, this message translates to:
+  /// **'voted {count} of {total}'**
+  String trips_votedOf(int count, int total);
+
+  /// No description provided for @trips_vote.
+  ///
+  /// In en, this message translates to:
+  /// **'Vote'**
+  String get trips_vote;
+
+  /// No description provided for @trips_daysInCity.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day in {city}} other{{count} days in {city}}}'**
+  String trips_daysInCity(int count, String city);
+
+  /// No description provided for @trips_aiOrdered.
+  ///
+  /// In en, this message translates to:
+  /// **'AI ordered by distance, hours and heat'**
+  String get trips_aiOrdered;
+
+  /// No description provided for @trips_taxiMin.
+  ///
+  /// In en, this message translates to:
+  /// **'{min} min by taxi'**
+  String trips_taxiMin(int min);
+
+  /// No description provided for @trips_openTimeline.
+  ///
+  /// In en, this message translates to:
+  /// **'Day timeline'**
+  String get trips_openTimeline;
+
+  /// No description provided for @trips_moreActions.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get trips_moreActions;
+
+  /// No description provided for @trips_completedShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get trips_completedShort;
+
   /// No description provided for @trips_public.
   ///
   /// In en, this message translates to:

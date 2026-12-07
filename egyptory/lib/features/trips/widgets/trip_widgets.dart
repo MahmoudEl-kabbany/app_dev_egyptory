@@ -8,6 +8,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/widgets.dart';
 import '../logic/taste_catalog.dart';
+import 'place_art.dart';
 
 /// Formats a trip's date range, e.g. "Sat 21 Dec – Mon 23 Dec".
 String tripDateRange(Trip t, String lang) {
@@ -41,13 +42,15 @@ class _MemberAvatarsState extends State<MemberAvatars> {
 
   @override
   Widget build(BuildContext context) => FutureBuilder<List<String>>(
-        future: _names,
-        builder: (context, snap) =>
-            AvatarStack(names: snap.data ?? List.filled(widget.uids.length, '?'), size: widget.size),
-      );
+    future: _names,
+    builder: (context, snap) =>
+        AvatarStack(names: snap.data ?? List.filled(widget.uids.length, '?'), size: widget.size),
+  );
 }
 
-/// Card in "Your trips".
+/// Card in "Your trips": the city's poster with the trip's status, and a
+/// navy footer with title, dates and members (same postcard look as the
+/// live plan).
 class TripCard extends StatelessWidget {
   const TripCard({super.key, required this.trip, required this.cityName, this.onTap});
   final Trip trip;
@@ -58,43 +61,33 @@ class TripCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final status = switch (trip.status) {
-      TripStatus.planning => null,
-      TripStatus.locked => const Pill('Locked', background: AppColors.nileNavy, foreground: AppColors.sunGold, icon: Icons.lock),
-      TripStatus.active => const Pill('Live', icon: Icons.circle),
-      TripStatus.completed => const Pill('Done', background: AppColors.lapisTint, icon: Icons.check),
+      TripStatus.planning => Pill(
+        l10n.trips_live.toUpperCase(),
+        background: AppColors.lapisBlue,
+        foreground: AppColors.white,
+      ),
+      TripStatus.locked => Pill(
+        l10n.trips_locked,
+        background: AppColors.nileNavy,
+        foreground: AppColors.sunGold,
+        icon: Icons.lock,
+      ),
+      TripStatus.active => Pill(l10n.trips_live.toUpperCase(), icon: Icons.circle),
+      TripStatus.completed => Pill(l10n.trips_completedShort, background: AppColors.white, icon: Icons.check),
     };
-    return Card(
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
+    return TappablePoster(
+      onTap: onTap,
+      child: PosterCard(
+        height: 150,
+        art: artForCity(trip.cityId),
         onTap: onTap,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            PosterHeader(title: cityName, height: 110),
-            Padding(
-              padding: const EdgeInsets.all(AppSpacing.md),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(trip.title, style: Theme.of(context).textTheme.titleMedium),
-                        Text('${tripDateRange(trip, context.lang)} · ${l10n.trips_dayCount(trip.dayCount)}',
-                            style: Theme.of(context).textTheme.bodySmall),
-                        const SizedBox(height: AppSpacing.xs),
-                        Wrap(spacing: AppSpacing.xs, children: [
-                          ?status,
-                          if (trip.isPublic) const Pill('Public', background: AppColors.goldTint, icon: Icons.public),
-                        ]),
-                      ],
-                    ),
-                  ),
-                  MemberAvatars(uids: trip.memberIds),
-                ],
-              ),
-            ),
-          ],
+        semanticLabel: trip.title,
+        topStart: status,
+        topEnd: trip.isPublic ? Pill(l10n.trips_public, background: AppColors.goldTint, icon: Icons.public) : null,
+        footer: PosterCardFooter(
+          title: trip.title,
+          subtitle: '$cityName · ${tripDateRange(trip, context.lang)} · ${l10n.trips_dayCount(trip.dayCount)}',
+          trailing: MemberAvatars(uids: trip.memberIds),
         ),
       ),
     );
@@ -109,25 +102,29 @@ class TastePicker extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Wrap(
-        spacing: AppSpacing.sm,
-        runSpacing: AppSpacing.xs,
-        children: [
-          for (final t in TasteCatalog.all)
-            TagChip(
-              label: t.label,
-              selected: selected.contains(t.id),
-              onTap: () {
-                final next = {...selected};
-                next.contains(t.id) ? next.remove(t.id) : next.add(t.id);
-                onChanged(next);
-              },
-            ),
-        ],
-      );
+    spacing: AppSpacing.sm,
+    runSpacing: AppSpacing.xs,
+    children: [
+      for (final t in TasteCatalog.all)
+        TagChip(
+          label: t.label,
+          selected: selected.contains(t.id),
+          onTap: () {
+            final next = {...selected};
+            next.contains(t.id) ? next.remove(t.id) : next.add(t.id);
+            onChanged(next);
+          },
+        ),
+    ],
+  );
 }
 
 /// Bottom sheet that asks for tastes; returns null if dismissed.
-Future<List<String>?> showTastePickerSheet(BuildContext context, {Set<String> initial = const {}, String? confirmLabel}) {
+Future<List<String>?> showTastePickerSheet(
+  BuildContext context, {
+  Set<String> initial = const {},
+  String? confirmLabel,
+}) {
   var selected = {...initial};
   return showModalBottomSheet<List<String>>(
     context: context,
@@ -157,7 +154,7 @@ Future<List<String>?> showTastePickerSheet(BuildContext context, {Set<String> in
 }
 
 String accessLabel(BuildContext context, MemberAccess a) => switch (a) {
-      MemberAccess.edit || MemberAccess.organizer => context.l10n.trips_accessEdit,
-      MemberAccess.vote => context.l10n.trips_accessVote,
-      MemberAccess.view => context.l10n.trips_accessView,
-    };
+  MemberAccess.edit || MemberAccess.organizer => context.l10n.trips_accessEdit,
+  MemberAccess.vote => context.l10n.trips_accessVote,
+  MemberAccess.view => context.l10n.trips_accessView,
+};

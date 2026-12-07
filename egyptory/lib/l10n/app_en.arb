@@ -200,6 +200,75 @@
   "trips_viewOnly": "You can view this plan",
   "trips_planningHint": "Planning your days… this can take up to 15 seconds.",
   "trips_noPlacesCity": "No places here yet for this city.",
+  "trips_stepOf": "Step {step} of {total}",
+  "@trips_stepOf": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "trips_daysAndGroup": "Days and group",
+  "trips_everyonesTastes": "Everyone's tastes (AI merges them)",
+  "trips_invitePlus": "+ invite",
+  "trips_inviteAfter": "Invite friends from the plan once it's ready.",
+  "trips_startsOn": "Starts {date}",
+  "@trips_startsOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "trips_groupMatch": "Group match",
+  "trips_groupHappy": "Everyone's tastes fit today's plan.",
+  "trips_fixIt": "Fix it",
+  "trips_boostedBy": "Boosted by {name}",
+  "@trips_boostedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "trips_votedOf": "voted {count} of {total}",
+  "@trips_votedOf": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "trips_vote": "Vote",
+  "trips_daysInCity": "{count, plural, =1{1 day in {city}} other{{count} days in {city}}}",
+  "@trips_daysInCity": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "trips_aiOrdered": "AI ordered by distance, hours and heat",
+  "trips_taxiMin": "{min} min by taxi",
+  "@trips_taxiMin": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "trips_openTimeline": "Day timeline",
+  "trips_moreActions": "More",
+  "trips_completedShort": "Done",
   "trips_public": "Public plan",
   "trips_publicHint": "Travelers can find this plan and ask to join.",
   "trips_limits": "Who can ask to join",

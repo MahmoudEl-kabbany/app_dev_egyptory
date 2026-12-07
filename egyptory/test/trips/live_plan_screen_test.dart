@@ -14,6 +14,7 @@ void main() {
   Future<FakeFirebaseFirestore> seed({String status = 'planning', String access = 'vote'}) async {
     final f = FakeFirebaseFirestore();
     await f.doc('users/bob').set({'displayName': 'Bob', 'role': 'traveler'});
+    await f.doc('publicProfiles/bob').set({'displayName': 'Bob', 'role': 'traveler'});
     await f.doc('cities/luxor').set({'nameEn': 'Luxor', 'nameAr': 'الأقصر'});
     await f.doc('places/karnak').set({'cityId': 'luxor', 'nameEn': 'Karnak Temple', 'nameAr': 'الكرنك', 'location': const GeoPoint(25.7188, 32.6573)});
     await f.doc('trips/t1').set({
@@ -45,13 +46,14 @@ void main() {
     final f = await seed();
     await openTrip(tester, f);
     expect(find.textContaining('Proposed by AI'), findsOneWidget);
-    expect(find.text('0 boosts · 0 vetoes'), findsOneWidget);
+    expect(find.textContaining('voted 0 of 2'), findsOneWidget);
 
     await tester.tap(find.text('Boost'));
     await tester.pumpAndSettle();
     final vote = await f.doc('trips/t1/votes/s1_bob').get();
     expect(vote.data()?['type'], 'boost');
-    expect(find.text('1 boosts · 0 vetoes'), findsOneWidget);
+    expect(find.textContaining('voted 1 of 2'), findsOneWidget);
+    expect(find.text('Boosted by Bob'), findsOneWidget); // replaces "Proposed by AI"
   });
 
   testWidgets('locked plan disables voting', (tester) async {

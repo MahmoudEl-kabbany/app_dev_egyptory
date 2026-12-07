@@ -33,7 +33,14 @@ class _TripSettingsSheetState extends State<_TripSettingsSheet> {
     (widget.trip.joinLimits.maxAge ?? 40).clamp(_minAge, _maxAge).toDouble(),
   );
   late int? _maxMembers = widget.trip.joinLimits.maxMembers;
+  late final _title = TextEditingController(text: widget.trip.title);
   bool _saving = false;
+
+  @override
+  void dispose() {
+    _title.dispose();
+    super.dispose();
+  }
 
   Future<void> _save() async {
     setState(() => _saving = true);
@@ -44,6 +51,7 @@ class _TripSettingsSheetState extends State<_TripSettingsSheet> {
       await context.read<TripRepository>().updateSettings(
             widget.trip.id,
             visibility: _public ? TripVisibility.public : TripVisibility.private,
+            title: _title.text.trim().isEmpty ? null : _title.text.trim(),
             joinLimits: JoinLimits(
               gender: _womenOnly ? Gender.female : null,
               minAge: _anyAge ? null : _ages.start.round(),
@@ -71,6 +79,8 @@ class _TripSettingsSheetState extends State<_TripSettingsSheet> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             PosterTitle(l10n.trips_settings, size: 28),
+            const SizedBox(height: AppSpacing.sm),
+            LabeledTextField(label: l10n.trips_titleLabel, controller: _title, leadingIcon: Icons.edit_outlined),
             SwitchListTile(
               contentPadding: EdgeInsets.zero,
               title: Text(l10n.trips_public),

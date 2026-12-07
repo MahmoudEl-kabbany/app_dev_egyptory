@@ -412,6 +412,80 @@ class AppLocalizationsAr extends AppLocalizations {
   String get trips_noPlacesCity => 'لا توجد أماكن في هذه المدينة بعد.';
 
   @override
+  String trips_stepOf(int step, int total) {
+    return 'الخطوة $step من $total';
+  }
+
+  @override
+  String get trips_daysAndGroup => 'الأيام والمجموعة';
+
+  @override
+  String get trips_everyonesTastes =>
+      'اهتمامات الجميع (يدمجها الذكاء الاصطناعي)';
+
+  @override
+  String get trips_invitePlus => '+ دعوة';
+
+  @override
+  String get trips_inviteAfter => 'ادعُ أصدقاءك من الخطة بعد أن تصبح جاهزة.';
+
+  @override
+  String trips_startsOn(String date) {
+    return 'تبدأ $date';
+  }
+
+  @override
+  String get trips_groupMatch => 'توافق المجموعة';
+
+  @override
+  String get trips_groupHappy => 'اهتمامات الجميع مناسبة لخطة اليوم.';
+
+  @override
+  String get trips_fixIt => 'أصلحها';
+
+  @override
+  String trips_boostedBy(String name) {
+    return 'دعمها $name';
+  }
+
+  @override
+  String trips_votedOf(int count, int total) {
+    return 'صوّت $count من $total';
+  }
+
+  @override
+  String get trips_vote => 'صوّت';
+
+  @override
+  String trips_daysInCity(int count, String city) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count أيام في $city',
+      one: 'يوم واحد في $city',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get trips_aiOrdered =>
+      'رتّبها الذكاء الاصطناعي حسب المسافة والمواعيد والحر';
+
+  @override
+  String trips_taxiMin(int min) {
+    return '$min دقيقة بالتاكسي';
+  }
+
+  @override
+  String get trips_openTimeline => 'جدول اليوم';
+
+  @override
+  String get trips_moreActions => 'المزيد';
+
+  @override
+  String get trips_completedShort => 'انتهت';
+
+  @override
   String get trips_public => 'خطة عامة';
 
   @override

@@ -2,8 +2,10 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:egyptory/core/firestore/db.dart';
 import 'package:egyptory/core/models/models.dart';
 import 'package:egyptory/features/trips/data/trip_repository.dart';
+import 'package:egyptory/features/trips/logic/group_match.dart';
 import 'package:egyptory/features/trips/logic/plan_timeline.dart';
 import 'package:egyptory/features/trips/logic/vote_tally.dart';
+import 'package:egyptory/features/trips/widgets/place_art.dart';
 import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -107,5 +109,29 @@ void main() {
     final second = (await db.stops('t1').orderBy('order').get()).docs.map((d) => d.data()).toList();
     expect(second.map((s) => s.placeId), ['karnak', 'museum']);
     expect(second[0].id, keptId);
+  });
+
+  group('groupMatchPercent', () {
+    Place tagged(String id, List<String> tags) =>
+        Place(id: id, cityId: 'luxor', nameEn: id, nameAr: id, location: const GeoPoint(0, 0), tags: tags);
+
+    test("averages how much of each member's tastes the day covers", () {
+      final day = [tagged('karnak', ['ancient-history', 'temples']), tagged('souk', ['bazaars'])];
+      // A: 2 of 2 covered, B: 1 of 2 covered -> (100% + 50%) / 2
+      expect(groupMatchPercent([['ancient-history', 'bazaars'], ['temples', 'sunsets']], day), 75);
+    });
+
+    test('members without tastes are skipped; nothing to measure gives null', () {
+      final day = [tagged('karnak', ['temples'])];
+      expect(groupMatchPercent([['temples'], []], day), 100);
+      expect(groupMatchPercent([[], []], day), isNull);
+      expect(groupMatchPercent([['temples']], const []), isNull);
+    });
+  });
+
+  test('durationLabel', () {
+    expect(durationLabel(45), '45 min');
+    expect(durationLabel(180), '3 h');
+    expect(durationLabel(90), '1 h 30');
   });
 }

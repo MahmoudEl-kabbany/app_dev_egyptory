@@ -5,15 +5,20 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/widgets.dart';
 import '../logic/vote_tally.dart';
+import 'place_art.dart';
 
-/// One stop of the live plan (Fig. 3): poster strip, time, who proposed it,
-/// vote tally, and Boost / Veto.
+/// One stop of the live plan (GroupPlan wireframe): a poster card with the
+/// place's art, who boosted or proposed it, and a navy footer with the name,
+/// "09:00 · 3 h · voted 4 of 4" and Boost / Veto.
 class StopCard extends StatelessWidget {
   const StopCard({
     super.key,
     required this.stop,
     required this.votes,
-    required this.proposerName,
+    required this.memberCount,
+    this.place,
+    this.proposerName,
+    this.boosterName,
     this.onBoost,
     this.onVeto,
     this.onRemove,
@@ -22,8 +27,15 @@ class StopCard extends StatelessWidget {
   });
 
   final Stop stop;
+  final Place? place;
   final StopVotes votes;
-  final String? proposerName; // null = AI
+  final int memberCount;
+
+  /// Who proposed it (null = the AI planner).
+  final String? proposerName;
+
+  /// The first member who boosted it, shown instead of the proposer.
+  final String? boosterName;
   final VoidCallback? onBoost;
   final VoidCallback? onVeto;
   final VoidCallback? onRemove;
@@ -33,128 +45,116 @@ class StopCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final boosted = votes.mine == VoteType.boost;
-    final vetoed = votes.mine == VoteType.veto;
-    return Card(
-      clipBehavior: Clip.antiAlias,
-      color: stop.isFeatured ? AppColors.goldTint : AppColors.lapisTint,
-      child: InkWell(
-        onTap: onTap,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Stack(children: [
-              PosterHeader(title: stop.placeName, height: 96),
-              // Bounded on both sides so a long name shrinks with "…".
-              PositionedDirectional(
-                top: AppSpacing.sm,
-                start: AppSpacing.sm,
-                end: stop.isFeatured ? 110 : AppSpacing.sm,
-                child: Align(
-                  alignment: AlignmentDirectional.centerStart,
-                  child: Pill(
-                    proposerName == null ? l10n.trips_proposedByAi : l10n.trips_proposedBy(proposerName!),
-                    background: AppColors.white,
+    final who = boosterName != null
+        ? l10n.trips_boostedBy(boosterName!)
+        : proposerName == null
+        ? l10n.trips_proposedByAi
+        : l10n.trips_proposedBy(proposerName!);
+    final subtitle = [
+      if (stop.startTime != null) stop.startTime!,
+      durationLabel(stop.durationMin),
+      l10n.trips_votedOf(votes.boosts + votes.vetoes, memberCount),
+    ].join(' · ');
+    final hasReason = stop.reason != null && stop.reason!.isNotEmpty;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        TappablePoster(
+          onTap: onTap,
+          child: PosterCard(
+            height: 168,
+            image: imageForPlace(place),
+            art: artForPlace(place, cityId: place?.cityId),
+            onTap: onTap,
+            semanticLabel: stop.placeName,
+            topStart: Pill(who, background: AppColors.white),
+            topEnd: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (stop.isFeatured) const FeaturedBadge(),
+                if (onRemove != null) ...[
+                  const SizedBox(width: AppSpacing.xs),
+                  CircleIconButton(
+                    icon: Icons.close_rounded,
+                    size: 32,
+                    onPressed: onRemove,
+                    semanticLabel: l10n.trips_removeStop,
                   ),
-                ),
-              ),
-              if (stop.isFeatured)
-                const PositionedDirectional(top: AppSpacing.sm, end: AppSpacing.sm, child: FeaturedBadge()),
-            ]),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.sm, AppSpacing.sm, AppSpacing.sm),
-              // The buttons move to a second line when the text is large
-              // or the screen narrow, instead of overflowing.
-              child: Wrap(
-                alignment: WrapAlignment.spaceBetween,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                runSpacing: AppSpacing.xs,
+                ],
+                if (dragHandle != null) ...[const SizedBox(width: AppSpacing.xs), dragHandle!],
+              ],
+            ),
+            footer: PosterCardFooter(
+              title: stop.placeName,
+              subtitle: subtitle,
+              trailing: Row(
+                mainAxisSize: MainAxisSize.min,
                 children: [
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        [
-                          if (stop.startTime != null) stop.startTime!,
-                          '${stop.durationMin} min',
-                        ].join(' · '),
-                        style: Theme.of(context).textTheme.bodySmall,
-                      ),
-                      Text(l10n.trips_voteTally(votes.boosts, votes.vetoes),
-                          style: Theme.of(context).textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w600)),
-                      // AI reason only (never the note's first line).
-                      if (stop.reason != null && stop.reason!.isNotEmpty)
-                        ConstrainedBox(
-                          constraints: const BoxConstraints(maxWidth: 260),
-                          child: Text(
-                            stop.reason!,
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                            style: Theme.of(context).textTheme.bodySmall?.copyWith(fontStyle: FontStyle.italic),
-                          ),
-                        ),
-                    ],
+                  AppButton(
+                    l10n.trips_boost,
+                    onPressed: onBoost,
+                    variant: votes.mine == VoteType.boost ? AppButtonVariant.navy : AppButtonVariant.primary,
+                    size: AppButtonSize.compact,
+                    expand: false,
                   ),
-                  Wrap(spacing: AppSpacing.xs, crossAxisAlignment: WrapCrossAlignment.center, children: [
-                    _VoteButton(label: l10n.trips_boost, active: boosted, onTap: onBoost, filled: true),
-                    _VoteButton(label: l10n.trips_veto, active: vetoed, onTap: onVeto, filled: false),
-                    if (onRemove != null)
-                      IconButton(
-                        tooltip: l10n.trips_removeStop,
-                        onPressed: onRemove,
-                        icon: const Icon(Icons.close, size: 20),
-                      ),
-                    ?dragHandle,
-                  ]),
+                  const SizedBox(width: AppSpacing.xs),
+                  AppButton(
+                    l10n.trips_veto,
+                    onPressed: onVeto,
+                    variant: votes.mine == VoteType.veto ? AppButtonVariant.navy : AppButtonVariant.white,
+                    size: AppButtonSize.compact,
+                    expand: false,
+                  ),
                 ],
               ),
             ),
-          ],
+          ),
         ),
-      ),
+        // The planner's one-line AI reason (Stop.reason), never a practical note.
+        if (hasReason)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(AppSpacing.sm, AppSpacing.xs, AppSpacing.sm, 0),
+            child: Text(
+              stop.reason!,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(fontStyle: FontStyle.italic),
+            ),
+          ),
+      ],
     );
   }
 }
 
-class _VoteButton extends StatelessWidget {
-  const _VoteButton({required this.label, required this.active, required this.onTap, required this.filled});
-  final String label;
-  final bool active;
-  final bool filled;
-  final VoidCallback? onTap;
+/// The drag handle shown on a stop card for editors: a small white circle so
+/// it reads on any poster art.
+class StopDragHandle extends StatelessWidget {
+  const StopDragHandle({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    final bg = active ? (filled ? AppColors.sunGold : AppColors.nileNavy) : AppColors.white;
-    final fg = active ? (filled ? AppColors.nileNavy : AppColors.white) : AppColors.nileNavy;
-    return Material(
-      color: bg,
-      shape: StadiumBorder(side: BorderSide(color: AppColors.nileNavy.withValues(alpha: onTap == null ? 0.3 : 1))),
-      child: InkWell(
-        customBorder: const StadiumBorder(),
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-          child: Text(label,
-              style: TextStyle(color: onTap == null ? fg.withValues(alpha: 0.4) : fg, fontWeight: FontWeight.w700, fontSize: 13)),
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => const DecoratedBox(
+    decoration: BoxDecoration(color: AppColors.white, shape: BoxShape.circle),
+    child: SizedBox(width: 32, height: 32, child: Icon(Icons.drag_indicator, size: 20, color: AppColors.nileNavy)),
+  );
 }
 
-/// "12 min walk" connector between two stops (Fig. 4).
+/// "12 min walk" / "9 min by taxi" between two stops (Timeline wireframe).
 class WalkConnector extends StatelessWidget {
-  const WalkConnector({super.key, required this.minutes});
+  const WalkConnector({super.key, required this.minutes, this.taxi = false});
   final int minutes;
+  final bool taxi;
 
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsetsDirectional.only(start: 28, top: 2, bottom: 2),
-        child: Row(children: [
-          const Icon(Icons.directions_walk, size: 16, color: AppColors.inkMuted),
-          const SizedBox(width: 4),
-          Text(context.l10n.trips_walkMin(minutes), style: Theme.of(context).textTheme.bodySmall),
-        ]),
-      );
+    padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
+    child: Center(
+      child: Pill(
+        taxi ? context.l10n.trips_taxiMin(minutes) : context.l10n.trips_walkMin(minutes),
+        icon: taxi ? Icons.local_taxi_outlined : Icons.directions_walk,
+        background: AppColors.skyTint,
+        foreground: AppColors.inkMuted,
+        dense: true,
+      ),
+    ),
+  );
 }

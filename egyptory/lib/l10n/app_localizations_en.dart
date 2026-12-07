@@ -408,6 +408,79 @@ class AppLocalizationsEn extends AppLocalizations {
   String get trips_noPlacesCity => 'No places here yet for this city.';
 
   @override
+  String trips_stepOf(int step, int total) {
+    return 'Step $step of $total';
+  }
+
+  @override
+  String get trips_daysAndGroup => 'Days and group';
+
+  @override
+  String get trips_everyonesTastes => 'Everyone\'s tastes (AI merges them)';
+
+  @override
+  String get trips_invitePlus => '+ invite';
+
+  @override
+  String get trips_inviteAfter =>
+      'Invite friends from the plan once it\'s ready.';
+
+  @override
+  String trips_startsOn(String date) {
+    return 'Starts $date';
+  }
+
+  @override
+  String get trips_groupMatch => 'Group match';
+
+  @override
+  String get trips_groupHappy => 'Everyone\'s tastes fit today\'s plan.';
+
+  @override
+  String get trips_fixIt => 'Fix it';
+
+  @override
+  String trips_boostedBy(String name) {
+    return 'Boosted by $name';
+  }
+
+  @override
+  String trips_votedOf(int count, int total) {
+    return 'voted $count of $total';
+  }
+
+  @override
+  String get trips_vote => 'Vote';
+
+  @override
+  String trips_daysInCity(int count, String city) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days in $city',
+      one: '1 day in $city',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get trips_aiOrdered => 'AI ordered by distance, hours and heat';
+
+  @override
+  String trips_taxiMin(int min) {
+    return '$min min by taxi';
+  }
+
+  @override
+  String get trips_openTimeline => 'Day timeline';
+
+  @override
+  String get trips_moreActions => 'More';
+
+  @override
+  String get trips_completedShort => 'Done';
+
+  @override
   String get trips_public => 'Public plan';
 
   @override

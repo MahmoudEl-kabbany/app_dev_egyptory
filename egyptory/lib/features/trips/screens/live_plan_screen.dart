@@ -10,6 +10,7 @@ import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../meeting_point/widgets/location_sim_sheet.dart';
 import '../data/trip_repository.dart';
+import '../logic/group_match.dart';
 import '../logic/plan_timeline.dart';
 import '../logic/vote_tally.dart';
 import '../widgets/stop_card.dart';
@@ -17,7 +18,8 @@ import '../widgets/trip_live_builder.dart';
 import '../widgets/trip_settings_sheet.dart';
 import '../widgets/trip_widgets.dart';
 
-/// The live group plan (Fig. 3). Every member sees every change instantly.
+/// The live group plan (GroupPlan wireframe, Fig. 3). Every member sees every
+/// change instantly.
 /// Editors reorder/add/remove stops, voters boost or veto, the organizer
 /// locks the plan. Firestore rules enforce the same permissions.
 class LivePlanScreen extends StatefulWidget {
@@ -143,11 +145,10 @@ class _LivePlanScreenState extends State<LivePlanScreen> {
         final tally = tallyVotes(live.votes, live.uid);
         return Scaffold(
           appBar: AppBar(
-            title: Text(trip.title),
             actions: [
               const LocationChip(compact: true),
-              MemberAvatars(uids: trip.memberIds, size: 26),
               PopupMenuButton<String>(
+                tooltip: l10n.trips_moreActions,
                 onSelected: (a) => _menu(live, a),
                 itemBuilder: (_) => [
                   PopupMenuItem(value: 'plan', child: Text(l10n.trips_dayPlan)),
@@ -167,120 +168,33 @@ class _LivePlanScreenState extends State<LivePlanScreen> {
           ),
           // The header scrolls with the stops, so a short screen or a large
           // font never squeezes the list out.
-          body: _stopList(
-            live,
-            day,
-            tally,
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(AppSpacing.md, 0, AppSpacing.md, AppSpacing.sm),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: PosterTitle('${l10n.trips_dayN(_day + 1)} · ${live.cityName(context.lang)}', size: 30, maxLines: 2),
-                      ),
-                      if (live.planning)
-                        Pill(
-                          l10n.trips_live,
-                          background: AppColors.lapisBlue,
-                          foreground: AppColors.white,
-                          icon: Icons.circle,
-                        )
-                      else if (trip.status == TripStatus.locked)
-                        Pill(
-                          l10n.trips_locked,
-                          background: AppColors.nileNavy,
-                          foreground: AppColors.sunGold,
-                          icon: Icons.lock,
-                        ),
-                    ],
-                  ),
-                ),
-                if (trip.dayCount > 1)
-                  // Sizes to the chips, so larger fonts don't clip them.
-                  SingleChildScrollView(
-                    scrollDirection: Axis.horizontal,
-                    padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
-                    child: Row(
-                      children: [
-                        for (var d = 0; d < trip.dayCount; d++)
-                          Padding(
-                            padding: const EdgeInsetsDirectional.only(end: AppSpacing.sm),
-                            child: ChoiceChip(
-                              label: Text(l10n.trips_dayN(d + 1)),
-                              selected: d == _day,
-                              onSelected: (_) => setState(() => _day = d),
-                            ),
-                          ),
-                      ],
-                    ),
-                  ),
-                if (trip.tasteConflicts.isNotEmpty)
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.xs),
-                    child: Card(
-                      child: ListTile(
-                        leading: const Icon(Icons.groups_2_outlined, color: AppColors.lapisBlue),
-                        title: Text(l10n.trips_conflicts(trip.tasteConflicts.length)),
-                        subtitle: Text(trip.tasteConflicts.join(' · ')),
-                      ),
-                    ),
-                  ),
-                if (trip.status == TripStatus.completed)
-                  Padding(
-                    padding: const EdgeInsets.all(AppSpacing.md),
-                    child: Card(
-                      color: AppColors.goldTint,
-                      child: ListTile(
-                        leading: const Icon(Icons.star_rounded, color: AppColors.sunGold),
-                        title: Text(l10n.trips_completedBanner),
-                        trailing: TextButton(
-                          onPressed: () => context.push(AppRoutes.tripFeedback(widget.tripId)),
-                          child: Text(l10n.trips_rateTrip),
-                        ),
-                      ),
-                    ),
-                  ),
-                if (!live.canVote && live.planning)
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
-                    child: Text(l10n.trips_viewOnly, style: Theme.of(context).textTheme.bodySmall),
-                  ),
-              ],
-            ),
-          ),
+          body: _stopList(live, day, tally, _header(live, day)),
           bottomNavigationBar: SafeArea(
             child: Padding(
-              padding: const EdgeInsets.all(AppSpacing.md),
-              child: Row(
-                children: [
-                  if (live.canEdit)
-                    Expanded(
-                      child: OutlinedButton.icon(
-                        onPressed: () => _addStop(live, day),
-                        icon: const Icon(Icons.add_location_alt_outlined),
-                        label: Text(l10n.trips_addStop),
-                      ),
+              padding: const EdgeInsets.fromLTRB(AppSpacing.screen, AppSpacing.sm, AppSpacing.screen, AppSpacing.md),
+              child: Row(children: [
+                if (live.isOrganizer && live.planning) ...[
+                  Expanded(
+                    child: AppButton(
+                      l10n.trips_lockPlan,
+                      variant: AppButtonVariant.navy,
+                      onPressed: () async {
+                        if (await _confirm(l10n.trips_lockConfirm)) await _run(() => _repo.lockPlan(widget.tripId));
+                      },
                     ),
-                  if (live.canEdit && live.isOrganizer) const SizedBox(width: AppSpacing.sm),
-                  if (live.isOrganizer && live.planning)
-                    Expanded(
-                      child: FilledButton.icon(
-                        style: FilledButton.styleFrom(
-                          backgroundColor: AppColors.nileNavy,
-                          foregroundColor: AppColors.white,
-                        ),
-                        onPressed: () async {
-                          if (await _confirm(l10n.trips_lockConfirm)) await _run(() => _repo.lockPlan(widget.tripId));
-                        },
-                        icon: const Icon(Icons.lock_outline),
-                        label: Text(l10n.trips_lockPlan),
-                      ),
-                    ),
-                ],
-              ),
+                  ),
+                  const SizedBox(width: AppSpacing.md),
+                ] else
+                  const Spacer(),
+                CircleIconButton(
+                  icon: Icons.view_timeline_outlined,
+                  size: 54,
+                  background: AppColors.sunGold,
+                  foreground: AppColors.nileNavy,
+                  semanticLabel: l10n.trips_openTimeline,
+                  onPressed: () => context.push(AppRoutes.tripPlan(widget.tripId)),
+                ),
+              ]),
             ),
           ),
         );
@@ -288,7 +202,118 @@ class _LivePlanScreenState extends State<LivePlanScreen> {
     );
   }
 
+  /// "DAY 2 · LUXOR", LIVE, avatars, day circles, the group-match card and
+  /// status banners.
+  Widget _header(TripLive live, List<Stop> day) {
+    final l10n = context.l10n;
+    final trip = live.trip;
+    final text = Theme.of(context).textTheme;
+    final match = groupMatchPercent(live.memberTastes, [for (final s in day) live.places[s.placeId]]);
+    final conflicts = trip.tasteConflicts;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(AppSpacing.screen, 0, AppSpacing.screen, AppSpacing.sm),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              PosterTitle('${l10n.trips_dayN(_day + 1)} · ${live.cityName(context.lang)}', size: 46, maxLines: 2),
+              Text('${tripDateRange(trip, context.lang)} · ${l10n.trips_memberCount(trip.memberIds.length)}',
+                  style: text.bodyMedium?.copyWith(color: AppColors.inkMuted)),
+            ]),
+          ),
+          const SizedBox(width: AppSpacing.sm),
+          Padding(
+            padding: const EdgeInsets.only(top: AppSpacing.sm),
+            child: live.planning
+                ? Pill(l10n.trips_live.toUpperCase(), background: AppColors.lapisBlue, foreground: AppColors.white)
+                : trip.status == TripStatus.locked
+                    ? Pill(l10n.trips_locked, background: AppColors.nileNavy, foreground: AppColors.sunGold, icon: Icons.lock)
+                    : const SizedBox.shrink(),
+          ),
+          const SizedBox(width: AppSpacing.sm),
+          Padding(
+            padding: const EdgeInsets.only(top: AppSpacing.xs),
+            child: AvatarStack(names: [for (final u in trip.memberIds) _names[u] ?? '?'], size: 36),
+          ),
+        ]),
+        if (trip.dayCount > 1) ...[
+          const SizedBox(height: AppSpacing.md),
+          DayCircles(count: trip.dayCount, selected: _day + 1, onChanged: (d) => setState(() => _day = d - 1)),
+        ],
+        if (match != null || conflicts.isNotEmpty) ...[
+          const SizedBox(height: AppSpacing.md),
+          AppCard(
+            tone: AppCardTone.soft,
+            child: Row(children: [
+              if (match != null) ...[
+                MatchBadge(percent: match, style: MatchBadgeStyle.circle),
+                const SizedBox(width: AppSpacing.md),
+              ],
+              Expanded(
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text(conflicts.isEmpty ? l10n.trips_groupMatch : l10n.trips_conflicts(conflicts.length),
+                      style: text.titleMedium),
+                  Text(conflicts.isEmpty ? l10n.trips_groupHappy : conflicts.join(' · '),
+                      style: text.bodyMedium?.copyWith(color: AppColors.inkMuted)),
+                ]),
+              ),
+              // Fix it: rebuild the day from the timeline (editors only).
+              if (conflicts.isNotEmpty && live.canEdit) ...[
+                const SizedBox(width: AppSpacing.sm),
+                AppButton(
+                  l10n.trips_fixIt,
+                  variant: AppButtonVariant.navy,
+                  size: AppButtonSize.compact,
+                  expand: false,
+                  onPressed: () => context.push(AppRoutes.tripPlan(widget.tripId)),
+                ),
+              ],
+            ]),
+          ),
+        ],
+        if (trip.status == TripStatus.completed) ...[
+          const SizedBox(height: AppSpacing.md),
+          AppCard(
+            tone: AppCardTone.highlight,
+            child: Row(children: [
+              const Icon(Icons.star_rounded, color: AppColors.deepGold),
+              const SizedBox(width: AppSpacing.sm),
+              Expanded(child: Text(l10n.trips_completedBanner, style: text.titleSmall)),
+              AppButton(
+                l10n.trips_rateTrip,
+                variant: AppButtonVariant.outline,
+                size: AppButtonSize.compact,
+                expand: false,
+                onPressed: () => context.push(AppRoutes.tripFeedback(widget.tripId)),
+              ),
+            ]),
+          ),
+        ],
+        if (!live.canVote && live.planning) ...[
+          const SizedBox(height: AppSpacing.sm),
+          Text(l10n.trips_viewOnly, style: text.bodySmall),
+        ],
+      ]),
+    );
+  }
+
   Widget _stopList(TripLive live, List<Stop> day, Map<String, StopVotes> tally, Widget header) {
+    final addStop = live.canEdit
+        ? Padding(
+            padding: const EdgeInsets.fromLTRB(AppSpacing.screen, 0, AppSpacing.screen, AppSpacing.md),
+            child: Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: AppButton(
+                context.l10n.trips_addStop,
+                icon: Icons.add_location_alt_outlined,
+                variant: AppButtonVariant.outline,
+                size: AppButtonSize.medium,
+                expand: false,
+                onPressed: () => _addStop(live, day),
+              ),
+            ),
+          )
+        : null;
     if (day.isEmpty) {
       return ListView(
         children: [
@@ -298,31 +323,29 @@ class _LivePlanScreenState extends State<LivePlanScreen> {
             message: live.places.isEmpty ? context.l10n.trips_noPlacesCity : context.l10n.trips_noStops,
             icon: Icons.map_outlined,
           ),
+          ?addStop,
         ],
       );
     }
 
     Widget card(Stop s, int index) {
       final v = tally[s.id] ?? StopVotes.empty;
+      final booster = v.boosterUids.firstOrNull;
       return Padding(
         key: ValueKey(s.id),
-        padding: const EdgeInsets.fromLTRB(AppSpacing.md, 0, AppSpacing.md, AppSpacing.md),
-        child: Column(
-          children: [
-            if (s.walkMinFromPrev != null && index > 0) WalkConnector(minutes: s.walkMinFromPrev!),
-            StopCard(
-              stop: s,
-              votes: v,
-              proposerName: s.proposedBy == 'ai' ? null : (_names[s.proposedBy] ?? '…'),
-              onTap: () => context.push(AppRoutes.place(s.placeId)),
-              onBoost: live.canVote ? () => _vote(live, s, VoteType.boost, v) : null,
-              onVeto: live.canVote ? () => _vote(live, s, VoteType.veto, v) : null,
-              onRemove: live.canEdit ? () => _saveDay(live, [...day]..removeWhere((x) => x.id == s.id)) : null,
-              dragHandle: live.canEdit
-                  ? ReorderableDragStartListener(index: index, child: const Icon(Icons.drag_indicator))
-                  : null,
-            ),
-          ],
+        padding: const EdgeInsets.fromLTRB(AppSpacing.screen, 0, AppSpacing.screen, AppSpacing.md),
+        child: StopCard(
+          stop: s,
+          place: live.places[s.placeId],
+          votes: v,
+          memberCount: live.trip.memberIds.length,
+          proposerName: s.proposedBy == 'ai' ? null : (_names[s.proposedBy] ?? '…'),
+          boosterName: booster == null ? null : (_names[booster] ?? '…'),
+          onTap: () => context.push(AppRoutes.place(s.placeId)),
+          onBoost: live.canVote ? () => _vote(live, s, VoteType.boost, v) : null,
+          onVeto: live.canVote ? () => _vote(live, s, VoteType.veto, v) : null,
+          onRemove: live.canEdit ? () => _saveDay(live, [...day]..removeWhere((x) => x.id == s.id)) : null,
+          dragHandle: live.canEdit ? ReorderableDragStartListener(index: index, child: const StopDragHandle()) : null,
         ),
       );
     }
@@ -330,19 +353,13 @@ class _LivePlanScreenState extends State<LivePlanScreen> {
     if (!live.canEdit) {
       return ListView(
         padding: const EdgeInsets.only(bottom: AppSpacing.md),
-        children: [
-          header,
-          const SizedBox(height: AppSpacing.sm),
-          for (var i = 0; i < day.length; i++) card(day[i], i),
-        ],
+        children: [header, for (var i = 0; i < day.length; i++) card(day[i], i)],
       );
     }
     return ReorderableListView.builder(
       padding: const EdgeInsets.only(bottom: AppSpacing.md),
-      header: Padding(
-        padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-        child: header,
-      ),
+      header: header,
+      footer: addStop,
       buildDefaultDragHandles: false,
       itemCount: day.length,
       itemBuilder: (_, i) => card(day[i], i),

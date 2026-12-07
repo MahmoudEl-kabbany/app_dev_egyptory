@@ -37,28 +37,28 @@ class MyTripsScreen extends StatelessWidget {
                   ..sort((a, b) => a.startDate.compareTo(b.startDate));
                 final past = trips.where((t) => !upcoming.contains(t)).toList();
                 return ListView(
-                  padding: const EdgeInsets.all(AppSpacing.md),
+                  padding: const EdgeInsets.fromLTRB(AppSpacing.screen, AppSpacing.md, AppSpacing.screen, AppSpacing.md),
                   children: [
-                    PosterTitle(l10n.trips_title),
+                    PosterTitle(l10n.trips_title, size: 46),
                     const SizedBox(height: AppSpacing.md),
-                    FilledButton.icon(
-                      onPressed: () => context.push(AppRoutes.newTrip()),
-                      icon: const Icon(Icons.add),
-                      label: Text(l10n.trips_new),
-                    ),
+                    AppButton(l10n.trips_new, icon: Icons.add, onPressed: () => context.push(AppRoutes.newTrip())),
                     const SizedBox(height: AppSpacing.sm),
                     Row(children: [
                       Expanded(
-                        child: OutlinedButton(
+                        child: AppButton(
+                          l10n.trips_joinByCode,
+                          variant: AppButtonVariant.outline,
+                          size: AppButtonSize.medium,
                           onPressed: () => context.push(AppRoutes.joinByCode),
-                          child: Text(l10n.trips_joinByCode, textAlign: TextAlign.center),
                         ),
                       ),
                       const SizedBox(width: AppSpacing.sm),
                       Expanded(
-                        child: OutlinedButton(
+                        child: AppButton(
+                          l10n.trips_joinPublic,
+                          variant: AppButtonVariant.outline,
+                          size: AppButtonSize.medium,
                           onPressed: () => context.push(AppRoutes.publicPlans),
-                          child: Text(l10n.trips_joinPublic, textAlign: TextAlign.center),
                         ),
                       ),
                     ]),

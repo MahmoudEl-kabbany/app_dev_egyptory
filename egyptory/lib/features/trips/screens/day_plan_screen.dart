@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
+import '../../../core/firestore/db.dart';
 import '../../../core/models/models.dart';
 import '../../../core/router/routes.dart';
 import '../../../core/theme/app_colors.dart';
@@ -10,12 +11,13 @@ import '../../../core/widgets/widgets.dart';
 import '../../planner/planner_service.dart';
 import '../data/trip_repository.dart';
 import '../logic/plan_timeline.dart';
+import '../widgets/place_art.dart';
 import '../widgets/stop_card.dart';
 import '../widgets/trip_live_builder.dart';
-import '../widgets/trip_widgets.dart';
 
-/// The ordered day plan (Fig. 4): a timeline per day with walking minutes,
-/// "Rebuild from here" for editors, and "Invite friends".
+/// The ordered day plan (Timeline wireframe, Fig. 4): the city poster, a
+/// timeline per day with walking or taxi minutes, "Rebuild from here" for
+/// editors, and "Invite friends".
 class DayPlanScreen extends StatefulWidget {
   const DayPlanScreen({super.key, required this.tripId});
   final String tripId;
@@ -27,6 +29,17 @@ class DayPlanScreen extends StatefulWidget {
 class _DayPlanScreenState extends State<DayPlanScreen> {
   int _day = 0;
   bool _busy = false;
+  final Map<String, String> _names = {};
+
+  void _loadNames(List<String> uids) {
+    final db = context.read<Db>();
+    for (final u in uids.where((u) => !_names.containsKey(u))) {
+      _names[u] = '…';
+      db.publicProfile(u).get().then((s) {
+        if (mounted) setState(() => _names[u] = s.data()?.displayName ?? '?');
+      });
+    }
+  }
 
   /// Keeps the stops up to and including [from] unchanged, asks the planner
   /// for what comes after [from] (avoiding every place already in the trip)
@@ -64,47 +77,66 @@ class _DayPlanScreenState extends State<DayPlanScreen> {
     return TripLiveBuilder(
       tripId: widget.tripId,
       builder: (context, live) {
+        _loadNames(live.trip.memberIds);
         final trip = live.trip;
         if (_day >= trip.dayCount) _day = 0;
         final day = live.stopsOfDay(_day);
+        final text = Theme.of(context).textTheme;
+        final city = live.cityName(context.lang);
         return Scaffold(
           body: CustomScrollView(slivers: [
-            SliverAppBar(
-              pinned: true,
-              expandedHeight: 200,
-              flexibleSpace: FlexibleSpaceBar(
-                background: PosterHeader(title: live.cityName(context.lang), height: 200),
+            SliverToBoxAdapter(
+              child: PosterHeader(
+                title: city,
+                height: 230,
+                titleSize: 72,
+                art: artForCity(trip.cityId),
+                leading: const SafeArea(child: BackCircleButton()),
               ),
             ),
             SliverPadding(
-              padding: const EdgeInsets.all(AppSpacing.md),
+              padding: const EdgeInsets.fromLTRB(AppSpacing.screen, AppSpacing.md, AppSpacing.screen, AppSpacing.md),
               sliver: SliverList.list(children: [
-                Row(children: [
-                  Expanded(child: PosterTitle('${l10n.trips_dayCount(trip.dayCount)} · ${live.cityName(context.lang)}', size: 28, maxLines: 2)),
-                  MemberAvatars(uids: trip.memberIds),
-                ]),
-                Text('${l10n.trips_memberCount(trip.memberIds.length)} · ${tripDateRange(trip, context.lang)}',
-                    style: Theme.of(context).textTheme.bodySmall),
-                const SizedBox(height: AppSpacing.md),
-                Wrap(spacing: AppSpacing.sm, children: [
-                  for (var d = 0; d < trip.dayCount; d++)
-                    ChoiceChip(
-                      label: Text('${d + 1}'),
-                      selected: d == _day,
-                      onSelected: (_) => setState(() => _day = d),
-                    ),
+                Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Expanded(
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      PosterTitle(l10n.trips_daysInCity(trip.dayCount, city), size: 34, maxLines: 2),
+                      Text('${l10n.trips_memberCount(trip.memberIds.length)} · ${l10n.trips_aiOrdered}',
+                          style: text.bodyMedium?.copyWith(color: AppColors.inkMuted)),
+                    ]),
+                  ),
+                  const SizedBox(width: AppSpacing.sm),
+                  AvatarStack(names: [for (final u in trip.memberIds) _names[u] ?? '?'], size: 36),
                 ]),
                 const SizedBox(height: AppSpacing.md),
+                if (trip.dayCount > 1) ...[
+                  DayCircles(count: trip.dayCount, selected: _day + 1, onChanged: (d) => setState(() => _day = d - 1)),
+                  const SizedBox(height: AppSpacing.md),
+                ],
                 if (_busy) ...[
                   const LinearProgressIndicator(),
                   Padding(
                     padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
-                    child: Text(l10n.trips_planningHint, style: Theme.of(context).textTheme.bodySmall),
+                    child: Text(l10n.trips_planningHint, style: text.bodySmall),
                   ),
                 ],
-                if (day.isEmpty) EmptyState(message: l10n.trips_noStops, icon: Icons.map_outlined),
+                if (day.isEmpty)
+                  EmptyState(
+                    message: live.places.isEmpty ? l10n.trips_noPlacesCity : l10n.trips_noStops,
+                    icon: Icons.map_outlined,
+                  ),
                 for (var i = 0; i < day.length; i++) ...[
-                  if (i > 0 && day[i].walkMinFromPrev != null) WalkConnector(minutes: day[i].walkMinFromPrev!),
+                  if (i > 0 && day[i].walkMinFromPrev != null)
+                    Padding(
+                      padding: const EdgeInsetsDirectional.only(start: _TimelineRow.thumbStart),
+                      child: Align(
+                        alignment: AlignmentDirectional.centerStart,
+                        child: WalkConnector(
+                          minutes: day[i].walkMinFromPrev!,
+                          taxi: isTaxiLeg(live.places[day[i - 1].placeId], live.places[day[i].placeId]),
+                        ),
+                      ),
+                    ),
                   _TimelineRow(
                     stop: day[i],
                     place: live.places[day[i].placeId],
@@ -117,19 +149,20 @@ class _DayPlanScreenState extends State<DayPlanScreen> {
           ]),
           bottomNavigationBar: SafeArea(
             child: Padding(
-              padding: const EdgeInsets.all(AppSpacing.md),
+              padding: const EdgeInsets.fromLTRB(AppSpacing.screen, AppSpacing.sm, AppSpacing.screen, AppSpacing.md),
               child: Row(children: [
                 Expanded(
-                  child: OutlinedButton(
+                  child: AppButton(
+                    l10n.trips_rebuildFromHere,
+                    variant: AppButtonVariant.outline,
                     onPressed: live.canEdit && day.isNotEmpty && !_busy ? () => _rebuildFrom(live, day.first) : null,
-                    child: Text(l10n.trips_rebuildFromHere, textAlign: TextAlign.center),
                   ),
                 ),
-                const SizedBox(width: AppSpacing.sm),
+                const SizedBox(width: AppSpacing.md),
                 Expanded(
-                  child: FilledButton(
+                  child: AppButton(
+                    l10n.trips_invite,
                     onPressed: () => context.push(AppRoutes.tripInvite(widget.tripId)),
-                    child: Text(l10n.trips_invite),
                   ),
                 ),
               ]),
@@ -141,6 +174,8 @@ class _DayPlanScreenState extends State<DayPlanScreen> {
   }
 }
 
+/// One timeline row: time, the place's poster thumbnail, its name, the AI
+/// reason (or the place description) and any practical note.
 class _TimelineRow extends StatelessWidget {
   const _TimelineRow({required this.stop, required this.place, this.onTap, this.onRebuild});
   final Stop stop;
@@ -148,30 +183,29 @@ class _TimelineRow extends StatelessWidget {
   final VoidCallback? onTap;
   final VoidCallback? onRebuild;
 
+  static const double timeWidth = 64;
+  static const double thumbSize = 68;
+
+  /// Where the thumbnail starts, so the walk pill lines up under it.
+  static const double thumbStart = timeWidth;
+
   @override
   Widget build(BuildContext context) {
-    final lang = context.lang;
+    final text = Theme.of(context).textTheme;
+    final note = stop.note?.trim();
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(AppRadius.card),
       child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
-        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          SizedBox(
-            width: 52,
-            child: Text(stop.startTime ?? '', style: const TextStyle(fontWeight: FontWeight.w700, color: AppColors.nileNavy)),
-          ),
-          Container(
-            width: 56,
-            height: 56,
-            decoration: BoxDecoration(color: AppColors.lapisBlue, borderRadius: BorderRadius.circular(12)),
-            child: const Icon(Icons.account_balance, color: AppColors.sunGold),
-          ),
+        padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
+        child: Row(children: [
+          SizedBox(width: timeWidth, child: Text(stop.startTime ?? '', style: text.titleMedium)),
+          PosterThumb(size: thumbSize, image: imageForPlace(place), art: artForPlace(place)),
           const SizedBox(width: AppSpacing.md),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Row(children: [
-                Flexible(child: Text(place?.name(lang) ?? stop.placeName, style: Theme.of(context).textTheme.titleSmall)),
+                Flexible(child: Text(place?.name(context.lang) ?? stop.placeName, style: text.titleLarge)),
                 if (stop.isFeatured) ...[const SizedBox(width: AppSpacing.xs), const FeaturedBadge()],
               ]),
               // The AI reason (or the place's description), then practical
@@ -180,14 +214,14 @@ class _TimelineRow extends StatelessWidget {
                 stop.reason ?? place?.descriptionEn ?? '',
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
-                style: Theme.of(context).textTheme.bodySmall,
+                style: text.bodyMedium?.copyWith(color: AppColors.inkMuted),
               ),
-              if (stop.note != null && stop.note!.trim().isNotEmpty)
+              if (note != null && note.isNotEmpty)
                 Text(
-                  stop.note!.trim().replaceAll('\n', ' · '),
+                  note.replaceAll('\n', ' · '),
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(color: AppColors.lapisBlue),
+                  style: text.bodySmall?.copyWith(color: AppColors.lapisBlue),
                 ),
             ]),
           ),
