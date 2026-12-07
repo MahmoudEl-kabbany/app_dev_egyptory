@@ -1033,6 +1033,117 @@ class AppLocalizationsAr extends AppLocalizations {
   String get explore_comingSoonOk => 'حسنًا';
 
   @override
+  String explore_hubPlaceCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count أماكن',
+      one: 'مكان واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String explore_hubPlacesIn(String city) {
+    return 'أماكن في $city';
+  }
+
+  @override
+  String explore_hubStartTrip(String city) {
+    return 'ابدأ رحلة $city مع أصدقائك';
+  }
+
+  @override
+  String get explore_hubPlanTrip => 'خطّط رحلة';
+
+  @override
+  String get explore_hubSnap => 'صوّر';
+
+  @override
+  String get explore_hubToday => 'استكشف اليوم';
+
+  @override
+  String explore_hubEmpty(String city) {
+    return 'لا توجد أماكن هنا بعد. $city قريبًا.';
+  }
+
+  @override
+  String get explore_hubHiddenGem => 'جوهرة خفية';
+
+  @override
+  String get explore_hubOpenNow => 'مفتوح الآن';
+
+  @override
+  String get explore_hubClosedNow => 'مغلق الآن';
+
+  @override
+  String get explore_hubClosedToday => 'مغلق اليوم';
+
+  @override
+  String explore_hubVisit(int minutes) {
+    return '~$minutes دقيقة';
+  }
+
+  @override
+  String explore_hubMeta(String type, int minutes) {
+    return '$type · ~$minutes دقيقة';
+  }
+
+  @override
+  String get explore_hubNoMatch => 'لا توجد أماكن تطابق هذه الفلاتر.';
+
+  @override
+  String get explore_themeIslamic => 'إسلامي';
+
+  @override
+  String get explore_themeCoptic => 'قبطي';
+
+  @override
+  String get explore_themePharaonic => 'فرعوني';
+
+  @override
+  String get explore_themeNile => 'النيل';
+
+  @override
+  String get explore_themeHiddenGems => 'جواهر خفية';
+
+  @override
+  String get explore_themeFood => 'طعام';
+
+  @override
+  String get explore_typeMonument => 'معلم';
+
+  @override
+  String get explore_typeMuseum => 'متحف';
+
+  @override
+  String get explore_typeMosque => 'مسجد';
+
+  @override
+  String get explore_typeChurch => 'كنيسة';
+
+  @override
+  String get explore_typeTemple => 'معبد';
+
+  @override
+  String get explore_typeMarket => 'سوق';
+
+  @override
+  String get explore_typeNature => 'طبيعة';
+
+  @override
+  String get explore_typeViewpoint => 'إطلالة';
+
+  @override
+  String get explore_typeRestaurant => 'مطعم';
+
+  @override
+  String get explore_typeCafe => 'مقهى';
+
+  @override
+  String get explore_typeOther => 'مكان';
+
+  @override
   String get snap_title => 'صوّر واستمع';
 
   @override
@@ -1451,4 +1562,27 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get ui_auth_roleOwnerBody => 'اطلب أن يظهر مطعمك في خطط المسافرين.';
+
+  @override
+  String get place_about => 'نبذة';
+
+  @override
+  String get place_inside => 'داخل هذا المكان';
+
+  @override
+  String get place_snapListen => 'صوّر واستمع';
+
+  @override
+  String get place_addToPlan => 'أضف إلى الخطة';
+
+  @override
+  String get place_reviews => 'التقييمات';
+
+  @override
+  String get place_notFound => 'تعذّر العثور على هذا المكان.';
+
+  @override
+  String place_ratingLabel(String rating) {
+    return 'التقييم $rating من 5';
+  }
 }
