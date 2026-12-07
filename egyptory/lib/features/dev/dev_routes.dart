@@ -76,7 +76,10 @@ class DevScreen extends StatelessWidget {
               title: Text(e.key),
               subtitle: Text(e.value),
               trailing: const Icon(Icons.chevron_right),
-              onTap: () => context.push(e.value),
+              // go, not push: pushing a screen from another tab on top of
+              // this full-screen page stacks a second copy of the tab layout
+              // and crashes the navigator.
+              onTap: () => context.go(e.value),
             ),
         ],
       ),

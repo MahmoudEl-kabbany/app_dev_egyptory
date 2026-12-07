@@ -53,6 +53,15 @@ void showPushBanner(BuildContext? context, {String? title, String? body, String?
   ));
 }
 
+/// Opens a push's `route`. Uses `go`, not `push`: a push can arrive while a
+/// full-screen page (meeting point map, snap, dev tools) is on top, and
+/// pushing a screen from a tab section over it stacks a second copy of the tab
+/// layout, which crashes the navigator. `go` lands on the screen with its
+/// parents behind it, so Back still works.
+void openPushRoute(GoRouter router, String route) {
+  if (route.startsWith('/')) router.go(route);
+}
+
 /// Firebase Cloud Messaging implementation.
 /// TODO(ashraf): Android notification channel (background pushes use the
 /// default channel for now).
@@ -81,7 +90,9 @@ class FcmNotificationService implements NotificationService {
             title: m.notification?.title,
             body: m.notification?.body,
             route: m.data['route'] as String?,
-            open: (r) => _router?.push(r),
+            open: (r) {
+              if (_router != null) openPushRoute(_router!, r);
+            },
           ));
       // Classic FCM registration tokens: Cloud Functions send with
       // admin.messaging().sendEachForMulticast({tokens}). firebase_messaging 17
@@ -98,7 +109,7 @@ class FcmNotificationService implements NotificationService {
 
   void _open(RemoteMessage m) {
     final route = m.data['route'];
-    if (route is String && route.startsWith('/')) _router?.push(route);
+    if (route is String && _router != null) openPushRoute(_router!, route);
   }
 
   Future<void> _registerToken({bool force = false}) async {
