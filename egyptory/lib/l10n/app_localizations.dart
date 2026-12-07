@@ -971,13 +971,13 @@ abstract class AppLocalizations {
   /// No description provided for @join_forYou.
   ///
   /// In en, this message translates to:
-  /// **'For you'**
+  /// **'For you (AI)'**
   String get join_forYou;
 
   /// No description provided for @join_all.
   ///
   /// In en, this message translates to:
-  /// **'All plans'**
+  /// **'All public plans'**
   String get join_all;
 
   /// No description provided for @join_solo.
@@ -1129,6 +1129,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Plan preview'**
   String get join_preview;
+
+  /// No description provided for @join_publicPlansIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Public plans in {city}'**
+  String join_publicPlansIn(String city);
+
+  /// No description provided for @join_filters.
+  ///
+  /// In en, this message translates to:
+  /// **'City and tastes'**
+  String get join_filters;
+
+  /// No description provided for @join_pick.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick'**
+  String get join_pick;
+
+  /// No description provided for @join_joinedOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of {max} joined'**
+  String join_joinedOf(int count, int max);
+
+  /// No description provided for @join_joinedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 joined} other{{count} joined}}'**
+  String join_joinedCount(int count);
+
+  /// No description provided for @join_by.
+  ///
+  /// In en, this message translates to:
+  /// **'by {name}'**
+  String join_by(String name);
+
+  /// No description provided for @join_bySolo.
+  ///
+  /// In en, this message translates to:
+  /// **'by {name} (solo)'**
+  String join_bySolo(String name);
+
+  /// No description provided for @join_newCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} new'**
+  String join_newCount(int count);
+
+  /// No description provided for @join_yourPublicPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Your public plan: {title}'**
+  String join_yourPublicPlan(String title);
+
+  /// No description provided for @join_yourPrivatePlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Your private plan: {title}'**
+  String join_yourPrivatePlan(String title);
+
+  /// No description provided for @join_whoCanRequestLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Who can request: {who}'**
+  String join_whoCanRequestLine(String who);
+
+  /// No description provided for @join_edit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get join_edit;
+
+  /// No description provided for @join_plansJoined.
+  ///
+  /// In en, this message translates to:
+  /// **'plans joined'**
+  String get join_plansJoined;
+
+  /// No description provided for @join_tripMateRating.
+  ///
+  /// In en, this message translates to:
+  /// **'trip-mate rating'**
+  String get join_tripMateRating;
+
+  /// No description provided for @join_citiesExplored.
+  ///
+  /// In en, this message translates to:
+  /// **'cities explored'**
+  String get join_citiesExplored;
+
+  /// No description provided for @join_plansJoinedN.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 plan joined} other{{count} plans joined}}'**
+  String join_plansJoinedN(int count);
+
+  /// No description provided for @join_fromTripMates.
+  ///
+  /// In en, this message translates to:
+  /// **'From their trip mates'**
+  String get join_fromTripMates;
+
+  /// No description provided for @join_female.
+  ///
+  /// In en, this message translates to:
+  /// **'Female'**
+  String get join_female;
+
+  /// No description provided for @join_male.
+  ///
+  /// In en, this message translates to:
+  /// **'Male'**
+  String get join_male;
+
+  /// No description provided for @join_footnote.
+  ///
+  /// In en, this message translates to:
+  /// **'Requesters choose which profile details they share. You can block or report anyone.'**
+  String get join_footnote;
 
   /// No description provided for @notif_open.
   ///

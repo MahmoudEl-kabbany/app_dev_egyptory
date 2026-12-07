@@ -515,10 +515,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get join_title => 'Join a trip';
 
   @override
-  String get join_forYou => 'For you';
+  String get join_forYou => 'For you (AI)';
 
   @override
-  String get join_all => 'All plans';
+  String get join_all => 'All public plans';
 
   @override
   String get join_solo => 'Solo travelers';
@@ -615,6 +615,99 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get join_preview => 'Plan preview';
+
+  @override
+  String join_publicPlansIn(String city) {
+    return 'Public plans in $city';
+  }
+
+  @override
+  String get join_filters => 'City and tastes';
+
+  @override
+  String get join_pick => 'Pick';
+
+  @override
+  String join_joinedOf(int count, int max) {
+    return '$count of $max joined';
+  }
+
+  @override
+  String join_joinedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count joined',
+      one: '1 joined',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String join_by(String name) {
+    return 'by $name';
+  }
+
+  @override
+  String join_bySolo(String name) {
+    return 'by $name (solo)';
+  }
+
+  @override
+  String join_newCount(int count) {
+    return '$count new';
+  }
+
+  @override
+  String join_yourPublicPlan(String title) {
+    return 'Your public plan: $title';
+  }
+
+  @override
+  String join_yourPrivatePlan(String title) {
+    return 'Your private plan: $title';
+  }
+
+  @override
+  String join_whoCanRequestLine(String who) {
+    return 'Who can request: $who';
+  }
+
+  @override
+  String get join_edit => 'Edit';
+
+  @override
+  String get join_plansJoined => 'plans joined';
+
+  @override
+  String get join_tripMateRating => 'trip-mate rating';
+
+  @override
+  String get join_citiesExplored => 'cities explored';
+
+  @override
+  String join_plansJoinedN(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count plans joined',
+      one: '1 plan joined',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get join_fromTripMates => 'From their trip mates';
+
+  @override
+  String get join_female => 'Female';
+
+  @override
+  String get join_male => 'Male';
+
+  @override
+  String get join_footnote =>
+      'Requesters choose which profile details they share. You can block or report anyone.';
 
   @override
   String get notif_open => 'Open';

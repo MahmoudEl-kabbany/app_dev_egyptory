@@ -48,7 +48,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Old Cairo food walk'), findsOneWidget);
-    expect(find.text('3 spots left'), findsOneWidget);
+    expect(find.textContaining('1 of 4 joined'), findsOneWidget);
 
     await tester.tap(find.text('Request to join'));
     await tester.pumpAndSettle();
@@ -80,7 +80,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Bob'), findsOneWidget);
-    expect(find.text('86% match'), findsOneWidget);
+    expect(find.text('86%'), findsOneWidget);
     await tester.tap(find.text('Accept'));
     await tester.pumpAndSettle();
 

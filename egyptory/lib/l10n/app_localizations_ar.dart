@@ -520,10 +520,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get join_title => 'انضم إلى رحلة';
 
   @override
-  String get join_forYou => 'لك';
+  String get join_forYou => 'لك (ذكاء اصطناعي)';
 
   @override
-  String get join_all => 'كل الخطط';
+  String get join_all => 'كل الخطط العامة';
 
   @override
   String get join_solo => 'مسافرون منفردون';
@@ -619,6 +619,99 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get join_preview => 'معاينة الخطة';
+
+  @override
+  String join_publicPlansIn(String city) {
+    return 'الخطط العامة في $city';
+  }
+
+  @override
+  String get join_filters => 'المدينة والاهتمامات';
+
+  @override
+  String get join_pick => 'اختر';
+
+  @override
+  String join_joinedOf(int count, int max) {
+    return 'انضم $count من $max';
+  }
+
+  @override
+  String join_joinedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'انضم $count',
+      one: 'انضم واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String join_by(String name) {
+    return 'بواسطة $name';
+  }
+
+  @override
+  String join_bySolo(String name) {
+    return 'بواسطة $name (منفرد)';
+  }
+
+  @override
+  String join_newCount(int count) {
+    return '$count جديد';
+  }
+
+  @override
+  String join_yourPublicPlan(String title) {
+    return 'خطتك العامة: $title';
+  }
+
+  @override
+  String join_yourPrivatePlan(String title) {
+    return 'خطتك الخاصة: $title';
+  }
+
+  @override
+  String join_whoCanRequestLine(String who) {
+    return 'من يمكنه الطلب: $who';
+  }
+
+  @override
+  String get join_edit => 'تعديل';
+
+  @override
+  String get join_plansJoined => 'خطط انضم إليها';
+
+  @override
+  String get join_tripMateRating => 'تقييم رفيق الرحلة';
+
+  @override
+  String get join_citiesExplored => 'مدن استكشفها';
+
+  @override
+  String join_plansJoinedN(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count خطط',
+      one: 'خطة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get join_fromTripMates => 'من رفاق رحلاته';
+
+  @override
+  String get join_female => 'أنثى';
+
+  @override
+  String get join_male => 'ذكر';
+
+  @override
+  String get join_footnote =>
+      'يختار مقدمو الطلبات تفاصيل ملفهم التي يشاركونها. يمكنك حظر أو الإبلاغ عن أي شخص.';
 
   @override
   String get notif_open => 'افتح';

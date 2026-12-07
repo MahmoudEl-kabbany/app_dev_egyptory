@@ -6,6 +6,7 @@ import 'package:provider/provider.dart';
 import '../../../core/models/models.dart';
 import '../../../core/services/local_cache.dart';
 import '../../../core/state/session_state.dart';
+import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../explore/data/places_repository.dart';
@@ -13,6 +14,7 @@ import '../../matching/matching_service.dart';
 import '../../safety/data/safety_repository.dart';
 import '../../trips/data/trip_repository.dart';
 import '../../trips/logic/taste_catalog.dart';
+import '../../trips/widgets/place_art.dart';
 import '../../trips/widgets/trip_widgets.dart';
 import '../data/join_request_repository.dart';
 import '../logic/public_plan_filter.dart';
@@ -144,72 +146,116 @@ class _PublicPlansScreenState extends State<PublicPlansScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final text = Theme.of(context).textTheme;
     return DefaultTabController(
       length: 3,
       child: Scaffold(
-        appBar: AppBar(
-          title: Text(l10n.join_title),
-          bottom: TabBar(tabs: [
-            Tab(text: l10n.join_forYou),
-            Tab(text: l10n.join_all),
-            Tab(text: l10n.join_solo),
-          ]),
-        ),
-        body: StreamBuilder<List<City>>(
-          stream: context.read<PlacesRepository>().watchCities(),
-          builder: (context, snap) {
-            final cities = snap.data ?? const <City>[];
-            if (_cityId == null && cities.isNotEmpty) {
-              WidgetsBinding.instance.addPostFrameCallback((_) {
-                if (mounted && _cityId == null) _selectCity(cities.first.id);
-              });
-            }
-            final cityNames = {for (final c in cities) c.id: c.name(context.lang)};
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                SingleChildScrollView(
-                  scrollDirection: Axis.horizontal,
-                  padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.sm),
-                  child: Row(
-                    children: [
-                      for (final c in cities)
-                        Padding(
-                          padding: const EdgeInsetsDirectional.only(end: AppSpacing.sm),
-                          child: ChoiceChip(
-                            label: Text(c.name(context.lang)),
-                            selected: c.id == _cityId,
-                            onSelected: (_) => _selectCity(c.id),
-                          ),
+        body: SafeArea(
+          child: StreamBuilder<List<City>>(
+            stream: context.read<PlacesRepository>().watchCities(),
+            builder: (context, snap) {
+              final cities = snap.data ?? const <City>[];
+              if (_cityId == null && cities.isNotEmpty) {
+                WidgetsBinding.instance.addPostFrameCallback((_) {
+                  if (mounted && _cityId == null) _selectCity(cities.first.id);
+                });
+              }
+              final cityNames = {for (final c in cities) c.id: c.name(context.lang)};
+              return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(AppSpacing.xs, AppSpacing.xs, AppSpacing.screen, 0),
+                  child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    if (Navigator.of(context).canPop()) const BackButton(),
+                    Expanded(
+                      child: Padding(
+                        padding: EdgeInsetsDirectional.only(
+                          start: Navigator.of(context).canPop() ? 0 : AppSpacing.screen - AppSpacing.xs,
+                          top: AppSpacing.sm,
                         ),
-                    ],
-                  ),
+                        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                          PosterTitle(l10n.join_title, size: 46, maxLines: 1),
+                          Text(
+                            l10n.join_publicPlansIn(cityNames[_cityId] ?? '…'),
+                            style: text.bodyMedium?.copyWith(color: AppColors.inkMuted),
+                          ),
+                        ]),
+                      ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.only(top: AppSpacing.sm),
+                      child: CircleIconButton(
+                        icon: Icons.language_rounded,
+                        size: 44,
+                        background: AppColors.skyTint,
+                        semanticLabel: l10n.join_filters,
+                        onPressed: () => _showFilters(cities),
+                      ),
+                    ),
+                  ]),
                 ),
-                _tastesRow(context),
+                TabBar(
+                  isScrollable: true,
+                  tabAlignment: TabAlignment.start,
+                  padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
+                  tabs: [Tab(text: l10n.join_forYou), Tab(text: l10n.join_all), Tab(text: l10n.join_solo)],
+                ),
                 Expanded(child: _body(cityNames)),
-              ],
-            );
-          },
+              ]);
+            },
+          ),
         ),
       ),
     );
   }
 
-  Widget _tastesRow(BuildContext context) {
-    final l10n = context.l10n;
-    return ListTile(
-      dense: true,
-      leading: const Icon(Icons.favorite_border),
-      title: Text(l10n.join_myTastes),
-      subtitle: Text(
-        _tastes.isEmpty ? l10n.join_pickTastesHint : _tastes.map((t) => TasteCatalog.label(t)).join(' · '),
-        maxLines: 2,
-        overflow: TextOverflow.ellipsis,
-      ),
-      trailing: const Icon(Icons.edit_outlined),
-      onTap: _editTastes,
-    );
-  }
+  /// The globe: pick the city and your tastes (tastes drive the match %).
+  Future<void> _showFilters(List<City> cities) => showModalBottomSheet<void>(
+        context: context,
+        isScrollControlled: true,
+        builder: (ctx) => StatefulBuilder(
+          builder: (ctx, setSheet) => SafeArea(
+            child: PosterSheet(
+              child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                PosterTitle(ctx.l10n.join_filters, size: 28),
+                const SizedBox(height: AppSpacing.md),
+                SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: Row(children: [
+                    for (final c in cities)
+                      Padding(
+                        padding: const EdgeInsetsDirectional.only(end: AppSpacing.md),
+                        child: CityCircle(
+                          name: c.name(ctx.lang),
+                          art: artForCity(c.id),
+                          selected: c.id == _cityId,
+                          onTap: () {
+                            _selectCity(c.id);
+                            setSheet(() {});
+                          },
+                        ),
+                      ),
+                  ]),
+                ),
+                SectionTitle(
+                  ctx.l10n.join_myTastes,
+                  action: TextButton(
+                    onPressed: () async {
+                      await _editTastes();
+                      setSheet(() {});
+                    },
+                    child: Text(ctx.l10n.join_edit),
+                  ),
+                ),
+                Text(
+                  _tastes.isEmpty ? ctx.l10n.join_pickTastesHint : _tastes.map(TasteCatalog.label).join(' · '),
+                  style: Theme.of(ctx).textTheme.bodyMedium,
+                ),
+                const SizedBox(height: AppSpacing.lg),
+              ]),
+            ),
+          ),
+        ),
+      );
 
   Widget _body(Map<String, String> cityNames) {
     if (_error != null) return ErrorView(error: _error);
@@ -223,14 +269,33 @@ class _PublicPlansScreenState extends State<PublicPlansScreen> {
   }
 
   Widget _list(List<MatchResult<Trip>> items, Map<String, String> cityNames, {required bool showScore}) {
-    if (items.isEmpty) return EmptyState(message: context.l10n.join_noPlans, icon: Icons.travel_explore);
+    // Without tastes every match is 0%: nudge once, on the scored tabs.
+    final nudge = showScore && _tastes.isEmpty
+        ? Padding(
+            padding: const EdgeInsets.only(bottom: AppSpacing.md),
+            child: InfoBanner(
+              text: context.l10n.join_pickTastesHint,
+              icon: Icons.favorite_border,
+              actionLabel: context.l10n.join_pick,
+              onAction: _editTastes,
+            ),
+          )
+        : null;
+    if (items.isEmpty) {
+      return ListView(padding: const EdgeInsets.all(AppSpacing.screen), children: [
+        ?nudge,
+        EmptyState(message: context.l10n.join_noPlans, icon: Icons.travel_explore),
+      ]);
+    }
     final uid = context.read<SessionState>().uid ?? '';
     final repo = context.read<JoinRequestRepository>();
+    final offset = nudge == null ? 0 : 1;
     return ListView.builder(
-      padding: const EdgeInsets.all(AppSpacing.md),
-      itemCount: items.length,
-      itemBuilder: (context, i) {
-        final m = items[i];
+      padding: const EdgeInsets.fromLTRB(AppSpacing.screen, AppSpacing.md, AppSpacing.screen, AppSpacing.md),
+      itemCount: items.length + offset,
+      itemBuilder: (context, index) {
+        if (index < offset) return nudge!;
+        final m = items[index - offset];
         return Padding(
           key: ValueKey(m.item.id),
           padding: const EdgeInsets.only(bottom: AppSpacing.md),
