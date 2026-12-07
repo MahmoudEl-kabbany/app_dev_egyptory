@@ -73,37 +73,122 @@
         {
           "id": "great-pyramid",
           "nameEn": "Great Pyramid of Khufu",
-          "nameAr": "الهرم الأكبر",
+          "nameAr": "الهرم الأكبر (هرم خوفو)",
           "hintKeywords": [
-            "khufu",
-            "great pyramid"
+            "stepped limestone blocks",
+            "flat truncated summit",
+            "largest pyramid",
+            "gabled entrance",
+            "no casing stones at top"
           ],
           "factCard": {
             "bulletsEn": [
-              "Built for Pharaoh Khufu of the 4th Dynasty, around 2560 BC.",
-              "Originally about 146.6 m tall: the tallest human-made structure for nearly 4,000 years.",
-              "The only one of the Seven Wonders of the Ancient World still standing."
+              "Built around 2560 BC during the 4th Dynasty as the tomb of Pharaoh Khufu.",
+              "Originally stood about 146.6 meters tall and now stands around 138.5 meters high.",
+              "Constructed from roughly 2.3 million limestone and granite blocks.",
+              "Look for the gabled limestone beams above the original north-face entrance."
             ],
-            "bulletsAr": [],
-            "sources": [],
+            "bulletsAr": [
+              "بُني نحو عام 2560 ق.م خلال الأسرة الرابعة ليكون مقبرة للفرعون خوفو.",
+              "بلغ ارتفاعه الأصلي نحو 146.6 متراً، ويبلغ ارتفاعه الحالي قرابة 138.5 متراً.",
+              "شُيّد من حوالي 2.3 مليون كتلة من الحجر الجيري والجرانيت.",
+              "تظهر فوق المدخل الأصلي في الواجهة الشمالية كتل حجرية ضخمة على شكل جملون."
+            ],
+            "sources": [
+              "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+              "https://egymonuments.gov.eg/en/monuments/pyramid-of-khufu/"
+            ],
+            "verified": false
+          }
+        },
+        {
+          "id": "giza-pyramids-pyramid-of-khafre",
+          "nameEn": "Pyramid of Khafre",
+          "nameAr": "هرم خفرع",
+          "hintKeywords": [
+            "smooth limestone cap at apex",
+            "pointed pyramid tip",
+            "elevated bedrock base",
+            "second largest pyramid"
+          ],
+          "factCard": {
+            "bulletsEn": [
+              "Built around 2570–2530 BC for 4th Dynasty Pharaoh Khafre, son of Khufu.",
+              "Stands on higher bedrock than Khufu's pyramid, making it appear taller from certain angles.",
+              "Originally rose about 143.5 meters high and today measures around 136.4 meters.",
+              "Look for the surviving smooth Tura limestone casing stones still clinging to the top."
+            ],
+            "bulletsAr": [
+              "بُني نحو عام 2570–2530 ق.م للفرعون خفرع من الأسرة الرابعة، ابن الملك خوفو.",
+              "يقع على قاعدة صخرية مرتفعة مقارنة بهرم خوفو، مما يجعله يبدو أطول من بعض الزوايا.",
+              "بلغ ارتفاعه الأصلي نحو 143.5 متراً، ويصل ارتفاعه اليوم إلى قرابة 136.4 متراً.",
+              "تتميز قمته ببقاء طبقة من أحجار الكساء الجيرية الملساء في جزئه العلوي."
+            ],
+            "sources": [
+              "https://en.wikipedia.org/wiki/Pyramid_of_Khafre",
+              "https://www.britannica.com/topic/Pyramids-of-Giza"
+            ],
             "verified": false
           }
         },
         {
           "id": "great-sphinx",
-          "nameEn": "Great Sphinx",
-          "nameAr": "أبو الهول",
+          "nameEn": "Great Sphinx of Giza",
+          "nameAr": "تمثال أبو الهول",
           "hintKeywords": [
-            "sphinx",
-            "lion"
+            "recumbent lion body",
+            "human head with nemes headdress",
+            "carved bedrock limestone",
+            "missing nose",
+            "stele between paws"
           ],
           "factCard": {
             "bulletsEn": [
-              "Carved from the bedrock of the Giza plateau.",
-              "About 73 m long and 20 m high."
+              "Carved directly from the Giza limestone bedrock, most likely during Pharaoh Khafre's reign around 2558–2532 BC.",
+              "Measures about 73 meters long and 20 meters high, combining a lion's body with a royal head.",
+              "Guarded the eastern approach to Khafre's pyramid complex beside his Valley Temple.",
+              "Look for the Dream Stele of Thutmose IV set between the outstretched front paws."
             ],
-            "bulletsAr": [],
-            "sources": [],
+            "bulletsAr": [
+              "نُحت مباشرة في صخر هضبة الجيزة، ويُرجح أنه يعود لعهد الفرعون خفرع نحو 2558–2532 ق.م.",
+              "يبلغ طوله نحو 73 متراً وارتفاعه 20 متراً، ويجمع بين جسد أسد ورأس ملكي.",
+              "كان يقف حارساً للمدخل الشرقي لمجموعة خفرع الهرمية بجوار معبد الوادي.",
+              "تستقر بين مخالبه الأمامية لوحة الحلم الجرانيتية التي أقامها الملك تحتمس الرابع."
+            ],
+            "sources": [
+              "https://en.wikipedia.org/wiki/Great_Sphinx_of_Giza",
+              "https://egymonuments.gov.eg/en/monuments/the-great-sphinx/"
+            ],
+            "verified": false
+          }
+        },
+        {
+          "id": "giza-pyramids-pyramid-of-menkaure",
+          "nameEn": "Pyramid of Menkaure",
+          "nameAr": "هرم منكاورع",
+          "hintKeywords": [
+            "smallest main Giza pyramid",
+            "red granite lower casing",
+            "vertical central gash",
+            "three small queens pyramids"
+          ],
+          "factCard": {
+            "bulletsEn": [
+              "Built around 2510 BC during the 4th Dynasty as the tomb of Pharaoh Menkaure.",
+              "Smallest of Giza's three main pyramids, standing about 61 meters high today (originally 65 meters).",
+              "Encased in red Aswan granite on its lower courses rather than white limestone alone.",
+              "Look for the rough red granite blocks at the base and the vertical breach on the north face."
+            ],
+            "bulletsAr": [
+              "بُني نحو عام 2510 ق.م خلال الأسرة الرابعة ليكون مقبرة للفرعون منكاورع.",
+              "أصغر أهرامات الجيزة الثلاثة الرئيسية، ويبلغ ارتفاعه الحالي نحو 61 متراً (وكان أصلاً 65 متراً).",
+              "كُسيت مداميكه السفلية بالجرانيت الأحمر الأسواني بدلاً من الاقتصار على الحجر الجيري الأبيض.",
+              "تظهر عند قاعدته كتل الجرانيت الأحمر غير المصقولة، كما تظهر فتحة رأسية في واجهته الشمالية."
+            ],
+            "sources": [
+              "https://en.wikipedia.org/wiki/Pyramid_of_Menkaure",
+              "https://www.britannica.com/topic/Pyramids-of-Giza"
+            ],
             "verified": false
           }
         }
@@ -181,56 +266,120 @@
       "subElements": [
         {
           "id": "saqqara-step-pyramid",
-          "nameEn": "Step Pyramid",
-          "nameAr": "الهرم المدرج",
+          "nameEn": "Step Pyramid of Djoser",
+          "nameAr": "هرم زوسر المدرج",
           "hintKeywords": [
-            "step pyramid",
-            "djoser",
-            "imhotep"
+            "six-stepped limestone pyramid",
+            "rectangular terraced tiers",
+            "tan desert stone",
+            "oldest monumental stone pyramid"
           ],
           "factCard": {
             "bulletsEn": [
-              "Built around 2670 BCE in the Third Dynasty as the tomb of Pharaoh Djoser.",
-              "Designed by Imhotep, who was later deified as patron of architects and doctors.",
-              "The oldest pyramid in Egypt; it predates Giza by roughly a century."
+              "Built around 2670–2650 BC during the 3rd Dynasty for Pharaoh Djoser by architect Imhotep.",
+              "Developed from a flat square mastaba into a six-stepped pyramid rising about 62.5 meters.",
+              "Recognized as the earliest colossal stone monument built in Egypt.",
+              "Look for the six distinct recessed tiers visible in the limestone masonry."
             ],
             "bulletsAr": [
-              "بُني نحو 2670 ق.م في الأسرة الثالثة كمقبرة للملك زوسر.",
-              "صممه إمحوتب الذي أُلّه لاحقاً وصار راعياً للمعماريين والأطباء.",
-              "هو أقدم أهرام مصر ويسبق أهرامات الجيزة بنحو قرن."
+              "بُني نحو عام 2670–2650 ق.م خلال الأسرة الثالثة للفرعون زوسر بتصميم المهندس إمحوتب.",
+              "تطور بناؤه من مصطبة مربعة مسطحة إلى هرم من ست مصاطب متدرجة يبلغ ارتفاعه نحو 62.5 متراً.",
+              "يُعد أقدم بناء حجري ضخم في تاريخ العمارة المصرية القديمة.",
+              "تظهر في واجهته ست درجات واضحة متراجعة في البناء الحجري."
             ],
             "sources": [
-              "https://pureniletours.com/saqqara-step-pyramid-facts-history-complete-visitor-guide/",
-              "https://www.sacred-destinations.com/egypt/saqqara-step-pyramid-of-djoser",
-              "https://audiala.com/en/egypt/giza/pyramid-of-djoser"
+              "https://en.wikipedia.org/wiki/Pyramid_of_Djoser",
+              "https://egymonuments.gov.eg/en/monuments/step-pyramid-of-djoser/"
+            ],
+            "verified": false
+          }
+        },
+        {
+          "id": "giza-saqqara-step-pyramid-entrance-colonnade-hall",
+          "nameEn": "Entrance Colonnade Hall",
+          "nameAr": "بهو الأعمدة الملحق بهرم زوسر",
+          "hintKeywords": [
+            "bundled reed-like stone columns",
+            "engaged wall pillars",
+            "narrow roofed corridor",
+            "ribbed limestone shafts"
+          ],
+          "factCard": {
+            "bulletsEn": [
+              "Forms the sole monumental entrance into Djoser's walled funerary complex at Saqqara.",
+              "Lined with 40 stone columns engaged to projecting walls in 20 pairs.",
+              "Carved in limestone to imitate bundles of bound plant stems and papyrus reeds.",
+              "Look for the vertical fluting on the columns and stone ceiling slabs carved like wooden logs."
+            ],
+            "bulletsAr": [
+              "يمثل المدخل الرئيسي الوحيد إلى المجموعة الجنائزية المسورة للملك زوسر في سقارة.",
+              "يصطف على جانبيه 40 عموداً حجرياً ملتصقاً بالجدران الجانبية في 20 زوجاً.",
+              "نُحتت أعمدته من الحجر الجيري لمحاكاة حزم سيقان النباتات والبردي المربوطة معاً.",
+              "تتميز الأعمدة بتضليعها الرأسي كما نُحت السقف الحجري ليحاكي جذوع النخيل الخشبية."
+            ],
+            "sources": [
+              "https://en.wikipedia.org/wiki/Pyramid_of_Djoser",
+              "https://egymonuments.gov.eg/en/monuments/step-pyramid-of-djoser/"
             ],
             "verified": false
           }
         },
         {
           "id": "saqqara-heb-sed",
-          "nameEn": "Heb-Sed court and Imhotep Museum",
-          "nameAr": "ساحة الحب سد ومتحف إمحوتب",
+          "nameEn": "Heb-Sed Court and Dummy Chapels",
+          "nameAr": "فناء عيد السد والمقاصير الرمزية",
           "hintKeywords": [
-            "heb sed",
-            "imhotep museum",
-            "southern tomb"
+            "curved-roof stone chapels",
+            "open ceremonial courtyard",
+            "recessed stone facades",
+            "fluted engaged columns"
           ],
           "factCard": {
             "bulletsEn": [
-              "The Heb-Sed court was for a jubilee ritual in the king's 30th year, where he ran between thrones.",
-              "The Southern Tomb has blue faience tiles; the Imhotep Museum sits at the site entrance.",
-              "Site hours 8:00-17:00, last ticket 16:00 at the museum."
+              "Ceremonial courtyard inside Djoser's complex built for the royal Heb-Sed jubilee festival.",
+              "Provided symbolic shrines where the king renewed his rule in the afterlife.",
+              "Flanked by rows of solid stone dummy chapels imitating wooden and reed shrines.",
+              "Look for the arched roofs and narrow stone-carved open doors on the chapel facades."
             ],
             "bulletsAr": [
-              "ساحة الحب سد خُصصت لطقس اليوبيل في العام الثلاثين من حكم الملك حيث كان يركض بين العرشين.",
-              "في المقبرة الجنوبية بلاط من الفاينس الأزرق، ويقع متحف إمحوتب عند مدخل الموقع.",
-              "مواعيد الموقع من 8 صباحاً حتى 5 مساءً وآخر تذكرة للمتحف الساعة 4 مساءً."
+              "فناء احتفالي داخل مجموعة زوسر شُيّد لإقامة شعائر عيد السد الملكي.",
+              "وفّر مقاصير رمزية يجدد فيها الملك شبابه وقدرته على الحكم في العالم الآخر.",
+              "تحيط به صفوف من المقاصير الحجرية المصمتة التي تحاكي أضرحة الخشب والبوص.",
+              "تتميز واجهات المقاصير بأسقفها المقوسة وأبوابها الحجرية المنحوتة في وضع الفتح."
             ],
             "sources": [
-              "https://www.sacred-destinations.com/egypt/saqqara-step-pyramid-of-djoser",
-              "https://audiala.com/en/egypt/giza/pyramid-of-djoser",
-              "https://egymonuments.gov.eg/museums/imhotep-museum"
+              "https://en.wikipedia.org/wiki/Pyramid_of_Djoser",
+              "https://www.britannica.com/topic/Step-Pyramid-of-Djoser"
+            ],
+            "verified": false
+          }
+        },
+        {
+          "id": "giza-saqqara-step-pyramid-southern-tomb-and-cobra-frieze",
+          "nameEn": "Southern Tomb and Cobra Frieze",
+          "nameAr": "المقبرة الجنوبية وإفريز الكوبرا",
+          "hintKeywords": [
+            "row of carved stone cobras",
+            "recessed niched stone wall",
+            "rectangular stone mastaba",
+            "uraeus frieze roofline"
+          ],
+          "factCard": {
+            "bulletsEn": [
+              "Located along the southern enclosure wall of Djoser's pyramid complex at Saqqara.",
+              "Built with a deep subterranean burial shaft mirroring the chambers beneath the Step Pyramid.",
+              "Its purpose is debated; it may have been a symbolic tomb for the king's ka.",
+              "Look for the frieze of rearing cobra heads (uraei) crowning the adjacent chapel wall."
+            ],
+            "bulletsAr": [
+              "تقع بمحاذاة السور الجنوبي لمجموعة هرم زوسر في سقارة.",
+              "تضم بئراً عميقة تحت الأرض تحاكي في تصميمها الحجرات السفلية للهرم المدرج.",
+              "يُختلف حول وظيفتها، ويُرجح أنها كانت مقبرة رمزية لقرين الملك (الكا).",
+              "يتوج الجدار المجاور للمقبرة إفريز منحوت من رؤوس أفاعي الكوبرا المنتصبة."
+            ],
+            "sources": [
+              "https://en.wikipedia.org/wiki/Pyramid_of_Djoser",
+              "https://egymonuments.gov.eg/en/monuments/step-pyramid-of-djoser/"
             ],
             "verified": false
           }
@@ -312,53 +461,57 @@
           "nameEn": "Bent Pyramid",
           "nameAr": "الهرم المنحني",
           "hintKeywords": [
-            "bent pyramid",
-            "sneferu",
-            "angle"
+            "bent double-angle slope",
+            "intact smooth limestone casing",
+            "steep lower half",
+            "flatter upper half"
           ],
           "factCard": {
             "bulletsEn": [
-              "Built around 2600 BC by Sneferu; its angle changes partway up because of an engineering problem.",
-              "Reopened to visitors in July 2019 for the first time since 1965.",
-              "About 101 m high; one ticket covers both pyramids."
+              "Built around 2600 BC by 4th Dynasty Pharaoh Sneferu, father of Khufu.",
+              "Rises at a steep 54-degree angle before abruptly shifting to a gentler 43-degree slope.",
+              "Builders changed the angle mid-construction to prevent structural instability.",
+              "Look for the remarkably intact outer casing of polished white Tura limestone."
             ],
             "bulletsAr": [
-              "بناه سنفرو نحو 2600 ق.م، وتتغير زاويته في منتصفه بسبب مشكلة هندسية.",
-              "أُعيد فتحه للزوار في يوليو 2019 لأول مرة منذ 1965.",
-              "ارتفاعه نحو 101 متر، وتذكرة واحدة تشمل الهرمين."
+              "بناه الفرعون سنفرو مؤسس الأسرة الرابعة ووالد الملك خوفو نحو عام 2600 ق.م.",
+              "يرتفع بزاوية حادة تبلغ 54 درجة ثم يتغير ميله فجأة في النصف العلوي إلى 43 درجة.",
+              "عدّل البناؤون زاوية الميل أثناء التشييد لتجنب انهيار البناء أو تصدعه.",
+              "يحتفظ بمعظم كسوته الخارجية الملساء من الحجر الجيري الأبيض الجيد من محاجر طرة."
             ],
             "sources": [
-              "https://egymonuments.gov.eg/monuments/the-bent-pyramid/",
-              "https://www.gulftoday.ae/Lifestyle/2019/07/13/Egypt-opens-Sneferu-Bent-Pyramid-in-Dahshur-to-public",
-              "https://www.geo.tv/latest/242990-egypt-opens-sneferus-bent-pyramid-in-dahshur-to-public",
-              "https://www.aaa.com/tripcanvas/attraction/dahshur-VA21694"
+              "https://en.wikipedia.org/wiki/Bent_Pyramid",
+              "https://egymonuments.gov.eg/en/monuments/bent-pyramid-of-sneferu/"
             ],
             "verified": false
           }
         },
         {
           "id": "dahshur-red",
-          "nameEn": "Red Pyramid",
+          "nameEn": "Red Pyramid (North Pyramid)",
           "nameAr": "الهرم الأحمر",
           "hintKeywords": [
-            "red pyramid",
-            "north pyramid"
+            "reddish-pink limestone blocks",
+            "shallow 43-degree slope",
+            "smooth-sided true pyramid",
+            "high northern entrance"
           ],
           "factCard": {
             "bulletsEn": [
-              "Third-largest Egyptian pyramid after Khufu's and Khafre's, named for its reddish stone.",
-              "Egypt's first true smooth-sided pyramid, about 105 m high at roughly 43 degrees.",
-              "Open 8:00-17:00 daily; you can enter the chambers."
+              "Built by Pharaoh Sneferu around 2590 BC following lessons learned from the Bent Pyramid.",
+              "First successful smooth-sided true pyramid in ancient Egypt, standing about 105 meters high.",
+              "Named for the rusty reddish hue of its exposed local limestone core blocks.",
+              "Look for the high entrance stairway on the north face leading down to corbel-vaulted chambers."
             ],
             "bulletsAr": [
-              "ثالث أكبر هرم في مصر بعد خوفو وخفرع، وسُمّي بالأحمر للون حجارته المائلة للحمرة.",
-              "أول هرم حقيقي أملس الجوانب في مصر، بارتفاع نحو 105 أمتار وزاوية قرابة 43 درجة.",
-              "مفتوح من 8 صباحاً حتى 5 مساءً ويمكن دخول حجراته."
+              "بناه الفرعون سنفرو نحو عام 2590 ق.م مستفيداً من الخبرة الهندسية للهرم المنحني.",
+              "يُعد أول هرم كامل الاستواء والانحدار في مصر القديمة، ويبلغ ارتفاعه نحو 105 أمتار.",
+              "اكتسب اسمه من اللون المحمر المميز لكتل الحجر الجيري المحلية المكونة لبدنه.",
+              "يؤدي سلم مرتفع في الواجهة الشمالية إلى مدخله الذي يفضي إلى حجرات ذات أسقف مدرجة."
             ],
             "sources": [
-              "https://egymonuments.gov.eg/en/monuments/the-red-pyramid",
-              "https://www.egypttoursplus.com/dahshur-pyramids",
-              "https://www.lonelyplanet.com/egypt/saqqara-memphis-dahshur/attractions/dahshur/a/poi-sig/1556972/1330429"
+              "https://en.wikipedia.org/wiki/Red_Pyramid",
+              "https://egymonuments.gov.eg/en/monuments/red-pyramid-of-sneferu/"
             ],
             "verified": false
           }

@@ -73,59 +73,121 @@
       "featured": false,
       "subElements": [
         {
-          "id": "dendera-ceiling",
-          "nameEn": "Zodiac and ceiling",
-          "nameAr": "البروج والسقف",
+          "id": "qena-dendera-temple-great-hypostyle-hall-and-hathor-headed-columns",
+          "nameEn": "Great Hypostyle Hall and Hathor-Headed Columns",
+          "nameAr": "صالة الأعمدة الكبرى وأعمدة حتحور",
           "hintKeywords": [
-            "zodiac",
-            "ceiling",
-            "nut",
-            "crypt"
+            "sistrum-shaped Hathor capitals",
+            "four-sided goddess faces",
+            "vivid blue astronomical ceiling",
+            "24 massive sandstone columns"
           ],
           "factCard": {
             "bulletsEn": [
-              "Dedicated to Hathor, goddess of music, joy and motherhood, known as lady of the sky.",
-              "The famous Dendera Zodiac is now in the Louvre; a replica is in the temple.",
-              "Its restored ceiling shows Nut, the hours and the boats of sun and moon in deep blue, yellow and red."
+              "Added in the 1st century AD during the Roman era under Emperor Tiberius onto the Ptolemaic temple.",
+              "Supported by 24 massive sandstone columns topped with four-sided capitals depicting the goddess Hathor.",
+              "Features an intact stone roof covered with vivid blue astronomical and zodiac reliefs.",
+              "Look for Hathor's cow-eared human faces carved on all four sides of every column capital."
             ],
             "bulletsAr": [
-              "مُكرّس لحتحور ربة الموسيقى والفرح والأمومة وسيدة السماء.",
-              "يوجد زودياك دندرة الشهير في اللوفر اليوم، وفي المعبد نسخة منه.",
-              "يُظهر سقفه المرمم نوت وساعات الليل والنهار ومركبي الشمس والقمر بالأزرق والأصفر والأحمر."
+              "أُضيفت في القرن الأول الميلادي خلال العصر الروماني في عهد الإمبراطور تيبيريوس إلى المعبد البطلمي.",
+              "يرفع سقفها 24 عموداً ضخماً من الحجر الرملي تتوجها تيجان رباعية الأوجه للإلهة حتحور.",
+              "تحتفظ بسقفها الحجري الكامل المزدان بنقوش فلكية وأبراج سماوية ذات ألوان زرقاء زاهية.",
+              "تظهر وجوه الإلهة حتحور ذات الأذنين البقريتين منحوتة على الجهات الأربع لكل تاج عمود."
             ],
             "sources": [
-              "https://egymonuments.gov.eg/monuments/temple-of-dendera/",
-              "https://www.atlasobscura.com/places/hathor-temple",
-              "https://pureniletours.com/?p=21317",
-              "https://www.traveldojo.com/dendera"
+              "https://en.wikipedia.org/wiki/Dendera_Temple_complex",
+              "https://egymonuments.gov.eg/en/monuments/dendera-temple/"
             ],
             "verified": false
           }
         },
         {
-          "id": "dendera-complex",
-          "nameEn": "Complex and visit",
-          "nameAr": "المجمع والزيارة",
+          "id": "qena-dendera-temple-chapel-of-the-dendera-zodiac",
+          "nameEn": "Chapel of the Dendera Zodiac (Roof Sanctuary)",
+          "nameAr": "مقصورة الأبراج الفلكية بالسطح",
           "hintKeywords": [
-            "birth house",
-            "sacred lake",
-            "complex"
+            "circular zodiac relief",
+            "rooftop stone chapel",
+            "sky figures holding celestial disk",
+            "astrological constellations"
           ],
           "factCard": {
             "bulletsEn": [
-              "The complex covers 40,000 square metres and includes a birth house, chapels, crypts and a sacred lake.",
-              "About 60 km north of Luxor, roughly 1 hour 15 minutes by car.",
-              "Open 7:00-17:00; go early to avoid tour groups."
+              "Located in an Osirian rooftop chapel built during the late Ptolemaic period around 50 BC.",
+              "Features a circular celestial map (now a plaster cast; the original is in the Louvre).",
+              "Combines Egyptian decan star deities with the twelve Babylonian-Greek zodiac signs.",
+              "Look for the four standing goddesses and falcon-headed gods supporting the circular sky disk."
             ],
             "bulletsAr": [
-              "يمتد المجمع على 40 ألف متر مربع ويضم بيت الولادة وكنائس صغيرة وسراديب وبحيرة مقدسة.",
-              "يقع على بعد نحو 60 كم شمال الأقصر، وحوالي ساعة وربع بالسيارة.",
-              "مفتوح من 7 صباحاً حتى 5 مساءً، والأفضل الذهاب مبكراً لتجنب المجموعات السياحية."
+              "تقع داخل مقصورة أوزيرية على سطح المعبد تعود إلى أواخر العصر البطلمي نحو عام 50 ق.م.",
+              "تضم خريطة سماوية دائرية (المعروضة حالياً نسخة جبسية بينما نُقل الأصل إلى متحف اللوفر).",
+              "تجمع الخريطة بين آلهة النجوم المصرية القديمة وعلامات الأبراج الاثني عشر.",
+              "تُصوّر النقوش أربع إلهات واقفات وآلهة برؤوس صقور يرفعون قرص السماء الدائري."
             ],
             "sources": [
-              "https://www.egypttoursportal.com/en-us/egypt-tourist-attractions/dendera-temple/",
-              "https://pureniletours.com/?p=21317",
-              "https://m.memphistours.co.uk/egypt/dendera-qena-egypt"
+              "https://en.wikipedia.org/wiki/Dendera_zodiac",
+              "https://en.wikipedia.org/wiki/Dendera_Temple_complex"
+            ],
+            "verified": false
+          }
+        },
+        {
+          "id": "qena-dendera-temple-cleopatra-vii-and-caesarion-exterior-relief",
+          "nameEn": "Cleopatra VII and Caesarion Exterior Relief",
+          "nameAr": "نقش كليوباترا السابعة وابنها قيصرون",
+          "hintKeywords": [
+            "huge exterior rear wall reliefs",
+            "queen and young pharaoh figures",
+            "sunken sandstone carvings",
+            "royal cartouches"
+          ],
+          "factCard": {
+            "bulletsEn": [
+              "Carved on the exterior southern rear wall of the Temple of Hathor in the 1st century BC.",
+              "Depicts Queen Cleopatra VII alongside her son Ptolemy XV Caesarion offering to Dendera's deities.",
+              "Represents one of the few surviving monumental temple reliefs showing Cleopatra in Egypt.",
+              "Look for Caesarion shown at full adult pharaonic scale standing ahead of his mother."
+            ],
+            "bulletsAr": [
+              "نُقش على الجدار الخلفي الجنوبي الخارجي لمعبد حتحور في القرن الأول ق.م.",
+              "يُصوّر الملكة كليوباترا السابعة برفقة ابنها بطليموس الخامس عشر (قيصرون) وهما يقدمان القرابين لآلهة دندرة.",
+              "يُعد من النقوش الجدارية الضخمة النادرة الباقية التي تُظهر كليوباترا السابعة في مصر.",
+              "يظهر قيصرون في النقش بحجم فرعون بالغ متقدماً أمام والدته الملكة."
+            ],
+            "sources": [
+              "https://en.wikipedia.org/wiki/Dendera_Temple_complex",
+              "https://egymonuments.gov.eg/en/monuments/dendera-temple/"
+            ],
+            "verified": false
+          }
+        },
+        {
+          "id": "qena-dendera-temple-subterranean-crypts",
+          "nameEn": "Subterranean Crypts",
+          "nameAr": "السراديب السفلية",
+          "hintKeywords": [
+            "narrow underground stone passage",
+            "raised reliefs of lotus flowers",
+            "serpent inside oval bubble",
+            "djed pillar figure"
+          ],
+          "factCard": {
+            "bulletsEn": [
+              "Built inside the thick foundation walls of the Temple of Hathor during the Ptolemaic era.",
+              "Used by temple priests as secure chambers to store sacred ritual vessels and cult statues.",
+              "Decorated with finely preserved raised reliefs showing creation myths and ritual offerings.",
+              "Look for the relief of a serpent emerging from a lotus flower, representing the god Harsomtus."
+            ],
+            "bulletsAr": [
+              "بُنيت داخل الجدران السميكة لأساسات معبد حتحور خلال العصر البطلمي.",
+              "استخدمها الكهنة كحجرات آمنة لحفظ الأواني الطقسية المقدسة وتماثيل المعبودات.",
+              "تتزين جدرانها بنقوش بارزة محفوظة بعناية تُصوّر أساطير الخلق وتقديم القرابين.",
+              "يبرز فيها نقش ثعبان ينبثق من زهرة لوتس رمزاً للإله حورس موحد الأرضين (حارسومتوس)."
+            ],
+            "sources": [
+              "https://en.wikipedia.org/wiki/Dendera_Temple_complex",
+              "https://egymonuments.gov.eg/en/monuments/dendera-temple/"
             ],
             "verified": false
           }
