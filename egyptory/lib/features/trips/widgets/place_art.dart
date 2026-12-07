@@ -31,11 +31,14 @@ ImageProvider? imageForPlace(Place? place) {
 }
 
 /// Was the leg into [to] a taxi hop? The planner takes a taxi when walking
-/// would take longer than [taxiWalkThresholdMin] (Rana's rule), so we use the
-/// same straight-line walking estimate to label it.
-bool isTaxiLeg(Place? from, Place? to) {
-  if (from == null || to == null) return false;
-  return Geo.walkMinutes(latLngFromGeo(from.location), latLngFromGeo(to.location)) > taxiWalkThresholdMin;
+/// would take longer than [taxiWalkThresholdMin] (Rana's rule) and then stores
+/// taxi minutes in `walkMinFromPrev`. Taxi minutes are far shorter than
+/// walking the same leg, so a leg planned in under 3/4 of the straight-line
+/// walking time (itself an underestimate of the road) can only be a taxi.
+bool isTaxiLeg(Place? from, Place? to, int? minutes) {
+  if (from == null || to == null || minutes == null) return false;
+  final walk = Geo.walkMinutes(latLngFromGeo(from.location), latLngFromGeo(to.location));
+  return walk > taxiWalkThresholdMin || minutes < walk * 0.75;
 }
 
 /// "3 h", "1 h 30", "45 min".
@@ -51,10 +54,13 @@ String durationLabel(int minutes) {
 /// card's own ripple, and buttons inside the footer still win their own taps.
 /// TODO(rana): fix in PosterCard, then drop this.
 class TappablePoster extends StatelessWidget {
-  const TappablePoster({super.key, required this.onTap, required this.child});
+  const TappablePoster({super.key, required this.onTap, this.onLongPress, required this.child});
   final VoidCallback? onTap;
+  final VoidCallback? onLongPress;
   final Widget child;
 
   @override
-  Widget build(BuildContext context) => onTap == null ? child : GestureDetector(onTap: onTap, child: child);
+  Widget build(BuildContext context) => onTap == null && onLongPress == null
+      ? child
+      : GestureDetector(onTap: onTap, onLongPress: onLongPress, child: child);
 }

@@ -902,6 +902,12 @@ abstract class AppLocalizations {
   /// **'Done'**
   String get trips_completedShort;
 
+  /// No description provided for @trips_planTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan your trip'**
+  String get trips_planTrip;
+
   /// No description provided for @trips_public.
   ///
   /// In en, this message translates to:

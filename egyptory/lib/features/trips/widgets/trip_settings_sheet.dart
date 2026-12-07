@@ -9,10 +9,10 @@ import '../data/trip_repository.dart';
 /// Organizer only: public/private and who may ask to join (women only, age
 /// range, max members). Matching and the rules read these from the trip.
 Future<void> showTripSettingsSheet(BuildContext context, Trip trip) => showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      builder: (_) => _TripSettingsSheet(trip: trip),
-    );
+  context: context,
+  isScrollControlled: true,
+  builder: (_) => _TripSettingsSheet(trip: trip),
+);
 
 class _TripSettingsSheet extends StatefulWidget {
   const _TripSettingsSheet({required this.trip});
@@ -49,16 +49,16 @@ class _TripSettingsSheetState extends State<_TripSettingsSheet> {
     final saved = context.l10n.trips_saved;
     try {
       await context.read<TripRepository>().updateSettings(
-            widget.trip.id,
-            visibility: _public ? TripVisibility.public : TripVisibility.private,
-            title: _title.text.trim().isEmpty ? null : _title.text.trim(),
-            joinLimits: JoinLimits(
-              gender: _womenOnly ? Gender.female : null,
-              minAge: _anyAge ? null : _ages.start.round(),
-              maxAge: _anyAge ? null : _ages.end.round(),
-              maxMembers: _maxMembers,
-            ),
-          );
+        widget.trip.id,
+        visibility: _public ? TripVisibility.public : TripVisibility.private,
+        title: _title.text.trim().isEmpty ? null : _title.text.trim(),
+        joinLimits: JoinLimits(
+          gender: _womenOnly ? Gender.female : null,
+          minAge: _anyAge ? null : _ages.start.round(),
+          maxAge: _anyAge ? null : _ages.end.round(),
+          maxMembers: _maxMembers,
+        ),
+      );
       nav.pop();
       messenger.showSnackBar(SnackBar(content: Text(saved)));
     } catch (e) {
@@ -113,25 +113,24 @@ class _TripSettingsSheetState extends State<_TripSettingsSheet> {
                 onChanged: (v) => setState(() => _ages = v),
               ),
             ],
-            Row(children: [
-              Expanded(child: Text(l10n.trips_maxMembers)),
-              IconButton(
-                onPressed: _maxMembers == null
-                    ? null
-                    : () => setState(() => _maxMembers = _maxMembers! <= members + 1 ? null : _maxMembers! - 1),
-                icon: const Icon(Icons.remove_circle_outline),
-              ),
-              Text(_maxMembers?.toString() ?? l10n.trips_noLimit),
-              IconButton(
-                onPressed: () => setState(() => _maxMembers = (_maxMembers ?? members) + 1),
-                icon: const Icon(Icons.add_circle_outline),
-              ),
-            ]),
-            const SizedBox(height: AppSpacing.md),
-            FilledButton(
-              onPressed: _saving ? null : _save,
-              child: Text(l10n.common_save),
+            Row(
+              children: [
+                Expanded(child: Text(l10n.trips_maxMembers)),
+                IconButton(
+                  onPressed: _maxMembers == null
+                      ? null
+                      : () => setState(() => _maxMembers = _maxMembers! <= members + 1 ? null : _maxMembers! - 1),
+                  icon: const Icon(Icons.remove_circle_outline),
+                ),
+                Text(_maxMembers?.toString() ?? l10n.trips_noLimit),
+                IconButton(
+                  onPressed: () => setState(() => _maxMembers = (_maxMembers ?? members) + 1),
+                  icon: const Icon(Icons.add_circle_outline),
+                ),
+              ],
             ),
+            const SizedBox(height: AppSpacing.md),
+            FilledButton(onPressed: _saving ? null : _save, child: Text(l10n.common_save)),
           ],
         ),
       ),

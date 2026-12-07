@@ -72,15 +72,6 @@ class StopCard extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 if (stop.isFeatured) const FeaturedBadge(),
-                if (onRemove != null) ...[
-                  const SizedBox(width: AppSpacing.xs),
-                  CircleIconButton(
-                    icon: Icons.close_rounded,
-                    size: 32,
-                    onPressed: onRemove,
-                    semanticLabel: l10n.trips_removeStop,
-                  ),
-                ],
                 if (dragHandle != null) ...[const SizedBox(width: AppSpacing.xs), dragHandle!],
               ],
             ),

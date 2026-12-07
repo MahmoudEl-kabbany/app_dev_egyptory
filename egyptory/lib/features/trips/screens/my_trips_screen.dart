@@ -31,41 +31,49 @@ class MyTripsScreen extends StatelessWidget {
               builder: (context, snap) {
                 final today = DateUtils.dateOnly(DateTime.now());
                 final trips = snap.data ?? const <Trip>[];
-                final upcoming = trips
-                    .where((t) => t.status != TripStatus.completed && !t.endDate.isBefore(today))
-                    .toList()
-                  ..sort((a, b) => a.startDate.compareTo(b.startDate));
+                final upcoming =
+                    trips.where((t) => t.status != TripStatus.completed && !t.endDate.isBefore(today)).toList()
+                      ..sort((a, b) => a.startDate.compareTo(b.startDate));
                 final past = trips.where((t) => !upcoming.contains(t)).toList();
                 return ListView(
-                  padding: const EdgeInsets.fromLTRB(AppSpacing.screen, AppSpacing.md, AppSpacing.screen, AppSpacing.md),
+                  padding: const EdgeInsets.fromLTRB(
+                    AppSpacing.screen,
+                    AppSpacing.md,
+                    AppSpacing.screen,
+                    AppSpacing.md,
+                  ),
                   children: [
                     PosterTitle(l10n.trips_title, size: 46),
                     const SizedBox(height: AppSpacing.md),
                     AppButton(l10n.trips_new, icon: Icons.add, onPressed: () => context.push(AppRoutes.newTrip())),
                     const SizedBox(height: AppSpacing.sm),
-                    Row(children: [
-                      Expanded(
-                        child: AppButton(
-                          l10n.trips_joinByCode,
-                          variant: AppButtonVariant.outline,
-                          size: AppButtonSize.medium,
-                          onPressed: () => context.push(AppRoutes.joinByCode),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: AppButton(
+                            l10n.trips_joinByCode,
+                            variant: AppButtonVariant.outline,
+                            size: AppButtonSize.medium,
+                            onPressed: () => context.push(AppRoutes.joinByCode),
+                          ),
                         ),
-                      ),
-                      const SizedBox(width: AppSpacing.sm),
-                      Expanded(
-                        child: AppButton(
-                          l10n.trips_joinPublic,
-                          variant: AppButtonVariant.outline,
-                          size: AppButtonSize.medium,
-                          onPressed: () => context.push(AppRoutes.publicPlans),
+                        const SizedBox(width: AppSpacing.sm),
+                        Expanded(
+                          child: AppButton(
+                            l10n.trips_joinPublic,
+                            variant: AppButtonVariant.outline,
+                            size: AppButtonSize.medium,
+                            onPressed: () => context.push(AppRoutes.publicPlans),
+                          ),
                         ),
-                      ),
-                    ]),
+                      ],
+                    ),
                     const SizedBox(height: AppSpacing.md),
                     if (snap.hasError) ErrorView(error: snap.error),
-                    if (!snap.hasData && !snap.hasError) const Padding(padding: EdgeInsets.all(AppSpacing.xl), child: LoadingView()),
-                    if (snap.hasData && trips.isEmpty) EmptyState(message: l10n.trips_empty, icon: Icons.route_outlined),
+                    if (!snap.hasData && !snap.hasError)
+                      const Padding(padding: EdgeInsets.all(AppSpacing.xl), child: LoadingView()),
+                    if (snap.hasData && trips.isEmpty)
+                      EmptyState(message: l10n.trips_empty, icon: Icons.route_outlined),
                     if (upcoming.isNotEmpty) SectionTitle(l10n.trips_upcoming),
                     for (final t in upcoming) _card(context, t, cityName),
                     if (past.isNotEmpty) SectionTitle(l10n.trips_past),
@@ -81,11 +89,7 @@ class MyTripsScreen extends StatelessWidget {
   }
 
   Widget _card(BuildContext context, Trip t, Map<String, String> cityName) => Padding(
-        padding: const EdgeInsets.only(bottom: AppSpacing.md),
-        child: TripCard(
-          trip: t,
-          cityName: cityName[t.cityId] ?? t.cityId,
-          onTap: () => context.push(AppRoutes.trip(t.id)),
-        ),
-      );
+    padding: const EdgeInsets.only(bottom: AppSpacing.md),
+    child: TripCard(trip: t, cityName: cityName[t.cityId] ?? t.cityId, onTap: () => context.push(AppRoutes.trip(t.id))),
+  );
 }

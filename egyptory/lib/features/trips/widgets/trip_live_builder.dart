@@ -36,7 +36,8 @@ class TripLive {
   bool get canEdit => planning && (isOrganizer || (me?.access.canEdit ?? false));
   bool get canVote => planning && (isOrganizer || (me?.access.canVote ?? false));
 
-  List<Stop> stopsOfDay(int day) => stops.where((s) => s.dayIndex == day).toList()..sort((a, b) => a.order.compareTo(b.order));
+  List<Stop> stopsOfDay(int day) =>
+      stops.where((s) => s.dayIndex == day).toList()..sort((a, b) => a.order.compareTo(b.order));
   String cityName(String lang) => city?.name(lang) ?? trip.cityId;
   List<List<String>> get memberTastes => [for (final m in members) m.tastes];
 }
@@ -72,13 +73,15 @@ class _TripLiveBuilderState extends State<TripLiveBuilder> {
     final repo = context.read<TripRepository>();
     void onError(Object e) => setState(() => _error = e);
     _subs
-      ..add(repo.watchTrip(widget.tripId).listen((t) {
-        setState(() {
-          _trip = t;
-          _tripLoaded = true;
-        });
-        if (t != null && t.cityId != _placesCity) _loadPlaces(t.cityId);
-      }, onError: onError))
+      ..add(
+        repo.watchTrip(widget.tripId).listen((t) {
+          setState(() {
+            _trip = t;
+            _tripLoaded = true;
+          });
+          if (t != null && t.cityId != _placesCity) _loadPlaces(t.cityId);
+        }, onError: onError),
+      )
       ..add(repo.watchMembers(widget.tripId).listen((m) => setState(() => _members = m), onError: onError))
       ..add(repo.watchStops(widget.tripId).listen((s) => setState(() => _stops = s), onError: onError))
       ..add(repo.watchVotes(widget.tripId).listen((v) => setState(() => _votes = v), onError: onError));
@@ -112,13 +115,25 @@ class _TripLiveBuilderState extends State<TripLiveBuilder> {
   @override
   Widget build(BuildContext context) {
     final uid = context.watch<SessionState>().uid ?? '';
-    if (_error != null) return Scaffold(appBar: AppBar(), body: ErrorView(error: _error));
-    if (_tripLoaded && _trip == null) return Scaffold(appBar: AppBar(), body: const EmptyState(icon: Icons.route_outlined));
+    if (_error != null) {
+      return Scaffold(appBar: AppBar(), body: ErrorView(error: _error));
+    }
+    if (_tripLoaded && _trip == null) {
+      return Scaffold(appBar: AppBar(), body: const EmptyState(icon: Icons.route_outlined));
+    }
     final ready = _trip != null && _members != null && _stops != null && _votes != null && _places != null;
     if (!ready) return const Scaffold(body: LoadingView());
     return widget.builder(
       context,
-      TripLive(trip: _trip!, members: _members!, stops: _stops!, votes: _votes!, places: _places!, city: _city, uid: uid),
+      TripLive(
+        trip: _trip!,
+        members: _members!,
+        stops: _stops!,
+        votes: _votes!,
+        places: _places!,
+        city: _city,
+        uid: uid,
+      ),
     );
   }
 }

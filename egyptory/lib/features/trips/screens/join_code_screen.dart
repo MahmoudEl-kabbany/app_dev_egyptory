@@ -79,7 +79,11 @@ class _JoinCodeScreenState extends State<JoinCodeScreen> {
           const SizedBox(height: AppSpacing.md),
           FilledButton(onPressed: () => _open(_code.text), child: Text(l10n.trips_join)),
           const SizedBox(height: AppSpacing.sm),
-          OutlinedButton.icon(onPressed: _scan, icon: const Icon(Icons.qr_code_scanner), label: Text(l10n.trips_scanQr)),
+          OutlinedButton.icon(
+            onPressed: _scan,
+            icon: const Icon(Icons.qr_code_scanner),
+            label: Text(l10n.trips_scanQr),
+          ),
         ],
       ),
     );

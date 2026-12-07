@@ -486,6 +486,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get trips_completedShort => 'انتهت';
 
   @override
+  String get trips_planTrip => 'خطط لرحلتك';
+
+  @override
   String get trips_public => 'خطة عامة';
 
   @override

@@ -14,12 +14,7 @@ import '../../../core/services/location_service.dart';
 /// hours, meals, OSRM and taxi hops): never retime it, use [reorderOnly].
 /// Trade-off: after a manual edit, a planner taxi hop becomes a straight-line
 /// walking estimate.
-List<Stop> retime(
-  List<Stop> ordered,
-  Map<String, Place> placesById, {
-  required int dayIndex,
-  int? startMinute,
-}) {
+List<Stop> retime(List<Stop> ordered, Map<String, Place> placesById, {required int dayIndex, int? startMinute}) {
   var minute = startMinute ?? parseHm(ordered.firstOrNull?.startTime) ?? 9 * 60;
   final out = <Stop>[];
   for (var i = 0; i < ordered.length; i++) {
@@ -33,22 +28,24 @@ List<Stop> retime(
       }
       minute += walk ?? 0;
     }
-    out.add(Stop(
-      id: s.id,
-      dayIndex: dayIndex,
-      order: i,
-      placeId: s.placeId,
-      placeName: s.placeName,
-      startTime: formatHm(minute),
-      durationMin: s.durationMin,
-      walkMinFromPrev: walk,
-      proposedBy: s.proposedBy,
-      isFeatured: s.isFeatured,
-      boostCount: s.boostCount,
-      vetoCount: s.vetoCount,
-      note: s.note,
-      reason: s.reason,
-    ));
+    out.add(
+      Stop(
+        id: s.id,
+        dayIndex: dayIndex,
+        order: i,
+        placeId: s.placeId,
+        placeName: s.placeName,
+        startTime: formatHm(minute),
+        durationMin: s.durationMin,
+        walkMinFromPrev: walk,
+        proposedBy: s.proposedBy,
+        isFeatured: s.isFeatured,
+        boostCount: s.boostCount,
+        vetoCount: s.vetoCount,
+        note: s.note,
+        reason: s.reason,
+      ),
+    );
     minute += s.durationMin;
   }
   return out;
@@ -56,8 +53,9 @@ List<Stop> retime(
 
 /// Renumbers [stops] 0..n-1 for [dayIndex] and changes nothing else, so the
 /// planner's start times, durations and travel minutes are kept.
-List<Stop> reorderOnly(List<Stop> stops, {required int dayIndex}) =>
-    [for (var i = 0; i < stops.length; i++) stops[i].copyWith(order: i, dayIndex: dayIndex)];
+List<Stop> reorderOnly(List<Stop> stops, {required int dayIndex}) => [
+  for (var i = 0; i < stops.length; i++) stops[i].copyWith(order: i, dayIndex: dayIndex),
+];
 
 /// "09:30" → 570. Returns null for null/invalid input.
 int? parseHm(String? hm) {
@@ -78,12 +76,12 @@ String formatHm(int minute) {
 
 /// A new stop for [place], to be inserted and then [retime]d.
 Stop stopForPlace(Place place, {required String proposedBy, required int dayIndex}) => Stop(
-      id: '',
-      dayIndex: dayIndex,
-      order: 0,
-      placeId: place.id,
-      placeName: place.nameEn,
-      durationMin: place.avgVisitMin,
-      proposedBy: proposedBy,
-      isFeatured: place.featured,
-    );
+  id: '',
+  dayIndex: dayIndex,
+  order: 0,
+  placeId: place.id,
+  placeName: place.nameEn,
+  durationMin: place.avgVisitMin,
+  proposedBy: proposedBy,
+  isFeatured: place.featured,
+);

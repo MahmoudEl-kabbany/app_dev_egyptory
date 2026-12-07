@@ -24,7 +24,10 @@ Map<String, StopVotes> tallyVotes(Iterable<Vote> votes, String myUid) {
         boosts: e.value.where((v) => v.type == VoteType.boost).length,
         vetoes: e.value.where((v) => v.type == VoteType.veto).length,
         mine: e.value.where((v) => v.uid == myUid).map((v) => v.type).firstOrNull,
-        boosterUids: [for (final v in e.value) if (v.type == VoteType.boost) v.uid],
+        boosterUids: [
+          for (final v in e.value)
+            if (v.type == VoteType.boost) v.uid,
+        ],
       ),
   };
 }

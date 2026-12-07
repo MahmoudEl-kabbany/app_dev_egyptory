@@ -481,6 +481,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get trips_completedShort => 'Done';
 
   @override
+  String get trips_planTrip => 'Plan your trip';
+
+  @override
   String get trips_public => 'Public plan';
 
   @override

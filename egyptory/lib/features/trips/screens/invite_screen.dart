@@ -79,7 +79,8 @@ class _InviteScreenState extends State<InviteScreen> {
                   onLongPress: () => Clipboard.setData(ClipboardData(text: code)),
                   child: Text(
                     code.isEmpty ? '…' : code,
-                    style: Theme.of(context).textTheme.displayMedium?.copyWith(letterSpacing: 6, color: AppColors.lapisBlue),
+                    style: Theme.of(context).textTheme.displayMedium
+                        ?.copyWith(letterSpacing: 6, color: AppColors.lapisBlue),
                   ),
                 ),
               ),
@@ -88,10 +89,17 @@ class _InviteScreenState extends State<InviteScreen> {
                 Center(
                   child: Container(
                     padding: const EdgeInsets.all(AppSpacing.md),
-                    decoration: BoxDecoration(color: AppColors.white, borderRadius: BorderRadius.circular(AppRadius.card),
-                        border: Border.all(color: AppColors.divider)),
-                    child: QrImageView(data: link, size: 220, eyeStyle: const QrEyeStyle(color: AppColors.nileNavy),
-                        dataModuleStyle: const QrDataModuleStyle(color: AppColors.nileNavy)),
+                    decoration: BoxDecoration(
+                      color: AppColors.white,
+                      borderRadius: BorderRadius.circular(AppRadius.card),
+                      border: Border.all(color: AppColors.divider),
+                    ),
+                    child: QrImageView(
+                      data: link,
+                      size: 220,
+                      eyeStyle: const QrEyeStyle(color: AppColors.nileNavy),
+                      dataModuleStyle: const QrDataModuleStyle(color: AppColors.nileNavy),
+                    ),
                   ),
                 )
               else
@@ -102,9 +110,11 @@ class _InviteScreenState extends State<InviteScreen> {
                 builder: (context, citySnap) => FilledButton.icon(
                   onPressed: code.isEmpty
                       ? null
-                      : () => SharePlus.instance.share(ShareParams(
+                      : () => SharePlus.instance.share(
+                          ShareParams(
                             text: l10n.trips_shareText(citySnap.data?.name(context.lang) ?? trip.cityId, link, code),
-                          )),
+                          ),
+                        ),
                   icon: const Icon(Icons.share),
                   label: Text(l10n.trips_shareInvite),
                 ),

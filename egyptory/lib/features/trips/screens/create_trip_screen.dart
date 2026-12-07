@@ -84,12 +84,14 @@ class _CreateTripScreenState extends State<CreateTripScreen> {
           for (var d = 0; d < _days; d++) {
             // The planner sets real times (hours, meals, taxi hops): saved as
             // is, never retimed. It returns [] rather than throwing.
-            final stops = await planner.generatePlan(PlanRequest(
-              trip: trip.copyWith(mergedTastes: merged.merged),
-              dayIndex: d,
-              memberTastes: [_tastes.toList()],
-              avoidPlaceIds: List.of(used),
-            ));
+            final stops = await planner.generatePlan(
+              PlanRequest(
+                trip: trip.copyWith(mergedTastes: merged.merged),
+                dayIndex: d,
+                memberTastes: [_tastes.toList()],
+                avoidPlaceIds: List.of(used),
+              ),
+            );
             used.addAll(stops.map((s) => s.placeId));
             await repo.replaceStops(id, d, stops);
           }
@@ -119,97 +121,137 @@ class _CreateTripScreenState extends State<CreateTripScreen> {
               if (c.id == _cityId) city = c;
             }
             final cityName = city?.name(context.lang);
-            return Column(children: [
-              Expanded(
-                child: ListView(
-                  padding: const EdgeInsets.fromLTRB(AppSpacing.screen, AppSpacing.md, AppSpacing.screen, AppSpacing.md),
-                  children: [
-                    Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      Expanded(child: PosterTitle(l10n.trips_planYourTrip(cityName ?? '…'), size: 46, maxLines: 2)),
-                      const SizedBox(width: AppSpacing.sm),
-                      Padding(
-                        padding: const EdgeInsets.only(top: AppSpacing.md),
-                        child: Pill(l10n.trips_stepOf(1, 2), background: AppColors.skyTint, foreground: AppColors.lapisBlue),
+            return Column(
+              children: [
+                Expanded(
+                  child: ListView(
+                    padding: const EdgeInsets.fromLTRB(
+                      AppSpacing.screen,
+                      AppSpacing.md,
+                      AppSpacing.screen,
+                      AppSpacing.md,
+                    ),
+                    children: [
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Expanded(
+                            child: PosterTitle(
+                              cityName == null ? l10n.trips_planTrip : l10n.trips_planYourTrip(cityName),
+                              size: 46,
+                              maxLines: 2,
+                            ),
+                          ),
+                          const SizedBox(width: AppSpacing.sm),
+                          Padding(
+                            padding: const EdgeInsets.only(top: AppSpacing.md),
+                            child: Pill(
+                              l10n.trips_stepOf(1, 2),
+                              background: AppColors.skyTint,
+                              foreground: AppColors.lapisBlue,
+                            ),
+                          ),
+                        ],
                       ),
-                    ]),
-                    const SizedBox(height: AppSpacing.md),
-                    if (widget.cityId == null) ...[
-                      _CityPicker(cities: cities, selected: _cityId, onSelected: (id) => setState(() => _cityId = id)),
                       const SizedBox(height: AppSpacing.md),
-                    ],
-                    if (city != null)
-                      ClipRRect(
-                        borderRadius: BorderRadius.circular(AppRadius.poster),
-                        child: PosterHeader(title: city.name(context.lang), height: 140, titleSize: 44, art: artForCity(city.id)),
+                      if (widget.cityId == null) ...[
+                        _CityPicker(
+                          cities: cities,
+                          selected: _cityId,
+                          onSelected: (id) => setState(() => _cityId = id),
+                        ),
+                        const SizedBox(height: AppSpacing.md),
+                      ],
+                      if (city != null)
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(AppRadius.poster),
+                          child: PosterHeader(
+                            title: city.name(context.lang),
+                            height: 140,
+                            titleSize: 44,
+                            art: artForCity(city.id),
+                          ),
+                        ),
+                      SectionTitle(l10n.trips_daysAndGroup),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: DaysStepper(days: _days, max: _maxDays, onChanged: (v) => setState(() => _days = v)),
+                          ),
+                          const SizedBox(width: AppSpacing.sm),
+                          Expanded(child: _GroupPill(name: session.user?.displayName ?? '')),
+                        ],
                       ),
-                    SectionTitle(l10n.trips_daysAndGroup),
-                    Row(children: [
-                      Expanded(
-                        child: DaysStepper(
-                          days: _days,
-                          max: _maxDays,
-                          onChanged: (v) => setState(() => _days = v),
+                      const SizedBox(height: AppSpacing.sm),
+                      Align(
+                        alignment: AlignmentDirectional.centerStart,
+                        child: AppButton(
+                          l10n.trips_startsOn(DateFormat('EEE d MMM').format(_start)),
+                          onPressed: _pickDate,
+                          icon: Icons.event_outlined,
+                          variant: AppButtonVariant.outline,
+                          size: AppButtonSize.compact,
+                          expand: false,
                         ),
                       ),
-                      const SizedBox(width: AppSpacing.sm),
-                      Expanded(child: _GroupPill(name: session.user?.displayName ?? '')),
-                    ]),
-                    const SizedBox(height: AppSpacing.sm),
-                    Align(
-                      alignment: AlignmentDirectional.centerStart,
-                      child: AppButton(
-                        l10n.trips_startsOn(DateFormat('EEE d MMM').format(_start)),
-                        onPressed: _pickDate,
-                        icon: Icons.event_outlined,
-                        variant: AppButtonVariant.outline,
-                        size: AppButtonSize.compact,
-                        expand: false,
+                      SectionTitle(l10n.trips_everyonesTastes),
+                      TastePicker(selected: _tastes, onChanged: (s) => setState(() => _tastes = s)),
+                      SectionTitle(l10n.trips_pace),
+                      SegmentedPill<Pace>(
+                        background: AppColors.skyTint,
+                        items: [
+                          SegmentedItem(value: Pace.slow, label: l10n.trips_paceSlow),
+                          SegmentedItem(value: Pace.medium, label: l10n.trips_paceMedium),
+                          SegmentedItem(value: Pace.fast, label: l10n.trips_paceFast),
+                        ],
+                        value: _pace,
+                        onChanged: (p) => setState(() => _pace = p),
                       ),
-                    ),
-                    SectionTitle(l10n.trips_everyonesTastes),
-                    TastePicker(selected: _tastes, onChanged: (s) => setState(() => _tastes = s)),
-                    SectionTitle(l10n.trips_pace),
-                    SegmentedPill<Pace>(
-                      background: AppColors.skyTint,
-                      items: [
-                        SegmentedItem(value: Pace.slow, label: l10n.trips_paceSlow),
-                        SegmentedItem(value: Pace.medium, label: l10n.trips_paceMedium),
-                        SegmentedItem(value: Pace.fast, label: l10n.trips_paceFast),
+                      if (session.isPremium) ...[
+                        const SizedBox(height: AppSpacing.md),
+                        AppCard(
+                          tone: AppCardTone.soft,
+                          child: Row(
+                            children: [
+                              Expanded(
+                                child: Text(
+                                  l10n.trips_premiumNoFeatured,
+                                  style: Theme.of(context).textTheme.bodyMedium,
+                                ),
+                              ),
+                              Switch(value: _noFeatured, onChanged: (v) => setState(() => _noFeatured = v)),
+                            ],
+                          ),
+                        ),
                       ],
-                      value: _pace,
-                      onChanged: (p) => setState(() => _pace = p),
-                    ),
-                    if (session.isPremium) ...[
-                      const SizedBox(height: AppSpacing.md),
-                      AppCard(
-                        tone: AppCardTone.soft,
-                        child: Row(children: [
-                          Expanded(child: Text(l10n.trips_premiumNoFeatured, style: Theme.of(context).textTheme.bodyMedium)),
-                          Switch(value: _noFeatured, onChanged: (v) => setState(() => _noFeatured = v)),
-                        ]),
-                      ),
                     ],
-                  ],
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(AppSpacing.screen, 0, AppSpacing.screen, AppSpacing.md),
-                child: Column(mainAxisSize: MainAxisSize.min, children: [
-                  AppButton(
-                    l10n.trips_generate,
-                    onPressed: city == null || _busy ? null : () => _generate(city!),
-                    loading: _busy,
                   ),
-                  // The AI planner can take up to ~15 s (OSRM + Gemini).
-                  if (_busy)
-                    Padding(
-                      padding: const EdgeInsets.only(top: AppSpacing.sm),
-                      child: Text(l10n.trips_planningHint,
-                          textAlign: TextAlign.center, style: Theme.of(context).textTheme.bodySmall),
-                    ),
-                ]),
-              ),
-            ]);
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(AppSpacing.screen, 0, AppSpacing.screen, AppSpacing.md),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      AppButton(
+                        l10n.trips_generate,
+                        onPressed: city == null || _busy ? null : () => _generate(city!),
+                        loading: _busy,
+                      ),
+                      // The AI planner can take up to ~15 s (OSRM + Gemini).
+                      if (_busy)
+                        Padding(
+                          padding: const EdgeInsets.only(top: AppSpacing.sm),
+                          child: Text(
+                            l10n.trips_planningHint,
+                            textAlign: TextAlign.center,
+                            style: Theme.of(context).textTheme.bodySmall,
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+              ],
+            );
           }),
         ),
       ),
@@ -226,20 +268,22 @@ class _CityPicker extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => SingleChildScrollView(
-        scrollDirection: Axis.horizontal,
-        child: Row(children: [
-          for (final c in cities)
-            Padding(
-              padding: const EdgeInsetsDirectional.only(end: AppSpacing.md),
-              child: CityCircle(
-                name: c.name(context.lang),
-                art: artForCity(c.id),
-                selected: c.id == selected,
-                onTap: () => onSelected(c.id),
-              ),
+    scrollDirection: Axis.horizontal,
+    child: Row(
+      children: [
+        for (final c in cities)
+          Padding(
+            padding: const EdgeInsetsDirectional.only(end: AppSpacing.md),
+            child: CityCircle(
+              name: c.name(context.lang),
+              art: artForCity(c.id),
+              selected: c.id == selected,
+              onTap: () => onSelected(c.id),
             ),
-        ]),
-      );
+          ),
+      ],
+    ),
+  );
 }
 
 /// "R S O + invite" pill. Friends are invited from the plan once it exists.
@@ -249,25 +293,27 @@ class _GroupPill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Material(
-        color: AppColors.skyTint,
-        borderRadius: BorderRadius.circular(AppRadius.chip),
-        child: InkWell(
-          borderRadius: BorderRadius.circular(AppRadius.chip),
-          onTap: () => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.l10n.trips_inviteAfter))),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: 10),
-            child: Row(children: [
-              AvatarStack(names: [name.isEmpty ? '?' : name], size: 30),
-              const SizedBox(width: AppSpacing.sm),
-              Flexible(
-                child: Text(
-                  context.l10n.trips_invitePlus,
-                  overflow: TextOverflow.ellipsis,
-                  style: Theme.of(context).textTheme.titleSmall?.copyWith(color: AppColors.lapisBlue),
-                ),
+    color: AppColors.skyTint,
+    borderRadius: BorderRadius.circular(AppRadius.chip),
+    child: InkWell(
+      borderRadius: BorderRadius.circular(AppRadius.chip),
+      onTap: () => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.l10n.trips_inviteAfter))),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: 10),
+        child: Row(
+          children: [
+            AvatarStack(names: [name.isEmpty ? '?' : name], size: 30),
+            const SizedBox(width: AppSpacing.sm),
+            Flexible(
+              child: Text(
+                context.l10n.trips_invitePlus,
+                overflow: TextOverflow.ellipsis,
+                style: Theme.of(context).textTheme.titleSmall?.copyWith(color: AppColors.lapisBlue),
               ),
-            ]),
-          ),
+            ),
+          ],
         ),
-      );
+      ),
+    ),
+  );
 }

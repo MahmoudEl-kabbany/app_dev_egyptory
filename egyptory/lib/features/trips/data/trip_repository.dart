@@ -80,10 +80,19 @@ class TripRepository {
     );
     final batch = _db.raw.batch()
       ..set(tripRef, trip)
-      ..set(_db.members(tripRef.id).doc(organizerUid), TripMember(uid: organizerUid, access: MemberAccess.organizer, tastes: tastes))
+      ..set(
+        _db.members(tripRef.id).doc(organizerUid),
+        TripMember(uid: organizerUid, access: MemberAccess.organizer, tastes: tastes),
+      )
       ..set(_db.inviteCodes.doc(code), InviteCode(code: code, tripId: tripRef.id, createdBy: organizerUid));
     for (var i = 0; i < dayCount; i++) {
-      batch.set(_db.days(tripRef.id).doc('$i'), TripDay(index: i, date: startDate.add(Duration(days: i))));
+      batch.set(
+        _db.days(tripRef.id).doc('$i'),
+        TripDay(
+          index: i,
+          date: startDate.add(Duration(days: i)),
+        ),
+      );
     }
     await batch.commit();
     return tripRef.id;
@@ -125,7 +134,10 @@ class TripRepository {
   /// get fresh ids.
   Future<void> replaceStops(String tripId, int dayIndex, List<Stop> stops) async {
     final existing = await _db.stops(tripId).where('dayIndex', isEqualTo: dayIndex).get();
-    final keep = {for (final s in stops) if (s.id.isNotEmpty) s.id};
+    final keep = {
+      for (final s in stops)
+        if (s.id.isNotEmpty) s.id,
+    };
     final batch = _db.raw.batch();
     for (final d in existing.docs) {
       if (!keep.contains(d.id)) batch.delete(d.reference);
@@ -147,8 +159,7 @@ class TripRepository {
   // ---- Invites, tastes, membership (Phase 1) ---------------------------------
   Future<Trip?> getTrip(String tripId) async => (await _db.trip(tripId).get()).data();
 
-  Future<InviteCode?> getInviteCode(String code) async =>
-      (await _db.inviteCodes.doc(code.toUpperCase()).get()).data();
+  Future<InviteCode?> getInviteCode(String code) async => (await _db.inviteCodes.doc(code.toUpperCase()).get()).data();
 
   /// Invite code for [access]. Vote access uses the trip's default code; other
   /// levels are created once by the organizer and remembered in
@@ -175,9 +186,7 @@ class TripRepository {
     final members = (await _db.members(tripId).get()).docs.map((d) => d.data()).toList();
     final result = merge([for (final m in members) m.tastes]);
     final profiles = await Future.wait(members.map((m) => _db.publicProfile(m.uid).get()));
-    final languages = <String>{
-      for (final p in profiles) ...?p.data()?.languages,
-    }.toList();
+    final languages = <String>{for (final p in profiles) ...?p.data()?.languages}.toList();
     await _db.trip(tripId).update({
       'mergedTastes': result.merged,
       'tasteConflicts': result.conflicts,
@@ -214,6 +223,7 @@ class TripRepository {
     final match = RegExp(r'([A-HJ-NP-Z2-9]{6})\s*$').firstMatch(raw.trim().toUpperCase());
     return match?.group(1);
   }
+
   static String generateInviteCode([Random? rng]) {
     final r = rng ?? Random.secure();
     return List.generate(6, (_) => _codeAlphabet[r.nextInt(_codeAlphabet.length)]).join();

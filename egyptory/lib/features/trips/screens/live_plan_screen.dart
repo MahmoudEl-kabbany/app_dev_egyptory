@@ -172,29 +172,31 @@ class _LivePlanScreenState extends State<LivePlanScreen> {
           bottomNavigationBar: SafeArea(
             child: Padding(
               padding: const EdgeInsets.fromLTRB(AppSpacing.screen, AppSpacing.sm, AppSpacing.screen, AppSpacing.md),
-              child: Row(children: [
-                if (live.isOrganizer && live.planning) ...[
-                  Expanded(
-                    child: AppButton(
-                      l10n.trips_lockPlan,
-                      variant: AppButtonVariant.navy,
-                      onPressed: () async {
-                        if (await _confirm(l10n.trips_lockConfirm)) await _run(() => _repo.lockPlan(widget.tripId));
-                      },
+              child: Row(
+                children: [
+                  if (live.isOrganizer && live.planning) ...[
+                    Expanded(
+                      child: AppButton(
+                        l10n.trips_lockPlan,
+                        variant: AppButtonVariant.navy,
+                        onPressed: () async {
+                          if (await _confirm(l10n.trips_lockConfirm)) await _run(() => _repo.lockPlan(widget.tripId));
+                        },
+                      ),
                     ),
+                    const SizedBox(width: AppSpacing.md),
+                  ] else
+                    const Spacer(),
+                  CircleIconButton(
+                    icon: Icons.view_timeline_outlined,
+                    size: 54,
+                    background: AppColors.sunGold,
+                    foreground: AppColors.nileNavy,
+                    semanticLabel: l10n.trips_openTimeline,
+                    onPressed: () => context.push(AppRoutes.tripPlan(widget.tripId)),
                   ),
-                  const SizedBox(width: AppSpacing.md),
-                ] else
-                  const Spacer(),
-                CircleIconButton(
-                  icon: Icons.view_timeline_outlined,
-                  size: 54,
-                  background: AppColors.sunGold,
-                  foreground: AppColors.nileNavy,
-                  semanticLabel: l10n.trips_openTimeline,
-                  onPressed: () => context.push(AppRoutes.tripPlan(widget.tripId)),
-                ),
-              ]),
+                ],
+              ),
             ),
           ),
         );
@@ -212,88 +214,115 @@ class _LivePlanScreenState extends State<LivePlanScreen> {
     final conflicts = trip.tasteConflicts;
     return Padding(
       padding: const EdgeInsets.fromLTRB(AppSpacing.screen, 0, AppSpacing.screen, AppSpacing.sm),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Expanded(
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              PosterTitle('${l10n.trips_dayN(_day + 1)} · ${live.cityName(context.lang)}', size: 46, maxLines: 2),
-              Text('${tripDateRange(trip, context.lang)} · ${l10n.trips_memberCount(trip.memberIds.length)}',
-                  style: text.bodyMedium?.copyWith(color: AppColors.inkMuted)),
-            ]),
-          ),
-          const SizedBox(width: AppSpacing.sm),
-          Padding(
-            padding: const EdgeInsets.only(top: AppSpacing.sm),
-            child: live.planning
-                ? Pill(l10n.trips_live.toUpperCase(), background: AppColors.lapisBlue, foreground: AppColors.white)
-                : trip.status == TripStatus.locked
-                    ? Pill(l10n.trips_locked, background: AppColors.nileNavy, foreground: AppColors.sunGold, icon: Icons.lock)
-                    : const SizedBox.shrink(),
-          ),
-          const SizedBox(width: AppSpacing.sm),
-          Padding(
-            padding: const EdgeInsets.only(top: AppSpacing.xs),
-            child: AvatarStack(names: [for (final u in trip.memberIds) _names[u] ?? '?'], size: 36),
-          ),
-        ]),
-        if (trip.dayCount > 1) ...[
-          const SizedBox(height: AppSpacing.md),
-          DayCircles(count: trip.dayCount, selected: _day + 1, onChanged: (d) => setState(() => _day = d - 1)),
-        ],
-        if (match != null || conflicts.isNotEmpty) ...[
-          const SizedBox(height: AppSpacing.md),
-          AppCard(
-            tone: AppCardTone.soft,
-            child: Row(children: [
-              if (match != null) ...[
-                MatchBadge(percent: match, style: MatchBadgeStyle.circle),
-                const SizedBox(width: AppSpacing.md),
-              ],
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
               Expanded(
-                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text(conflicts.isEmpty ? l10n.trips_groupMatch : l10n.trips_conflicts(conflicts.length),
-                      style: text.titleMedium),
-                  Text(conflicts.isEmpty ? l10n.trips_groupHappy : conflicts.join(' · '),
-                      style: text.bodyMedium?.copyWith(color: AppColors.inkMuted)),
-                ]),
-              ),
-              // Fix it: rebuild the day from the timeline (editors only).
-              if (conflicts.isNotEmpty && live.canEdit) ...[
-                const SizedBox(width: AppSpacing.sm),
-                AppButton(
-                  l10n.trips_fixIt,
-                  variant: AppButtonVariant.navy,
-                  size: AppButtonSize.compact,
-                  expand: false,
-                  onPressed: () => context.push(AppRoutes.tripPlan(widget.tripId)),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    PosterTitle('${l10n.trips_dayN(_day + 1)} · ${live.cityName(context.lang)}', size: 46, maxLines: 2),
+                    Text(
+                      '${tripDateRange(trip, context.lang)} · ${l10n.trips_memberCount(trip.memberIds.length)}',
+                      style: text.bodyMedium?.copyWith(color: AppColors.inkMuted),
+                    ),
+                  ],
                 ),
-              ],
-            ]),
-          ),
-        ],
-        if (trip.status == TripStatus.completed) ...[
-          const SizedBox(height: AppSpacing.md),
-          AppCard(
-            tone: AppCardTone.highlight,
-            child: Row(children: [
-              const Icon(Icons.star_rounded, color: AppColors.deepGold),
-              const SizedBox(width: AppSpacing.sm),
-              Expanded(child: Text(l10n.trips_completedBanner, style: text.titleSmall)),
-              AppButton(
-                l10n.trips_rateTrip,
-                variant: AppButtonVariant.outline,
-                size: AppButtonSize.compact,
-                expand: false,
-                onPressed: () => context.push(AppRoutes.tripFeedback(widget.tripId)),
               ),
-            ]),
+              const SizedBox(width: AppSpacing.sm),
+              Padding(
+                padding: const EdgeInsets.only(top: AppSpacing.sm),
+                child: live.planning
+                    ? Pill(l10n.trips_live.toUpperCase(), background: AppColors.lapisBlue, foreground: AppColors.white)
+                    : trip.status == TripStatus.locked
+                    ? Pill(
+                        l10n.trips_locked,
+                        background: AppColors.nileNavy,
+                        foreground: AppColors.sunGold,
+                        icon: Icons.lock,
+                      )
+                    : const SizedBox.shrink(),
+              ),
+              const SizedBox(width: AppSpacing.sm),
+              Padding(
+                padding: const EdgeInsets.only(top: AppSpacing.xs),
+                child: AvatarStack(names: [for (final u in trip.memberIds) _names[u] ?? '?'], size: 36),
+              ),
+            ],
           ),
+          if (trip.dayCount > 1) ...[
+            const SizedBox(height: AppSpacing.md),
+            DayCircles(count: trip.dayCount, selected: _day + 1, onChanged: (d) => setState(() => _day = d - 1)),
+          ],
+          if (match != null || conflicts.isNotEmpty) ...[
+            const SizedBox(height: AppSpacing.md),
+            AppCard(
+              tone: AppCardTone.soft,
+              child: Row(
+                children: [
+                  if (match != null) ...[
+                    MatchBadge(percent: match, style: MatchBadgeStyle.circle),
+                    const SizedBox(width: AppSpacing.md),
+                  ],
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          conflicts.isEmpty ? l10n.trips_groupMatch : l10n.trips_conflicts(conflicts.length),
+                          style: text.titleMedium,
+                        ),
+                        Text(
+                          conflicts.isEmpty ? l10n.trips_groupHappy : conflicts.join(' · '),
+                          style: text.bodyMedium?.copyWith(color: AppColors.inkMuted),
+                        ),
+                      ],
+                    ),
+                  ),
+                  // Fix it: rebuild the day from the timeline (editors only).
+                  if (conflicts.isNotEmpty && live.canEdit) ...[
+                    const SizedBox(width: AppSpacing.sm),
+                    AppButton(
+                      l10n.trips_fixIt,
+                      variant: AppButtonVariant.navy,
+                      size: AppButtonSize.compact,
+                      expand: false,
+                      onPressed: () => context.push(AppRoutes.tripPlan(widget.tripId)),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          ],
+          if (trip.status == TripStatus.completed) ...[
+            const SizedBox(height: AppSpacing.md),
+            AppCard(
+              tone: AppCardTone.highlight,
+              child: Row(
+                children: [
+                  const Icon(Icons.star_rounded, color: AppColors.deepGold),
+                  const SizedBox(width: AppSpacing.sm),
+                  Expanded(child: Text(l10n.trips_completedBanner, style: text.titleSmall)),
+                  AppButton(
+                    l10n.trips_rateTrip,
+                    variant: AppButtonVariant.outline,
+                    size: AppButtonSize.compact,
+                    expand: false,
+                    onPressed: () => context.push(AppRoutes.tripFeedback(widget.tripId)),
+                  ),
+                ],
+              ),
+            ),
+          ],
+          if (!live.canVote && live.planning) ...[
+            const SizedBox(height: AppSpacing.sm),
+            Text(l10n.trips_viewOnly, style: text.bodySmall),
+          ],
         ],
-        if (!live.canVote && live.planning) ...[
-          const SizedBox(height: AppSpacing.sm),
-          Text(l10n.trips_viewOnly, style: text.bodySmall),
-        ],
-      ]),
+      ),
     );
   }
 
@@ -344,7 +373,13 @@ class _LivePlanScreenState extends State<LivePlanScreen> {
           onTap: () => context.push(AppRoutes.place(s.placeId)),
           onBoost: live.canVote ? () => _vote(live, s, VoteType.boost, v) : null,
           onVeto: live.canVote ? () => _vote(live, s, VoteType.veto, v) : null,
-          onRemove: live.canEdit ? () => _saveDay(live, [...day]..removeWhere((x) => x.id == s.id)) : null,
+          onRemove: live.canEdit
+              ? () async {
+                  if (await _confirm('${context.l10n.trips_removeStop}: ${s.placeName}?')) {
+                    await _saveDay(live, [...day]..removeWhere((x) => x.id == s.id));
+                  }
+                }
+              : null,
           dragHandle: live.canEdit ? ReorderableDragStartListener(index: index, child: const StopDragHandle()) : null,
         ),
       );

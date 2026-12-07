@@ -269,6 +269,7 @@
   "trips_openTimeline": "Day timeline",
   "trips_moreActions": "More",
   "trips_completedShort": "Done",
+  "trips_planTrip": "Plan your trip",
   "trips_public": "Public plan",
   "trips_publicHint": "Travelers can find this plan and ask to join.",
   "trips_limits": "Who can ask to join",
