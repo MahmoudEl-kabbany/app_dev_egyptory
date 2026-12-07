@@ -1,0 +1,317 @@
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
+
+import '../../../core/models/models.dart';
+import '../../../core/router/routes.dart';
+import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_radius.dart';
+import '../../../core/theme/app_spacing.dart';
+import '../../../core/theme/app_text_styles.dart';
+import '../../../core/widgets/widgets.dart';
+import '../data/city_themes.dart';
+import '../data/egypt_paths.dart';
+import '../data/places_repository.dart';
+import '../data/poster_looks.dart';
+import '../widgets/hub_place_card.dart';
+import '../widgets/theme_circle.dart';
+
+/// "Explore today" is not built yet (the route is a placeholder): the hub's
+/// button shows "Coming soon" instead. Flip this to true when it is.
+const bool exploreTodayReady = false;
+
+/// Height of the hero art in the wireframe (CityHub.png), below the status bar.
+const double _heroHeight = 362;
+
+/// How far the white card slides up over the hero.
+const double _cardOverlap = 30;
+
+/// What the hub shows: the city document (may be missing) and its places.
+class _HubData {
+  const _HubData(this.city, this.places);
+
+  final City? city;
+  final List<Place> places;
+}
+
+/// OWNER: Rana Ali. City hub (CityHub.png), `/explore/city/:cityId`.
+///
+/// Hero poster with the big city name, a white card with the Arabic name and
+/// the number of places, theme filters built from the city's own places, three
+/// shortcuts (Plan trip, Snap, Explore today), the list of places and the gold
+/// "Start a trip" button. A city without places shows an empty state with only
+/// the back button.
+class CityHubScreen extends StatefulWidget {
+  const CityHubScreen({super.key, required this.cityId, this.now});
+
+  final String cityId;
+
+  /// The clock for "Open now" (tests pass a fixed time).
+  final DateTime Function()? now;
+
+  @override
+  State<CityHubScreen> createState() => _CityHubScreenState();
+}
+
+class _CityHubScreenState extends State<CityHubScreen> {
+  late Future<_HubData> _data;
+  CityTheme? _theme;
+
+  @override
+  void initState() {
+    super.initState();
+    _data = _load();
+  }
+
+  Future<_HubData> _load() async {
+    final repo = context.read<PlacesRepository>();
+    final results = await Future.wait<Object?>([repo.getCity(widget.cityId), repo.getPlacesInCity(widget.cityId)]);
+    return _HubData(results[0] as City?, results[1]! as List<Place>);
+  }
+
+  void _retry() {
+    setState(() {
+      _data = _load();
+    });
+  }
+
+  void _back() => context.canPop() ? context.pop() : context.go(AppRoutes.explore);
+
+  void _planTrip() => context.push(AppRoutes.newTrip(cityId: widget.cityId));
+
+  void _snap() => context.push(AppRoutes.snap);
+
+  void _today() {
+    if (exploreTodayReady) {
+      context.push(AppRoutes.exploreToday);
+    } else {
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(content: Text(context.l10n.common_comingSoon)));
+    }
+  }
+
+  /// The city's names: its document, else the governorate list, else the id.
+  (String, String) _names(City? city) {
+    if (city != null) return (city.nameEn, city.nameAr);
+    final g = egyptGovernorates.where((g) => g.cityId == widget.cityId).firstOrNull;
+    if (g != null) return (g.nameEn, g.nameAr);
+    final id = widget.cityId;
+    return (id.isEmpty ? id : id[0].toUpperCase() + id.substring(1), '');
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<_HubData>(
+      future: _data,
+      builder: (context, snap) {
+        if (snap.hasError) return _Plain(onBack: _back, child: ErrorView(error: snap.error, onRetry: _retry));
+        if (!snap.hasData) return _Plain(onBack: _back, child: const LoadingView());
+        final data = snap.data!;
+        final (name, nameAr) = _names(data.city);
+        if (data.places.isEmpty) {
+          return _Plain(
+            onBack: _back,
+            child: EmptyState(message: context.l10n.explore_hubEmpty(name), icon: Icons.explore_outlined),
+          );
+        }
+        return _content(context, data, name, nameAr);
+      },
+    );
+  }
+
+  Widget _content(BuildContext context, _HubData data, String name, String nameAr) {
+    final l10n = context.l10n;
+    final themes = themesFor(data.places);
+    // A theme chosen earlier that this city no longer has (after a retry) is dropped.
+    final selected = themes.contains(_theme) ? _theme : null;
+    final shown = orderForHub(selected == null ? data.places : data.places.where(selected.matches));
+    final now = (widget.now ?? DateTime.now)();
+    final posterAsset = data.city?.posterAsset;
+    final look = posterLooks[widget.cityId] ?? defaultPosterLook;
+    final inset = MediaQuery.paddingOf(context).top;
+    final heroHeight = _heroHeight + inset;
+
+    return Scaffold(
+      backgroundColor: AppColors.white,
+      body: SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // The hero is drawn `_cardOverlap` taller than its slot: the white card below paints over the extra.
+            SizedBox(
+              height: heroHeight - _cardOverlap,
+              child: OverflowBox(
+                alignment: Alignment.topCenter,
+                minHeight: heroHeight,
+                maxHeight: heroHeight,
+                child: SizedBox(
+                  height: heroHeight,
+                  child: Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      PosterBackdrop(image: posterAsset == null ? null : AssetImage(posterAsset), art: look.art),
+                      PositionedDirectional(
+                        start: 18,
+                        end: 18,
+                        top: inset + 52,
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          alignment: AlignmentDirectional.centerStart,
+                          child: Text(
+                            AppTextStyles.upper('en', name),
+                            maxLines: 1,
+                            style: AppTextStyles.headline('en', size: 150, color: AppColors.sunGold, letterSpacing: 3).copyWith(height: 0.9),
+                          ),
+                        ),
+                      ),
+                      PositionedDirectional(top: inset + 16, start: 16, child: BackCircleButton(onPressed: _back)),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            DecoratedBox(
+              decoration: const BoxDecoration(
+                color: AppColors.white,
+                borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.hero)),
+              ),
+              child: Padding(
+                padding: const EdgeInsetsDirectional.fromSTEB(AppSpacing.screen, 18, AppSpacing.screen, AppSpacing.lg),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
+                        Expanded(
+                          child: nameAr.isEmpty
+                              ? const SizedBox.shrink()
+                              : Align(
+                                  alignment: AlignmentDirectional.centerStart,
+                                  // 38px Reem Kufi: `display` draws at 0.8 of the size it is given.
+                                  child: ArabicText(nameAr, display: true, size: 38 / 0.8, maxLines: 1, height: 1.0),
+                                ),
+                        ),
+                        const SizedBox(width: 8),
+                        Pill(
+                          l10n.explore_hubPlaceCount(data.places.length),
+                          background: AppColors.skyTint,
+                          foreground: AppColors.lapisBlue,
+                        ),
+                      ],
+                    ),
+                    if (themes.isNotEmpty) ...[
+                      const SizedBox(height: AppSpacing.md),
+                      _ThemeRow(
+                        themes: themes,
+                        selected: selected,
+                        onChanged: (t) => setState(() => _theme = t),
+                      ),
+                    ],
+                    const SizedBox(height: AppSpacing.md),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        CircleShortcut(icon: Icons.border_all_outlined, label: l10n.explore_hubPlanTrip, onTap: _planTrip),
+                        CircleShortcut(icon: Icons.photo_camera_outlined, label: l10n.explore_hubSnap, onTap: _snap),
+                        CircleShortcut(icon: Icons.today_outlined, label: l10n.explore_hubToday, onTap: _today),
+                      ],
+                    ),
+                    const SizedBox(height: AppSpacing.md),
+                    SectionTitle(l10n.explore_hubPlacesIn(name)),
+                    for (final p in shown) ...[
+                      HubPlaceCard(
+                        key: ValueKey(p.id),
+                        place: p,
+                        status: openStatus(p, now),
+                        onTap: () => context.push(AppRoutes.place(p.id)),
+                      ),
+                      const SizedBox(height: 12),
+                    ],
+                    const SizedBox(height: 4),
+                    AppButton(l10n.explore_hubStartTrip(name), onPressed: _planTrip),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Up to four theme circles spread like the wireframe's row (76px each, equal
+/// gaps); tapping the selected one clears the filter.
+class _ThemeRow extends StatelessWidget {
+  const _ThemeRow({required this.themes, required this.selected, required this.onChanged});
+
+  final List<CityTheme> themes;
+  final CityTheme? selected;
+  final ValueChanged<CityTheme?> onChanged;
+
+  String _label(CityTheme t, BuildContext context) {
+    final l10n = context.l10n;
+    return switch (t) {
+      CityTheme.islamic => l10n.explore_themeIslamic,
+      CityTheme.coptic => l10n.explore_themeCoptic,
+      CityTheme.pharaonic => l10n.explore_themePharaonic,
+      CityTheme.nile => l10n.explore_themeNile,
+      CityTheme.hiddenGems => l10n.explore_themeHiddenGems,
+      CityTheme.food => l10n.explore_themeFood,
+    };
+  }
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+        builder: (context, box) {
+          // The wireframe spreads four 76px circles across the width.
+          final gap = ((box.maxWidth - maxCityThemes * 76) / (maxCityThemes - 1)).clamp(0.0, 40.0);
+          return Row(
+            children: [
+              for (var i = 0; i < themes.length; i++) ...[
+                if (i > 0) SizedBox(width: gap),
+                ThemeCircle(
+                  icon: themes[i].icon,
+                  label: _label(themes[i], context),
+                  selected: themes[i] == selected,
+                  onTap: () => onChanged(themes[i] == selected ? null : themes[i]),
+                ),
+              ],
+            ],
+          );
+        },
+      );
+}
+
+/// Loading, error and empty states: centred content with only the back button.
+class _Plain extends StatelessWidget {
+  const _Plain({required this.onBack, required this.child});
+
+  final VoidCallback onBack;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+        body: SafeArea(
+          child: Stack(
+            children: [
+              Positioned.fill(child: child),
+              PositionedDirectional(
+                top: 16,
+                start: 16,
+                // The plain page is white, so the back circle is tinted (white would vanish).
+                child: CircleIconButton(
+                  icon: Icons.chevron_left_rounded,
+                  iconSize: 26,
+                  background: AppColors.skyTint,
+                  semanticLabel: context.l10n.common_back,
+                  onPressed: onBack,
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+}
