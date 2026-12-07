@@ -14,6 +14,7 @@ import '../../explore/data/places_repository.dart';
 import '../../explore/widgets/hub_place_card.dart';
 import '../../explore/widgets/place_photo.dart';
 import '../../reviews/widgets/place_reviews_tab.dart';
+import '../../snap/snap_paths.dart';
 
 /// Height of the photo header.
 const double placeHeaderHeight = 300;
@@ -279,7 +280,7 @@ class _SnapListenButtonState extends State<_SnapListenButton> {
                 context.l10n.place_snapListen,
                 key: const ValueKey('placeSnap'),
                 icon: Icons.photo_camera_outlined,
-                onPressed: () => context.push(AppRoutes.snap),
+                onPressed: () => context.push(SnapPaths.forPlace(widget.placeId)),
               ),
               const SizedBox(height: AppSpacing.md - AppSpacing.xs),
             ],

@@ -141,17 +141,17 @@ void main() {
     expect(tester.widget<Pill>(find.byKey(const ValueKey('placeStatus'))).label, 'Closed today');
   });
 
-  testWidgets('Snap & Listen opens /snap, Add to plan opens a trip in its city', (tester) async {
+  testWidgets('Snap & Listen opens /snap for this place, Add to plan opens a trip in its city', (tester) async {
     await pumpPage(tester, FakeRepo(karnak, subs: [hall]));
     await tester.tap(find.byKey(const ValueKey('placeSnap')));
     await tester.pumpAndSettle();
-    expect(visited, ['/snap']);
+    expect(visited, ['/snap?placeId=luxor-karnak']);
     tester.state<NavigatorState>(find.byType(Navigator).first).pop();
     await tester.pumpAndSettle();
     await tester.ensureVisible(find.byKey(const ValueKey('placeAddToPlan')));
     await tester.tap(find.byKey(const ValueKey('placeAddToPlan')));
     await tester.pumpAndSettle();
-    expect(visited, ['/snap', '/trips/new?cityId=luxor']);
+    expect(visited, ['/snap?placeId=luxor-karnak', '/trips/new?cityId=luxor']);
   });
 
   testWidgets('a place that does not exist: a message and the back button', (tester) async {

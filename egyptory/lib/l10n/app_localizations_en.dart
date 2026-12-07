@@ -301,6 +301,257 @@ class AppLocalizationsEn extends AppLocalizations {
   String get snap_title => 'Snap and Listen';
 
   @override
+  String snap_gpsPill(String place, String distance) {
+    return 'GPS · $place · $distance';
+  }
+
+  @override
+  String snap_gpsPillSimulated(String place, String distance) {
+    return 'GPS · $place · $distance (simulated)';
+  }
+
+  @override
+  String snap_meters(int meters) {
+    return '$meters m';
+  }
+
+  @override
+  String snap_km(String km) {
+    return '$km km';
+  }
+
+  @override
+  String get snap_close => 'Close';
+
+  @override
+  String get snap_takePhoto => 'Take photo';
+
+  @override
+  String get snap_chooseGallery => 'Choose from gallery';
+
+  @override
+  String get snap_captureHint =>
+      'Take or choose a photo of what is in front of you.';
+
+  @override
+  String get snap_thingsHere => 'Things to snap here';
+
+  @override
+  String get snap_thingsHereHint => 'Or tap one to listen without a photo.';
+
+  @override
+  String get snap_howTitle => 'How it works';
+
+  @override
+  String get snap_step1 => 'Snap what\'s in front of you';
+
+  @override
+  String get snap_step2 => 'We match it to our notes';
+
+  @override
+  String get snap_step3 => 'Listen in English or Arabic';
+
+  @override
+  String get snap_identifying => 'Looking at your photo…';
+
+  @override
+  String get snap_isThis => 'Is this...?';
+
+  @override
+  String get snap_aiPill => 'AI · from curated notes';
+
+  @override
+  String snap_matchChip(String name, int percent) {
+    return '$name? $percent%';
+  }
+
+  @override
+  String get snap_hintField => 'Add a hint: Hathor columns';
+
+  @override
+  String get snap_mic => 'Speak a hint';
+
+  @override
+  String get snap_micUnavailable => 'The microphone is not available.';
+
+  @override
+  String get snap_identifyLimit =>
+      'Today\'s AI limit is reached. Pick what you see.';
+
+  @override
+  String get snap_identifyFailed =>
+      'We could not identify the photo. Pick what you see.';
+
+  @override
+  String get snap_noneNotMonument =>
+      'This doesn\'t look like a monument. Point the camera at what you want to hear about, or pick it below.';
+
+  @override
+  String get snap_noneUnclear =>
+      'The photo is too dark or blurry to tell. Try another photo, or pick it below.';
+
+  @override
+  String get snap_noneOther =>
+      'We have no notes for what this shows. If it\'s one of these, tap it, or add a hint.';
+
+  @override
+  String get snap_noneGeneric =>
+      'We couldn\'t tell what this is. Tap one of these, or add a hint to help.';
+
+  @override
+  String get snap_unsure =>
+      'We\'re not sure. Is it one of these? Tap it, or add a hint.';
+
+  @override
+  String get snap_tryAnother => 'Try another photo';
+
+  @override
+  String get snap_play => 'Play';
+
+  @override
+  String get snap_stop => 'Stop';
+
+  @override
+  String get snap_short => '30 s';
+
+  @override
+  String get snap_deep => 'Go deeper';
+
+  @override
+  String get snap_langEn => 'EN';
+
+  @override
+  String get snap_langAr => 'عربي';
+
+  @override
+  String get snap_wrongMatch => 'Wrong match? Tell us what it is';
+
+  @override
+  String get snap_noVoiceEn =>
+      'This device has no English voice, so here is the text.';
+
+  @override
+  String get snap_noVoiceAr =>
+      'This device has no Arabic voice, so here is the text.';
+
+  @override
+  String get snap_fallbackLimit =>
+      'Today\'s AI limit is reached, so this is read from the curated notes.';
+
+  @override
+  String get snap_fallbackFailed =>
+      'The AI is not available right now, so this is read from the curated notes.';
+
+  @override
+  String get snap_noFacts => 'There are no curated notes for this yet.';
+
+  @override
+  String get snap_nothingHere => 'Nothing to identify here yet';
+
+  @override
+  String get snap_needsLocation => 'We don\'t know where you are yet.';
+
+  @override
+  String get snap_openMap => 'Open the map';
+
+  @override
+  String get snap_wrongTitle => 'What is it?';
+
+  @override
+  String get snap_wrongNote => 'Tell us more (optional)';
+
+  @override
+  String get snap_wrongSend => 'Send';
+
+  @override
+  String get snap_wrongThanks => 'Thanks! We\'ll check it.';
+
+  @override
+  String get snap_wrongFailed => 'Could not send. Try again.';
+
+  @override
+  String get snap_locTitle => 'Choose where you are';
+
+  @override
+  String get snap_locSearch => 'Search places';
+
+  @override
+  String snap_locFound(String place, String distance) {
+    return '$place · $distance';
+  }
+
+  @override
+  String snap_locThings(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count things to identify here',
+      one: '1 thing to identify here',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get snap_locNothing => 'Nothing to identify here';
+
+  @override
+  String snap_locNearest(String place, String distance) {
+    return 'Nearest: $place, $distance';
+  }
+
+  @override
+  String get snap_locUseSpot => 'Use this spot';
+
+  @override
+  String get snap_locUseReal => 'Use my real location';
+
+  @override
+  String snap_locWalkTo(String place) {
+    return 'Walk to $place';
+  }
+
+  @override
+  String get snap_locYou => 'You';
+
+  @override
+  String get snap_locFinding => 'Finding your location…';
+
+  @override
+  String get snap_locFindingHint =>
+      'Meanwhile, search a place above or tap the map.';
+
+  @override
+  String get snap_locAttribution => '© OpenStreetMap contributors';
+
+  @override
+  String get snap_warmTitle => 'Warm narration cache';
+
+  @override
+  String get snap_warmIntro =>
+      'Pick a place to generate and cache its English and Arabic narrations (30 s and Go deeper). Each new one counts toward today\'s AI limit.';
+
+  @override
+  String snap_warmThings(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sub-elements',
+      one: '1 sub-element',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String snap_warmProgress(int done, int total) {
+    return '$done of $total…';
+  }
+
+  @override
+  String snap_warmResult(int ok, int total) {
+    return '$ok of $total ready';
+  }
+
+  @override
   String get ui_show => 'Show';
 
   @override

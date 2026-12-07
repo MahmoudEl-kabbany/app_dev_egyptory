@@ -632,6 +632,408 @@ abstract class AppLocalizations {
   /// **'Snap and Listen'**
   String get snap_title;
 
+  /// No description provided for @snap_gpsPill.
+  ///
+  /// In en, this message translates to:
+  /// **'GPS · {place} · {distance}'**
+  String snap_gpsPill(String place, String distance);
+
+  /// No description provided for @snap_gpsPillSimulated.
+  ///
+  /// In en, this message translates to:
+  /// **'GPS · {place} · {distance} (simulated)'**
+  String snap_gpsPillSimulated(String place, String distance);
+
+  /// No description provided for @snap_meters.
+  ///
+  /// In en, this message translates to:
+  /// **'{meters} m'**
+  String snap_meters(int meters);
+
+  /// No description provided for @snap_km.
+  ///
+  /// In en, this message translates to:
+  /// **'{km} km'**
+  String snap_km(String km);
+
+  /// No description provided for @snap_close.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get snap_close;
+
+  /// No description provided for @snap_takePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Take photo'**
+  String get snap_takePhoto;
+
+  /// No description provided for @snap_chooseGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from gallery'**
+  String get snap_chooseGallery;
+
+  /// No description provided for @snap_captureHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Take or choose a photo of what is in front of you.'**
+  String get snap_captureHint;
+
+  /// No description provided for @snap_thingsHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Things to snap here'**
+  String get snap_thingsHere;
+
+  /// No description provided for @snap_thingsHereHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Or tap one to listen without a photo.'**
+  String get snap_thingsHereHint;
+
+  /// No description provided for @snap_howTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How it works'**
+  String get snap_howTitle;
+
+  /// No description provided for @snap_step1.
+  ///
+  /// In en, this message translates to:
+  /// **'Snap what\'s in front of you'**
+  String get snap_step1;
+
+  /// No description provided for @snap_step2.
+  ///
+  /// In en, this message translates to:
+  /// **'We match it to our notes'**
+  String get snap_step2;
+
+  /// No description provided for @snap_step3.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen in English or Arabic'**
+  String get snap_step3;
+
+  /// No description provided for @snap_identifying.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking at your photo…'**
+  String get snap_identifying;
+
+  /// No description provided for @snap_isThis.
+  ///
+  /// In en, this message translates to:
+  /// **'Is this...?'**
+  String get snap_isThis;
+
+  /// No description provided for @snap_aiPill.
+  ///
+  /// In en, this message translates to:
+  /// **'AI · from curated notes'**
+  String get snap_aiPill;
+
+  /// No description provided for @snap_matchChip.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}? {percent}%'**
+  String snap_matchChip(String name, int percent);
+
+  /// No description provided for @snap_hintField.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a hint: Hathor columns'**
+  String get snap_hintField;
+
+  /// No description provided for @snap_mic.
+  ///
+  /// In en, this message translates to:
+  /// **'Speak a hint'**
+  String get snap_mic;
+
+  /// No description provided for @snap_micUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'The microphone is not available.'**
+  String get snap_micUnavailable;
+
+  /// No description provided for @snap_identifyLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s AI limit is reached. Pick what you see.'**
+  String get snap_identifyLimit;
+
+  /// No description provided for @snap_identifyFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not identify the photo. Pick what you see.'**
+  String get snap_identifyFailed;
+
+  /// No description provided for @snap_noneNotMonument.
+  ///
+  /// In en, this message translates to:
+  /// **'This doesn\'t look like a monument. Point the camera at what you want to hear about, or pick it below.'**
+  String get snap_noneNotMonument;
+
+  /// No description provided for @snap_noneUnclear.
+  ///
+  /// In en, this message translates to:
+  /// **'The photo is too dark or blurry to tell. Try another photo, or pick it below.'**
+  String get snap_noneUnclear;
+
+  /// No description provided for @snap_noneOther.
+  ///
+  /// In en, this message translates to:
+  /// **'We have no notes for what this shows. If it\'s one of these, tap it, or add a hint.'**
+  String get snap_noneOther;
+
+  /// No description provided for @snap_noneGeneric.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t tell what this is. Tap one of these, or add a hint to help.'**
+  String get snap_noneGeneric;
+
+  /// No description provided for @snap_unsure.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'re not sure. Is it one of these? Tap it, or add a hint.'**
+  String get snap_unsure;
+
+  /// No description provided for @snap_tryAnother.
+  ///
+  /// In en, this message translates to:
+  /// **'Try another photo'**
+  String get snap_tryAnother;
+
+  /// No description provided for @snap_play.
+  ///
+  /// In en, this message translates to:
+  /// **'Play'**
+  String get snap_play;
+
+  /// No description provided for @snap_stop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get snap_stop;
+
+  /// No description provided for @snap_short.
+  ///
+  /// In en, this message translates to:
+  /// **'30 s'**
+  String get snap_short;
+
+  /// No description provided for @snap_deep.
+  ///
+  /// In en, this message translates to:
+  /// **'Go deeper'**
+  String get snap_deep;
+
+  /// No description provided for @snap_langEn.
+  ///
+  /// In en, this message translates to:
+  /// **'EN'**
+  String get snap_langEn;
+
+  /// No description provided for @snap_langAr.
+  ///
+  /// In en, this message translates to:
+  /// **'عربي'**
+  String get snap_langAr;
+
+  /// No description provided for @snap_wrongMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong match? Tell us what it is'**
+  String get snap_wrongMatch;
+
+  /// No description provided for @snap_noVoiceEn.
+  ///
+  /// In en, this message translates to:
+  /// **'This device has no English voice, so here is the text.'**
+  String get snap_noVoiceEn;
+
+  /// No description provided for @snap_noVoiceAr.
+  ///
+  /// In en, this message translates to:
+  /// **'This device has no Arabic voice, so here is the text.'**
+  String get snap_noVoiceAr;
+
+  /// No description provided for @snap_fallbackLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s AI limit is reached, so this is read from the curated notes.'**
+  String get snap_fallbackLimit;
+
+  /// No description provided for @snap_fallbackFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The AI is not available right now, so this is read from the curated notes.'**
+  String get snap_fallbackFailed;
+
+  /// No description provided for @snap_noFacts.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no curated notes for this yet.'**
+  String get snap_noFacts;
+
+  /// No description provided for @snap_nothingHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to identify here yet'**
+  String get snap_nothingHere;
+
+  /// No description provided for @snap_needsLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'We don\'t know where you are yet.'**
+  String get snap_needsLocation;
+
+  /// No description provided for @snap_openMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the map'**
+  String get snap_openMap;
+
+  /// No description provided for @snap_wrongTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What is it?'**
+  String get snap_wrongTitle;
+
+  /// No description provided for @snap_wrongNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us more (optional)'**
+  String get snap_wrongNote;
+
+  /// No description provided for @snap_wrongSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get snap_wrongSend;
+
+  /// No description provided for @snap_wrongThanks.
+  ///
+  /// In en, this message translates to:
+  /// **'Thanks! We\'ll check it.'**
+  String get snap_wrongThanks;
+
+  /// No description provided for @snap_wrongFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not send. Try again.'**
+  String get snap_wrongFailed;
+
+  /// No description provided for @snap_locTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose where you are'**
+  String get snap_locTitle;
+
+  /// No description provided for @snap_locSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search places'**
+  String get snap_locSearch;
+
+  /// No description provided for @snap_locFound.
+  ///
+  /// In en, this message translates to:
+  /// **'{place} · {distance}'**
+  String snap_locFound(String place, String distance);
+
+  /// No description provided for @snap_locThings.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 thing to identify here} other{{count} things to identify here}}'**
+  String snap_locThings(int count);
+
+  /// No description provided for @snap_locNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to identify here'**
+  String get snap_locNothing;
+
+  /// No description provided for @snap_locNearest.
+  ///
+  /// In en, this message translates to:
+  /// **'Nearest: {place}, {distance}'**
+  String snap_locNearest(String place, String distance);
+
+  /// No description provided for @snap_locUseSpot.
+  ///
+  /// In en, this message translates to:
+  /// **'Use this spot'**
+  String get snap_locUseSpot;
+
+  /// No description provided for @snap_locUseReal.
+  ///
+  /// In en, this message translates to:
+  /// **'Use my real location'**
+  String get snap_locUseReal;
+
+  /// No description provided for @snap_locWalkTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Walk to {place}'**
+  String snap_locWalkTo(String place);
+
+  /// No description provided for @snap_locYou.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get snap_locYou;
+
+  /// No description provided for @snap_locFinding.
+  ///
+  /// In en, this message translates to:
+  /// **'Finding your location…'**
+  String get snap_locFinding;
+
+  /// No description provided for @snap_locFindingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Meanwhile, search a place above or tap the map.'**
+  String get snap_locFindingHint;
+
+  /// No description provided for @snap_locAttribution.
+  ///
+  /// In en, this message translates to:
+  /// **'© OpenStreetMap contributors'**
+  String get snap_locAttribution;
+
+  /// No description provided for @snap_warmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Warm narration cache'**
+  String get snap_warmTitle;
+
+  /// No description provided for @snap_warmIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a place to generate and cache its English and Arabic narrations (30 s and Go deeper). Each new one counts toward today\'s AI limit.'**
+  String get snap_warmIntro;
+
+  /// No description provided for @snap_warmThings.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 sub-element} other{{count} sub-elements}}'**
+  String snap_warmThings(int count);
+
+  /// No description provided for @snap_warmProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total}…'**
+  String snap_warmProgress(int done, int total);
+
+  /// No description provided for @snap_warmResult.
+  ///
+  /// In en, this message translates to:
+  /// **'{ok} of {total} ready'**
+  String snap_warmResult(int ok, int total);
+
   /// No description provided for @ui_show.
   ///
   /// In en, this message translates to:
