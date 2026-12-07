@@ -19,6 +19,11 @@ abstract final class AppButtonStyles {
 
   static WidgetStateProperty<T> _all<T>(T v) => WidgetStatePropertyAll<T>(v);
 
+  /// Draws no extra background. Navy and white set this so they don't inherit
+  /// the gold painter from the theme's `filledButtonTheme` (a null field in a
+  /// widget's style falls back to the theme's).
+  static Widget _noBackground(BuildContext context, Set<WidgetState> states, Widget? child) => child ?? const SizedBox.shrink();
+
   static ButtonStyle _base(String lang, double height, double fontSize, double hPad) => ButtonStyle(
         elevation: _all(0),
         shadowColor: _all(Colors.transparent),
@@ -63,6 +68,7 @@ abstract final class AppButtonStyles {
           (s) => s.contains(WidgetState.disabled) ? AppColors.hint : AppColors.sunGold,
         ),
         overlayColor: _all(AppColors.sunGold.withValues(alpha: 0.12)),
+        backgroundBuilder: _noBackground,
       );
 
   /// White fill with navy text (on dark photo overlays: "Veto").
@@ -73,6 +79,7 @@ abstract final class AppButtonStyles {
           (s) => s.contains(WidgetState.disabled) ? AppColors.hint : AppColors.nileNavy,
         ),
         overlayColor: _all(AppColors.nileNavy.withValues(alpha: 0.08)),
+        backgroundBuilder: _noBackground,
       );
 
   /// Navy outline on white ("View plan", "Reject", "Sign in").
