@@ -15,13 +15,18 @@ import '../../../core/widgets/widgets.dart';
 import '../../passport/data/check_in_service.dart';
 import '../data/city_status.dart';
 import '../data/egypt_paths.dart';
+import '../data/featured_cities.dart';
 import '../data/places_repository.dart';
 import '../data/poster_looks.dart';
+import '../widgets/city_art_poster.dart';
 import '../widgets/egypt_map.dart';
 import '../widgets/egypt_map_painter.dart' show MapColors;
 
 /// OWNER: Rana Ali. Egypt map home (Main.png): wordmark, headline, the
 /// illustrated map, legend and the featured posters strip.
+///
+/// The strip shows each city's own poster: the featured cities and every city
+/// with places (see featured_cities.dart and poster_looks.dart).
 ///
 /// Status of each city is data-driven (see city_status.dart):
 /// explored from `CheckInService.watchUnlockedCityIds`, available from
@@ -41,7 +46,7 @@ class _ExploreHomeScreenState extends State<ExploreHomeScreen> {
   late final Stream<List<City>> _cities;
   Stream<Set<String>> _unlocked = const Stream.empty();
   String? _uid;
-  late final Future<Set<String>> _available;
+  late final Future<Map<String, int>> _counts;
   late bool _hintSeen;
 
   @override
@@ -50,7 +55,7 @@ class _ExploreHomeScreenState extends State<ExploreHomeScreen> {
     final places = context.read<PlacesRepository>();
     _cities = places.watchCities();
     // Seeded places do not change while the app runs; a failed read means "none yet".
-    _available = places.availableCityIds().catchError((Object _) => <String>{});
+    _counts = places.placeCountsByCity().catchError((Object _) => <String, int>{});
     _hintSeen = context.read<LocalCache>().get<bool>(LocalCache.settingsBox, ExploreHomeScreen.zoomHintSeenKey) ?? false;
   }
 
@@ -93,17 +98,20 @@ class _ExploreHomeScreenState extends State<ExploreHomeScreen> {
           builder: (context, citySnap) => StreamBuilder<Set<String>>(
             stream: _unlocked,
             initialData: const {},
-            builder: (context, unlockedSnap) => FutureBuilder<Set<String>>(
-              future: _available,
+            builder: (context, unlockedSnap) => FutureBuilder<Map<String, int>>(
+              future: _counts,
               initialData: const {},
               builder: (context, availableSnap) {
                 final cities = citySnap.data ?? const <City>[];
                 final explored = unlockedSnap.data ?? const <String>{};
-                final available = availableSnap.data ?? const <String>{};
+                final counts = availableSnap.data ?? const <String, int>{};
+                final available = counts.keys.toSet();
                 final ids = [for (final g in egyptGovernorates) g.cityId];
                 final statuses = resolveCityStatuses(ids, explored: explored, available: available);
                 final names = {for (final g in egyptGovernorates) g.cityId: g.nameEn, for (final c in cities) c.id: c.name(lang)};
-                final featured = cities.where((c) => c.featured).toList()..sort((a, b) => a.order.compareTo(b.order));
+                final featured = featuredCityIds(counts, cities);
+                final cityDocs = {for (final c in cities) c.id: c};
+                final govs = {for (final g in egyptGovernorates) g.cityId: g};
 
                 return SingleChildScrollView(
                   child: Column(
@@ -180,17 +188,15 @@ class _ExploreHomeScreenState extends State<ExploreHomeScreen> {
                           itemCount: featured.length,
                           separatorBuilder: (_, _) => const SizedBox(width: 10),
                           itemBuilder: (context, i) {
-                            final c = featured[i];
-                            final look = posterLooks[c.id] ?? defaultPosterLook;
-                            return CityPosterCard(
-                              name: c.nameEn,
-                              secondaryName: c.nameAr,
-                              art: look.art,
-                              width: 120,
-                              height: 170,
-                              darkText: look.nameColor == AppColors.nileNavy,
-                              secondaryColor: look.arabicColor,
-                              onTap: () => _open(c.id, statuses[c.id] ?? CityStatus.comingSoon, c.name(lang)),
+                            final id = featured[i];
+                            final doc = cityDocs[id];
+                            return CityArtPoster(
+                              key: ValueKey('poster-$id'),
+                              name: doc?.nameEn ?? govs[id]?.nameEn ?? id,
+                              nameAr: doc?.nameAr ?? govs[id]?.nameAr ?? '',
+                              look: posterLookFor(id),
+                              countLabel: (counts[id] ?? 0) > 0 ? l10n.explore_hubPlaceCount(counts[id]!) : null,
+                              onTap: () => _open(id, statuses[id] ?? CityStatus.comingSoon, names[id] ?? id),
                             );
                           },
                         ),
