@@ -518,38 +518,15 @@ void main() {
       expect(note, findsNothing);
     });
 
-    testWidgets('before a photo: the poster art, what can be snapped here, and how it works', (tester) async {
+    testWidgets('before a photo the page is the same everywhere: skyline art and how it works, no place chips', (tester) async {
       final h = Harness(db: await seededDb());
       await pumpApp(tester, h, '/snap?placeId=luxor-karnak');
-      expect(tester.widget<PosterArt>(find.byKey(const ValueKey('snapArt'))).style, PosterArtStyle.temple);
-      expect(find.text('THINGS TO SNAP HERE'), findsOneWidget);
-      for (final id in ['great-hypostyle-hall', 'sacred-lake', 'hatshepsut-obelisk']) {
-        expect(find.byKey(ValueKey('snapChip_$id')), findsOneWidget);
-      }
+      expect(find.byKey(const ValueKey('snapArt')), findsOneWidget);
+      expect(find.byType(EgyptSkylineArt), findsOneWidget);
       expect(find.byKey(const ValueKey('snapHowItWorks')), findsOneWidget);
-    });
-
-    testWidgets('a chip before a photo plays its narration; no hint or "wrong match" without a photo', (tester) async {
-      final h = Harness(db: await seededDb());
-      await pumpApp(tester, h, '/snap?placeId=luxor-karnak');
-      await tester.tap(find.byKey(const ValueKey('snapChip_sacred-lake')));
-      await tester.pumpAndSettle();
-      expect(h.gemini.jsonCalls, 0);
-      expect(titleText(tester), 'SACRED LAKE');
-      expect(find.byKey(const ValueKey('snapHint')), findsNothing);
-      expect(find.byKey(const ValueKey('snapWrong')), findsNothing);
-      expect(find.byKey(const ValueKey('snapGallery')), findsOneWidget, reason: 'a photo can still be taken');
-      await tester.tap(find.byKey(const ValueKey('snapPlay')));
-      await tester.pumpAndSettle();
-      expect(h.player.spoken, ['en:An English narration about it.']);
-    });
-
-    test('Cairo and Giza get the pyramids art, other places the temple', () {
-      const cairo = Place(id: 'c', cityId: 'cairo', nameEn: 'C', nameAr: 'C', location: GeoPoint(0, 0));
-      const luxor = Place(id: 'l', cityId: 'luxor', nameEn: 'L', nameAr: 'L', location: GeoPoint(0, 0));
-      expect(snapArtFor(cairo), PosterArtStyle.pyramids);
-      expect(snapArtFor(luxor), PosterArtStyle.temple);
-      expect(snapArtFor(null), PosterArtStyle.temple);
+      expect(find.byKey(const ValueKey('snapChip_sacred-lake')), findsNothing);
+      await takePhoto(tester);
+      expect(find.byKey(const ValueKey('snapChip_sacred-lake')), findsOneWidget, reason: 'the place chips come with the photo');
     });
 
     testWidgets('tapping a chip picks it without an identify call', (tester) async {

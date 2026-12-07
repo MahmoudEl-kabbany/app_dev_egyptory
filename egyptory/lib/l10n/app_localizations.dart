@@ -680,18 +680,6 @@ abstract class AppLocalizations {
   /// **'Take or choose a photo of what is in front of you.'**
   String get snap_captureHint;
 
-  /// No description provided for @snap_thingsHere.
-  ///
-  /// In en, this message translates to:
-  /// **'Things to snap here'**
-  String get snap_thingsHere;
-
-  /// No description provided for @snap_thingsHereHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Or tap one to listen without a photo.'**
-  String get snap_thingsHereHint;
-
   /// No description provided for @snap_howTitle.
   ///
   /// In en, this message translates to:

@@ -334,12 +334,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Take or choose a photo of what is in front of you.';
 
   @override
-  String get snap_thingsHere => 'Things to snap here';
-
-  @override
-  String get snap_thingsHereHint => 'Or tap one to listen without a photo.';
-
-  @override
   String get snap_howTitle => 'How it works';
 
   @override

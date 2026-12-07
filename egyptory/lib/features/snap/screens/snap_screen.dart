@@ -361,7 +361,7 @@ class _SnapScreenState extends State<SnapScreen> {
         if (photo != null)
           Image.memory(photo, key: const ValueKey('snapPhoto'), fit: BoxFit.cover, gaplessPlayback: true)
         else ...[
-          PosterArt(key: const ValueKey('snapArt'), style: snapArtFor(ctx?.place)),
+          const EgyptSkylineArt(key: ValueKey('snapArt')),
           // Keeps the gold buttons readable over the gold columns.
           if (canCapture) ColoredBox(color: AppColors.nileNavy.withValues(alpha: 0.35)),
         ],
@@ -442,21 +442,11 @@ class _SnapScreenState extends State<SnapScreen> {
       case SnapContextStatus.ready:
         break;
     }
-    if (_photo == null && _selected == null) {
+    if (_photo == null) {
       return [
         _titleRow(l10n.snap_title),
         const SizedBox(height: AppSpacing.sm),
         Text(l10n.snap_captureHint, style: AppTextStyles.body(context.lang, size: 14, color: AppColors.inkMuted, height: 1.4)),
-        const SizedBox(height: AppSpacing.lg),
-        Text(
-          AppTextStyles.upper(context.lang, l10n.snap_thingsHere),
-          key: const ValueKey('snapThingsHere'),
-          style: AppTextStyles.label(context.lang),
-        ),
-        const SizedBox(height: AppSpacing.sm),
-        _candidateChips(ctx),
-        const SizedBox(height: AppSpacing.sm),
-        Text(l10n.snap_thingsHereHint, style: AppTextStyles.body(context.lang, size: 12, color: AppColors.inkMuted)),
         const SizedBox(height: AppSpacing.lg),
         Text(AppTextStyles.upper(context.lang, l10n.snap_howTitle), style: AppTextStyles.label(context.lang)),
         const SizedBox(height: 12),
@@ -586,20 +576,17 @@ class _SnapScreenState extends State<SnapScreen> {
         ),
       const SizedBox(height: AppSpacing.sm),
       _candidateChips(ctx),
-      // The hint and "wrong match" are about a photo: not shown without one.
-      if (_photo != null) ...[
-        const SizedBox(height: 12),
-        PillTextField(
-          key: const ValueKey('snapHint'),
-          hint: l10n.snap_hintField,
-          actionLabel: l10n.snap_mic,
-          controller: _hint,
-          onSubmitted: (t) {
-            if (t.trim().isNotEmpty) _identify(hint: t);
-          },
-          onAction: _mic,
-        ),
-      ],
+      const SizedBox(height: 12),
+      PillTextField(
+        key: const ValueKey('snapHint'),
+        hint: l10n.snap_hintField,
+        actionLabel: l10n.snap_mic,
+        controller: _hint,
+        onSubmitted: (t) {
+          if (t.trim().isNotEmpty) _identify(hint: t);
+        },
+        onAction: _mic,
+      ),
       const SizedBox(height: AppSpacing.md),
       NarrationPlayerRow(playing: _playing, elapsed: _elapsed, total: _total, onToggle: _canPlay && !_narrationLoading ? _togglePlay : null),
       if (fallbackNote != null && !noVoice) _note(fallbackNote, key: const ValueKey('snapFallbackNote')),
@@ -665,23 +652,21 @@ class _SnapScreenState extends State<SnapScreen> {
           ),
         ],
       ),
-      if (_photo != null) ...[
-        const SizedBox(height: 12),
-        Align(
-          alignment: AlignmentDirectional.centerStart,
-          child: InkWell(
-            key: const ValueKey('snapWrong'),
-            onTap: _wrongMatch,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
-              child: Text(
-                l10n.snap_wrongMatch,
-                style: AppTextStyles.body(context.lang, size: 12, weight: FontWeight.w600, color: AppColors.lapisBlue),
-              ),
+      const SizedBox(height: 12),
+      Align(
+        alignment: AlignmentDirectional.centerStart,
+        child: InkWell(
+          key: const ValueKey('snapWrong'),
+          onTap: _wrongMatch,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
+            child: Text(
+              l10n.snap_wrongMatch,
+              style: AppTextStyles.body(context.lang, size: 12, weight: FontWeight.w600, color: AppColors.lapisBlue),
             ),
           ),
         ),
-      ],
+      ),
     ];
   }
 }

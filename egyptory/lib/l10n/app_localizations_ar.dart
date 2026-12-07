@@ -333,12 +333,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get snap_captureHint => 'التقط أو اختر صورة لما أمامك.';
 
   @override
-  String get snap_thingsHere => 'أشياء يمكنك تصويرها هنا';
-
-  @override
-  String get snap_thingsHereHint => 'أو اضغط على أحدها للاستماع دون صورة.';
-
-  @override
   String get snap_howTitle => 'كيف يعمل';
 
   @override
