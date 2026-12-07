@@ -296,6 +296,168 @@ abstract class AppLocalizations {
   /// **'Sign out'**
   String get auth_signOut;
 
+  /// No description provided for @auth_nameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your name to continue.'**
+  String get auth_nameRequired;
+
+  /// No description provided for @auth_finish.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish'**
+  String get auth_finish;
+
+  /// No description provided for @auth_skip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip optional details'**
+  String get auth_skip;
+
+  /// No description provided for @auth_details.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile details'**
+  String get auth_details;
+
+  /// No description provided for @profile_edit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit profile'**
+  String get profile_edit;
+
+  /// No description provided for @profile_privacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile privacy'**
+  String get profile_privacy;
+
+  /// No description provided for @profile_publicHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Other signed-in people can see your name, role and profile photo. Choose which details they can see.'**
+  String get profile_publicHint;
+
+  /// No description provided for @profile_gender.
+  ///
+  /// In en, this message translates to:
+  /// **'Gender'**
+  String get profile_gender;
+
+  /// No description provided for @profile_age.
+  ///
+  /// In en, this message translates to:
+  /// **'Age'**
+  String get profile_age;
+
+  /// No description provided for @profile_birthYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Birth year'**
+  String get profile_birthYear;
+
+  /// No description provided for @profile_yearError.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a four-digit year from 1900 through this year.'**
+  String get profile_yearError;
+
+  /// No description provided for @profile_nationality.
+  ///
+  /// In en, this message translates to:
+  /// **'Nationality'**
+  String get profile_nationality;
+
+  /// No description provided for @profile_languages.
+  ///
+  /// In en, this message translates to:
+  /// **'Spoken languages'**
+  String get profile_languages;
+
+  /// No description provided for @profile_addLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a language'**
+  String get profile_addLanguage;
+
+  /// No description provided for @profile_homeCity.
+  ///
+  /// In en, this message translates to:
+  /// **'Home city'**
+  String get profile_homeCity;
+
+  /// No description provided for @profile_cityUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Cities are unavailable. You can choose one later.'**
+  String get profile_cityUnavailable;
+
+  /// No description provided for @profile_none.
+  ///
+  /// In en, this message translates to:
+  /// **'Not specified'**
+  String get profile_none;
+
+  /// No description provided for @profile_female.
+  ///
+  /// In en, this message translates to:
+  /// **'Female'**
+  String get profile_female;
+
+  /// No description provided for @profile_male.
+  ///
+  /// In en, this message translates to:
+  /// **'Male'**
+  String get profile_male;
+
+  /// No description provided for @profile_choosePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose photo'**
+  String get profile_choosePhoto;
+
+  /// No description provided for @profile_changePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Change photo'**
+  String get profile_changePhoto;
+
+  /// No description provided for @profile_removePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove photo'**
+  String get profile_removePhoto;
+
+  /// No description provided for @profile_saveError.
+  ///
+  /// In en, this message translates to:
+  /// **'Your changes couldn’t be saved. Please try again.'**
+  String get profile_saveError;
+
+  /// No description provided for @profile_photoError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t open this photo. Try a different image.'**
+  String get profile_photoError;
+
+  /// No description provided for @profile_photoCleanup.
+  ///
+  /// In en, this message translates to:
+  /// **'Your profile was saved. Retry to finish removing the old photo.'**
+  String get profile_photoCleanup;
+
+  /// No description provided for @profile_search.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get profile_search;
+
+  /// No description provided for @profile_clear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear selection'**
+  String get profile_clear;
+
   /// No description provided for @settings_title.
   ///
   /// In en, this message translates to:

@@ -109,6 +109,93 @@ class AppLocalizationsEn extends AppLocalizations {
   String get auth_signOut => 'Sign out';
 
   @override
+  String get auth_nameRequired => 'Enter your name to continue.';
+
+  @override
+  String get auth_finish => 'Finish';
+
+  @override
+  String get auth_skip => 'Skip optional details';
+
+  @override
+  String get auth_details => 'Profile details';
+
+  @override
+  String get profile_edit => 'Edit profile';
+
+  @override
+  String get profile_privacy => 'Profile privacy';
+
+  @override
+  String get profile_publicHint =>
+      'Other signed-in people can see your name, role and profile photo. Choose which details they can see.';
+
+  @override
+  String get profile_gender => 'Gender';
+
+  @override
+  String get profile_age => 'Age';
+
+  @override
+  String get profile_birthYear => 'Birth year';
+
+  @override
+  String get profile_yearError =>
+      'Enter a four-digit year from 1900 through this year.';
+
+  @override
+  String get profile_nationality => 'Nationality';
+
+  @override
+  String get profile_languages => 'Spoken languages';
+
+  @override
+  String get profile_addLanguage => 'Add a language';
+
+  @override
+  String get profile_homeCity => 'Home city';
+
+  @override
+  String get profile_cityUnavailable =>
+      'Cities are unavailable. You can choose one later.';
+
+  @override
+  String get profile_none => 'Not specified';
+
+  @override
+  String get profile_female => 'Female';
+
+  @override
+  String get profile_male => 'Male';
+
+  @override
+  String get profile_choosePhoto => 'Choose photo';
+
+  @override
+  String get profile_changePhoto => 'Change photo';
+
+  @override
+  String get profile_removePhoto => 'Remove photo';
+
+  @override
+  String get profile_saveError =>
+      'Your changes couldn’t be saved. Please try again.';
+
+  @override
+  String get profile_photoError =>
+      'Couldn’t open this photo. Try a different image.';
+
+  @override
+  String get profile_photoCleanup =>
+      'Your profile was saved. Retry to finish removing the old photo.';
+
+  @override
+  String get profile_search => 'Search';
+
+  @override
+  String get profile_clear => 'Clear selection';
+
+  @override
   String get settings_title => 'Settings';
 
   @override

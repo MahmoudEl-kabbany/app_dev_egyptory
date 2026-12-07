@@ -70,7 +70,8 @@ abstract final class DocIds {
 
 /// Storage paths (mirrored in storage.rules).
 abstract final class StoragePaths {
-  static String profilePhoto(String uid) => 'users/$uid/profile.jpg';
+  static String profilePhoto(String uid, {String? revision}) =>
+      revision == null ? 'users/$uid/profile.jpg' : 'users/$uid/profile-$revision.jpg';
   static String tripPhoto(String tripId, String photoId) => 'trips/$tripId/photos/$photoId.jpg';
   static String snapUpload(String uid, String id) => 'snaps/$uid/$id.jpg';
 }

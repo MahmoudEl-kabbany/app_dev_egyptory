@@ -1,4 +1,5 @@
 import 'package:egyptory/core/firestore/db.dart';
+import 'package:egyptory/core/models/app_user.dart';
 import 'package:egyptory/core/models/enums.dart';
 import 'package:egyptory/core/router/routes.dart';
 import 'package:egyptory/core/state/session_state.dart';
@@ -9,6 +10,7 @@ import 'package:egyptory/features/auth/data/auth_repository.dart';
 import 'package:egyptory/features/auth/screens/onboarding_screen.dart';
 import 'package:egyptory/features/auth/screens/sign_in_screen.dart';
 import 'package:egyptory/features/auth/screens/welcome_screen.dart';
+import 'package:egyptory/features/explore/data/places_repository.dart';
 import 'package:egyptory/features/profile/data/profile_repository.dart';
 import 'package:egyptory/l10n/app_localizations.dart';
 import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';
@@ -41,6 +43,17 @@ class RecordingAuthRepository extends AuthRepository {
     calls.add('signUp($email|$password)');
     if (failWith != null) return Future.error(failWith!);
     return super.signUp(email, password);
+  }
+}
+
+class _FlakyProfileRepository extends ProfileRepository {
+  _FlakyProfileRepository(super.db);
+  int calls = 0;
+
+  @override
+  Future<void> saveProfile(AppUser user, {AppUser? original}) async {
+    if (++calls == 1) throw StateError('connection interrupted');
+    await super.saveProfile(user, original: original);
   }
 }
 
@@ -251,13 +264,14 @@ void main() {
       auth = MockFirebaseAuth(signedIn: true, mockUser: MockUser(uid: 'u1', email: 'a@b.c'));
     });
 
-    Future<void> open(WidgetTester tester) async {
+    Future<void> open(WidgetTester tester, {ProfileRepository? profiles}) async {
       final db = Db(firestore);
       final session = SessionState(auth: auth, db: db);
       addTearDown(session.dispose);
       await pump(tester, const OnboardingScreen(), extra: [
         ChangeNotifierProvider<SessionState>.value(value: session),
-        Provider<ProfileRepository>.value(value: ProfileRepository(db)),
+        Provider<ProfileRepository>.value(value: profiles ?? ProfileRepository(db)),
+        Provider<PlacesRepository>.value(value: PlacesRepository(db)),
       ]);
       await tester.pump();
       await tester.pump();
@@ -273,8 +287,10 @@ void main() {
 
     testWidgets('an empty name saves nothing (same guard as before)', (tester) async {
       await open(tester);
+      await tester.enterText(field(0), '   ');
       await tester.tap(find.text('Continue'));
       await tester.pumpAndSettle();
+      expect(find.text('Enter your name to continue.'), findsOneWidget);
       expect((await firestore.doc('users/u1').get()).exists, isFalse);
     });
 
@@ -283,7 +299,19 @@ void main() {
       await tester.enterText(find.byType(TextFormField), '  Rana  ');
       await tester.tap(find.text('Continue'));
       await tester.pumpAndSettle();
+      expect((await firestore.doc('users/u1').get()).exists, isFalse);
+      await tester.enterText(field(0), '1998');
+      await tester.tap(find.byType(BackButton));
+      await tester.pumpAndSettle();
+      expect(find.text('  Rana  '), findsOneWidget);
+      await tester.tap(find.text('Continue'));
+      await tester.pumpAndSettle();
+      expect(find.text('1998'), findsOneWidget);
+      await tester.ensureVisible(find.text('Skip optional details'));
+      await tester.tap(find.text('Skip optional details'));
+      await tester.pumpAndSettle();
       final user = (await firestore.doc('users/u1').get()).data()!;
+      expect(user['birthYear'], isNull);
       expect(user['displayName'], 'Rana');
       expect(user['role'], UserRole.traveler.name);
       expect((await firestore.doc('publicProfiles/u1').get()).exists, isTrue);
@@ -296,7 +324,39 @@ void main() {
       await tester.pump();
       await tester.tap(find.text('Continue'));
       await tester.pumpAndSettle();
+      await tester.enterText(field(0), '1990');
+      await tester.ensureVisible(find.text('Finish'));
+      await tester.tap(find.text('Finish'));
+      await tester.pumpAndSettle();
+      expect((await firestore.doc('users/u1').get()).data()!['birthYear'], 1990);
       expect((await firestore.doc('users/u1').get()).data()!['role'], UserRole.restaurantOwner.name);
+    });
+
+    testWidgets('failed Finish keeps input and Retry saves the same draft', (tester) async {
+      final profiles = _FlakyProfileRepository(Db(firestore));
+      await open(tester, profiles: profiles);
+      await tester.enterText(field(0), 'Mona');
+      await tester.tap(find.text('Continue'));
+      await tester.pumpAndSettle();
+      expect(profiles.calls, 0);
+      await tester.enterText(field(0), '2999');
+      await tester.ensureVisible(find.text('Finish'));
+      await tester.tap(find.text('Finish'));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('four-digit year'), findsOneWidget);
+      expect(profiles.calls, 0);
+      await tester.enterText(field(0), '1995');
+      await tester.ensureVisible(find.text('Finish'));
+      await tester.tap(find.text('Finish'));
+      await tester.pumpAndSettle();
+      expect(profiles.calls, 1);
+      expect(tester.widget<TextFormField>(field(0)).controller!.text, '1995');
+      expect(find.textContaining('Please try again'), findsOneWidget);
+      await tester.ensureVisible(find.text('Retry'));
+      await tester.tap(find.text('Retry'));
+      await tester.pumpAndSettle();
+      expect(profiles.calls, 2);
+      expect((await firestore.doc('users/u1').get())['birthYear'], 1995);
     });
   });
 }

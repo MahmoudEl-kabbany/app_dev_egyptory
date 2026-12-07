@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/router/app_router.dart';
 import '../../core/router/routes.dart';
 import '../../core/widgets/widgets.dart';
+import 'screens/profile_editor.dart';
 import 'screens/profile_screen.dart';
 import 'screens/settings_screen.dart';
 
@@ -12,22 +13,7 @@ final GoRoute profileRoute = GoRoute(
   path: AppRoutes.profile,
   builder: (_, _) => const ProfileScreen(),
   routes: [
-    GoRoute(
-      path: 'edit', // /profile/edit
-      builder: (_, _) => const PlaceholderScreen(
-        title: 'Edit profile',
-        owner: 'Mahmoud Magdy',
-        description: 'Photo, gender, age, nationality, languages, home city. Save via ProfileRepository.saveProfile.',
-      ),
-    ),
-    GoRoute(
-      path: 'privacy', // /profile/privacy
-      builder: (_, _) => const PlaceholderScreen(
-        title: 'Privacy',
-        owner: 'Mahmoud Magdy',
-        description: 'A "show this?" toggle per field (ProfileVisibility). Blocked users list.',
-      ),
-    ),
+    ...profileEditorRoutes(),
     GoRoute(
       path: 'settings', // /profile/settings (owners may open it too)
       parentNavigatorKey: rootNavigatorKey,
@@ -45,3 +31,8 @@ final GoRoute profileRoute = GoRoute(
     ),
   ],
 );
+
+List<GoRoute> profileEditorRoutes() => [
+  GoRoute(path: 'edit', parentNavigatorKey: rootNavigatorKey, builder: (_, _) => const ProfileEditorRoute(ProfileMode.edit)),
+  GoRoute(path: 'privacy', parentNavigatorKey: rootNavigatorKey, builder: (_, _) => const ProfileEditorRoute(ProfileMode.privacy)),
+];

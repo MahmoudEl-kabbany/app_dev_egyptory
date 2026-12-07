@@ -59,6 +59,8 @@ abstract final class AppRoutes {
   static const ownerFeaturing = '/owner/featuring';
   static const ownerReviews = '/owner/reviews';
   static const ownerProfile = '/owner/profile';
+  static const ownerProfileEdit = '$ownerProfile/edit';
+  static const ownerProfilePrivacy = '$ownerProfile/privacy';
 
   // ---- Debug only ------------------------------------------------------------
   static const dev = '/dev';
