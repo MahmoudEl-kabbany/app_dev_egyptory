@@ -134,7 +134,7 @@ class _JoinRequestsScreenState extends State<JoinRequestsScreen> {
           if (r.tastes.isNotEmpty)
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm, vertical: AppSpacing.xs),
-              child: Text(r.tastes.map((t) => TasteCatalog.label(t, context.lang)).join(' · '), style: text.bodySmall),
+              child: Text(r.tastes.map((t) => TasteCatalog.label(t)).join(' · '), style: text.bodySmall),
             ),
           if (r.matchReason != null)
             Padding(

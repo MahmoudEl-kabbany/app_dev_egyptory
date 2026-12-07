@@ -202,7 +202,7 @@ class _PublicPlansScreenState extends State<PublicPlansScreen> {
       leading: const Icon(Icons.favorite_border),
       title: Text(l10n.join_myTastes),
       subtitle: Text(
-        _tastes.isEmpty ? l10n.join_pickTastesHint : _tastes.map((t) => TasteCatalog.label(t, context.lang)).join(' · '),
+        _tastes.isEmpty ? l10n.join_pickTastesHint : _tastes.map((t) => TasteCatalog.label(t)).join(' · '),
         maxLines: 2,
         overflow: TextOverflow.ellipsis,
       ),

@@ -782,6 +782,18 @@ abstract class AppLocalizations {
   /// **'You can view this plan'**
   String get trips_viewOnly;
 
+  /// No description provided for @trips_planningHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Planning your days… this can take up to 15 seconds.'**
+  String get trips_planningHint;
+
+  /// No description provided for @trips_noPlacesCity.
+  ///
+  /// In en, this message translates to:
+  /// **'No places here yet for this city.'**
+  String get trips_noPlacesCity;
+
   /// No description provided for @trips_public.
   ///
   /// In en, this message translates to:

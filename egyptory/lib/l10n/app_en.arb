@@ -198,6 +198,8 @@
   "trips_settings": "Trip settings",
   "trips_confirm": "Confirm",
   "trips_viewOnly": "You can view this plan",
+  "trips_planningHint": "Planning your days… this can take up to 15 seconds.",
+  "trips_noPlacesCity": "No places here yet for this city.",
   "trips_public": "Public plan",
   "trips_publicHint": "Travelers can find this plan and ask to join.",
   "trips_limits": "Who can ask to join",
@@ -412,13 +414,14 @@
   "explore_comingSoonTitle": "{city} is coming soon",
   "@explore_comingSoonTitle": {
     "placeholders": {
-      "city": {"type": "String"}
+      "city": {
+        "type": "String"
+      }
     }
   },
   "explore_comingSoonBody": "We are still collecting its places and stories. Check back soon.",
   "explore_comingSoonOk": "Got it",
   "snap_title": "Snap and Listen",
-
   "@@x-section-ui": "---------------- ui kit: core/theme + core/widgets + widget gallery (Rana Ali) ----------------",
   "ui_show": "Show",
   "ui_hide": "Hide",

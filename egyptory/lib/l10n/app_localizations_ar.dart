@@ -406,6 +406,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get trips_viewOnly => 'يمكنك مشاهدة هذه الخطة';
 
   @override
+  String get trips_planningHint => 'نخطط أيامك… قد يستغرق ذلك حتى 15 ثانية.';
+
+  @override
+  String get trips_noPlacesCity => 'لا توجد أماكن في هذه المدينة بعد.';
+
+  @override
   String get trips_public => 'خطة عامة';
 
   @override

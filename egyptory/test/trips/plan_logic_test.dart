@@ -72,6 +72,29 @@ void main() {
     });
   });
 
+  test('Stop.reason round-trips and survives retime and reorderOnly', () {
+    final s = Stop.fromMap('s1', {
+      'dayIndex': 0, 'order': 0, 'placeId': 'karnak', 'placeName': 'Karnak',
+      'reason': 'Explore ancient history.', 'note': 'Taxi recommended',
+    });
+    expect(s.reason, 'Explore ancient history.');
+    expect(s.toMap()['reason'], 'Explore ancient history.');
+    expect(Stop.fromMap('s2', const {'placeId': 'x'}).reason, isNull);
+    expect(retime([s], const {}, dayIndex: 0).single.reason, 'Explore ancient history.');
+  });
+
+  test('reorderOnly renumbers but keeps planner times and travel minutes', () {
+    final planned = [
+      stop('a', 'karnak', start: '09:00', duration: 120).copyWith(walkMinFromPrev: 0),
+      stop('b', 'temple', order: 5, start: '11:45').copyWith(walkMinFromPrev: 25), // taxi hop
+    ];
+    final out = reorderOnly(planned, dayIndex: 2);
+    expect(out.map((s) => s.order), [0, 1]);
+    expect(out.map((s) => s.dayIndex), [2, 2]);
+    expect(out.map((s) => s.startTime), ['09:00', '11:45']);
+    expect(out[1].walkMinFromPrev, 25);
+  });
+
   test('replaceStops keeps surviving stop ids, deletes removed ones, adds new', () async {
     final db = Db(FakeFirebaseFirestore());
     final repo = TripRepository(db);

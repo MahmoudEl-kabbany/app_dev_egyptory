@@ -401,6 +401,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get trips_viewOnly => 'You can view this plan';
 
   @override
+  String get trips_planningHint =>
+      'Planning your days… this can take up to 15 seconds.';
+
+  @override
+  String get trips_noPlacesCity => 'No places here yet for this city.';
+
+  @override
   String get trips_public => 'Public plan';
 
   @override

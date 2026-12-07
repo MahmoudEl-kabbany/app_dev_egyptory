@@ -13,8 +13,8 @@ import '../planner/widgets/osrm_check_tile.dart';
 import '../planner/widgets/planner_tester_tile.dart';
 
 /// SHARED (debug builds only). Developer tools: location simulator for the
-/// two-emulator demo, session info, language switch, and an index of every
-/// route so you can jump straight to the screen you're building.
+/// two-emulator demo, session info, OSRM and planner checks, and an index of
+/// every route so you can jump straight to the screen you're building.
 /// Open it from Settings → Developer tools, or `context.push(AppRoutes.dev)`.
 final List<RouteBase> devRoutes = [
   GoRoute(path: AppRoutes.dev, builder: (_, _) => const DevScreen()),
@@ -67,33 +67,6 @@ class DevScreen extends StatelessWidget {
           ),
           const SectionTitle('Location (demo mode)'),
           const LocationSimControls(),
-          SwitchListTile(
-            title: const Text('Simulated location'),
-            subtitle: Text(
-              loc.isSimulated
-                  ? '${loc.simulatedPosition.latitude.toStringAsFixed(5)}, ${loc.simulatedPosition.longitude.toStringAsFixed(5)}'
-                  : 'Real GPS',
-            ),
-            value: loc.isSimulated,
-            onChanged: loc.setSimulated,
-          ),
-          if (loc.isSimulated)
-            Wrap(
-              spacing: AppSpacing.sm,
-              children: [
-                for (final p in LocationPresets.all)
-                  ActionChip(
-                    label: Text(p.label),
-                    onPressed: () => loc.teleport(p.position),
-                  ),
-                ActionChip(
-                  avatar: const Icon(Icons.directions_walk, size: 18),
-                  label: const Text('Walk to Luxor Temple'),
-                  onPressed: () =>
-                      loc.walkTo(LocationPresets.luxorTemple.position),
-                ),
-              ],
-            ),
           const OsrmCheckTile(),
           const PlannerTesterTile(),
           const SectionTitle('Route index'),

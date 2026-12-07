@@ -86,7 +86,7 @@ void main() {
       expect(go(SessionStatus.ready, AppRoutes.trips, UserRole.traveler), isNull);
       // signed out: sign in first, then resume the invite
       expect(go(SessionStatus.signedOut, 'egyptory://invite/K7PQ2M'),
-          '${AppRoutes.signIn}?from=${Uri.encodeComponent('/invite/K7PQ2M')}');
+          '${AppRoutes.welcome}?from=${Uri.encodeComponent('/invite/K7PQ2M')}');
     });
   });
 }

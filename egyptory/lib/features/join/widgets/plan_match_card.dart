@@ -80,7 +80,7 @@ class PlanMatchCard extends StatelessWidget {
             ]),
             if (trip.mergedTastes.isNotEmpty) ...[
               const SizedBox(height: AppSpacing.sm),
-              Text(trip.mergedTastes.take(5).map((t) => TasteCatalog.label(t, lang)).join(' · '), style: text.bodySmall),
+              Text(trip.mergedTastes.take(5).map((t) => TasteCatalog.label(t)).join(' · '), style: text.bodySmall),
             ],
             if (reason.isNotEmpty) ...[
               const SizedBox(height: AppSpacing.xs),

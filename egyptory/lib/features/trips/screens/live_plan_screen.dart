@@ -179,7 +179,7 @@ class _LivePlanScreenState extends State<LivePlanScreen> {
                   child: Row(
                     children: [
                       Expanded(
-                        child: PosterTitle('${l10n.trips_dayN(_day + 1)} · ${live.cityName(context.lang)}', size: 30),
+                        child: PosterTitle('${l10n.trips_dayN(_day + 1)} · ${live.cityName(context.lang)}', size: 30, maxLines: 2),
                       ),
                       if (live.planning)
                         Pill(
@@ -293,7 +293,11 @@ class _LivePlanScreenState extends State<LivePlanScreen> {
       return ListView(
         children: [
           header,
-          EmptyState(message: context.l10n.trips_noStops, icon: Icons.map_outlined),
+          // A city the planner has no places for (yet) explains itself.
+          EmptyState(
+            message: live.places.isEmpty ? context.l10n.trips_noPlacesCity : context.l10n.trips_noStops,
+            icon: Icons.map_outlined,
+          ),
         ],
       );
     }

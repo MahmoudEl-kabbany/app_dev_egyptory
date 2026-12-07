@@ -82,6 +82,17 @@ class StopCard extends StatelessWidget {
                       ),
                       Text(l10n.trips_voteTally(votes.boosts, votes.vetoes),
                           style: Theme.of(context).textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w600)),
+                      // AI reason only (never the note's first line).
+                      if (stop.reason != null && stop.reason!.isNotEmpty)
+                        ConstrainedBox(
+                          constraints: const BoxConstraints(maxWidth: 260),
+                          child: Text(
+                            stop.reason!,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: Theme.of(context).textTheme.bodySmall?.copyWith(fontStyle: FontStyle.italic),
+                          ),
+                        ),
                     ],
                   ),
                   Wrap(spacing: AppSpacing.xs, crossAxisAlignment: WrapCrossAlignment.center, children: [

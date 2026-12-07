@@ -9,6 +9,11 @@ import '../../../core/services/location_service.dart';
 ///
 /// [placesById] supplies coordinates; a stop whose place is unknown gets no
 /// walking time.
+///
+/// Only for MANUAL edits. Planner output already has real times (opening
+/// hours, meals, OSRM and taxi hops): never retime it, use [reorderOnly].
+/// Trade-off: after a manual edit, a planner taxi hop becomes a straight-line
+/// walking estimate.
 List<Stop> retime(
   List<Stop> ordered,
   Map<String, Place> placesById, {
@@ -42,11 +47,17 @@ List<Stop> retime(
       boostCount: s.boostCount,
       vetoCount: s.vetoCount,
       note: s.note,
+      reason: s.reason,
     ));
     minute += s.durationMin;
   }
   return out;
 }
+
+/// Renumbers [stops] 0..n-1 for [dayIndex] and changes nothing else, so the
+/// planner's start times, durations and travel minutes are kept.
+List<Stop> reorderOnly(List<Stop> stops, {required int dayIndex}) =>
+    [for (var i = 0; i < stops.length; i++) stops[i].copyWith(order: i, dayIndex: dayIndex)];
 
 /// "09:30" → 570. Returns null for null/invalid input.
 int? parseHm(String? hm) {

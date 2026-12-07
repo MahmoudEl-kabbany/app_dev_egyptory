@@ -114,6 +114,8 @@
   "trips_settings": "إعدادات الرحلة",
   "trips_confirm": "تأكيد",
   "trips_viewOnly": "يمكنك مشاهدة هذه الخطة",
+  "trips_planningHint": "نخطط أيامك… قد يستغرق ذلك حتى 15 ثانية.",
+  "trips_noPlacesCity": "لا توجد أماكن في هذه المدينة بعد.",
   "trips_public": "خطة عامة",
   "trips_publicHint": "يمكن للمسافرين العثور على هذه الخطة وطلب الانضمام.",
   "trips_limits": "من يمكنه طلب الانضمام",
@@ -217,13 +219,14 @@
   "explore_comingSoonTitle": "{city} قريبًا",
   "@explore_comingSoonTitle": {
     "placeholders": {
-      "city": {"type": "String"}
+      "city": {
+        "type": "String"
+      }
     }
   },
   "explore_comingSoonBody": "ما زلنا نجمع أماكنها وحكاياتها. عاود الزيارة قريبًا.",
   "explore_comingSoonOk": "حسنًا",
   "snap_title": "صوّر واستمع",
-
   "@@x-section-ui": "---------------- ui kit: core/theme + core/widgets + widget gallery (Rana Ali) ----------------",
   "ui_show": "إظهار",
   "ui_hide": "إخفاء",

@@ -114,7 +114,7 @@ class TastePicker extends StatelessWidget {
         children: [
           for (final t in TasteCatalog.all)
             TagChip(
-              label: t.label(context.lang),
+              label: t.label,
               selected: selected.contains(t.id),
               onTap: () {
                 final next = {...selected};

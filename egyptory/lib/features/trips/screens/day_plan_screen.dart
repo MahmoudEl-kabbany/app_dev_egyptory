@@ -28,8 +28,9 @@ class _DayPlanScreenState extends State<DayPlanScreen> {
   int _day = 0;
   bool _busy = false;
 
-  /// Keeps the stops up to and including [from], asks the planner for the
-  /// rest of the day, drops places already kept, and retimes everything.
+  /// Keeps the stops up to and including [from] unchanged, asks the planner
+  /// for what comes after [from] (avoiding every place already in the trip)
+  /// and appends it. The planner's times are kept: no retime.
   Future<void> _rebuildFrom(TripLive live, Stop from) async {
     final repo = context.read<TripRepository>();
     final planner = context.read<PlannerService>();
@@ -39,11 +40,17 @@ class _DayPlanScreenState extends State<DayPlanScreen> {
       final day = live.stopsOfDay(_day);
       final kept = day.takeWhile((s) => s.id != from.id).toList()..add(from);
       final keptPlaces = {for (final s in kept) s.placeId};
-      final generated = await planner.generatePlan(
-        PlanRequest(trip: live.trip, dayIndex: _day, memberTastes: live.memberTastes, startAfter: from),
-      );
+      final otherDays = {for (final s in live.stops) if (s.dayIndex != _day) s.placeId};
+      final generated = await planner.generatePlan(PlanRequest(
+        trip: live.trip,
+        dayIndex: _day,
+        memberTastes: live.memberTastes,
+        startAfter: from,
+        avoidPlaceIds: [...keptPlaces, ...otherDays],
+      ));
+      // Safety net in case a place slips through.
       final rest = generated.where((s) => !keptPlaces.contains(s.placeId)).toList();
-      await repo.replaceStops(widget.tripId, _day, retime([...kept, ...rest], live.places, dayIndex: _day));
+      await repo.replaceStops(widget.tripId, _day, reorderOnly([...kept, ...rest], dayIndex: _day));
     } catch (e) {
       showErrorSnackBar(messenger, e);
     } finally {
@@ -73,7 +80,7 @@ class _DayPlanScreenState extends State<DayPlanScreen> {
               padding: const EdgeInsets.all(AppSpacing.md),
               sliver: SliverList.list(children: [
                 Row(children: [
-                  Expanded(child: PosterTitle('${l10n.trips_dayCount(trip.dayCount)} · ${live.cityName(context.lang)}', size: 28)),
+                  Expanded(child: PosterTitle('${l10n.trips_dayCount(trip.dayCount)} · ${live.cityName(context.lang)}', size: 28, maxLines: 2)),
                   MemberAvatars(uids: trip.memberIds),
                 ]),
                 Text('${l10n.trips_memberCount(trip.memberIds.length)} · ${tripDateRange(trip, context.lang)}',
@@ -88,7 +95,13 @@ class _DayPlanScreenState extends State<DayPlanScreen> {
                     ),
                 ]),
                 const SizedBox(height: AppSpacing.md),
-                if (_busy) const LinearProgressIndicator(),
+                if (_busy) ...[
+                  const LinearProgressIndicator(),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
+                    child: Text(l10n.trips_planningHint, style: Theme.of(context).textTheme.bodySmall),
+                  ),
+                ],
                 if (day.isEmpty) EmptyState(message: l10n.trips_noStops, icon: Icons.map_outlined),
                 for (var i = 0; i < day.length; i++) ...[
                   if (i > 0 && day[i].walkMinFromPrev != null) WalkConnector(minutes: day[i].walkMinFromPrev!),
@@ -161,12 +174,21 @@ class _TimelineRow extends StatelessWidget {
                 Flexible(child: Text(place?.name(lang) ?? stop.placeName, style: Theme.of(context).textTheme.titleSmall)),
                 if (stop.isFeatured) ...[const SizedBox(width: AppSpacing.xs), const FeaturedBadge()],
               ]),
+              // The AI reason (or the place's description), then practical
+              // notes (taxi, heat, wait) on their own line.
               Text(
-                stop.note ?? (lang == 'ar' ? place?.descriptionAr : place?.descriptionEn) ?? '',
+                stop.reason ?? place?.descriptionEn ?? '',
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
                 style: Theme.of(context).textTheme.bodySmall,
               ),
+              if (stop.note != null && stop.note!.trim().isNotEmpty)
+                Text(
+                  stop.note!.trim().replaceAll('\n', ' · '),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(color: AppColors.lapisBlue),
+                ),
             ]),
           ),
           if (onRebuild != null)

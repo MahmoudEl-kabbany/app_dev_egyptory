@@ -81,15 +81,24 @@ class _CreateTripScreenState extends State<CreateTripScreen> {
         final trip = await repo.getTrip(id);
         if (trip != null) {
           final merged = planner.mergeTastes([_tastes.toList()]);
+          // Places used on earlier days, so day 2+ doesn't repeat them.
+          final used = <String>[];
           for (var d = 0; d < _days; d++) {
-            final stops = await planner.generatePlan(
-              PlanRequest(trip: trip.copyWith(mergedTastes: merged.merged), dayIndex: d, memberTastes: [_tastes.toList()]),
-            );
+            // The planner sets real times (hours, meals, taxi hops): saved as
+            // is, never retimed. It returns [] rather than throwing.
+            final stops = await planner.generatePlan(PlanRequest(
+              trip: trip.copyWith(mergedTastes: merged.merged),
+              dayIndex: d,
+              memberTastes: [_tastes.toList()],
+              avoidPlaceIds: List.of(used),
+            ));
+            used.addAll(stops.map((s) => s.placeId));
             await repo.replaceStops(id, d, stops);
           }
+          if (used.isEmpty) messenger.showSnackBar(SnackBar(content: Text(l10n.trips_noPlacesCity)));
         }
       } catch (e) {
-        messenger.showSnackBar(SnackBar(content: Text(l10n.trips_planFailed('$e'))));
+        showErrorSnackBar(messenger, e); // last resort: the trip still opens, without stops
       }
       router.pushReplacement(AppRoutes.trip(id));
     } catch (e) {
@@ -114,7 +123,7 @@ class _CreateTripScreenState extends State<CreateTripScreen> {
           return ListView(
             padding: const EdgeInsets.all(AppSpacing.md),
             children: [
-              PosterTitle(l10n.trips_planYourTrip(city?.name(context.lang) ?? '…')),
+              PosterTitle(l10n.trips_planYourTrip(city?.name(context.lang) ?? '…'), maxLines: 2),
               const SizedBox(height: AppSpacing.md),
               DropdownButtonFormField<String>(
                 initialValue: city?.id,
@@ -186,6 +195,13 @@ class _CreateTripScreenState extends State<CreateTripScreen> {
                       ])
                     : Text(l10n.trips_generate),
               ),
+              // The AI planner can take up to ~15 s (OSRM + Gemini).
+              if (_busy)
+                Padding(
+                  padding: const EdgeInsets.only(top: AppSpacing.sm),
+                  child: Text(l10n.trips_planningHint,
+                      textAlign: TextAlign.center, style: Theme.of(context).textTheme.bodySmall),
+                ),
             ],
           );
         }),
