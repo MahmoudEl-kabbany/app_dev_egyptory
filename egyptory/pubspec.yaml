@@ -48,6 +48,7 @@ dependencies:
   google_fonts: ^8.2.1           # Bebas Neue (headlines), Inter, Cairo (Arabic)
   cached_network_image: ^4.1.1
   share_plus: ^13.3.1            # share trip invite link / code
+  qr_flutter: ^4.1.0             # draw the invite QR code (Ashraf)
   intl: ^0.20.3
   uuid: ^4.6.0
   cupertino_icons: ^1.0.8

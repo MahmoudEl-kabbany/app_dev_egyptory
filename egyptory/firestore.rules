@@ -35,6 +35,8 @@ service cloud.firestore {
     function trip(tripId) { return get(/databases/$(database)/documents/trips/$(tripId)).data; }
     function isMember(tripId) { return signedIn() && uid() in trip(tripId).memberIds; }
     function isOrganizer(tripId) { return signedIn() && trip(tripId).organizerId == uid(); }
+    // Public plans can be previewed ("View plan" in Join a trip): stops and days only.
+    function canPreview(tripId) { return isMember(tripId) || (signedIn() && trip(tripId).visibility == 'public'); }
     // ... and AFTER it (writes; works inside batches that create the trip)
     function tripAfter(tripId) { return getAfter(/databases/$(database)/documents/trips/$(tripId)).data; }
     function accessAfter(tripId) { return getAfter(/databases/$(database)/documents/trips/$(tripId)/members/$(uid())).data.access; }
@@ -111,12 +113,19 @@ service cloud.firestore {
       allow update: if signedIn() && (
         // Organizer: full control (lock, visibility, limits, accept members...)
         existing().organizerId == uid()
-        // Editors: tastes, conflicts, meeting point, title
+        // Editors: title too
         || (uid() in existing().memberIds
             && get(/databases/$(database)/documents/trips/$(tripId)/members/$(uid())).data.access in ['organizer', 'edit']
-            && onlyChanges(['mergedTastes', 'tasteConflicts', 'meetingPoint', 'title']))
-        // Any member may set the meeting point
-        || (uid() in existing().memberIds && onlyChanges(['meetingPoint']))
+            && onlyChanges(['mergedTastes', 'tasteConflicts', 'languages', 'meetingPoint', 'title']))
+        // Any member: merge group tastes/languages (after joining) and set the meeting point
+        || (uid() in existing().memberIds
+            && onlyChanges(['mergedTastes', 'tasteConflicts', 'languages', 'meetingPoint']))
+        // Leave trip: a member removes ONLY themselves (organizer can't leave; delete the trip instead)
+        || (uid() in existing().memberIds
+            && existing().organizerId != uid()
+            && onlyChanges(['memberIds'])
+            && existing().memberIds.toSet().difference(incoming().memberIds.toSet()) == [uid()].toSet()
+            && incoming().memberIds.toSet().difference(existing().memberIds.toSet()).size() == 0)
         // Self-join with invite code: add ONLY yourself, and your member doc
         // (validated below) must exist after this batch.
         || (onlyChanges(['memberIds'])
@@ -147,12 +156,12 @@ service cloud.firestore {
       }
 
       match /days/{dayId} {
-        allow read: if isMember(tripId);
+        allow read: if canPreview(tripId);
         allow write: if canEditPlan(tripId);
       }
 
       match /stops/{stopId} {
-        allow read: if isMember(tripId);
+        allow read: if canPreview(tripId);
         // boostCount / vetoCount are maintained by the onVoteWritten function.
         allow create, update: if canEditPlan(tripId)
           && (resource == null || !changedKeys().hasAny(['boostCount', 'vetoCount']));

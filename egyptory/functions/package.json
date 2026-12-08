@@ -14,7 +14,8 @@
     "seed:emulator": "node scripts/seed.js --emulator",
     "deploy": "firebase deploy --only functions",
     "logs": "firebase functions:log",
-    "test:rules": "cd .. && firebase emulators:exec --only firestore --project demo-egyptory-rules \"node --test functions/test/rules.test.js\""
+    "test:rules": "cd .. && firebase emulators:exec --only firestore --project demo-egyptory-rules \"node --test functions/test/rules.test.js\"",
+    "test:functions": "npm run build && cd .. && firebase emulators:exec --only firestore,functions --project demo-egyptory-push \"node --test functions/test/push.test.js\""
   },
   "dependencies": {
     "firebase-admin": "^14.5.1",

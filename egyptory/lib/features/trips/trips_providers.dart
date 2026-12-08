@@ -4,6 +4,7 @@ import 'package:provider/single_child_widget.dart';
 
 import '../../core/firestore/db.dart';
 import '../../core/services/location_service.dart';
+import '../../core/state/session_state.dart';
 import '../album/data/photo_repository.dart';
 import '../join/data/join_request_repository.dart';
 import '../meeting_point/data/member_location_publisher.dart';
@@ -15,9 +16,18 @@ import 'data/trip_repository.dart';
 final List<SingleChildWidget> tripsModuleProviders = [
   Provider<TripRepository>(create: (c) => TripRepository(c.read<Db>())),
   Provider<JoinRequestRepository>(create: (c) => JoinRequestRepository(c.read<Db>())),
-  Provider<PhotoRepository>(create: (c) => PhotoRepository(c.read<Db>(), c.read<FirebaseStorage>())),
+  Provider<PhotoRepository>(create: (c) => PhotoRepository(c.read<Db>(), () => c.read<FirebaseStorage>())),
   Provider<MemberLocationPublisher>(
-    create: (c) => MemberLocationPublisher(c.read<Db>(), c.read<LocationService>()),
+    create: (c) {
+      final publisher = MemberLocationPublisher(c.read<Db>(), c.read<LocationService>());
+      final session = c.read<SessionState>();
+      // Signed out or switched account: stop writing the old user's position.
+      session.addListener(() {
+        final uid = publisher.publishingUid;
+        if (uid != null && uid != session.uid) publisher.stop();
+      });
+      return publisher;
+    },
     dispose: (_, p) => p.stop(),
   ),
 ];

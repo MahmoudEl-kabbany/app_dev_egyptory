@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Firebase setup: Blaze, Storage, Cloud Functions, rules</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section class="cover">
+  <div class="cover-band">
+    <div class="kicker">Setup guide · for the teammate with the card</div>
+    <h1>Firebase setup<br>Storage, Functions, Rules</h1>
+    <div class="sub">Turn on the Blaze plan, create photo storage, deploy the Cloud Functions (push notifications, ratings, passport) and the security rules that are still only in the repo. About 45 minutes, once.</div>
+  </div>
+  <div>
+    <div class="cover-meta">
+      <div><b>Project</b><code>egyptory-d3510</code></div>
+      <div><b>Cost</b>Stays in the free allowance for a class project. You set a $1 budget alert so you hear about any charge.</div>
+      <div><b>You need</b>A card, Owner access to the project, Node 22.12+, the Firebase CLI</div>
+      <div><b>Order</b>0 Prepare → 1 Rules → 2 Blaze → 3 Storage → 4 Functions → 5 Check</div>
+    </div>
+    <div class="columns" style="margin-top:18pt"><span style="height:60%"></span><span style="height:90%"></span><span style="height:75%"></span><span style="height:100%"></span><span style="height:75%"></span><span style="height:90%"></span><span style="height:60%"></span></div>
+  </div>
+</section>
+
+<h2>What is already done, and what this guide does</h2>
+<table>
+  <tr><th>Part</th><th>State today</th><th>After this guide</th></tr>
+  <tr><td>Firestore database</td><td><span class="pill done">created</span> (default), location <code>nam5</code> (US)</td><td>unchanged</td></tr>
+  <tr><td>Firestore security rules and indexes</td><td><span class="pill">in the repo only</span> (the database runs whatever rules it was created with)</td><td><span class="pill done">deployed</span> (step 1)</td></tr>
+  <tr><td>Billing plan</td><td><span class="pill">Spark (free)</span></td><td><span class="pill done">Blaze</span> with a budget alert (step 2)</td></tr>
+  <tr><td>Storage (album photos)</td><td><span class="pill">not set up</span></td><td><span class="pill done">bucket + rules</span> (step 3)</td></tr>
+  <tr><td>Cloud Functions (9)</td><td><span class="pill">in the repo only</span></td><td><span class="pill done">deployed</span> (step 4)</td></tr>
+</table>
+<div class="note"><b>Why Blaze?</b> Since late 2024 Firebase only creates new Storage buckets and deploys Cloud Functions on the pay-as-you-go Blaze plan. Blaze keeps the same free allowance as Spark; you only pay above it, and a university demo stays far below it.</div>
+
+<h2>0. Prepare (10 minutes)</h2>
+<h3>Access</h3>
+<ul class="check">
+  <li>Ask Mahmoud Ashraf to add your Google account in the Firebase console: <b>⚙ Project settings → Users and permissions → Add member → Owner</b>. You need Owner to change billing and deploy.</li>
+</ul>
+<h3>Tools on your computer</h3>
+<pre><span class="c"># Node 22.12 or newer (older 22.x cannot load our functions: ERR_REQUIRE_ESM)</span>
+node --version
+<span class="c"># Windows, if it is older:</span>
+winget upgrade OpenJS.NodeJS.22
+
+<span class="c"># Firebase CLI, then log in with the account that has Owner access</span>
+npm install -g firebase-tools
+firebase login</pre>
+<h3>The code</h3>
+<pre>git clone https://github.com/MahmoudEl-kabbany/app_dev_egyptory.git
+cd app_dev_egyptory
+git checkout main            <span class="c"># or the branch Mahmoud Ashraf tells you</span>
+git pull
+cd egyptory                  <span class="c"># every command below runs from this folder</span>
+cd functions
+npm ci                       <span class="c"># installs the functions' packages</span>
+npm run build                <span class="c"># must finish without errors</span>
+cd ..</pre>
+<div class="tip"><b>Check you are in the right project:</b> <code>firebase use</code> should print <code>egyptory-d3510</code>. Every deploy command below also passes <code>--project egyptory-d3510</code> to be safe.</div>
+
+<h2>1. Deploy the Firestore rules and indexes (free, do it first)</h2>
+<p>This works on the free plan, so do it even before Blaze. Until the rules are deployed, the database may be readable and writable by anyone (if it was created in test mode).</p>
+<pre>firebase deploy --only firestore --project egyptory-d3510</pre>
+<ul>
+  <li>It uploads <code>firestore.rules</code> and the indexes in <code>firestore.indexes.json</code>.</li>
+  <li>Indexes take a few minutes to build. Until then some lists (My trips, Join a trip, join requests, reviews, the album) show an error; that fixes itself.</li>
+  <li>If it asks to delete indexes that are not in the file, answer <b>No</b>.</li>
+</ul>
+<div class="note"><b>Check:</b> Firebase console → <b>Firestore → Rules</b> shows our rules (they start with <code>rules_version = '2';</code> and a long comment). <b>Firestore → Indexes</b> lists the composite indexes as "Building" then "Enabled".</div>
+
+<h2>2. Upgrade to Blaze and set a budget alert (5 minutes)</h2>
+<ol>
+  <li>Firebase console → bottom-left <b>Spark</b> plan badge → <b>Upgrade</b> → <b>Blaze</b>.</li>
+  <li>Create a Cloud Billing account when asked and add the card. Link it to <code>egyptory-d3510</code>.</li>
+  <li>When Firebase offers a budget, set it to <b>$1</b>. If it doesn't: <a href="https://console.cloud.google.com/billing">console.cloud.google.com/billing</a> → your billing account → <b>Budgets &amp; alerts → Create budget</b> → project <code>egyptory-d3510</code>, amount <b>$1</b>, alerts at 50%, 90%, 100%.</li>
+</ol>
+<div class="warn"><b>A budget is an alert, not a cap.</b> Google emails you; it does not stop the project. With the alert set and normal class use, nothing should ever reach it. If you get an email, tell the team and look at the console's <b>Usage and billing</b> page.</div>
+
+<h2>3. Storage for album photos (10 minutes)</h2>
+<ol>
+  <li>Open <a href="https://console.firebase.google.com/project/egyptory-d3510/storage">console → Storage</a> → <b>Get started</b>.</li>
+  <li><b>Security rules: choose "Start in production mode"</b> (locked). Our own rules replace them in a minute.</li>
+  <li><b>Location: <code>us-central1</code></b> (or <code>us-east1</code> / <code>us-west1</code>). Only these US regions include the free Storage allowance, and our Firestore is in the US too. <b>The location cannot be changed later.</b></li>
+  <li>The bucket is named <code>egyptory-d3510.firebasestorage.app</code>. The app is already configured for exactly that name; nothing in the code changes.</li>
+  <li>Deploy our Storage rules:</li>
+</ol>
+<pre>firebase deploy --only storage --project egyptory-d3510</pre>
+<p>Our Storage rules read Firestore (only trip members can open a trip's photos; only a photo's owner can delete it). On the first deploy the CLI asks to <b>let Cloud Storage access Firestore</b>. Answer <b>Yes</b>; it adds just that one permission.</p>
+<div class="note"><b>Check:</b> console → <b>Storage → Rules</b> shows sections for <code>/users/{userId}</code>, <code>/trips/{tripId}/photos</code> and <code>/snaps/{userId}</code>.</div>
+
+<h2>4. Cloud Functions (15 minutes, mostly waiting)</h2>
+<pre>firebase deploy --only functions --project egyptory-d3510</pre>
+<p>The first deploy is slow (5 to 10 minutes): Firebase turns on the Google Cloud services it needs (Cloud Functions, Cloud Build, Artifact Registry, Cloud Run, Eventarc) and builds each function. Answer the prompts like this:</p>
+<table>
+  <tr><th>Prompt</th><th>Answer</th></tr>
+  <tr><td>"How many days do you want to keep container images…?" (Artifact Registry cleanup policy)</td><td><b>1</b> (or accept the default). Old build images then get deleted, so they never cost storage.</td></tr>
+  <tr><td>Any "enable API …?" question</td><td><b>Yes</b></td></tr>
+  <tr><td>"Would you like to delete these functions?" (only if old ones exist)</td><td><b>No</b>, unless the team agrees</td></tr>
+</table>
+<h3>The 9 functions (region <code>europe-west1</code>)</h3>
+<table>
+  <tr><th>Function</th><th>Owner</th><th>What it does</th></tr>
+  <tr><td><code>onStopWritten</code></td><td>Ashraf</td><td>Push "plan updated" to the group (max one per trip per minute)</td></tr>
+  <tr><td><code>onVoteWritten</code></td><td>Ashraf</td><td>Recounts boosts and vetoes on a stop; push "new votes"</td></tr>
+  <tr><td><code>onJoinRequestWritten</code></td><td>Ashraf</td><td>Push to the organizer on a new request; to the requester on accept / decline</td></tr>
+  <tr><td><code>onTripMembersChanged</code></td><td>Ashraf</td><td>Lets people who join later see the group's earlier photos</td></tr>
+  <tr><td><code>onUserTokensChanged</code></td><td>Ashraf</td><td>A phone's push token belongs to one account at a time</td></tr>
+  <tr><td><code>onReportCreated</code></td><td>Magdy</td><td>Hides a photo after 3 reports</td></tr>
+  <tr><td><code>onReviewCreated</code></td><td>Magdy</td><td>Updates place ratings and trip-mate ratings</td></tr>
+  <tr><td><code>onCheckInWritten</code></td><td>Magdy</td><td>Passport stamps and unlocked cities</td></tr>
+  <tr><td><code>setRole</code></td><td>Magdy</td><td>Sets the restaurant-owner role (callable)</td></tr>
+</table>
+<div class="note"><b>Check:</b> console → <b>Functions</b> lists all 9 with a green tick. Logs: <code>firebase functions:log --project egyptory-d3510</code>.</div>
+<div class="tip"><b>Push notifications need nothing else.</b> Firebase Cloud Messaging is free and already set up in the app; the functions above are what send the pushes.</div>
+
+<h2>5. Check everything (5 minutes)</h2>
+<p>Run the app against the <b>real</b> project, i.e. without the emulator flag:</p>
+<pre>flutter run      <span class="c"># no --dart-define=USE_EMULATORS=true</span></pre>
+<div class="note"><b>App Check:</b> the real project only accepts registered builds. Each person registers the debug token of each phone/emulator once: run the app, then <code>adb logcat -d | findstr "App Check debug token"</code>, and add the token in the console under <b>App Check → Apps → com.egyptory.app → ⋮ → Manage debug tokens</b>.</div>
+<table>
+  <tr><th>Try</th><th>Expected</th><th>Proves</th></tr>
+  <tr><td>Sign up, create a trip</td><td>The trip opens with stops</td><td>Rules + indexes deployed</td></tr>
+  <tr><td>Album → Add photos → gallery</td><td>The photo appears; a file shows in console → Storage under <code>trips/…/photos/</code></td><td>Storage + Storage rules</td></tr>
+  <tr><td>A second account joins and boosts a stop</td><td>The first account gets a push</td><td>Functions + push</td></tr>
+  <tr><td>Console → Firestore → <code>trips/…/stops/…</code></td><td><code>boostCount</code> changes after a vote</td><td><code>onVoteWritten</code></td></tr>
+</table>
+
+<h2>Troubleshooting</h2>
+<table>
+  <tr><th>Symptom</th><th>Fix</th></tr>
+  <tr><td>Functions deploy: "Permission denied while using the Eventarc Service Agent" (first deploy only)</td><td>Google is still setting up its service accounts. Wait 5 minutes and run the same deploy again.</td></tr>
+  <tr><td>Functions deploy fails in the predeploy step on Windows mentioning <code>$RESOURCE_DIR</code></td><td>Run <code>cd functions &amp;&amp; npm run build &amp;&amp; cd ..</code> yourself, then deploy again. If it still fails, tell Mahmoud Ashraf (the predeploy line in <code>firebase.json</code> can be made Windows-friendly).</td></tr>
+  <tr><td>"Billing account not configured" / "requires the Blaze plan"</td><td>Step 2 not finished: the billing account must be <b>linked</b> to <code>egyptory-d3510</code>.</td></tr>
+  <tr><td>App: a list shows "requires an index"</td><td>Indexes still building (step 1). Wait a few minutes; check console → Firestore → Indexes.</td></tr>
+  <tr><td>App: photo upload says you don't have access</td><td>Storage rules not deployed (step 3), the Firestore permission prompt was answered No (deploy storage again and answer Yes), or App Check doesn't know your device yet.</td></tr>
+  <tr><td><code>ERR_REQUIRE_ESM</code> anywhere</td><td>Node is older than 22.12. Upgrade (step 0) and open a new terminal.</td></tr>
+</table>
+
+<h2>Please don't</h2>
+<ul>
+  <li><b>Don't commit keys.</b> Service-account JSON files, <code>.env</code> files and debug tokens never go in the repo.</li>
+  <li><b>Don't change the Storage location or delete the database</b> without the team: both are permanent.</li>
+  <li><b>Don't remove the budget alert.</b></li>
+</ul>
+<p class="small">When you're done, tell the team which steps finished, and send a screenshot of the Functions list. Questions: Mahmoud Ashraf (group trips, notifications, rules), Mahmoud Magdy (ratings, passport, roles), Rana Ali (planner).</p>
+
+</body>
+</html>

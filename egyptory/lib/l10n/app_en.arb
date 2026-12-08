@@ -1,21 +1,26 @@
 {
   "@@locale": "en",
   "@@x-note": "SHARED FILE. Prefix every key with your feature (auth_, trips_, explore_, ...). Add the same key to app_ar.arb in the same PR. Keep keys grouped under your feature's section.",
-
   "appName": "Egyptory",
-
   "@@x-section-common": "---------------- common (everyone) ----------------",
   "common_save": "Save",
   "common_cancel": "Cancel",
   "common_retry": "Retry",
   "common_loading": "Loading…",
   "common_error": "Something went wrong",
+  "common_errorPermission": "You don't have access to this. It may be private, or your access changed.",
+  "common_errorNetwork": "No connection. Check your internet and try again.",
+  "common_errorNotFound": "This doesn't exist anymore.",
+  "common_errorBusy": "Too many requests right now. Wait a moment and try again.",
+  "common_errorTimeout": "This is taking too long. Please try again.",
+  "common_errorSignIn": "Please sign in again to continue.",
+  "common_errorGeneric": "Please try again. If it keeps happening, restart the app.",
+  "common_errorDetails": "Details",
   "common_empty": "Nothing here yet",
   "common_featured": "Featured",
   "common_local": "Local",
   "common_comingSoon": "Coming soon",
   "common_back": "Back",
-
   "@@x-section-nav": "---------------- navigation (shell) ----------------",
   "nav_explore": "Explore",
   "nav_trips": "Trips",
@@ -25,7 +30,6 @@
   "nav_listing": "Listing",
   "nav_featuring": "Featuring",
   "nav_reviews": "Reviews",
-
   "@@x-section-auth": "---------------- auth / profile (Mahmoud Magdy) ----------------",
   "auth_signInTitle": "Welcome back",
   "auth_signUpTitle": "Create your account",
@@ -45,13 +49,602 @@
   "settings_language": "Language",
   "settings_arabic": "العربية",
   "settings_english": "English",
-
   "@@x-section-trips": "---------------- trips / joining (Mahmoud Ashraf) ----------------",
   "trips_title": "Your trips",
   "trips_new": "Plan a trip",
   "trips_joinByCode": "Join with a code",
   "trips_joinPublic": "Join a trip",
-
+  "trips_upcoming": "Upcoming",
+  "trips_past": "Past",
+  "trips_empty": "No trips yet. Plan one or join your friends.",
+  "trips_dayCount": "{count, plural, =1{1 day} other{{count} days}}",
+  "@trips_dayCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "trips_memberCount": "{count, plural, =1{1 traveler} other{{count} travelers}}",
+  "@trips_memberCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "trips_planYourTrip": "Plan your {city} trip",
+  "@trips_planYourTrip": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "trips_chooseCity": "Choose a city",
+  "trips_titleLabel": "Trip name",
+  "trips_startDate": "Start date",
+  "trips_days": "Days",
+  "trips_yourTastes": "Your tastes (the AI merges everyone's)",
+  "trips_pace": "Pace",
+  "trips_paceSlow": "Slow",
+  "trips_paceMedium": "Medium",
+  "trips_paceFast": "Fast",
+  "trips_premiumNoFeatured": "Premium: no featured places, stops are chosen by rating and fit only",
+  "trips_generate": "Generate my plan",
+  "trips_generating": "Building your plan…",
+  "trips_planFailed": "Trip created, but the plan couldn't be generated: {error}",
+  "@trips_planFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "trips_invite": "Invite friends",
+  "trips_inviteCode": "Invite code",
+  "trips_shareInvite": "Share invite",
+  "trips_accessLabel": "Friends who join can",
+  "trips_accessEdit": "Edit",
+  "trips_accessVote": "Vote",
+  "trips_accessView": "View only",
+  "trips_shareText": "Join my {city} trip on Egyptory! Open {link} or enter the code {code} in the app.",
+  "@trips_shareText": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      },
+      "link": {
+        "type": "String"
+      },
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "trips_enterCode": "Enter the 6-character code",
+  "trips_scanQr": "Scan QR code",
+  "trips_join": "Join",
+  "trips_invalidCode": "This invite code doesn't exist.",
+  "trips_alreadyMember": "You're already in this trip.",
+  "trips_youreInvited": "You're invited",
+  "trips_openTrip": "Open trip",
+  "trips_pickTastes": "Pick your tastes",
+  "trips_joinedAs": "You'll join with {access} access",
+  "trips_dayN": "Day {n}",
+  "@trips_dayN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "trips_live": "Live",
+  "trips_conflicts": "{count, plural, =1{Group match · 1 conflict} other{Group match · {count} conflicts}}",
+  "@trips_conflicts": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "trips_boost": "Boost",
+  "trips_veto": "Veto",
+  "trips_proposedByAi": "Proposed by AI",
+  "trips_proposedBy": "Proposed by {name}",
+  "@trips_proposedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "trips_voteTally": "{boosts} boosts · {vetoes} vetoes",
+  "@trips_voteTally": {
+    "placeholders": {
+      "boosts": {
+        "type": "int"
+      },
+      "vetoes": {
+        "type": "int"
+      }
+    }
+  },
+  "trips_lockPlan": "Lock plan (organizer)",
+  "trips_lockConfirm": "Lock the plan? Members won't be able to edit stops or vote.",
+  "trips_unlockPlan": "Unlock plan",
+  "trips_locked": "Plan locked",
+  "trips_addStop": "Add stop",
+  "trips_removeStop": "Remove stop",
+  "trips_walkMin": "{min} min walk",
+  "@trips_walkMin": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "trips_dayPlan": "Day plan",
+  "trips_rebuildFromHere": "Rebuild from here",
+  "trips_markCompleted": "Mark trip completed",
+  "trips_completedBanner": "Trip done! Rate the places and your trip mates.",
+  "trips_rateTrip": "Rate the trip",
+  "trips_leave": "Leave trip",
+  "trips_leaveConfirm": "Leave this trip? You'll need a new invite to come back.",
+  "trips_noStops": "No stops for this day yet.",
+  "trips_menuRequests": "Join requests",
+  "trips_menuMeet": "Meeting point",
+  "trips_menuAlbum": "Egyptures album",
+  "trips_settings": "Trip settings",
+  "trips_confirm": "Confirm",
+  "trips_viewOnly": "You can view this plan",
+  "trips_planningHint": "Planning your days… this can take up to 15 seconds.",
+  "trips_noPlacesCity": "No places here yet for this city.",
+  "trips_stepOf": "Step {step} of {total}",
+  "@trips_stepOf": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "trips_daysAndGroup": "Days and group",
+  "trips_everyonesTastes": "Everyone's tastes (AI merges them)",
+  "trips_invitePlus": "+ invite",
+  "trips_inviteAfter": "Invite friends from the plan once it's ready.",
+  "trips_startsOn": "Starts {date}",
+  "@trips_startsOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "trips_groupMatch": "Group match",
+  "trips_groupHappy": "Everyone's tastes fit today's plan.",
+  "trips_fixIt": "Fix it",
+  "trips_boostedBy": "Boosted by {name}",
+  "@trips_boostedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "trips_votedOf": "voted {count} of {total}",
+  "@trips_votedOf": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "trips_vote": "Vote",
+  "trips_daysInCity": "{count, plural, =1{1 day in {city}} other{{count} days in {city}}}",
+  "@trips_daysInCity": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "trips_aiOrdered": "AI ordered by distance, hours and heat",
+  "trips_taxiMin": "{min} min by taxi",
+  "@trips_taxiMin": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "trips_openTimeline": "Day timeline",
+  "trips_moreActions": "More",
+  "trips_completedShort": "Done",
+  "trips_planTrip": "Plan your trip",
+  "trips_copied": "Code copied",
+  "trips_copyCode": "Copy code",
+  "trips_joinCodeHint": "Ask the organizer for the 6-character code, or scan their QR.",
+  "trips_scanHint": "Point the camera at the organizer's QR code.",
+  "trips_inviteHint": "Friends scan the QR or type the code in Trips → Join with a code.",
+  "trips_public": "Public plan",
+  "trips_publicHint": "Travelers can find this plan and ask to join.",
+  "trips_limits": "Who can ask to join",
+  "trips_womenOnly": "Women only",
+  "trips_ageRange": "Age range",
+  "trips_anyAge": "Any age",
+  "trips_maxMembers": "Max members",
+  "trips_noLimit": "No limit",
+  "trips_saved": "Saved",
+  "join_title": "Join a trip",
+  "join_forYou": "For you (AI)",
+  "join_all": "All public plans",
+  "join_solo": "Solo travelers",
+  "join_match": "{percent}% match",
+  "@join_match": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "join_request": "Request to join",
+  "join_requested": "Requested",
+  "join_cancelRequest": "Cancel request",
+  "join_openTrip": "Open trip",
+  "join_rejected": "Not this time",
+  "join_viewPlan": "View plan",
+  "join_noPlans": "No public plans you can join here yet. Try another city.",
+  "join_ages": "Ages {min}–{max}",
+  "@join_ages": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "join_agesFrom": "Ages {min}+",
+  "@join_agesFrom": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "join_agesUpTo": "Up to {max}",
+  "@join_agesUpTo": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "join_spots": "{count, plural, =1{1 spot left} other{{count} spots left}}",
+  "@join_spots": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "join_myTastes": "Your tastes",
+  "join_pickTastesHint": "Pick your tastes to see how well each plan matches you.",
+  "join_requestSent": "Request sent to the organizer",
+  "join_requestsTitle": "Join requests",
+  "join_noRequests": "No pending requests.",
+  "join_accept": "Accept",
+  "join_reject": "Reject",
+  "join_accepted": "{name} joined the trip",
+  "@join_accepted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "join_whoCanRequest": "Who can request",
+  "join_everyone": "Everyone",
+  "join_privateHint": "This plan is private. Make it public so travelers can find it and request to join.",
+  "join_preview": "Plan preview",
+  "join_publicPlansIn": "Public plans in {city}",
+  "@join_publicPlansIn": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "join_filters": "City and tastes",
+  "join_pick": "Pick",
+  "join_joinedOf": "{count} of {max} joined",
+  "@join_joinedOf": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "join_joinedCount": "{count, plural, =1{1 joined} other{{count} joined}}",
+  "@join_joinedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "join_by": "by {name}",
+  "@join_by": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "join_bySolo": "by {name} (solo)",
+  "@join_bySolo": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "join_newCount": "{count} new",
+  "@join_newCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "join_yourPublicPlan": "Your public plan: {title}",
+  "@join_yourPublicPlan": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "join_yourPrivatePlan": "Your private plan: {title}",
+  "@join_yourPrivatePlan": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "join_whoCanRequestLine": "Who can request: {who}",
+  "@join_whoCanRequestLine": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "join_edit": "Edit",
+  "join_plansJoined": "plans joined",
+  "join_tripMateRating": "trip-mate rating",
+  "join_citiesExplored": "cities explored",
+  "join_plansJoinedN": "{count, plural, =1{1 plan joined} other{{count} plans joined}}",
+  "@join_plansJoinedN": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "join_fromTripMates": "From their trip mates",
+  "join_female": "Female",
+  "join_male": "Male",
+  "join_footnote": "Requesters choose which profile details they share. You can block or report anyone.",
+  "notif_open": "Open",
+  "meet_share": "Share my location",
+  "meet_shareHint": "Only members of this trip see it. Turn it off anytime.",
+  "meet_fairPoint": "AI fair point",
+  "meet_fairNeedOne": "Nobody is sharing a location yet.",
+  "meet_fairSet": "Meeting point set: {place}",
+  "@meet_fairSet": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "meet_point": "Meeting point",
+  "meet_noPoint": "No meeting point yet. Long-press the map or use AI fair point.",
+  "meet_pinned": "Pinned spot",
+  "meet_notSharing": "Not sharing",
+  "meet_away": "{km} km · {min} min walk",
+  "@meet_away": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      },
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "meet_you": "You",
+  "meet_simulated": "Simulated",
+  "meet_permissionDenied": "Location permission is off. Turn it on in Settings to share.",
+  "meet_sharingOn": "Sharing location: on",
+  "meet_sharingOff": "Sharing location: off",
+  "meet_meetHere": "Meet here",
+  "meet_meetAt": "Meet at {place}",
+  "@meet_meetAt": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "meet_pickPoint": "Pick a meeting point",
+  "meet_distanceMin": "{distance} · {min} min",
+  "@meet_distanceMin": {
+    "placeholders": {
+      "distance": {
+        "type": "String"
+      },
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "meet_nearbyTitle": "{place} is {distance} away",
+  "@meet_nearbyTitle": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      },
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "meet_nearbyAdd": "Add it to today's plan?",
+  "meet_add": "Add",
+  "meet_added": "Added {place} to day {day}",
+  "@meet_added": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      },
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "album_titleCity": "{city} Egyptures",
+  "@album_titleCity": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "album_photoCount": "{count, plural, =1{1 photo} other{{count} photos}}",
+  "@album_photoCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "album_tagged": "Tagged: {place} · you can change it any time",
+  "@album_tagged": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "album_untagged": "You can change it any time",
+  "album_visGroupNames": "{names} and you in this trip",
+  "@album_visGroupNames": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "album_visEveryonePlace": "Shown on the {place} place page. Reportable.",
+  "@album_visEveryonePlace": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "album_you": "You",
+  "album_whoCanSeeShort": "Who can see?",
+  "album_title": "Egyptures",
+  "album_all": "All",
+  "album_group": "Group",
+  "album_onlyMe": "Only me",
+  "album_add": "Add photos",
+  "album_empty": "No photos yet. Add the first one!",
+  "album_gallery": "Gallery",
+  "album_camera": "Camera",
+  "album_uploading": "Uploading {done}/{total}…",
+  "@album_uploading": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "album_uploaded": "{count, plural, =1{1 photo added} other{{count} photos added}}",
+  "@album_uploaded": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "album_whoCanSee": "Who can see this photo?",
+  "album_visOnlyMeHint": "Private to your account",
+  "album_visGroup": "My group",
+  "album_visGroupHint": "Everyone in this trip.",
+  "album_visEveryone": "Everyone",
+  "album_visEveryoneHint": "All travelers, on the place's page too.",
+  "album_tagPlace": "Place (optional)",
+  "album_noPlace": "No place",
+  "album_delete": "Delete photo",
+  "album_deleteConfirm": "Delete this photo for everyone?",
+  "album_report": "Report photo",
+  "album_reportReason": "Why are you reporting this photo?",
+  "album_reasonInappropriate": "Inappropriate",
+  "album_reasonPrivacy": "Shows me without my consent",
+  "album_reasonSpam": "Spam or unrelated",
+  "album_reported": "Thanks, we'll review it.",
+  "album_hidden": "Hidden after reports",
+  "album_by": "by {name}",
+  "@album_by": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "loc_simulated": "Simulated · {place}",
+  "@loc_simulated": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "loc_gps": "GPS",
+  "loc_title": "Demo location",
+  "loc_useSimulated": "Simulated location",
+  "loc_realGps": "Real GPS",
+  "loc_walkToMeet": "Walk to the meeting point",
+  "loc_luxor": "Luxor",
+  "loc_cairo": "Cairo",
+  "@trips_joinedAs": {
+    "placeholders": {
+      "access": {
+        "type": "String"
+      }
+    }
+  },
   "@@x-section-explore": "---------------- explore / AI (Rana Ali) ----------------",
   "explore_title": "Where in Egypt next?",
   "explore_tapCity": "Tap a city: the map zooms in",
@@ -59,8 +652,12 @@
   "explore_explored": "{count} of {total} explored",
   "@explore_explored": {
     "placeholders": {
-      "count": {"type": "int"},
-      "total": {"type": "int"}
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
     }
   },
   "explore_tapToZoom": "Tap to zoom in",
@@ -75,7 +672,9 @@
   "explore_comingSoonTitle": "{city} is coming soon",
   "@explore_comingSoonTitle": {
     "placeholders": {
-      "city": {"type": "String"}
+      "city": {
+        "type": "String"
+      }
     }
   },
   "explore_comingSoonBody": "We are still collecting its places and stories. Check back soon.",
@@ -143,7 +742,6 @@
   "explore_typeCafe": "Cafe",
   "explore_typeOther": "Place",
   "snap_title": "Snap and Listen",
-
   "@@x-section-ui": "---------------- ui kit: core/theme + core/widgets + widget gallery (Rana Ali) ----------------",
   "ui_show": "Show",
   "ui_hide": "Hide",

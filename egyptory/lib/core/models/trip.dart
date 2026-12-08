@@ -64,7 +64,11 @@ class Trip {
   final TripStatus status;
   final TripVisibility visibility;
   final JoinLimits joinLimits;
-  final String? inviteCode;
+  final String? inviteCode; // default code (vote access)
+
+  /// Extra invite codes by access level, e.g. {'edit': 'K7P2QX'}. Created by
+  /// the organizer on demand (TripRepository.inviteCodeFor).
+  final Map<String, String> accessCodes;
   final List<String> mergedTastes;
   final List<String> tasteConflicts;
   final Pace pace;
@@ -85,6 +89,7 @@ class Trip {
     this.visibility = TripVisibility.private,
     this.joinLimits = const JoinLimits(),
     this.inviteCode,
+    this.accessCodes = const {},
     this.mergedTastes = const [],
     this.tasteConflicts = const [],
     this.pace = Pace.medium,
@@ -114,6 +119,7 @@ class Trip {
         visibility: enumFrom(TripVisibility.values, m['visibility'], TripVisibility.private),
         joinLimits: JoinLimits.fromMap(mapFrom(m['joinLimits'])),
         inviteCode: m['inviteCode'] as String?,
+        accessCodes: mapFrom(m['accessCodes']).map((k, v) => MapEntry(k, '$v')),
         mergedTastes: stringList(m['mergedTastes']),
         tasteConflicts: stringList(m['tasteConflicts']),
         pace: enumFrom(Pace.values, m['pace'], Pace.medium),
@@ -135,6 +141,7 @@ class Trip {
         'visibility': visibility.name,
         'joinLimits': joinLimits.toMap(),
         'inviteCode': inviteCode,
+        'accessCodes': accessCodes,
         'mergedTastes': mergedTastes,
         'tasteConflicts': tasteConflicts,
         'pace': pace.name,
@@ -173,6 +180,7 @@ class Trip {
         visibility: visibility ?? this.visibility,
         joinLimits: joinLimits ?? this.joinLimits,
         inviteCode: inviteCode ?? this.inviteCode,
+        accessCodes: accessCodes,
         mergedTastes: mergedTastes ?? this.mergedTastes,
         tasteConflicts: tasteConflicts ?? this.tasteConflicts,
         pace: pace ?? this.pace,

@@ -1,5 +1,7 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
+import '../errors/friendly_error.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_text_styles.dart';
 import 'buttons.dart';
@@ -44,25 +46,23 @@ class ErrorView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final lang = context.lang;
+    // Friendly, translated message (core/errors/friendly_error.dart); the raw
+    // error is only shown in debug builds. Scrolls instead of overflowing.
     return Center(
-      child: Padding(
+      child: SingleChildScrollView(
         padding: const EdgeInsets.all(24),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const _StateBadge(icon: Icons.error_outline_rounded, color: AppColors.danger),
+            _StateBadge(icon: errorIcon(error), color: AppColors.danger),
             const SizedBox(height: 16),
-            PosterTitle(context.l10n.common_error, size: 28, textAlign: TextAlign.center),
-            if (error != null) ...[
-              const SizedBox(height: 6),
-              Text(
-                '$error',
-                textAlign: TextAlign.center,
-                maxLines: 4,
-                overflow: TextOverflow.ellipsis,
-                style: AppTextStyles.body(lang, size: 12, color: AppColors.inkMuted, height: 1.4),
-              ),
-            ],
+            PosterTitle(context.l10n.common_error, size: 28, textAlign: TextAlign.center, maxLines: 2),
+            const SizedBox(height: 6),
+            Text(
+              errorMessage(context.l10n, error),
+              textAlign: TextAlign.center,
+              style: AppTextStyles.body(lang, size: 14, color: AppColors.inkMuted, height: 1.4),
+            ),
             if (onRetry != null) ...[
               const SizedBox(height: 16),
               AppButton(
@@ -71,6 +71,23 @@ class ErrorView extends StatelessWidget {
                 variant: AppButtonVariant.outline,
                 size: AppButtonSize.medium,
                 expand: false,
+              ),
+            ],
+            // Raw details for us, collapsed; travelers never see them.
+            if (kDebugMode && error != null) ...[
+              const SizedBox(height: 12),
+              ExpansionTile(
+                dense: true,
+                title: Text(
+                  context.l10n.common_errorDetails,
+                  style: AppTextStyles.body(lang, size: 12, color: AppColors.inkMuted),
+                ),
+                children: [
+                  SelectableText(
+                    '$error',
+                    style: AppTextStyles.body(lang, size: 11, color: AppColors.inkMuted, height: 1.4),
+                  ),
+                ],
               ),
             ],
           ],

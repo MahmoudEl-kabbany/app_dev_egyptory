@@ -15,14 +15,26 @@ class JoinRequestRepository {
 
   final Db _db;
 
-  Future<void> sendRequest(String tripId, String requesterUid, {String? message, double? matchScore, String? matchReason}) =>
+  Future<void> sendRequest(
+    String tripId,
+    String requesterUid, {
+    String? message,
+    double? matchScore,
+    String? matchReason,
+    List<String> tastes = const [],
+  }) =>
       _db.joinRequests(tripId).doc(requesterUid).set(JoinRequest(
             requesterId: requesterUid,
             tripId: tripId,
             message: message,
             matchScore: matchScore,
             matchReason: matchReason,
+            tastes: tastes,
           ));
+
+  /// The requester withdraws a pending request. Deleting (not marking it
+  /// cancelled) lets them request again later.
+  Future<void> cancel(String tripId, String requesterUid) => _db.joinRequests(tripId).doc(requesterUid).delete();
 
   Stream<List<JoinRequest>> watchPending(String tripId) => _db
       .joinRequests(tripId)
@@ -34,15 +46,18 @@ class JoinRequestRepository {
   Stream<JoinRequest?> watchMine(String tripId, String uid) =>
       _db.joinRequests(tripId).doc(uid).snapshots().map((s) => s.data());
 
-  Future<void> accept(String tripId, String requesterUid) {
+  /// Organizer accepts: marks the request, adds the member (with the tastes
+  /// they sent) and puts them in `memberIds`, atomically.
+  Future<void> accept(String tripId, JoinRequest request) {
+    final uid = request.requesterId;
     final batch = _db.raw.batch()
-      ..update(_db.joinRequests(tripId).doc(requesterUid), {
+      ..update(_db.joinRequests(tripId).doc(uid), {
         'status': JoinRequestStatus.accepted.name,
         'decidedAt': FieldValue.serverTimestamp(),
       })
-      ..set(_db.members(tripId).doc(requesterUid), TripMember(uid: requesterUid, access: MemberAccess.vote))
+      ..set(_db.members(tripId).doc(uid), TripMember(uid: uid, access: MemberAccess.vote, tastes: request.tastes))
       ..update(_db.raw.doc('${Col.trips}/$tripId'), {
-        'memberIds': FieldValue.arrayUnion([requesterUid]),
+        'memberIds': FieldValue.arrayUnion([uid]),
       });
     return batch.commit();
   }
