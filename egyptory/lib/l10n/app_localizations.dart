@@ -296,6 +296,72 @@ abstract class AppLocalizations {
   /// **'Your session expired. Sign in again to finish setting up your profile.'**
   String get auth_sessionExpired;
 
+  /// No description provided for @auth_forgotPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot password?'**
+  String get auth_forgotPassword;
+
+  /// No description provided for @auth_resetEmailRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your email address first.'**
+  String get auth_resetEmailRequired;
+
+  /// No description provided for @auth_resetSent.
+  ///
+  /// In en, this message translates to:
+  /// **'If an account exists for that email, a password reset link is on its way.'**
+  String get auth_resetSent;
+
+  /// No description provided for @auth_errInvalidCredentials.
+  ///
+  /// In en, this message translates to:
+  /// **'That email and password don\'t match.'**
+  String get auth_errInvalidCredentials;
+
+  /// No description provided for @auth_errInvalidEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email address.'**
+  String get auth_errInvalidEmail;
+
+  /// No description provided for @auth_errEmailInUse.
+  ///
+  /// In en, this message translates to:
+  /// **'An account already uses that email. Try signing in instead.'**
+  String get auth_errEmailInUse;
+
+  /// No description provided for @auth_errWeakPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a stronger password and try again.'**
+  String get auth_errWeakPassword;
+
+  /// No description provided for @auth_errUserDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'This account is disabled. Contact support for help.'**
+  String get auth_errUserDisabled;
+
+  /// No description provided for @auth_errTooManyRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many attempts. Wait a moment and try again.'**
+  String get auth_errTooManyRequests;
+
+  /// No description provided for @auth_errNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t reach the sign-in service. Check your connection and try again.'**
+  String get auth_errNetwork;
+
+  /// No description provided for @auth_errGeneric.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t complete that request. Please try again.'**
+  String get auth_errGeneric;
+
   /// No description provided for @auth_signUp.
   ///
   /// In en, this message translates to:
@@ -511,6 +577,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Clear selection'**
   String get profile_clear;
+
+  /// No description provided for @profile_publicTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Traveler profile'**
+  String get profile_publicTitle;
+
+  /// No description provided for @profile_notFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This profile is not available.'**
+  String get profile_notFound;
+
+  /// No description provided for @profile_plansJoined.
+  ///
+  /// In en, this message translates to:
+  /// **'plans joined'**
+  String get profile_plansJoined;
+
+  /// No description provided for @profile_tripMateRating.
+  ///
+  /// In en, this message translates to:
+  /// **'trip-mate rating'**
+  String get profile_tripMateRating;
+
+  /// No description provided for @profile_citiesExplored.
+  ///
+  /// In en, this message translates to:
+  /// **'cities explored'**
+  String get profile_citiesExplored;
+
+  /// No description provided for @profile_recentReviews.
+  ///
+  /// In en, this message translates to:
+  /// **'From trip mates'**
+  String get profile_recentReviews;
+
+  /// No description provided for @profile_noReviews.
+  ///
+  /// In en, this message translates to:
+  /// **'No trip-mate reviews yet.'**
+  String get profile_noReviews;
+
+  /// No description provided for @profile_blockUser.
+  ///
+  /// In en, this message translates to:
+  /// **'Block'**
+  String get profile_blockUser;
+
+  /// No description provided for @profile_unblockUser.
+  ///
+  /// In en, this message translates to:
+  /// **'Unblock'**
+  String get profile_unblockUser;
+
+  /// No description provided for @profile_blockConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Block this traveler? They won\'t be able to request to join your public trips.'**
+  String get profile_blockConfirm;
+
+  /// No description provided for @profile_unblockConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Unblock this traveler?'**
+  String get profile_unblockConfirm;
+
+  /// No description provided for @profile_blockedUsers.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocked travelers'**
+  String get profile_blockedUsers;
+
+  /// No description provided for @profile_noBlockedUsers.
+  ///
+  /// In en, this message translates to:
+  /// **'You haven\'t blocked anyone.'**
+  String get profile_noBlockedUsers;
+
+  /// No description provided for @profile_blocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Traveler blocked.'**
+  String get profile_blocked;
+
+  /// No description provided for @profile_unblocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Traveler unblocked.'**
+  String get profile_unblocked;
+
+  /// No description provided for @safety_report.
+  ///
+  /// In en, this message translates to:
+  /// **'Report'**
+  String get safety_report;
+
+  /// No description provided for @safety_reportReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Why are you reporting this?'**
+  String get safety_reportReason;
+
+  /// No description provided for @safety_reasonInappropriate.
+  ///
+  /// In en, this message translates to:
+  /// **'Inappropriate'**
+  String get safety_reasonInappropriate;
+
+  /// No description provided for @safety_reasonPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Shows me without my consent'**
+  String get safety_reasonPrivacy;
+
+  /// No description provided for @safety_reasonSpam.
+  ///
+  /// In en, this message translates to:
+  /// **'Spam or unrelated'**
+  String get safety_reasonSpam;
+
+  /// No description provided for @safety_reported.
+  ///
+  /// In en, this message translates to:
+  /// **'Thanks, we\'ll review it.'**
+  String get safety_reported;
 
   /// No description provided for @settings_title.
   ///

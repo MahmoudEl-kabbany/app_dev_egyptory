@@ -191,7 +191,9 @@ service cloud.firestore {
           && incoming().status == 'pending';
         allow update: if (isOrganizer(tripId)
                 && onlyChanges(['status', 'decidedAt'])
-                && incoming().status in ['accepted', 'rejected'])
+                && incoming().status in ['accepted', 'rejected']
+                && (incoming().status != 'accepted'
+                  || !blockedEitherWay(requesterId, trip(tripId).organizerId)))
           || (isSelf(requesterId) && onlyChanges(['status']) && incoming().status == 'cancelled');
         allow delete: if isSelf(requesterId);
       }
@@ -283,6 +285,11 @@ service cloud.firestore {
     match /reports/{reportId} {
       allow create: if signedIn()
         && incoming().reporterId == uid()
+        && incoming().targetType in ['user', 'photo', 'review', 'tip']
+        && incoming().targetId is string
+        && incoming().reason is string
+        && incoming().reason.size() > 0
+        && incoming().reason.size() <= 100
         && reportId == uid() + '_' + incoming().targetId;
       allow read, update, delete: if false;
     }
@@ -292,8 +299,15 @@ service cloud.firestore {
       allow list: if signedIn() && existing().blockerId == uid();
       allow create: if signedIn()
         && incoming().blockerId == uid()
+        && incoming().blockedId is string
+        && incoming().blockedId != uid()
         && blockId == uid() + '_' + incoming().blockedId;
       allow delete: if signedIn() && existing().blockerId == uid();
+    }
+
+    // Internal idempotency records, written only by the Admin SDK trigger.
+    match /moderationEvents/{eventId} {
+      allow read, write: if false;
     }
 
     // =========================================================================

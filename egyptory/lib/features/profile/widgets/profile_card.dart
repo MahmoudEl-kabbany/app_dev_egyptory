@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../../../core/models/models.dart';
+import '../../../core/router/routes.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/widgets.dart';
@@ -45,7 +47,7 @@ class ProfileCard extends StatelessWidget {
         return Card(
           child: InkWell(
             borderRadius: BorderRadius.circular(AppRadius.card),
-            onTap: onTap,
+            onTap: onTap ?? () => context.push(AppRoutes.userProfile(uid)),
             child: Padding(
               padding: const EdgeInsets.all(AppSpacing.md),
               child: Row(
@@ -65,15 +67,15 @@ class ProfileCard extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(p?.displayName ?? '…', style: Theme.of(context).textTheme.titleMedium),
-                        if (details.isNotEmpty)
-                          Text(details.join(' · '), style: Theme.of(context).textTheme.bodySmall),
-                        if (p?.homeCityId case final String cityId)
-                          _HomeCity(key: ValueKey(cityId), cityId: cityId),
+                        if (details.isNotEmpty) Text(details.join(' · '), style: Theme.of(context).textTheme.bodySmall),
+                        if (p?.homeCityId case final String cityId) _HomeCity(key: ValueKey(cityId), cityId: cityId),
                         if (p != null && p.tripMateRating.count > 0)
-                          Row(children: [
-                            RatingStars(rating: p.tripMateRating.avg, size: 14),
-                            Text(' ${p.tripMateRating.avg.toStringAsFixed(1)}'),
-                          ]),
+                          Row(
+                            children: [
+                              RatingStars(rating: p.tripMateRating.avg, size: 14),
+                              Text(' ${p.tripMateRating.avg.toStringAsFixed(1)}'),
+                            ],
+                          ),
                       ],
                     ),
                   ),

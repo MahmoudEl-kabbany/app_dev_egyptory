@@ -3,9 +3,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 /// OWNER: Mahmoud Magdy.
 /// Firebase Authentication wrapper. Sessions persist automatically on mobile.
 ///
-/// STARTER: email/password works now so every teammate can sign in on day
-/// one. TODO(magdy): Google sign-in (optional), password reset, error
-/// messages in both languages, role custom claim via the `setRole` function.
+/// Email/password authentication and password recovery.
 class AuthRepository {
   AuthRepository(this._auth);
 

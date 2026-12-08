@@ -6,23 +6,23 @@
 /// `functions/src/paths.ts`, so keep all three in sync.
 abstract final class Col {
   // Accounts (Magdy)
-  static const users = 'users';                       // private profile, owner only
-  static const publicProfiles = 'publicProfiles';     // only the fields the user shares
+  static const users = 'users'; // private profile, owner only
+  static const publicProfiles = 'publicProfiles'; // only the fields the user shares
 
   // Places (Rana: data + fact cards)
   static const cities = 'cities';
   static const places = 'places';
-  static const subElements = 'subElements';           // places/{placeId}/subElements
+  static const subElements = 'subElements'; // places/{placeId}/subElements
 
   // Trips (Ashraf)
   static const trips = 'trips';
-  static const members = 'members';                   // trips/{tripId}/members
-  static const days = 'days';                         // trips/{tripId}/days
-  static const stops = 'stops';                       // trips/{tripId}/stops
-  static const votes = 'votes';                       // trips/{tripId}/votes
-  static const joinRequests = 'joinRequests';         // trips/{tripId}/joinRequests
+  static const members = 'members'; // trips/{tripId}/members
+  static const days = 'days'; // trips/{tripId}/days
+  static const stops = 'stops'; // trips/{tripId}/stops
+  static const votes = 'votes'; // trips/{tripId}/votes
+  static const joinRequests = 'joinRequests'; // trips/{tripId}/joinRequests
   static const inviteCodes = 'inviteCodes';
-  static const photos = 'photos';                     // Egyptures album
+  static const photos = 'photos'; // Egyptures album
 
   // Reviews, restaurants, safety (Magdy)
   static const reviews = 'reviews';
@@ -33,6 +33,7 @@ abstract final class Col {
   static const checkIns = 'checkIns';
   static const reports = 'reports';
   static const blocks = 'blocks';
+  static const moderationEvents = 'moderationEvents';
 
   // AI caches and logs (Rana)
   static const narrations = 'narrations';
@@ -58,12 +59,10 @@ abstract final class DocIds {
   static String report(String reporterUid, String targetId) => '${reporterUid}_$targetId';
 
   /// Cached narration for a sub-element in a language at a depth (short|deep).
-  static String narration(String subElementId, String lang, String depth) =>
-      '${subElementId}_${lang}_$depth';
+  static String narration(String subElementId, String lang, String depth) => '${subElementId}_${lang}_$depth';
 
   /// Cached nationality review summary.
-  static String reviewSummary(String placeId, String nationality, String lang) =>
-      '${placeId}_${nationality}_$lang';
+  static String reviewSummary(String placeId, String nationality, String lang) => '${placeId}_${nationality}_$lang';
 
   /// Per-user per-day AI usage counter, e.g. `uid_20261203`.
   static String aiUsage(String uid, DateTime day) {

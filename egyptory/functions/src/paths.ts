@@ -11,8 +11,10 @@ export const Col = {
   joinRequests: "joinRequests",
   photos: "photos",
   reviews: "reviews",
+  tips: "tips",
   checkIns: "checkIns",
   reports: "reports",
+  moderationEvents: "moderationEvents",
 } as const;
 
 /** App locations put in push `data.route`, so a tap opens the right screen. */

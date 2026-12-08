@@ -229,16 +229,30 @@ export const onJoinRequestWritten = onDocumentWritten(
 // SAFETY, REVIEWS, PASSPORT, ROLES: owner Mahmoud Magdy
 // =============================================================================
 
-/** "A reported photo hides itself after a few reports." */
+/** Hide reported content at the threshold; the private marker makes retries idempotent. */
 export const onReportCreated = onDocumentCreated(`${Col.reports}/{reportId}`, async (event) => {
   const report = event.data?.data();
-  if (!report || report.targetType !== "photo") return; // TODO(magdy): reviews / tips / users
-  const ref = db().doc(`${Col.photos}/${report.targetId}`);
+  if (!report || !["photo", "review", "tip"].includes(report.targetType)) return;
+  const collection = report.targetType === "photo"
+    ? Col.photos
+    : report.targetType === "review"
+      ? Col.reviews
+      : Col.tips;
+  const targetRef = db().doc(`${collection}/${report.targetId}`);
+  const eventRef = db().doc(`${Col.moderationEvents}/${report.targetType}_${event.params.reportId}`);
   await db().runTransaction(async (tx) => {
-    const photo = await tx.get(ref);
-    if (!photo.exists) return;
-    const count = ((photo.get("reportCount") as number | undefined) ?? 0) + 1;
-    tx.update(ref, { reportCount: count, hidden: count >= REPORT_HIDE_THRESHOLD });
+    const processed = await tx.get(eventRef);
+    if (processed.exists) return;
+    const target = await tx.get(targetRef);
+    if (!target.exists) return;
+    const previousCount = target.get("reportCount");
+    const count = (typeof previousCount === "number" ? previousCount : 0) + 1;
+    tx.set(eventRef, {
+      targetType: report.targetType,
+      targetId: report.targetId,
+      processedAt: FieldValue.serverTimestamp(),
+    });
+    tx.update(targetRef, { reportCount: count, hidden: count >= REPORT_HIDE_THRESHOLD });
   });
 });
 

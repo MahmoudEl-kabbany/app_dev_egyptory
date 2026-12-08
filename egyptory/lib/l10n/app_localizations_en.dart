@@ -115,6 +115,47 @@ class AppLocalizationsEn extends AppLocalizations {
       'Your session expired. Sign in again to finish setting up your profile.';
 
   @override
+  String get auth_forgotPassword => 'Forgot password?';
+
+  @override
+  String get auth_resetEmailRequired => 'Enter your email address first.';
+
+  @override
+  String get auth_resetSent =>
+      'If an account exists for that email, a password reset link is on its way.';
+
+  @override
+  String get auth_errInvalidCredentials =>
+      'That email and password don\'t match.';
+
+  @override
+  String get auth_errInvalidEmail => 'Enter a valid email address.';
+
+  @override
+  String get auth_errEmailInUse =>
+      'An account already uses that email. Try signing in instead.';
+
+  @override
+  String get auth_errWeakPassword =>
+      'Choose a stronger password and try again.';
+
+  @override
+  String get auth_errUserDisabled =>
+      'This account is disabled. Contact support for help.';
+
+  @override
+  String get auth_errTooManyRequests =>
+      'Too many attempts. Wait a moment and try again.';
+
+  @override
+  String get auth_errNetwork =>
+      'We couldn\'t reach the sign-in service. Check your connection and try again.';
+
+  @override
+  String get auth_errGeneric =>
+      'We couldn\'t complete that request. Please try again.';
+
+  @override
   String get auth_signUp => 'Sign up';
 
   @override
@@ -227,6 +268,70 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get profile_clear => 'Clear selection';
+
+  @override
+  String get profile_publicTitle => 'Traveler profile';
+
+  @override
+  String get profile_notFound => 'This profile is not available.';
+
+  @override
+  String get profile_plansJoined => 'plans joined';
+
+  @override
+  String get profile_tripMateRating => 'trip-mate rating';
+
+  @override
+  String get profile_citiesExplored => 'cities explored';
+
+  @override
+  String get profile_recentReviews => 'From trip mates';
+
+  @override
+  String get profile_noReviews => 'No trip-mate reviews yet.';
+
+  @override
+  String get profile_blockUser => 'Block';
+
+  @override
+  String get profile_unblockUser => 'Unblock';
+
+  @override
+  String get profile_blockConfirm =>
+      'Block this traveler? They won\'t be able to request to join your public trips.';
+
+  @override
+  String get profile_unblockConfirm => 'Unblock this traveler?';
+
+  @override
+  String get profile_blockedUsers => 'Blocked travelers';
+
+  @override
+  String get profile_noBlockedUsers => 'You haven\'t blocked anyone.';
+
+  @override
+  String get profile_blocked => 'Traveler blocked.';
+
+  @override
+  String get profile_unblocked => 'Traveler unblocked.';
+
+  @override
+  String get safety_report => 'Report';
+
+  @override
+  String get safety_reportReason => 'Why are you reporting this?';
+
+  @override
+  String get safety_reasonInappropriate => 'Inappropriate';
+
+  @override
+  String get safety_reasonPrivacy => 'Shows me without my consent';
+
+  @override
+  String get safety_reasonSpam => 'Spam or unrelated';
+
+  @override
+  String get safety_reported => 'Thanks, we\'ll review it.';
 
   @override
   String get settings_title => 'Settings';

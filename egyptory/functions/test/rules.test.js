@@ -131,9 +131,18 @@ test("joinRequests: blocked users cannot request; organizer decides", async () =
   await createTrip(as("alice"), "alice");
   await seed((db) => setDoc(doc(db, "blocks/alice_mallory"), { blockerId: "alice", blockedId: "mallory" }));
   await assertFails(setDoc(doc(as("mallory"), "trips/t1/joinRequests/mallory"), { requesterId: "mallory", status: "pending" }));
+  await seed((db) => setDoc(doc(db, "blocks/bob_alice"), { blockerId: "bob", blockedId: "alice" }));
+  await assertFails(setDoc(doc(as("bob"), "trips/t1/joinRequests/bob"), { requesterId: "bob", status: "pending" }));
+  await seed((db) => deleteDoc(doc(db, "blocks/bob_alice")));
   await assertSucceeds(setDoc(doc(as("bob"), "trips/t1/joinRequests/bob"), { requesterId: "bob", status: "pending" }));
   await assertFails(updateDoc(doc(as("bob"), "trips/t1/joinRequests/bob"), { status: "accepted" }));
+  await seed((db) => setDoc(doc(db, "blocks/alice_bob"), { blockerId: "alice", blockedId: "bob" }));
+  await assertFails(updateDoc(doc(as("alice"), "trips/t1/joinRequests/bob"), { status: "accepted" }));
+  await seed((db) => deleteDoc(doc(db, "blocks/alice_bob")));
   await assertSucceeds(updateDoc(doc(as("alice"), "trips/t1/joinRequests/bob"), { status: "accepted" }));
+  await assertSucceeds(setDoc(doc(as("charlie"), "trips/t1/joinRequests/charlie"), { requesterId: "charlie", status: "pending" }));
+  await seed((db) => setDoc(doc(db, "blocks/charlie_alice"), { blockerId: "charlie", blockedId: "alice" }));
+  await assertFails(updateDoc(doc(as("alice"), "trips/t1/joinRequests/charlie"), { status: "accepted" }));
 });
 
 test("votes: one per user per stop, only members", async () => {
@@ -242,6 +251,19 @@ test("photos: members upload; visibility decides who reads; only the owner edits
   await assertSucceeds(deleteDoc(doc(as("alice"), "photos/p1")));
 });
 
+test("safety: reports are valid, write-only, and internal moderation markers are private", async () => {
+  const report = { reporterId: "bob", targetType: "user", targetId: "alice", reason: "inappropriate" };
+  await assertSucceeds(setDoc(doc(as("bob"), "reports/bob_alice"), report));
+  await assertFails(getDoc(doc(as("bob"), "reports/bob_alice")));
+  await assertFails(setDoc(doc(as("bob"), "reports/bad"), { ...report, targetType: "trip" }));
+  await assertFails(setDoc(doc(as("bob"), "reports/long"), { ...report, reason: "x".repeat(101) }));
+  await assertFails(setDoc(doc(as("bob"), "moderationEvents/photo_bob_photo"), { targetId: "photo" }));
+  await assertFails(getDoc(doc(as("bob"), "moderationEvents/photo_bob_photo")));
+
+  await assertFails(setDoc(doc(as("bob"), "blocks/bob_bob"), { blockerId: "bob", blockedId: "bob" }));
+  await assertFails(setDoc(doc(as("bob"), "blocks/bob_alice"), { blockerId: "alice", blockedId: "alice" }));
+});
+
 test("trips: organizer can add invite codes for other access levels", async () => {
   await createTrip(as("alice"), "alice");
   await assertSucceeds(setDoc(doc(as("alice"), "inviteCodes/EDIT77"), { tripId: "t1", createdBy: "alice", access: "edit" }));
@@ -254,6 +276,9 @@ test("reviews: require a verified check-in", async () => {
   await assertFails(setDoc(doc(as("bob"), "reviews/r1"), review));
   await seed((db) => setDoc(doc(db, "checkIns/bob_karnak"), { uid: "bob", placeId: "karnak", verified: true }));
   await assertSucceeds(setDoc(doc(as("bob"), "reviews/r1"), review));
+  await seed((db) => setDoc(doc(db, "reviews/hidden"), { authorId: "bob", hidden: true }));
+  await assertFails(getDoc(doc(as("alice"), "reviews/hidden")));
+  await assertSucceeds(getDoc(doc(as("bob"), "reviews/hidden")));
 });
 
 test("tips: the Local badge must match the author's home city", async () => {

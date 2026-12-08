@@ -114,6 +114,45 @@ class AppLocalizationsAr extends AppLocalizations {
       'انتهت جلستك. سجّل الدخول مرة أخرى لإكمال إعداد ملفك الشخصي.';
 
   @override
+  String get auth_forgotPassword => 'هل نسيت كلمة المرور؟';
+
+  @override
+  String get auth_resetEmailRequired => 'أدخل بريدك الإلكتروني أولاً.';
+
+  @override
+  String get auth_resetSent =>
+      'إذا كان هناك حساب بهذا البريد، فسيصلك رابط إعادة تعيين كلمة المرور.';
+
+  @override
+  String get auth_errInvalidCredentials =>
+      'البريد الإلكتروني وكلمة المرور غير متطابقين.';
+
+  @override
+  String get auth_errInvalidEmail => 'أدخل عنوان بريد إلكتروني صالحًا.';
+
+  @override
+  String get auth_errEmailInUse =>
+      'يوجد حساب بهذا البريد بالفعل. جرّب تسجيل الدخول.';
+
+  @override
+  String get auth_errWeakPassword => 'اختر كلمة مرور أقوى وحاول مرة أخرى.';
+
+  @override
+  String get auth_errUserDisabled =>
+      'هذا الحساب معطّل. تواصل مع الدعم للمساعدة.';
+
+  @override
+  String get auth_errTooManyRequests =>
+      'محاولات كثيرة جدًا. انتظر قليلاً ثم حاول مرة أخرى.';
+
+  @override
+  String get auth_errNetwork =>
+      'تعذّر الاتصال بخدمة تسجيل الدخول. تحقّق من اتصالك وحاول مرة أخرى.';
+
+  @override
+  String get auth_errGeneric => 'تعذّر إكمال الطلب. حاول مرة أخرى.';
+
+  @override
   String get auth_signUp => 'إنشاء حساب';
 
   @override
@@ -226,6 +265,70 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get profile_clear => 'Clear selection';
+
+  @override
+  String get profile_publicTitle => 'ملف المسافر';
+
+  @override
+  String get profile_notFound => 'هذا الملف الشخصي غير متاح.';
+
+  @override
+  String get profile_plansJoined => 'رحلات انضم إليها';
+
+  @override
+  String get profile_tripMateRating => 'تقييم رفاق الرحلة';
+
+  @override
+  String get profile_citiesExplored => 'مدن استكشفها';
+
+  @override
+  String get profile_recentReviews => 'من رفاق الرحلة';
+
+  @override
+  String get profile_noReviews => 'لا توجد تقييمات من رفاق الرحلة بعد.';
+
+  @override
+  String get profile_blockUser => 'حظر';
+
+  @override
+  String get profile_unblockUser => 'إلغاء الحظر';
+
+  @override
+  String get profile_blockConfirm =>
+      'حظر هذا المسافر؟ لن يتمكن من طلب الانضمام إلى رحلاتك العامة.';
+
+  @override
+  String get profile_unblockConfirm => 'إلغاء حظر هذا المسافر؟';
+
+  @override
+  String get profile_blockedUsers => 'المسافرون المحظورون';
+
+  @override
+  String get profile_noBlockedUsers => 'لم تحظر أي شخص.';
+
+  @override
+  String get profile_blocked => 'تم حظر المسافر.';
+
+  @override
+  String get profile_unblocked => 'تم إلغاء حظر المسافر.';
+
+  @override
+  String get safety_report => 'إبلاغ';
+
+  @override
+  String get safety_reportReason => 'لماذا تبلّغ عن هذا؟';
+
+  @override
+  String get safety_reasonInappropriate => 'محتوى غير لائق';
+
+  @override
+  String get safety_reasonPrivacy => 'يظهرني دون موافقتي';
+
+  @override
+  String get safety_reasonSpam => 'مزعج أو غير ذي صلة';
+
+  @override
+  String get safety_reported => 'شكرًا لك، سنراجع البلاغ.';
 
   @override
   String get settings_title => 'الإعدادات';

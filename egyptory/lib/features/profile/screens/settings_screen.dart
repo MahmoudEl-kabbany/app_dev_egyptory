@@ -20,6 +20,11 @@ class SettingsScreen extends StatelessWidget {
       body: ListView(
         children: [
           const Divider(),
+          ListTile(
+            leading: const Icon(Icons.block_outlined),
+            title: Text(l10n.profile_blockedUsers),
+            onTap: () => context.push(AppRoutes.profileBlocked),
+          ),
           if (kDebugMode)
             ListTile(
               leading: const Icon(Icons.bug_report_outlined),
