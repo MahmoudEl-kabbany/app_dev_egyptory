@@ -1,0 +1,912 @@
+[
+ {
+  "place": "Egyptian Museum (museum, Tahrir Square)",
+  "subElements": [
+   {
+    "nameEn": "Narmer Palette",
+    "nameAr": "لوحة نعرمر",
+    "hintKeywords": [
+     "shield-shaped dark siltstone tablet",
+     "carved low reliefs",
+     "king smiting enemy",
+     "intertwined serpopards",
+     "early hieroglyphs"
+    ],
+    "factCard": {
+     "bulletsEn": [
+      "Dates to about 3100–3000 BC during the Early Dynastic Period under King Narmer.",
+      "Discovered in 1897–1898 at Hierakonpolis in southern Egypt.",
+      "Ceremonial siltstone cosmetic palette depicting the unification of Upper and Lower Egypt.",
+      "Look for King Narmer wearing the White Crown on one side and Red Crown on the other."
+     ],
+     "bulletsAr": [
+      "تعود اللوحة إلى نحو 3100–3000 ق.م في عصر الأسرات المبكر خلال عهد الملك نعرمر.",
+      "اكتُشفت عام 1897–1898 في مدينة هيراكونبوليس (الكوم الأحمر) بصعيد مصر.",
+      "لوحة احتفالية من حجر الغرين تُصوّر توحيد مصر العليا والسفلى تحت حكم ملك واحد.",
+      "يظهر الملك نعرمر مرتدياً التاج الأبيض لمصر العليا على وجه، والتاج الأحمر لمصر السفلى على الوجه الآخر."
+     ],
+     "sources": [
+      "https://en.wikipedia.org/wiki/Narmer_Palette",
+      "https://egymonuments.gov.eg/en/collections/narmer-palette-1",
+      "https://egyptianmuseumcairo.eg/artefacts/narmer-palette-collection/"
+     ],
+     "verified": false
+    },
+    "check": "Stone material is described as siltstone (Wikipedia, Egyptian Museum Cairo) or green schist (Ministry of Tourism and Antiquities). Verify it is still on display at the Tahrir museum after the Grand Egyptian Museum transfers (Tutankhamun moved; sources conflict on the Narmer Palette, most say it remains in Hall 43).",
+    "idHint": "narmer-palette"
+   },
+   {
+    "nameEn": "Statue of Khafre Enthroned",
+    "nameAr": "تمثال خفرع الجالس",
+    "hintKeywords": [
+     "dark glossy stone statue",
+     "seated pharaoh on throne",
+     "falcon behind head",
+     "nemes headdress",
+     "royal false beard"
+    ],
+    "factCard": {
+     "bulletsEn": [
+      "Carved around 2550 BC for 4th Dynasty Pharaoh Khafre, builder of Giza's second pyramid.",
+      "Discovered in 1860 by Auguste Mariette in Khafre's Valley Temple at Giza.",
+      "Served as a funerary ka statue providing a dwelling for the king's spirit.",
+      "Look for the falcon god Horus wrapping his wings protectively behind Khafre's head."
+     ],
+     "bulletsAr": [
+      "نُحت التمثال نحو عام 2550 ق.م للفرعون خفرع من الأسرة الرابعة، صاحب ثاني أهرامات الجيزة.",
+      "اكتشفه عالم الآثار أوجوست مارييت عام 1860 داخل معبد الوادي الخاص بالملك خفرع في الجيزة.",
+      "صُنع ليكون تمثالاً للقرين (الكا) يحفظ هوية الملك وروحه في العالم الآخر.",
+      "يظهر الإله حورس في هيئة صقر يبسط جناحيه خلف رأس الملك لحمايته."
+     ],
+     "sources": [
+      "https://en.wikipedia.org/wiki/Khafre_Enthroned",
+      "https://egymonuments.gov.eg/en/museums/egyptian-museum"
+     ],
+     "verified": false
+    },
+    "check": "Verify it is still on display at the Tahrir museum after the Grand Egyptian Museum transfers (Tutankhamun moved; sources conflict on the Narmer Palette, most say it remains in Hall 43).",
+    "idHint": "statue-of-khafre-enthroned"
+   },
+   {
+    "nameEn": "Statues of Prince Rahotep and Nofret",
+    "nameAr": "تمثالا الأمير رع حتب وزوجته نفرت",
+    "hintKeywords": [
+     "painted limestone pair",
+     "seated man and woman",
+     "inlaid crystal eyes",
+     "white robe and black wig",
+     "hieroglyph inscriptions"
+    ],
+    "factCard": {
+     "bulletsEn": [
+      "Created around 2575–2550 BC during the 4th Dynasty and found in their mastaba at Meidum.",
+      "Life-sized painted limestone funerary statues depicting Prince Rahotep and his wife Nofret.",
+      "Preserved in vivid original pigments showing red-brown skin for Rahotep and pale yellow for Nofret.",
+      "Look for the inlaid rock-crystal eyes that give both figures a lifelike gaze."
+     ],
+     "bulletsAr": [
+      "نُحت التمثالان نحو 2575–2550 ق.م خلال الأسرة الرابعة وعُثر عليهما في مصطبتهما بميدوم.",
+      "تمثالان جنائزيان بالحجم الطبيعي من الحجر الجيري الملون للأمير رع حتب وزوجته نفرت.",
+      "يحتفظان بألوانهما الأصلية الزاهية، حيث لُوّنت بشرة رع حتب بالبني المحمر وبشرة نفرت بالأصفر الفاتح.",
+      "تتميز العيون بتطعيمها بالكريستال الصخري مما يمنح التمثالين نظرة تبدو حية."
+     ],
+     "sources": [
+      "https://en.wikipedia.org/wiki/Egyptian_Museum",
+      "https://egymonuments.gov.eg/en/museums/egyptian-museum"
+     ],
+     "verified": false
+    },
+    "check": "Verify it is still on display at the Tahrir museum after the Grand Egyptian Museum transfers (Tutankhamun moved; sources conflict on the Narmer Palette, most say it remains in Hall 43).",
+    "idHint": "statues-of-prince-rahotep-and-nofret"
+   }
+  ],
+  "placeName": "Egyptian Museum"
+ },
+ {
+  "place": "Khan el-Khalili (bazaar)",
+  "subElements": [],
+  "placeName": "Khan el-Khalili"
+ },
+ {
+  "place": "Al-Azhar Mosque",
+  "subElements": [
+   {
+    "nameEn": "Fatimid Courtyard (Sahn)",
+    "nameAr": "صحن الجامع الأزهر",
+    "hintKeywords": [
+     "white marble paved courtyard",
+     "pointed keel arches",
+     "stucco carved medallions",
+     "clustered Mamluk minarets behind",
+     "arcaded porticoes"
+    ],
+    "factCard": {
+     "bulletsEn": [
+      "Originally laid out between 970 and 972 AD by Fatimid general Jawhar al-Siqilli.",
+      "Surrounded by covered porticoes supported by more than 300 antique marble columns.",
+      "Served as the central open gathering space for prayer and scholarly study circles.",
+      "Look for the Fatimid keel-shaped arches and carved stucco ornament along the upper facade."
+     ],
+     "bulletsAr": [
+      "أُنشئ الصحن الأصلي بين عامي 970 و972 م على يد القائد الفاطمي جوهر الصقلي.",
+      "تحيط به أروقة مسقوفة محمولة على أكثر من 300 عمود رخامي.",
+      "مثّل الساحة المفتوحة الرئيسية لتجمع المصلين وحلقات العلم والدراسة.",
+      "تتميز واجهاته بالعقود الفاطمية المنكسرة والزخارف الجصية المحفورة في الجزء العلوي."
+     ],
+     "sources": [
+      "https://en.wikipedia.org/wiki/Al-Azhar_Mosque",
+      "https://www.egyptarch.net/historicalcairo/islamicmonements/azharmosq/elazhar0.htm"
+     ],
+     "verified": false
+    },
+    "check": "",
+    "idHint": "fatimid-courtyard"
+   },
+   {
+    "nameEn": "Minarets of Qaytbay and Qansuh al-Ghuri",
+    "nameAr": "مئذنتا قايتباي وقنصوه الغوري",
+    "hintKeywords": [
+     "carved stone minarets",
+     "double-finial square minaret",
+     "octagonal tiered shaft",
+     "muqarnas balconies",
+     "Islamic Cairo skyline"
+    ],
+    "factCard": {
+     "bulletsEn": [
+      "Added during the late Mamluk era by Sultan Qaytbay (1468–1469) and Sultan Qansuh al-Ghuri (early 16th century).",
+      "Rise above the western side of the mosque courtyard, forming Al-Azhar's signature skyline.",
+      "Showcase late Mamluk stone-carving craftsmanship and tiered minaret engineering.",
+      "Look for Qansuh al-Ghuri's unusual square shaft topped with a double-bulb finial."
+     ],
+     "bulletsAr": [
+      "أُضيفتا في أواخر العصر المملوكي على يد السلطان قايتباي (1468–1469 م) والسلطان قنصوه الغوري.",
+      "ترتفعان فوق الجانب الغربي لصحن الجامع وتشكلان أبرز معالم أفق الأزهر المعماري.",
+      "تعكسان براعة الحفر على الحجر وتصميم المآذن متعددة الطوابق في العصر المملوكي المتأخر.",
+      "تتميز مئذنة الغوري ببدنها المربع غير المألوف الذي ينتهي برأس مزدوج."
+     ],
+     "sources": [
+      "https://en.wikipedia.org/wiki/Al-Azhar_Mosque",
+      "https://www.egyptarch.net/historicalcairo/islamicmonements/azharmosq/elazhar0.htm"
+     ],
+     "verified": false
+    },
+    "check": "",
+    "idHint": "minarets-of-qaytbay-and-qansuh-al-ghuri"
+   },
+   {
+    "nameEn": "Bab al-Muzayyinin (Gate of the Barbers)",
+    "nameAr": "باب المزينين",
+    "hintKeywords": [
+     "double-arched stone portal",
+     "Ottoman-Mamluk facade",
+     "carved geometric molding",
+     "main mosque entrance"
+    ],
+    "factCard": {
+     "bulletsEn": [
+      "Built in the 18th century by Ottoman-era amir Abd al-Rahman Katkhuda as the main entrance.",
+      "Named after the barbers who historically shaved students' heads outside the gate.",
+      "Leads directly into a forecourt connecting the Mamluk madrasas of Taybars and Aqbugha.",
+      "Look for the twin rounded arches and carved stone calligraphy panels framing the portal."
+     ],
+     "bulletsAr": [
+      "بناه الأمير عبد الرحمن كتخدا في القرن الثامن عشر الميلادي ليكون المدخل الرئيسي للجامع.",
+      "سُمي بهذا الاسم نسبة إلى المزينين الذين كانوا يحلقون رؤوس طلاب العلم قديماً أمام الباب.",
+      "يفضي المدخل إلى فناء أمامي يربط بين المدرستين المملوكيتين الطيبرسية والأقبغاوية.",
+      "تتوج البوابة قوسان مستديران وتحيط بهما لوحات حجرية منقوشة بالخط العربي."
+     ],
+     "sources": [
+      "https://en.wikipedia.org/wiki/Al-Azhar_Mosque",
+      "https://www.egyptarch.net/historicalcairo/islamicmonements/azharmosq/elazhar0.htm"
+     ],
+     "verified": false
+    },
+    "check": "",
+    "idHint": "bab-al-muzayyinin"
+   }
+  ],
+  "placeName": "Al-Azhar Mosque"
+ },
+ {
+  "place": "Al-Muizz Street (Fatimid street)",
+  "subElements": [
+   {
+    "nameEn": "Bab al-Futuh (Gate of Conquests)",
+    "nameAr": "باب الفتوح",
+    "hintKeywords": [
+     "twin rounded stone towers",
+     "massive limestone fortification",
+     "carved diamond arch",
+     "medieval city gate"
+    ],
+    "factCard": {
+     "bulletsEn": [
+      "Built in 1087 AD by Fatimid vizier Badr al-Jamali at the northern end of Al-Muizz Street.",
+      "Formed part of Cairo's northern defensive stone wall with two rounded projecting towers.",
+      "Served as a fortified gateway through which Fatimid armies marched out on campaigns.",
+      "Look for the carved diamond lattice arch and stone corbels sculpted with ram heads."
+     ],
+     "bulletsAr": [
+      "بناه الوزير الفاطمي بدر الجمالي عام 1087 م في الطرف الشمالي لشارع المعز.",
+      "شكّل جزءاً من السور الحجري الشمالي المحصن للقاهرة ببرجين مستديرين بارزين.",
+      "كان البوابة الرئيسية التي تخرج منها الجيوش الفاطمية في فتوحاتها وحملاتها.",
+      "يتميز عقد البوابة بزخارف هندسية معينية وكوابيل حجرية منحوتة على هيئة رؤوس كباش."
+     ],
+     "sources": [
+      "https://en.wikipedia.org/wiki/Al-Mu%27izz_Street",
+      "https://egymonuments.gov.eg/en/monuments/bab-al-futuh"
+     ],
+     "verified": false
+    },
+    "check": "",
+    "idHint": "bab-al-futuh"
+   },
+   {
+    "nameEn": "Complex of Sultan Qalawun",
+    "nameAr": "مجموعة السلطان قلاوون",
+    "hintKeywords": [
+     "tall Mamluk stone facade",
+     "pointed gothic-style windows",
+     "banded ablaq masonry",
+     "square-tiered minaret",
+     "ribbed mausoleum dome"
+    ],
+    "factCard": {
+     "bulletsEn": [
+      "Constructed between 1284 and 1285 AD by Mamluk Sultan al-Mansur Qalawun at Bayn al-Qasrayn.",
+      "Combined a royal mausoleum, madrasa, and charitable hospital (bimaristan) in one complex.",
+      "Replaced part of the former Fatimid Western Palace along Cairo's ceremonial avenue.",
+      "Look for the tiered pointed-arch street facade and the square Mamluk minaret."
+     ],
+     "bulletsAr": [
+      "شُيّدت بين عامي 1284 و1285 م بأمر السلطان المملوكي المنصور قلاوون في منطقة بين القصرين.",
+      "جمعت في مبنى واحد بين ضريح ملكي ومدرسة لتدريس العلوم الدينية وبيمارستان لعلاج المرضى.",
+      "أُقيمت فوق جزء من أطلال القصر الفاطمي الغربي على المحور الرئيسي للقاهرة.",
+      "تتميز واجهتها المطلة على الشارع بنوافذ ذات عقود مدببة ومئذنة مملوكية مربعة الطوابق."
+     ],
+     "sources": [
+      "https://en.wikipedia.org/wiki/Qalawun_complex",
+      "https://en.wikipedia.org/wiki/Al-Mu%27izz_Street"
+     ],
+     "verified": false
+    },
+    "check": "",
+    "idHint": "complex-of-sultan-qalawun"
+   },
+   {
+    "nameEn": "Mosque-Madrasa of Sultan Barquq",
+    "nameAr": "مسجد ومدرسة وخانقاه السلطان برقوق",
+    "hintKeywords": [
+     "striped marble portal",
+     "bronze-plated entrance doors",
+     "octagonal Mamluk minaret",
+     "stone dome"
+    ],
+    "factCard": {
+     "bulletsEn": [
+      "Built between 1384 and 1386 AD by Sultan al-Zahir Barquq, founder of the Burji Mamluk dynasty.",
+      "Functioned as a mosque, Sufi lodge (khanqah), mausoleum, and school for all four Sunni legal schools.",
+      "Stands beside the Qalawun complex in the monumental Bayn al-Qasrayn stretch.",
+      "Look for the inlaid marble entrance portal and bronze-plated doors with star patterns."
+     ],
+     "bulletsAr": [
+      "بناه السلطان الظاهر برقوق، مؤسس دولة المماليك البرجية، بين عامي 1384 و1386 م.",
+      "جمع بين وظائف المسجد والخانقاه الصوفية والضريح ومدرسة لتدريس المذاهب الفقهية الأربعة.",
+      "يجاور مجموعة قلاوون في منطقة بين القصرين الغنية بالعمارة المملوكية.",
+      "يتميز بمدخله الرخامي المطعّم وأبوابه الخشبية المكسوة بالبرونز ذي الزخارف النجمية."
+     ],
+     "sources": [
+      "https://en.wikipedia.org/wiki/Al-Mu%27izz_Street",
+      "https://en.wikipedia.org/wiki/Barquq"
+     ],
+     "verified": false
+    },
+    "check": "",
+    "idHint": "mosque-madrasa-of-sultan-barquq"
+   }
+  ],
+  "placeName": "Al-Muizz Street"
+ },
+ {
+  "place": "Citadel of Saladin (Cairo Citadel)",
+  "subElements": [
+   {
+    "nameEn": "Mosque of Muhammad Ali",
+    "nameAr": "مسجد محمد علي",
+    "hintKeywords": [
+     "large central Ottoman dome",
+     "two slender pencil minarets",
+     "alabaster-clad walls",
+     "domed courtyard clock tower"
+    ],
+    "factCard": {
+     "bulletsEn": [
+      "Commissioned by Muhammad Ali Pasha in 1830 and completed in 1857 under Said Pasha.",
+      "Designed in Ottoman style modeled on Istanbul's Sultan Ahmed Mosque, clad in alabaster.",
+      "Houses the marble tomb of Muhammad Ali inside the prayer hall.",
+      "Look for the two 80-meter pencil-shaped minarets dominating Cairo's skyline."
+     ],
+     "bulletsAr": [
+      "أمر ببنائه محمد علي باشا عام 1830 واكتمل تشييده عام 1857 في عهد سعيد باشا.",
+      "صُمم على الطراز العثماني محاكياً جامع السلطان أحمد في إسطنبول، وكُسيت جدرانه بالمرمر.",
+      "يضم المسجد ضريح محمد علي باشا المصنوع من الرخام في الركن الجنوبي الغربي.",
+      "يشتهر بمئذنتيه العثمانيتين الرشيقتين اللتين يبلغ ارتفاع كل منهما نحو 80 متراً."
+     ],
+     "sources": [
+      "https://en.wikipedia.org/wiki/Muhammad_Ali_Mosque",
+      "https://en.wikipedia.org/wiki/Cairo_Citadel"
+     ],
+     "verified": false
+    },
+    "check": "",
+    "idHint": "mosque-of-muhammad-ali"
+   },
+   {
+    "nameEn": "Al-Nasir Muhammad Mosque",
+    "nameAr": "مسجد الناصر محمد بن قلاوون",
+    "hintKeywords": [
+     "two bulbous mosaic minarets",
+     "open hypostyle courtyard",
+     "striped ablaq stone arches",
+     "green dome"
+    ],
+    "factCard": {
+     "bulletsEn": [
+      "Built in 1318 AD by Mamluk Sultan al-Nasir Muhammad as the Citadel's royal Friday mosque.",
+      "Features an open courtyard surrounded by arcades carried on reused ancient stone columns.",
+      "Stands directly across from the Mosque of Muhammad Ali in the Southern Enclosure.",
+      "Look for the two asymmetrical minarets decorated with blue-green glazed ceramic mosaics."
+     ],
+     "bulletsAr": [
+      "بناه السلطان المملوكي الناصر محمد بن قلاوون عام 1318 م ليكون المسجد الملكي الجامع للقلعة.",
+      "يتكون من صحن مكشوف تحيط به أروقة محمولة على أعمدة حجرية أثرية معاد استخدامها.",
+      "يقع في مواجهة مسجد محمد علي مباشرة داخل الساحة الجنوبية للقلعة.",
+      "يتميز بمئذنتيه غير المتماثلتين المزخرفتين بفسيفساء خزفية باللونين الأزرق والأخضر."
+     ],
+     "sources": [
+      "https://en.wikipedia.org/wiki/Cairo_Citadel",
+      "https://en.wikipedia.org/wiki/Muhammad_Ali_Mosque"
+     ],
+     "verified": false
+    },
+    "check": "",
+    "idHint": "al-nasir-muhammad-mosque"
+   },
+   {
+    "nameEn": "Well of Joseph (Bir Yusuf)",
+    "nameAr": "بئر يوسف (بئر صلاح الدين)",
+    "hintKeywords": [
+     "deep rock-cut spiral shaft",
+     "stone-lined staircase",
+     "square underground well",
+     "medieval waterworks"
+    ],
+    "factCard": {
+     "bulletsEn": [
+      "Dug around 1176–1183 AD under Saladin (whose birth name was Yusuf) and overseen by Baha al-Din Qaraqush.",
+      "Descends about 85 meters through solid bedrock to reach groundwater level.",
+      "Supplied drinking water to the fortified Citadel garrison, including during sieges.",
+      "Look for the spiral staircase cut around the shaft where oxen turned waterwheels."
+     ],
+     "bulletsAr": [
+      "حُفرت البئر في عهد صلاح الدين الأيوبي (واسمه الأصلي يوسف) بإشراف بهاء الدين قراقوش.",
+      "تهبط البئر بعمق يقارب 85 متراً في الصخر الصلب للوصول إلى مستوى المياه الجوفية.",
+      "وفّرت مياه الشرب لحامية القلعة وسكانها، لا سيما في أوقات الحصار.",
+      "يحيط ببئرها درج حلزوني محفور في الصخر كانت تصعد وتهبط فيه الثيران لتشغيل السواقي."
+     ],
+     "sources": [
+      "https://en.wikipedia.org/wiki/Cairo_Citadel"
+     ],
+     "verified": false
+    },
+    "check": "Broken Commons URL removed; needs a second source.",
+    "idHint": "well-of-joseph"
+   }
+  ],
+  "placeName": "Citadel of Saladin"
+ },
+ {
+  "place": "Hanging Church (Coptic, Old Cairo)",
+  "subElements": [
+   {
+    "nameEn": "Twin-Towered Facade and Entrance Staircase",
+    "nameAr": "الواجهة ذات البرجين وسلم المدخل",
+    "hintKeywords": [
+     "whitewashed twin bell towers",
+     "twenty-nine stone steps",
+     "pointed courtyard arch",
+     "cross finials"
+    ],
+    "factCard": {
+     "bulletsEn": [
+      "Built atop the southern gatehouse towers of the Roman Babylon Fortress in Old Cairo.",
+      "Approached by 29 steps, earning it the early nickname 'the Staircase Church'.",
+      "Features a 19th-century twin-towered white facade behind a narrow mosaic-decorated courtyard.",
+      "Look for the Roman bastion masonry visible beneath the church's suspended floor."
+     ],
+     "bulletsAr": [
+      "بُنيت الكنيسة فوق برجي البوابة الجنوبية لحصن بابليون الروماني في مصر القديمة.",
+      "يُصعد إليها عبر 29 درجة حجرية، ولذلك عُرفت قديماً باسم «كنيسة الدرج».",
+      "تتوج واجهتها التي تعود للقرن التاسع عشر برجان أبيضان للأجراس خلف فناء ضيق.",
+      "يمكن مشاهدة بقايا الأبراج الرومانية أسفل أرضية الكنيسة المعلقة فوقها."
+     ],
+     "sources": [
+      "https://en.wikipedia.org/wiki/Hanging_Church",
+      "https://egymonuments.gov.eg/en/monuments/the-hanging-church"
+     ],
+     "verified": false
+    },
+    "check": "",
+    "idHint": "twin-towered-facade-and-entrance-staircase"
+   },
+   {
+    "nameEn": "Marble Ambon (Pulpit)",
+    "nameAr": "الأنبل الرخامي (المنبر)",
+    "hintKeywords": [
+     "elevated white marble pulpit",
+     "slender marble columns",
+     "geometric mosaic inlay",
+     "nave side platform"
+    ],
+    "factCard": {
+     "bulletsEn": [
+      "Dates to the 11th century AD inside the main nave of the Hanging Church.",
+      "Supported by slender marble columns resting on a white marble slab.",
+      "Used by clergy for reading scripture and delivering sermons to the congregation.",
+      "Look for the intricate geometric mosaic decoration along the sides of the pulpit."
+     ],
+     "bulletsAr": [
+      "يعود تاريخ هذا المنبر الرخامي إلى القرن الحادي عشر الميلادي داخل الصحن الرئيسي للكنيسة.",
+      "يرتكز المنبر على أعمدة رخامية رشيقة فوق قاعدة من الرخام الأبيض.",
+      "استُخدم لقراءة فصول الكتاب المقدس وإلقاء العظات على المصلين.",
+      "تزدان جوانبه بزخارف فسيفسائية هندسية دقيقة."
+     ],
+     "sources": [
+      "https://en.wikipedia.org/wiki/Hanging_Church",
+      "https://egymonuments.gov.eg/en/monuments/the-hanging-church"
+     ],
+     "verified": false
+    },
+    "check": "Sources differ on the exact number of supporting columns under the marble pulpit (15 columns on Wikipedia vs. 10 columns on Egypt's Ministry of Tourism and Antiquities).",
+    "idHint": "marble-ambon"
+   },
+   {
+    "nameEn": "Sanctuary Screen (Iconostasis) and Barrel-Vaulted Roof",
+    "nameAr": "حجاب الهيكل والسقف الخشبي المقبى",
+    "hintKeywords": [
+     "inlaid ebony and ivory screen",
+     "row of Coptic icons",
+     "dark wooden vaulted ceiling",
+     "marble nave columns"
+    ],
+    "factCard": {
+     "bulletsEn": [
+      "Separates the main nave from the three eastern sanctuaries dedicated to the Virgin Mary, St. John, and St. George.",
+      "Crafted from dark wood inlaid with ivory geometric patterns and topped by Coptic icons.",
+      "Covered by a semi-circular wooden barrel-vaulted ceiling shaped like Noah's Ark.",
+      "Look for the 13th-century Coptic icons, including the Virgin Mary known as the 'Coptic Mona Lisa'."
+     ],
+     "bulletsAr": [
+      "يفصل الحجاب الصحن الرئيسي عن الهياكل الشرقية الثلاثة المكرسة للعذراء مريم ومار يوحنا ومار جرجس.",
+      "صُنع الحجاب من الخشب الداكن المطعّم بالعاج في أشكال هندسية وتعلوه صفوف الأيقونات.",
+      "يغطي الصحن سقف خشبي نصف أسطواني صُمم على هيئة سفينة نوح.",
+      "تضم الجدران أيقونات قبطية تاريخية من بينها أيقونة السيدة العذراء المعروفة بالموناليزا القبطية."
+     ],
+     "sources": [
+      "https://en.wikipedia.org/wiki/Hanging_Church",
+      "https://egymonuments.gov.eg/en/monuments/the-hanging-church",
+      "https://sis.gov.eg/en/egypt/tourism/landmarks/the-hanging-church/"
+     ],
+     "verified": false
+    },
+    "check": "",
+    "idHint": "sanctuary-screen-and-barrel-vaulted-roof"
+   }
+  ],
+  "placeName": "Hanging Church"
+ },
+ {
+  "place": "Abou Tarek (koshary restaurant)",
+  "subElements": [],
+  "placeName": "Abou Tarek"
+ },
+ {
+  "place": "Beit El-Suhaymi (historic house museum)",
+  "subElements": [
+   {
+    "nameEn": "Central Courtyard (Sahn) and Mashrabiya Facades",
+    "nameAr": "الصحن الأوسط وواجهات المشربيات",
+    "hintKeywords": [
+     "tree-shaded stone courtyard",
+     "projecting wooden lattice windows",
+     "carved stone facades",
+     "open-air interior garden"
+    ],
+    "factCard": {
+     "bulletsEn": [
+      "Built starting in 1648 AD by Sheikh Abd al-Wahhab al-Tablawy and expanded in 1796–1797.",
+      "Forms the cool, shaded heart of the Ottoman-period residence off Al-Muizz Street.",
+      "Provided light, ventilation, and privacy for the surrounding family living quarters.",
+      "Look for the intricate turned-wood mashrabiya lattice screens projecting over the courtyard."
+     ],
+     "bulletsAr": [
+      "بدأ إنشاء البيت عام 1648 م على يد الشيخ عبد الوهاب الطبلاوي ثم وُسّع عام 1796–1797 م.",
+      "يمثل الصحن القلب المفتوح المظلل للمنزل العثماني الواقع في حارة الدرب الأصفر.",
+      "صُمم لتوفير الإضاءة والتهوية الطبيعية مع الحفاظ على خصوصية غرف المعيشة المطلة عليه.",
+      "تبرز حول الصحن مشربيات الخشب المخروط المتقنة التي تطل من الطوابق العليا."
+     ],
+     "sources": [
+      "https://en.wikipedia.org/wiki/Bayt_al-Suhaymi",
+      "https://egymonuments.gov.eg/en/monuments/bayt-al-suhaymi-house-of-suhaymi"
+     ],
+     "verified": false
+    },
+    "check": "",
+    "idHint": "central-courtyard-and-mashrabiya-facades"
+   },
+   {
+    "nameEn": "Maq'ad (Upper Open Reception Loggia)",
+    "nameAr": "المقعد الصيفي",
+    "hintKeywords": [
+     "open arched loggia",
+     "painted wooden beam ceiling",
+     "stone columns overlooking courtyard",
+     "elevated reception gallery"
+    ],
+    "factCard": {
+     "bulletsEn": [
+      "Elevated open-fronted loggia on the upper floor facing north to catch cool breezes.",
+      "Used by the male head of household to receive guests during warm months.",
+      "Overlooks the central garden courtyard through stone arches.",
+      "Look for the richly painted and gilded wooden ceiling beams."
+     ],
+     "bulletsAr": [
+      "شرفة مسقوفة مفتوحة الواجهة في الطابق العلوي تتجه نحو الشمال لاستقبال النسيم البارد.",
+      "كان يستخدمها صاحب البيت لاستقبال ضيوفه في فصلي الربيع والصيف.",
+      "تطل الشرفة مباشرة على الحديقة الداخلية للصحن عبر عقود حجرية.",
+      "يتزين سقفها بعوارض خشبية مزخرفة بألوان نباتية وهندسية مذهبة."
+     ],
+     "sources": [
+      "https://egymonuments.gov.eg/en/monuments/bayt-al-suhaymi-house-of-suhaymi",
+      "https://www.egypttoursportal.com/bayt-al-suhaymi/"
+     ],
+     "verified": false
+    },
+    "check": "",
+    "idHint": "maq-ad"
+   },
+   {
+    "nameEn": "Main Reception Hall (Qa'a) and Marble Fountain",
+    "nameAr": "القاعة الكبرى والفسقية الرخامية",
+    "hintKeywords": [
+     "inlaid marble floor fountain",
+     "wooden cupola skylight",
+     "raised seating iwans",
+     "decorated wooden ceilings"
+    ],
+    "factCard": {
+     "bulletsEn": [
+      "Formal indoor reception hall divided into a central sunken floor (durqa'a) and raised seating areas (iwans).",
+      "Designed for entertaining guests indoors during cooler weather.",
+      "Cooled by an octagonal inlaid marble fountain in the center of the floor.",
+      "Look for the raised wooden lantern cupola above the fountain allowing hot air to escape."
+     ],
+     "bulletsAr": [
+      "قاعة استقبال داخلية تنقسم إلى مساحة وسطى منخفضة (درقاعة) وإيوانات مرتفعة للجلوس.",
+      "استُخدمت لاستقبال الضيوف وإقامة المجالس داخل البيت في الأجواء الباردة.",
+      "تتوسط أرضيتها فسقية رخامية مثمنة الأضلاع مطعمة بالرخام الملون لتلطيف الجو.",
+      "تعلو الفسقية شخشيخة خشبية في السقف تسمح بخروج الهواء الساخن ودخول الضوء."
+     ],
+     "sources": [
+      "https://en.wikipedia.org/wiki/Bayt_al-Suhaymi",
+      "https://egymonuments.gov.eg/en/monuments/bayt-al-suhaymi-house-of-suhaymi"
+     ],
+     "verified": false
+    },
+    "check": "",
+    "idHint": "main-reception-hall-and-marble-fountain"
+   }
+  ],
+  "placeName": "Beit El-Suhaymi"
+ },
+ {
+  "place": "Museum of Islamic Ceramics (Zamalek)",
+  "subElements": [
+   {
+    "nameEn": "Central Domed Atrium and Marble Fountain",
+    "nameAr": "البهو الرئيسي والقبة الزجاجية والنافورة الرخامية",
+    "hintKeywords": [
+     "stained glass dome",
+     "colored marble fountain",
+     "blue ceramic tilework",
+     "double-height palace hall"
+    ],
+    "factCard": {
+     "bulletsEn": [
+      "Located inside Prince Amr Ibrahim Palace on Zamalek Island, built in 1921 by architect Garo Balyan.",
+      "Serves as the central entrance atrium connecting the museum's ground and upper ceramic galleries.",
+      "Combines neo-Ottoman, Moroccan, and Andalusian decorative elements.",
+      "Look for the colored marble fountain decorated with blue ceramic tiles beneath the stained-glass dome."
+     ],
+     "bulletsAr": [
+      "يقع داخل قصر الأمير عمرو إبراهيم بالزمالك، الذي شُيّد عام 1921 بتصميم المعماري جارو باليان.",
+      "يمثل البهو المركزي الذي يربط بين قاعات عرض الخزف في الطابقين الأرضي والعلوي.",
+      "يمزج تصميمه بين الطرز العثمانية الجديدة والمغربية والأندلسية.",
+      "تتوسط البهو نافورة من الرخام الملون المزينة بالبلاط الخزفي الأزرق أسفل قبة الزجاج المعشق."
+     ],
+     "sources": [
+      "https://en.wikipedia.org/wiki/Prince_Amr_Ibrahim_Palace",
+      "https://ar.wikipedia.org/wiki/%D9%85%D8%AA%D8%AD%D9%81_%D8%A7%D9%84%D8%AE%D8%B2%D9%81_%D8%A7%D9%84%D8%A5%D8%B3%D9%84%D8%A7%D9%85%D9%8A"
+     ],
+     "verified": false
+    },
+    "check": "",
+    "idHint": "central-domed-atrium-and-marble-fountain"
+   },
+   {
+    "nameEn": "Fatimid Ceramics Hall (Former Palace Dining Room)",
+    "nameAr": "قاعة الخزف الفاطمي",
+    "hintKeywords": [
+     "lusterware bowls and plates",
+     "conical ceramic fireplace",
+     "blue-and-white wall tiles",
+     "marble dining table display"
+    ],
+    "factCard": {
+     "bulletsEn": [
+      "Occupies the palace's former dining hall on the ground floor to the right of the foyer.",
+      "Exhibits ceramics mostly from the Fatimid era in Egypt, around the 11th century.",
+      "Features vessels decorated with metallic lusterware glazes and animal, floral, and geometric motifs.",
+      "Look for the original marble dining table display and the conical Turkish-tiled fireplace."
+     ],
+     "bulletsAr": [
+      "تشغل القاعة غرفة الطعام السابقة للقصر في الطابق الأرضي على يمين البهو.",
+      "تعرض قطعاً خزفية يعود معظمها إلى العصر الفاطمي في مصر نحو القرن الحادي عشر الميلادي.",
+      "تشتهر الأواني بطلائها ذي البريق المعدني وزخارفها الحيوانية والنباتية والهندسية.",
+      "تضم القاعة مائدة الطعام الرخامية الأصلية للقصر ومدفأة مخروطية مكسوة بالبلاط التركي."
+     ],
+     "sources": [
+      "https://en.wikipedia.org/wiki/Prince_Amr_Ibrahim_Palace",
+      "https://ar.wikipedia.org/wiki/%D9%85%D8%AA%D8%AD%D9%81_%D8%A7%D9%84%D8%AE%D8%B2%D9%81_%D8%A7%D9%84%D8%A5%D8%B3%D9%84%D8%A7%D9%85%D9%8A"
+     ],
+     "verified": false
+    },
+    "check": "Removed the unsourced '74 pieces'. Verify the hall's contents against the museum's page.",
+    "idHint": "fatimid-ceramics-hall"
+   },
+   {
+    "nameEn": "Turkish and Egyptian Ceramics Halls",
+    "nameAr": "قاعتا الخزف التركي والمصري",
+    "hintKeywords": [
+     "Iznik floral ceramic tiles",
+     "glazed bowls and lanterns",
+     "stucco muqarnas ceiling",
+     "glass museum showcases"
+    ],
+    "factCard": {
+     "bulletsEn": [
+      "Located on the ground floor to the left of the central foyer.",
+      "Display Ottoman Turkish ceramics alongside Egyptian pottery from the Umayyad, Ayyubid, Mamluk, and Ottoman periods.",
+      "Illustrate the evolution of glazing and decorative styles across the eastern Mediterranean.",
+      "Look for the wall calligraphy bands and floral ceramic tilework framing the doorways."
+     ],
+     "bulletsAr": [
+      "تقعان في الطابق الأرضي على يسار البهو الرئيسي للقصر.",
+      "تعرضان روائع الخزف التركي العثماني إلى جانب الخزف المصري من العصور الأموية والأيوبية والمملوكية والعثمانية.",
+      "توضح القاعتان تطور تقنيات التزجيج والزخرفة عبر شرق البحر المتوسط.",
+      "تزدان الجدران بأشرطة كتابية وزخارف نباتية من البلاط الخزفي تحيط بالمداخل."
+     ],
+     "sources": [
+      "https://en.wikipedia.org/wiki/Prince_Amr_Ibrahim_Palace",
+      "https://ar.wikipedia.org/wiki/%D9%85%D8%AA%D8%AD%D9%81_%D8%A7%D9%84%D8%AE%D8%B2%D9%81_%D8%A7%D9%84%D8%A5%D8%B3%D9%84%D8%A7%D9%85%D9%8A"
+     ],
+     "verified": false
+    },
+    "check": "",
+    "idHint": "turkish-and-egyptian-ceramics-halls"
+   }
+  ],
+  "placeName": "Museum of Islamic Ceramics"
+ },
+ {
+  "place": "Coptic Museum (Old Cairo)",
+  "subElements": [
+   {
+    "nameEn": "Al-Aqmar-Style Stone Facade and Courtyard",
+    "nameAr": "واجهة المتحف القبطي والفناء الأمامي",
+    "hintKeywords": [
+     "carved limestone facade",
+     "ribbed niche arches",
+     "Coptic cross motifs",
+     "wooden mashrabiya windows"
+    ],
+    "factCard": {
+     "bulletsEn": [
+      "Founded in 1908 by Marcus Simaika Pasha and inaugurated on March 14, 1910 in Old Cairo.",
+      "Built inside the walls of the Roman Babylon Fortress on land granted by the Coptic Orthodox Church.",
+      "Modeled architecturally on the 12th-century stone facade of Cairo's Al-Aqmar Mosque with Christian symbols.",
+      "Look for the carved stone niches and traditional wooden mashrabiya screens incorporated from historic houses."
+     ],
+     "bulletsAr": [
+      "أسسه مرقس سميكة باشا عام 1908 وافتُتح في 14 مارس 1910 في حي مصر القديمة.",
+      "أُقيم داخل أسوار حصن بابليون الروماني على أرض منحتها الكنيسة القبطية الأرثوذكسية.",
+      "استُلهم تصميم واجهته الحجرية من واجهة الجامع الأقمر الفاطمي مع إضافة رموز مسيحية.",
+      "تزدان الواجهة بحنيات حجرية منقوشة ومشربيات خشبية جُمعت من بيوت قبطية قديمة."
+     ],
+     "sources": [
+      "https://en.wikipedia.org/wiki/Coptic_Museum",
+      "https://egymonuments.gov.eg/en/museums/the-coptic-museum"
+     ],
+     "verified": false
+    },
+    "check": "",
+    "idHint": "al-aqmar-style-stone-facade-and-courtyard"
+   },
+   {
+    "nameEn": "Nag Hammadi Codices",
+    "nameAr": "مخطوطات نجع حمادي",
+    "hintKeywords": [
+     "leather book covers",
+     "Coptic script",
+     "papyrus codex",
+     "glass display case"
+    ],
+    "factCard": {
+     "bulletsEn": [
+      "Papyrus codices from the 3rd and 4th centuries AD, found near Nag Hammadi in 1945, are held by the Coptic Museum.",
+      "Written in the Coptic language and originally buried inside a sealed earthenware jar.",
+      "Contains 52 early Christian and Gnostic treatises, including the only complete text of the Gospel of Thomas.",
+      "Look for the ancient leather book covers, which are often on display."
+     ],
+     "bulletsAr": [
+      "يحتفظ المتحف القبطي بمخطوطات البردي التي تعود إلى القرنين الثالث والرابع الميلاديين، والمكتشفة قرب نجع حمادي عام 1945.",
+      "كُتبت هذه المخطوطات باللغة القبطية وعُثر عليها مدفونة داخل جرة فخارية محكمة الإغلاق.",
+      "تضم 52 رسالة من النصوص المسيحية المبكرة والغنوصية، منها النص الكامل الوحيد لإنجيل توما.",
+      "ابحث عن أغلفة الكتب الجلدية القديمة التي تُعرض في المتحف غالباً."
+     ],
+     "sources": [
+      "https://en.wikipedia.org/wiki/Nag_Hammadi_library",
+      "https://en.wikipedia.org/wiki/Coptic_Museum",
+      "https://apps.lib.umich.edu/online-exhibits/items/show/5417"
+     ],
+     "verified": false
+    },
+    "check": "The codices are housed in the Coptic Museum; only the covers are confirmed as often on display. Check what is actually visible.",
+    "idHint": "nag-hammadi-codices"
+   },
+   {
+    "nameEn": "Bawit and Saqqara Monastic Frescoes Gallery",
+    "nameAr": "قاعة جداريات أديرة باويط وسقارة",
+    "hintKeywords": [
+     "painted plaster wall niches",
+     "haloed saints and angels",
+     "Christ in Majesty fresco",
+     "earthy red and ochre pigments"
+    ],
+    "factCard": {
+     "bulletsEn": [
+      "Houses early Coptic wall paintings recovered from the monasteries of St. Apollo at Bawit and St. Jeremiah at Saqqara.",
+      "Date largely to the 6th through 8th centuries AD.",
+      "Illustrate the transition from Greco-Roman painting traditions to distinctive Byzantine and Coptic iconography.",
+      "Look for the painted apse niches showing Christ enthroned above the Virgin Mary and the Apostles."
+     ],
+     "bulletsAr": [
+      "تضم القاعة لوحات جدارية قبطية مبكرة نُقلت من دير الأنبا أبوللو في باويط ودير الأنبا إرميا في سقارة.",
+      "يعود معظم هذه الجداريات إلى الفترة ما بين القرنين السادس والثامن الميلاديين.",
+      "تُظهر تطور الفن القبطي وانتقاله من الأساليب اليونانية الرومانية إلى الأيقونات القبطية المميزة.",
+      "تبرز في القاعة حنيات مصورة تمثل السيد المسيح على العرش وفوقه السيدة العذراء والرسل."
+     ],
+     "sources": [
+      "https://egymonuments.gov.eg/en/museums/the-coptic-museum",
+      "https://egymonuments.gov.eg/media/8975/the-coptic-museum-en.pdf"
+     ],
+     "verified": false
+    },
+    "check": "",
+    "idHint": "bawit-and-saqqara-monastic-frescoes-gallery"
+   }
+  ],
+  "placeName": "Coptic Museum"
+ },
+ {
+  "place": "Ben Ezra Synagogue (Old Cairo)",
+  "subElements": [
+   {
+    "nameEn": "Torah Ark (Hekhal)",
+    "nameAr": "هيكل التوراة",
+    "hintKeywords": [
+     "mother-of-pearl inlaid cabinet",
+     "arabesque wood carving",
+     "Hebrew Ten Commandments tablets",
+     "arched sanctuary niche"
+    ],
+    "factCard": {
+     "bulletsEn": [
+      "Stands on the eastern wall of the synagogue, rebuilt in its current form in 1892 in Old Cairo.",
+      "Marks the direction of prayer toward Jerusalem and housed the sacred Torah scrolls.",
+      "Decorated in Ottoman arabesque geometric patterns inlaid with mother-of-pearl.",
+      "Look for the Hebrew inscription of the Ten Commandments mounted at the top of the ark."
+     ],
+     "bulletsAr": [
+      "يقع في الجدار الشرقي للكنيس الذي أُعيد بناؤه بصورته الحالية عام 1892 في مصر القديمة.",
+      "يحدد اتجاه الصلاة نحو القدس وكان يُحفظ بداخله لفائف التوراة المقدسة.",
+      "يتزين بزخارف أرابيسك هندسية على الطراز العثماني مطعمة بالصدف.",
+      "تعلو الهيكل لوحة منقوشة باللغة العبرية تتضمن الوصايا العشر."
+     ],
+     "sources": [
+      "https://egymonuments.gov.eg/monuments/ben-ezra-synagogue/",
+      "https://en.wikipedia.org/wiki/Ben_Ezra_Synagogue"
+     ],
+     "verified": false
+    },
+    "check": "",
+    "idHint": "torah-ark"
+   },
+   {
+    "nameEn": "Octagonal Marble Bimah (Reading Pulpit)",
+    "nameAr": "منبر القراءة الرخامي (البيما)",
+    "hintKeywords": [
+     "octagonal marble platform",
+     "carved stone balustrade",
+     "central nave pulpit",
+     "basilica column rows"
+    ],
+    "factCard": {
+     "bulletsEn": [
+      "Stands in the center of the basilica-style main hall between two rows of columns.",
+      "Served as the elevated lectern from which the Torah and prayers were read aloud.",
+      "Constructed of carved marble with an octagonal perimeter.",
+      "Look for the surrounding Ottoman-style painted ceiling beams and upper women's gallery."
+     ],
+     "bulletsAr": [
+      "يتوسط القاعة الرئيسية المصممة على طراز البازيليكا بين صفين من الأعمدة.",
+      "استُخدم كمنصة مرتفعة لقراءة نصوص التوراة وتلاوة الصلوات أمام المصلين.",
+      "صُنع المنبر من الرخام المنحوت بتصميم مثمن الأضلاع.",
+      "تحيط به عوارض السقف الخشبية المزخرفة وشرفة النساء في الطابق العلوي."
+     ],
+     "sources": [
+      "https://egymonuments.gov.eg/monuments/ben-ezra-synagogue/",
+      "https://www.egypttoursportal.com/ben-ezra-synagogue/"
+     ],
+     "verified": false
+    },
+    "check": "",
+    "idHint": "octagonal-marble-bimah"
+   },
+   {
+    "nameEn": "Cairo Geniza Upper Storeroom Opening",
+    "nameAr": "فتحة مخزن الجنيزا العلوي",
+    "hintKeywords": [
+     "high rectangular wall opening",
+     "upper gallery wall",
+     "decorated plaster wall",
+     "historic archive chamber"
+    ],
+    "factCard": {
+     "bulletsEn": [
+      "Hidden upper-story storeroom where worn sacred texts bearing God's name were deposited for centuries.",
+      "Accumulated around 400,000 manuscript fragments dating from the 6th to 19th centuries AD.",
+      "Rediscovered in the late 19th century, illuminating medieval Mediterranean Jewish and Fatimid history.",
+      "Look for the high rectangular opening in the upper gallery wall once accessed by ladder."
+     ],
+     "bulletsAr": [
+      "حجرة تخزين علوية مخفية كانت تُودع فيها النصوص الدينية البالية التي تحمل اسم الله لقرون.",
+      "تراكمت بداخلها نحو 400 ألف وثيقة ومخطوطة تعود للفترة من القرن السادس إلى التاسع عشر الميلادي.",
+      "كشف اكتشافها في أواخر القرن التاسع عشر تفاصيل الحياة اليهودية والفاطمية في حوض المتوسط.",
+      "تظهر في الجدار العلوي للشرفة الفتحة المستطيلة التي كان يُصعد إليها قديماً بسلم خشبي."
+     ],
+     "sources": [
+      "https://en.wikipedia.org/wiki/Ben_Ezra_Synagogue",
+      "https://en.wikipedia.org/wiki/Cairo_Geniza",
+      "https://www.nationalgeographic.com/history/article/ben-ezra-synagogue"
+     ],
+     "verified": false
+    },
+    "check": "Sources vary on the estimated count of Cairo Geniza fragments (approximately 400,000 on Wikipedia vs. 210,000 in some secondary summaries) and the exact year of major European removal (1888 vs. 1890s).",
+    "idHint": "cairo-geniza-upper-storeroom-opening"
+   }
+  ],
+  "placeName": "Ben Ezra Synagogue"
+ }
+]

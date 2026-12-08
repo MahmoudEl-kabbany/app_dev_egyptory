@@ -1238,6 +1238,249 @@ class AppLocalizationsAr extends AppLocalizations {
   String get snap_title => 'صوّر واستمع';
 
   @override
+  String snap_gpsPill(String place, String distance) {
+    return 'GPS · $place · $distance';
+  }
+
+  @override
+  String snap_gpsPillSimulated(String place, String distance) {
+    return 'GPS · $place · $distance (محاكاة)';
+  }
+
+  @override
+  String snap_meters(int meters) {
+    return '$meters م';
+  }
+
+  @override
+  String snap_km(String km) {
+    return '$km كم';
+  }
+
+  @override
+  String get snap_close => 'إغلاق';
+
+  @override
+  String get snap_takePhoto => 'التقط صورة';
+
+  @override
+  String get snap_chooseGallery => 'اختر من المعرض';
+
+  @override
+  String get snap_captureHint => 'التقط أو اختر صورة لما أمامك.';
+
+  @override
+  String get snap_howTitle => 'كيف يعمل';
+
+  @override
+  String get snap_step1 => 'صوّر ما أمامك';
+
+  @override
+  String get snap_step2 => 'نطابقه مع ملاحظاتنا';
+
+  @override
+  String get snap_step3 => 'استمع بالعربية أو الإنجليزية';
+
+  @override
+  String get snap_identifying => 'نتعرّف على صورتك…';
+
+  @override
+  String get snap_isThis => 'هل هذا...؟';
+
+  @override
+  String get snap_aiPill => 'ذكاء اصطناعي · من ملاحظات منتقاة';
+
+  @override
+  String snap_matchChip(String name, int percent) {
+    return '$name؟ $percent٪';
+  }
+
+  @override
+  String get snap_hintField => 'أضف تلميحاً: أعمدة حتحور';
+
+  @override
+  String get snap_mic => 'قل تلميحاً';
+
+  @override
+  String get snap_micUnavailable => 'الميكروفون غير متاح.';
+
+  @override
+  String get snap_identifyLimit =>
+      'وصلت إلى حد الذكاء الاصطناعي اليوم. اختر ما تراه.';
+
+  @override
+  String get snap_identifyFailed =>
+      'لم نتمكن من التعرف على الصورة. اختر ما تراه.';
+
+  @override
+  String get snap_noneNotMonument =>
+      'لا يبدو هذا أثراً. وجّه الكاميرا إلى ما تريد أن تسمع عنه، أو اختره بالأسفل.';
+
+  @override
+  String get snap_noneUnclear =>
+      'الصورة مظلمة أو غير واضحة. جرّب صورة أخرى، أو اختر بالأسفل.';
+
+  @override
+  String get snap_noneOther =>
+      'ليست لدينا ملاحظات عمّا تظهره الصورة. إن كان أحد هذه فاضغط عليه، أو أضف تلميحاً.';
+
+  @override
+  String get snap_noneGeneric =>
+      'لم نتمكن من معرفة ما هذا. اضغط على أحد هذه، أو أضف تلميحاً للمساعدة.';
+
+  @override
+  String get snap_unsure =>
+      'لسنا متأكدين. هل هو أحد هذه؟ اضغط عليه، أو أضف تلميحاً.';
+
+  @override
+  String get snap_tryAnother => 'جرّب صورة أخرى';
+
+  @override
+  String get snap_play => 'تشغيل';
+
+  @override
+  String get snap_stop => 'إيقاف';
+
+  @override
+  String get snap_short => '30 ث';
+
+  @override
+  String get snap_deep => 'تعمّق أكثر';
+
+  @override
+  String get snap_langEn => 'EN';
+
+  @override
+  String get snap_langAr => 'عربي';
+
+  @override
+  String get snap_wrongMatch => 'تطابق خاطئ؟ أخبرنا ما هو';
+
+  @override
+  String get snap_noVoiceEn =>
+      'لا يوجد صوت إنجليزي على هذا الجهاز، فإليك النص.';
+
+  @override
+  String get snap_noVoiceAr => 'لا يوجد صوت عربي على هذا الجهاز، فإليك النص.';
+
+  @override
+  String get snap_fallbackLimit =>
+      'وصلت إلى حد الذكاء الاصطناعي اليوم، لذا نقرأ من الملاحظات المنتقاة.';
+
+  @override
+  String get snap_fallbackFailed =>
+      'الذكاء الاصطناعي غير متاح الآن، لذا نقرأ من الملاحظات المنتقاة.';
+
+  @override
+  String get snap_noFacts => 'لا توجد ملاحظات منتقاة لهذا بعد.';
+
+  @override
+  String get snap_nothingHere => 'لا شيء للتعرف عليه هنا بعد';
+
+  @override
+  String get snap_needsLocation => 'لا نعرف مكانك بعد.';
+
+  @override
+  String get snap_openMap => 'افتح الخريطة';
+
+  @override
+  String get snap_wrongTitle => 'ما هو؟';
+
+  @override
+  String get snap_wrongNote => 'أخبرنا المزيد (اختياري)';
+
+  @override
+  String get snap_wrongSend => 'إرسال';
+
+  @override
+  String get snap_wrongThanks => 'شكراً! سنراجعه.';
+
+  @override
+  String get snap_wrongFailed => 'تعذّر الإرسال. حاول مرة أخرى.';
+
+  @override
+  String get snap_locTitle => 'اختر مكانك';
+
+  @override
+  String get snap_locSearch => 'ابحث عن الأماكن';
+
+  @override
+  String snap_locFound(String place, String distance) {
+    return '$place · $distance';
+  }
+
+  @override
+  String snap_locThings(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count أشياء للتعرف عليها هنا',
+      one: 'شيء واحد للتعرف عليه هنا',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get snap_locNothing => 'لا شيء للتعرف عليه هنا';
+
+  @override
+  String snap_locNearest(String place, String distance) {
+    return 'الأقرب: $place، $distance';
+  }
+
+  @override
+  String get snap_locUseSpot => 'استخدم هذا المكان';
+
+  @override
+  String get snap_locUseReal => 'استخدم موقعي الحقيقي';
+
+  @override
+  String snap_locWalkTo(String place) {
+    return 'امشِ إلى $place';
+  }
+
+  @override
+  String get snap_locYou => 'أنت';
+
+  @override
+  String get snap_locFinding => 'جارٍ تحديد موقعك…';
+
+  @override
+  String get snap_locFindingHint =>
+      'في الأثناء، ابحث عن مكان بالأعلى أو اضغط على الخريطة.';
+
+  @override
+  String get snap_locAttribution => '© مساهمو OpenStreetMap';
+
+  @override
+  String get snap_warmTitle => 'تجهيز ذاكرة السرد';
+
+  @override
+  String get snap_warmIntro =>
+      'اختر مكاناً لإنشاء سرده بالإنجليزية والعربية (30 ث وتعمّق أكثر) وحفظه. كل سرد جديد يُحسب من حد الذكاء الاصطناعي اليوم.';
+
+  @override
+  String snap_warmThings(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count عناصر',
+      one: 'عنصر واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String snap_warmProgress(int done, int total) {
+    return '$done من $total…';
+  }
+
+  @override
+  String snap_warmResult(int ok, int total) {
+    return '$ok من $total جاهز';
+  }
+
+  @override
   String get ui_show => 'إظهار';
 
   @override

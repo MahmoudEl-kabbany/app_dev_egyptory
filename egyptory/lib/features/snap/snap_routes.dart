@@ -1,19 +1,21 @@
 import 'package:go_router/go_router.dart';
 
 import '../../core/router/routes.dart';
-import '../../core/widgets/widgets.dart';
+import 'screens/snap_location_screen.dart';
+import 'screens/snap_screen.dart';
+import 'screens/snap_warm_cache_screen.dart';
+import 'snap_paths.dart';
 
 /// OWNER: Rana Ali. Snap and Listen: full screen above the tab bar (opened
-/// from the gold camera button).
+/// from the gold camera button, the city hub and the place page).
+///   /snap               Snap and Listen (`?placeId=` from the place page)
+///   /snap/location      the location map (simulate where you are)
+///   /snap/warm          developer tool: warm the narration cache
 final List<RouteBase> snapRoutes = [
   GoRoute(
     path: AppRoutes.snap,
-    builder: (_, _) => const PlaceholderScreen(
-      title: 'Snap and Listen',
-      owner: 'Rana Ali',
-      figure: 'Fig. 5',
-      description: 'Camera/gallery (image_picker) + GPS chip, "Is this…?" chips, hint field with mic '
-          '(speech_to_text), audio player (30 s / Go deeper), EN/عربي switch, "Wrong match?".',
-    ),
+    builder: (_, s) => SnapScreen(placeId: s.uri.queryParameters['placeId']),
   ),
+  GoRoute(path: SnapPaths.location, builder: (_, _) => const SnapLocationScreen()),
+  GoRoute(path: SnapPaths.warmCache, builder: (_, _) => const SnapWarmCacheScreen()),
 ];

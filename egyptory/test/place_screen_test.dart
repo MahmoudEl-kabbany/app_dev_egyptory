@@ -108,10 +108,22 @@ void main() {
 
     expect(find.text('About'), findsOneWidget);
     expect(find.text('The largest temple complex of ancient Egypt.'), findsOneWidget);
-    expect(find.text('Inside this place'), findsOneWidget);
-    expect(find.text('Great Hypostyle Hall'), findsOneWidget);
-    expect(find.text('Obelisk of Hatshepsut'), findsOneWidget);
     expect(find.text('Reviews'), findsOneWidget);
+  });
+
+  testWidgets('sub-elements are never listed, they only show the Snap & Listen button', (tester) async {
+    await pumpPage(tester, FakeRepo(karnak, subs: [hall, obelisk]));
+    expect(find.text('Inside this place'), findsNothing);
+    expect(find.text('Great Hypostyle Hall'), findsNothing);
+    expect(find.text('Obelisk of Hatshepsut'), findsNothing);
+    expect(find.byKey(const ValueKey('placeSnap')), findsOneWidget);
+    expect(find.byKey(const ValueKey('placeAddToPlan')), findsOneWidget);
+  });
+
+  testWidgets('a place with no sub-elements has no Snap & Listen button', (tester) async {
+    await pumpPage(tester, FakeRepo(karnak));
+    expect(find.byKey(const ValueKey('placeSnap')), findsNothing);
+    expect(find.byKey(const ValueKey('placeAddToPlan')), findsOneWidget);
   });
 
   testWidgets('the title sits on the navy fade, above the sheet', (tester) async {
@@ -121,26 +133,25 @@ void main() {
     expect(title.top, greaterThan(placeHeaderHeight / 2), reason: 'the title stays on the faded lower half of the photo');
   });
 
-  testWidgets('no sub-elements, no description: those sections are hidden', (tester) async {
+  testWidgets('no description, no rating: those are hidden', (tester) async {
     const bare = Place(id: 'luxor-karnak', cityId: 'luxor', nameEn: 'Karnak Temple', nameAr: 'معبد الكرنك', location: GeoPoint(0, 0));
     await pumpPage(tester, FakeRepo(bare));
-    expect(find.text('Inside this place'), findsNothing);
     expect(find.text('About'), findsNothing);
     expect(find.byKey(const ValueKey('placeRating')), findsNothing);
     expect(tester.widget<Pill>(find.byKey(const ValueKey('placeStatus'))).label, 'Closed today');
   });
 
-  testWidgets('Snap & Listen opens /snap, Add to plan opens a trip in its city', (tester) async {
-    await pumpPage(tester, FakeRepo(karnak));
+  testWidgets('Snap & Listen opens /snap for this place, Add to plan opens a trip in its city', (tester) async {
+    await pumpPage(tester, FakeRepo(karnak, subs: [hall]));
     await tester.tap(find.byKey(const ValueKey('placeSnap')));
     await tester.pumpAndSettle();
-    expect(visited, ['/snap']);
+    expect(visited, ['/snap?placeId=luxor-karnak']);
     tester.state<NavigatorState>(find.byType(Navigator).first).pop();
     await tester.pumpAndSettle();
     await tester.ensureVisible(find.byKey(const ValueKey('placeAddToPlan')));
     await tester.tap(find.byKey(const ValueKey('placeAddToPlan')));
     await tester.pumpAndSettle();
-    expect(visited, ['/snap', '/trips/new?cityId=luxor']);
+    expect(visited, ['/snap?placeId=luxor-karnak', '/trips/new?cityId=luxor']);
   });
 
   testWidgets('a place that does not exist: a message and the back button', (tester) async {

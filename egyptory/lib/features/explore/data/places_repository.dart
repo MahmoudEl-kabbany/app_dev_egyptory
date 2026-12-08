@@ -72,6 +72,54 @@ class PlacesRepository {
   Future<SubElement?> getSubElement(String placeId, String subId) async =>
       (await _db.subElements(placeId).doc(subId).get()).data();
 
+  Future<List<Place>>? _allPlaces;
+
+  /// Every place in every city (29 in the seed). Read once and cached like
+  /// [placeCountsByCity]; a failed read is not cached.
+  Future<List<Place>> getAllPlaces() {
+    final load = _allPlaces ??= _db.places.get().then((q) => q.docs.map((d) => d.data()).toList());
+    load.catchError((Object _) {
+      if (identical(_allPlaces, load)) _allPlaces = null;
+      return <Place>[];
+    });
+    return load;
+  }
+
+  Future<List<City>>? _cities;
+
+  /// Every city, read once and cached (names for search results).
+  Future<List<City>> getCities() {
+    final load = _cities ??= _db.cities.get().then((q) => q.docs.map((d) => d.data()).toList());
+    load.catchError((Object _) {
+      if (identical(_cities, load)) _cities = null;
+      return <City>[];
+    });
+    return load;
+  }
+
+  Future<Map<String, int>>? _subCounts;
+
+  /// How many sub-elements each place has (places without any are absent).
+  /// One read per place, done once and cached: sub-elements change only when
+  /// the seed is re-run.
+  Future<Map<String, int>> subElementCounts() {
+    final load = _subCounts ??= getAllPlaces().then((places) async {
+      final counts = await Future.wait(places.map((p) async => (p.id, (await _db.subElements(p.id).get()).size)));
+      return {for (final (id, n) in counts) if (n > 0) id: n};
+    });
+    load.catchError((Object _) {
+      if (identical(_subCounts, load)) _subCounts = null;
+      return <String, int>{};
+    });
+    return load;
+  }
+
+  /// Every place with its distance from [here], nearest first, in any city.
+  /// Snap and Listen uses it when it starts from a position, not a city.
+  Future<List<(Place, double)>> placesByDistance(LatLng here) async => [
+        for (final p in await getAllPlaces()) (p, Geo.meters(here, latLngFromGeo(p.location))),
+      ]..sort((a, b) => a.$2.compareTo(b.$2));
+
   /// Places within [radiusMeters] of [here], nearest first. Snap and Listen
   /// step 1: "GPS narrows the candidates to the few sites within a few
   /// hundred meters". Filtered in code (per-city lists are small).

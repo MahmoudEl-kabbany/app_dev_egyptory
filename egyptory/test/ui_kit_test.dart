@@ -103,6 +103,20 @@ void main() {
       });
     }
 
+    testWidgets('only gold buttons get the gold fill from the theme; navy and white keep their own', (tester) async {
+      await tester.pumpWidget(host(Column(children: [
+        AppButton('Gold', onPressed: () {}),
+        AppButton('Navy', onPressed: () {}, variant: AppButtonVariant.navy),
+        AppButton('White', onPressed: () {}, variant: AppButtonVariant.white),
+      ])));
+      bool goldFill(String label) => tester
+          .widgetList<DecoratedBox>(find.descendant(of: find.widgetWithText(FilledButton, label), matching: find.byType(DecoratedBox)))
+          .any((b) => b.decoration is BoxDecoration && (b.decoration as BoxDecoration).color == AppColors.sunGold);
+      expect(goldFill('Gold'), isTrue);
+      expect(goldFill('Navy'), isFalse);
+      expect(goldFill('White'), isFalse);
+    });
+
     testWidgets('large buttons are 54px high, medium 40, compact 34', (tester) async {
       await tester.pumpWidget(host(const Column(children: [
         AppButton('L', onPressed: null),

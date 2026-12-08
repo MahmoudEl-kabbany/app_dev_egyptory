@@ -1,0 +1,1080 @@
+[
+ {
+  "place": "Karnak Temple (temple)",
+  "subElements": [
+   {
+    "nameEn": "Great Hypostyle Hall",
+    "nameAr": "صالة الأعمدة الكبرى",
+    "hintKeywords": [
+     "134 sandstone columns",
+     "open papyrus capitals",
+     "closed papyrus bud capitals",
+     "sunken reliefs",
+     "stone architraves",
+     "clerestory windows"
+    ],
+    "factCard": {
+     "bulletsEn": [
+      "Built mostly during the 19th Dynasty under Seti I and Ramesses II around 1294–1213 BC.",
+      "Covers about 5,000 square meters with 134 sandstone columns arranged in 16 rows.",
+      "Twelve central columns rise 21 to 24 meters high with open papyrus-umbel capitals.",
+      "Look for battle reliefs on the outer walls and offering scenes carved on the column shafts."
+     ],
+     "bulletsAr": [
+      "بُنيت معظم أجزاء هذه الصالة خلال الأسرة التاسعة عشرة في عهد سيتي الأول ورمسيس الثاني نحو 1294–1213 ق.م.",
+      "تغطي مساحة تقارب 5,000 متر مربع وتضم 134 عموداً من الحجر الرملي موزعة في 16 صفاً.",
+      "يرتفع 12 عموداً في الممر الأوسط بين 21 و24 متراً وتنتهي بتيجان على هيئة زهرة البردي المتفتحة.",
+      "تُظهر الجدران الخارجية مشاهد معارك حربية، بينما تحمل الأعمدة نقوشاً لتقديم القرابين."
+     ],
+     "sources": [
+      "https://en.wikipedia.org/wiki/Karnak",
+      "https://egymonuments.gov.eg/en/archaeological-sites/karnak",
+      "https://www.britannica.com/summary/Karnak"
+     ],
+     "verified": false
+    },
+    "check": "Sources vary on whether construction began under Amenhotep III or Ramses I, and central column height is reported as 21 m (Wikipedia) or 24 m (Britannica).",
+    "idHint": "great-hypostyle-hall"
+   },
+   {
+    "nameEn": "Sacred Lake",
+    "nameAr": "البحيرة المقدسة",
+    "hintKeywords": [
+     "rectangular stone basin",
+     "still water reflection",
+     "stone steps",
+     "limestone quay walls",
+     "palm trees background"
+    ],
+    "factCard": {
+     "bulletsEn": [
+      "Constructed within the Precinct of Amun-Re to supply water for daily temple purification rituals.",
+      "Priests bathed in the lake before performing ceremonies inside the main sanctuary.",
+      "Surrounded by stone retaining walls with stairways descending directly into the water.",
+      "Look for the nearby colossal granite scarab monument standing near the northwestern edge."
+     ],
+     "bulletsAr": [
+      "أُنشئت البحيرة داخل نطاق معبد آمون رع لتوفير المياه اللازمة لطقوس التطهير اليومية.",
+      "كان الكهنة يغتسلون في مياهها قبل أداء الشعائر الدينية داخل قدس الأقداس.",
+      "تحيط بالبحيرة جدران حجرية تتخللها سلالم تنزل مباشرة إلى مستوى المياه.",
+      "يمكن مشاهدة تمثال الجعران الجرانيتي الضخم بالقرب من الحافة الشمالية الغربية للبحيرة."
+     ],
+     "sources": [
+      "https://en.wikipedia.org/wiki/Karnak",
+      "https://egymonuments.gov.eg/en/archaeological-sites/karnak"
+     ],
+     "verified": false
+    },
+    "check": "",
+    "idHint": "sacred-lake"
+   },
+   {
+    "nameEn": "Obelisk of Hatshepsut",
+    "nameAr": "مسلة حتشبسوت",
+    "hintKeywords": [
+     "tall red granite shaft",
+     "pyramidion tip",
+     "vertical hieroglyph columns",
+     "monolithic stone needle"
+    ],
+    "factCard": {
+     "bulletsEn": [
+      "Erected during the 18th Dynasty reign of Queen Hatshepsut around 1473–1458 BC.",
+      "Carved from a single block of Aswan red granite standing nearly 29 to 30 meters tall.",
+      "Originally paired with a second obelisk between the Fourth and Fifth Pylons.",
+      "Look for vertical columns of crisp hieroglyphs recording Hatshepsut's dedication to Amun."
+     ],
+     "bulletsAr": [
+      "أقامتها الملكة حتشبسوت خلال الأسرة الثامنة عشرة نحو عام 1473–1458 ق.م.",
+      "نُحتت من كتلة واحدة من الجرانيت الأحمر الأسواني ويبلغ ارتفاعها نحو 29 إلى 30 متراً.",
+      "كانت تقف في الأصل مع مسلة ثانية توأم بين الصرحين الرابع والخامس.",
+      "تزين جوانبها صفوف رأسية من النقوش الهيروغليفية التي تسجل تكريسها للإله آمون."
+     ],
+     "sources": [
+      "https://en.wikipedia.org/wiki/Karnak",
+      "https://egymonuments.gov.eg/en/archaeological-sites/karnak"
+     ],
+     "verified": false
+    },
+    "check": "Height and weight are cited slightly differently across sources (29 m / 328 tons on Wikipedia vs. almost 30 m / over 300 tons on Egypt's Ministry of Tourism and Antiquities).",
+    "idHint": "obelisk-of-hatshepsut"
+   },
+   {
+    "nameEn": "Sanctuary of Amun (Barque Shrine of Philip Arrhidaeus)",
+    "nameAr": "قدس الأقداس (مقصورة الزورق المقدس لفيليب أرهيدايوس)",
+    "hintKeywords": [
+     "pink granite walls",
+     "carved reliefs with pigment",
+     "two-room stone shrine",
+     "sacred barque reliefs",
+     "flat stone ceiling"
+    ],
+    "factCard": {
+     "bulletsEn": [
+      "Built around 323–317 BC by Philip Arrhidaeus, half-brother of Alexander the Great, replacing Thutmose III's shrine.",
+      "Constructed of red granite along the main central axis of the Temple of Amun-Re.",
+      "Housed the sacred ceremonial barque (boat) used to carry Amun's statue during festivals.",
+      "Look for preserved paint pigments on the carved reliefs showing the sacred barque and offering rituals."
+     ],
+     "bulletsAr": [
+      "بناه فيليب أرهيدايوس، الأخ غير الشقيق للإسكندر الأكبر، نحو 323–317 ق.م ليحل محل مقصورة تحتمس الثالث.",
+      "شُيّد من الجرانيت الأحمر على المحور الرئيسي لمعبد آمون رع.",
+      "كان يضم الزورق المقدس الذي يُحمل فيه تمثال الإله آمون خلال الأعياد الدينية.",
+      "تحتفظ النقوش الجدارية ببقايا ألوان قديمة تُصوّر الزورق المقدس وطقوس القرابين."
+     ],
+     "sources": [
+      "https://en.wikipedia.org/wiki/History_of_the_Karnak_Temple_complex",
+      "https://commons.wikimedia.org/wiki/Category:Central_Bark_Shrine_in_Karnak"
+     ],
+     "verified": false
+    },
+    "check": "",
+    "idHint": "sanctuary-of-amun"
+   }
+  ],
+  "placeName": "Karnak Temple"
+ },
+ {
+  "place": "Luxor Temple (temple)",
+  "subElements": [
+   {
+    "nameEn": "First Pylon and Obelisk of Ramesses II",
+    "nameAr": "الصرح الأول ومسلة رمسيس الثاني",
+    "hintKeywords": [
+     "sloping sandstone towers",
+     "seated colossal statues",
+     "single granite obelisk",
+     "battle relief carvings",
+     "flagpole niches"
+    ],
+    "factCard": {
+     "bulletsEn": [
+      "Added by Pharaoh Ramesses II during the 19th Dynasty (reigned about 1279–1213 BC).",
+      "Served as the monumental entrance gateway facing the Avenue of Sphinxes toward Karnak.",
+      "Originally fronted by two red granite obelisks; the western one now stands in Paris.",
+      "Look for carved scenes of the Battle of Kadesh across the pylon facade and seated royal colossi."
+     ],
+     "bulletsAr": [
+      "أضافه الفرعون رمسيس الثاني خلال الأسرة التاسعة عشرة (حكم نحو 1279–1213 ق.م).",
+      "شكّل البوابة الرئيسية الضخمة للمعبد في مواجهة طريق الكباش المؤدي إلى الكرنك.",
+      "تقدمته في الأصل مسلتان من الجرانيت الأحمر؛ نُقلت الغربية منهما إلى باريس وبقيت الشرقية في مكانها.",
+      "تغطي واجهة الصرح نقوش معركة قادش وتتصدره تماثيل ملكية ضخمة جالسة."
+     ],
+     "sources": [
+      "https://en.wikipedia.org/wiki/Luxor_Temple",
+      "https://www.britannica.com/place/Luxor"
+     ],
+     "verified": false
+    },
+    "check": "",
+    "idHint": "first-pylon-and-obelisk-of-ramesses-ii"
+   },
+   {
+    "nameEn": "Sun Court of Amenhotep III",
+    "nameAr": "فناء أمنحتب الثالث الشمسي",
+    "hintKeywords": [
+     "double rows of papyrus columns",
+     "clustered bud capitals",
+     "open-air stone courtyard",
+     "sandstone architraves"
+    ],
+    "factCard": {
+     "bulletsEn": [
+      "Built during the 18th Dynasty under Pharaoh Amenhotep III around 1390–1353 BC.",
+      "Enclosed on three sides by double rows of columns shaped like bundled papyrus stalks.",
+      "Hosted key rituals during the annual Opet Festival celebrating royal renewal.",
+      "Look for the well-preserved bundled papyrus capitals and intact upper stone architraves."
+     ],
+     "bulletsAr": [
+      "بُني خلال الأسرة الثامنة عشرة في عهد الفرعون أمنحتب الثالث نحو 1390–1353 ق.م.",
+      "يحيط به من ثلاث جهات صفان مزدوجان من الأعمدة المصممة على هيئة حزم البردي.",
+      "استُخدم لإقامة الشعائر الرئيسية خلال عيد الأوبت السنوي لتجديد شرعية الملك.",
+      "يتميز بتيجان الأعمدة البردية المحفوظة جيداً والعتبات الحجرية العلوية المتصلة."
+     ],
+     "sources": [
+      "https://en.wikipedia.org/wiki/Luxor_Temple",
+      "https://www.britannica.com/place/Luxor"
+     ],
+     "verified": false
+    },
+    "check": "",
+    "idHint": "sun-court-of-amenhotep-iii"
+   },
+   {
+    "nameEn": "Abu Haggag Mosque",
+    "nameAr": "مسجد أبو الحجاج الأقصري",
+    "hintKeywords": [
+     "whitewashed mosque walls",
+     "minaret atop ancient ruins",
+     "elevated doorway",
+     "pharaonic columns below"
+    ],
+    "factCard": {
+     "bulletsEn": [
+      "Integrated directly atop the ancient columns of the Courtyard of Ramesses II.",
+      "Built in the 13th century, in the Ayyubid era, on the ruins of an earlier Christian church; rebuilt in the 19th century.",
+      "Remains an active place of worship, continuing over 3,400 years of religious use on the site.",
+      "Look for the elevated entrance high above ground level, reflecting debris levels before excavation."
+     ],
+     "bulletsAr": [
+      "يقع المسجد مبنياً مباشرة فوق الأعمدة الأثرية في فناء رمسيس الثاني.",
+      "بُني في القرن الثالث عشر الميلادي (العصر الأيوبي) فوق أنقاض كنيسة قديمة، وأُعيد بناؤه في القرن التاسع عشر.",
+      "لا يزال مسجداً عامراً بالصلاة، مواصلاً أكثر من 3,400 عام من العبادة المتصلة في المكان.",
+      "يظهر مدخله مرتفعاً عن أرضية المعبد الحالية، مما يعكس مستوى الرديم قبل أعمال التنقيب."
+     ],
+     "sources": [
+      "https://en.wikipedia.org/wiki/Abu_Haggag_Mosque",
+      "https://en.wikipedia.org/wiki/Luxor_Temple",
+      "https://www.britannica.com/place/Luxor"
+     ],
+     "verified": false
+    },
+    "check": "Sources give 13th century for the mosque (some say a minaret is 11th century); keep the date approximate.",
+    "idHint": "abu-haggag-mosque"
+   },
+   {
+    "nameEn": "Avenue of Sphinxes",
+    "nameAr": "طريق الكباش (طريق المواكب الكبرى)",
+    "hintKeywords": [
+     "paved stone processional road",
+     "human-headed sphinxes",
+     "pedestal rows",
+     "palm-lined walkway"
+    ],
+    "factCard": {
+     "bulletsEn": [
+      "Ceremonial processional avenue that once linked Luxor Temple with Karnak Temple.",
+      "Lined with rows of human-headed sphinx statues resting on inscribed stone pedestals.",
+      "Used for annual festival processions carrying sacred barques between the two temples.",
+      "Look for the cartouches on the statue bases identifying the rulers who restored the avenue."
+     ],
+     "bulletsAr": [
+      "طريق مواكب احتفالي كان يربط قديماً بين معبد الأقصر ومعبد الكرنك.",
+      "تصطف على جانبيه تماثيل أبي الهول برؤوس آدمية فوق قواعد حجرية منقوشة.",
+      "استُخدم لمرور مواكب الأعياد السنوية التي تحمل الزوارق المقدسة بين المعبدين.",
+      "تظهر على قواعد التماثيل خراطيش ملكية تسجل أسماء الحكام الذين رمموا الطريق."
+     ],
+     "sources": [
+      "https://en.wikipedia.org/wiki/Luxor_Temple",
+      "https://www.britannica.com/place/Luxor"
+     ],
+     "verified": false
+    },
+    "check": "",
+    "idHint": "avenue-of-sphinxes"
+   }
+  ],
+  "placeName": "Luxor Temple"
+ },
+ {
+  "place": "Valley of the Kings (tombs)",
+  "subElements": [
+   {
+    "nameEn": "Tomb of Tutankhamun (KV62)",
+    "nameAr": "مقبرة توت عنخ آمون",
+    "hintKeywords": [
+     "yellow-background wall paintings",
+     "twelve baboons",
+     "quartzite sarcophagus",
+     "compact burial chamber",
+     "opening of the mouth scene"
+    ],
+    "factCard": {
+     "bulletsEn": [
+      "Burial tomb of 18th Dynasty Pharaoh Tutankhamun (reigned about 1332–1323 BC), discovered in 1922 by Howard Carter.",
+      "Consists of four small chambers, likely adapted from a non-royal tomb after his early death.",
+      "Only the burial chamber has wall paintings, set against a distinctive golden-yellow background.",
+      "Look for the Opening of the Mouth ritual scene and twelve baboons representing hours of the night."
+     ],
+     "bulletsAr": [
+      "مقبرة الفرعون توت عنخ آمون من الأسرة الثامنة عشرة (حكم نحو 1332–1323 ق.م)، واكتشفها هوارد كارتر عام 1922.",
+      "تتكون من أربع حجرات صغيرة يُرجح أنها عُدّلت من مقبرة غير ملكية بعد وفاته المبكرة.",
+      "تقتصر الرسوم الجدارية على حجرة الدفن فقط وتتميز بخلفية صفراء ذهبية لافتة.",
+      "تُصوّر الجدران طقس فتح الفم واثني عشر قرداً من البابون ترمز لساعات الليل."
+     ],
+     "sources": [
+      "https://en.wikipedia.org/wiki/Tomb_of_Tutankhamun",
+      "https://en.wikipedia.org/wiki/Valley_of_the_Kings"
+     ],
+     "verified": false
+    },
+    "check": "",
+    "idHint": "tomb-of-tutankhamun"
+   },
+   {
+    "nameEn": "Tomb of Seti I (KV17)",
+    "nameAr": "مقبرة سيتي الأول",
+    "hintKeywords": [
+     "vivid painted raised reliefs",
+     "starry astronomical ceiling",
+     "pillared subterranean halls",
+     "deep descending corridors"
+    ],
+    "factCard": {
+     "bulletsEn": [
+      "Built for 19th Dynasty Pharaoh Seti I and discovered in 1817 by Giovanni Battista Belzoni.",
+      "One of the longest and deepest royal tombs in the Valley of the Kings.",
+      "Decorated throughout with finely carved raised reliefs depicting underworld texts and deities.",
+      "Look for the vaulted burial chamber ceiling painted with constellations and astronomical figures."
+     ],
+     "bulletsAr": [
+      "شُيّدت للفرعون سيتي الأول من الأسرة التاسعة عشرة واكتشفها جيوفاني باتيستا بلزوني عام 1817.",
+      "تُعد من أطول وأعمق المقابر الملكية في وادي الملوك.",
+      "تغطي جدرانها نقوش بارزة دقيقة الألوان تضم نصوص العالم الآخر ومناظر الآلهة.",
+      "يتميز سقف حجرة الدفن المقبى برسوم فلكية للأبراج والكوكبات السماوية."
+     ],
+     "sources": [
+      "https://en.wikipedia.org/wiki/Tomb_of_Seti_I",
+      "https://en.wikipedia.org/wiki/Valley_of_the_Kings"
+     ],
+     "verified": false
+    },
+    "check": "Open to visitors (2023/2025 sources) but needs a separate special ticket, not the general Valley ticket.",
+    "idHint": "tomb-of-seti-i"
+   },
+   {
+    "nameEn": "Tomb of Ramesses V and VI (KV9)",
+    "nameAr": "مقبرة رمسيس الخامس والسادس",
+    "hintKeywords": [
+     "double goddess Nut ceiling",
+     "vaulted astronomical roof",
+     "long straight corridor",
+     "colorful underworld books"
+    ],
+    "factCard": {
+     "bulletsEn": [
+      "Originally cut for 20th Dynasty Pharaoh Ramesses V and later enlarged and used by Ramesses VI.",
+      "Its construction debris buried the entrance to Tutankhamun's tomb below, protecting it from robbers.",
+      "Features extensive scenes from the Book of Gates, Book of Caverns, and Book of the Earth.",
+      "Look for the vaulted ceiling showing two elongated figures of sky goddess Nut framing day and night."
+     ],
+     "bulletsAr": [
+      "بدأ حفرها للفرعون رمسيس الخامس من الأسرة العشرين ثم وسّعها واستخدمها رمسيس السادس.",
+      "أدى ركام حفرها إلى تغطية مدخل مقبرة توت عنخ آمون أسفلها وحمايتها من اللصوص.",
+      "تضم نقوشاً شاملة من كتاب البوابات وكتاب الكهوف وكتاب الأرض.",
+      "يتزين السقف المقبى بصورتين ممدودتين لإلهة السماء نوت تحيطان بكتابي النهار والليل."
+     ],
+     "sources": [
+      "https://en.wikipedia.org/wiki/KV9",
+      "https://en.wikipedia.org/wiki/Valley_of_the_Kings"
+     ],
+     "verified": false
+    },
+    "check": "",
+    "idHint": "tomb-of-ramesses-v-and-vi"
+   }
+  ],
+  "placeName": "Valley of the Kings"
+ },
+ {
+  "place": "Temple of Hatshepsut (temple, Deir el-Bahari)",
+  "subElements": [
+   {
+    "nameEn": "Three Terraced Colonnades and Ramps",
+    "nameAr": "المدرجات الثلاثة والمنحدرات الصاعدة",
+    "hintKeywords": [
+     "three limestone terraces",
+     "central ascending ramps",
+     "square pillar colonnades",
+     "steep desert cliff backdrop"
+    ],
+    "factCard": {
+     "bulletsEn": [
+      "Built during the 18th Dynasty for Queen Hatshepsut (reigned about 1473–1458 BC) at Deir el-Bahari.",
+      "Designed in three broad horizontal levels connected by central ramps against vertical limestone cliffs.",
+      "Served as Djeser-Djeseru ('Holy of Holies'), Hatshepsut's mortuary temple and festival sanctuary for Amun.",
+      "Look for the symmetry of the white colonnades contrasting sharply with the rugged natural cliff face."
+     ],
+     "bulletsAr": [
+      "بُني خلال الأسرة الثامنة عشرة للملكة حتشبسوت (حكمت نحو 1473–1458 ق.م) في الدير البحري.",
+      "صُمم على هيئة ثلاثة مستويات أفقية متدرجة تربطها منحدرات مركزية في حضن الجرف الجيري.",
+      "عُرف باسم «جسر جسرو» أي قدس الأقداس، وكان معبداً جنائزياً للملكة ومزاراً للإله آمون.",
+      "يبرز التناظر الهندسي للأروقة ذات الأعمدة البيضاء في تباين واضح مع الصخور الجبلية خلفها."
+     ],
+     "sources": [
+      "https://en.wikipedia.org/wiki/Mortuary_temple_of_Hatshepsut",
+      "https://egymonuments.gov.eg/en/monuments/hatshepsut-temple/"
+     ],
+     "verified": false
+    },
+    "check": "The identity of the chief architect is not certain; sources note Senenmut or High Priest Hapuseneb may have been responsible.",
+    "idHint": "three-terraced-colonnades-and-ramps"
+   },
+   {
+    "nameEn": "Punt Colonnade",
+    "nameAr": "رواق بلاد بونت",
+    "hintKeywords": [
+     "painted limestone reliefs",
+     "sailing ships with oars",
+     "stilt houses",
+     "exotic trees and animals"
+    ],
+    "factCard": {
+     "bulletsEn": [
+      "Located on the southern side of the middle terrace colonnade of Hatshepsut's temple.",
+      "Records the maritime trade expedition sent by Hatshepsut to the Land of Punt.",
+      "Shows Egyptian ships loading incense trees, gold, ivory, and exotic animals for Amun.",
+      "Look for the detailed depictions of Punt's domed huts on stilts, local rulers, and marine life."
+     ],
+     "bulletsAr": [
+      "يقع في الجانب الجنوبي من رواق الشرفة الوسطى بمعبد حتشبسوت.",
+      "يوثق البعثة التجارية البحرية التي أرسلتها الملكة حتشبسوت إلى بلاد بونت.",
+      "تُصوّر النقوش السفن المصرية وهي تحمّل أشجار البخور والذهب والعاج والحيوانات النادرة.",
+      "تظهر في المشاهد أكواخ سكان بونت المبنية على ركائز خشبية وتفاصيل الحياة البحرية."
+     ],
+     "sources": [
+      "https://en.wikipedia.org/wiki/Mortuary_temple_of_Hatshepsut",
+      "https://egymonuments.gov.eg/en/monuments/hatshepsut-temple/"
+     ],
+     "verified": false
+    },
+    "check": "",
+    "idHint": "punt-colonnade"
+   },
+   {
+    "nameEn": "Chapel of Anubis",
+    "nameAr": "مقصورة أنوبيس",
+    "hintKeywords": [
+     "fluted protodoric columns",
+     "bright blue painted ceiling",
+     "yellow stars",
+     "jackal-headed god reliefs"
+    ],
+    "factCard": {
+     "bulletsEn": [
+      "Situated at the northern end of the middle terrace to honor the funerary god Anubis.",
+      "Fronted by a twelve-column hypostyle hall with sixteen-sided fluted limestone columns.",
+      "Decorated with vivid painted reliefs showing royal offerings presented to Anubis and Sokar-Osiris.",
+      "Look for the well-preserved deep blue ceiling sprinkled with bright yellow five-pointed stars."
+     ],
+     "bulletsAr": [
+      "تقع في الطرف الشمالي من الشرفة الوسطى لتكريم الإله الجنائزي أنوبيس.",
+      "تتقدمها صالة ذات اثني عشر عموداً مضلعاً من الحجر الجيري.",
+      "تتزين جدرانها بنقوش ملونة زاهية تُظهر تقديم القرابين الملكية لأنوبيس وسوكر أوزيريس.",
+      "يتميز سقفها بلونه الأزرق الداكن المحفوظ جيداً والمرصع بالنجوم الصفراء."
+     ],
+     "sources": [
+      "https://en.wikipedia.org/wiki/Mortuary_temple_of_Hatshepsut",
+      "https://egymonuments.gov.eg/en/monuments/hatshepsut-temple/"
+     ],
+     "verified": false
+    },
+    "check": "",
+    "idHint": "chapel-of-anubis"
+   },
+   {
+    "nameEn": "Upper Terrace Osiride Pillars",
+    "nameAr": "تماثيل حتشبسوت الأوزيرية بالشرفة العليا",
+    "hintKeywords": [
+     "mummiform royal statues",
+     "crossed arms with crook and flail",
+     "square portico pillars",
+     "double crown of Egypt"
+    ],
+    "factCard": {
+     "bulletsEn": [
+      "Line the front portico of the uppermost terrace leading toward the rock-cut Sanctuary of Amun.",
+      "Depict Queen Hatshepsut in mummiform Osiride pose, signifying her rebirth and identification with Osiris.",
+      "Each statue stands attached to a square limestone pillar wearing royal regalia.",
+      "Look for the crossed arms holding the crook and flail and the tall crowns."
+     ],
+     "bulletsAr": [
+      "تصطف على واجهة رواق الشرفة العليا المؤدي إلى قدس أقداس آمون المنحوت في الصخر.",
+      "تُصوّر الملكة حتشبسوت في هيئة أوزيرية مومياوية رمزاً للبعث والاتحاد مع الإله أوزيريس.",
+      "يرتكز كل تمثال على دعامة حجرية مربعة مرتدياً الشارات الملكية.",
+      "تظهر التماثيل بأذرع متقاطعة تحمل الصولجان والمذبة وتتوجها التيجان الملكية."
+     ],
+     "sources": [
+      "https://en.wikipedia.org/wiki/Mortuary_temple_of_Hatshepsut",
+      "https://egymonuments.gov.eg/en/monuments/hatshepsut-temple/"
+     ],
+     "verified": false
+    },
+    "check": "",
+    "idHint": "upper-terrace-osiride-pillars"
+   }
+  ],
+  "placeName": "Temple of Hatshepsut"
+ },
+ {
+  "place": "Luxor Museum (museum)",
+  "subElements": [
+   {
+    "nameEn": "Double Statue of Amenhotep III and Sobek",
+    "nameAr": "تمثال مزدوج لأمنحتب الثالث والإله سوبك",
+    "hintKeywords": [
+     "alabaster calcite sculpture",
+     "crocodile-headed god",
+     "seated pharaoh",
+     "translucent cream stone"
+    ],
+    "factCard": {
+     "bulletsEn": [
+      "Carved from Egyptian calcite (travertine) during the 18th Dynasty reign of Amenhotep III (about 1390–1352 BC).",
+      "Discovered in a water shaft at Dahamsha near Luxor.",
+      "Depicts the crocodile-headed god Sobek seated beside Pharaoh Amenhotep III.",
+      "Look for the polished translucency of the stone and Sobek's detailed reptilian scales."
+     ],
+     "bulletsAr": [
+      "نُحت من المرمر المصري (الكالسيت) خلال الأسرة الثامنة عشرة في عهد أمنحتب الثالث (نحو 1390–1352 ق.م).",
+      "اكتُشف داخل بئر مياه في منطقة الدهامشة بالقرب من الأقصر.",
+      "يُصوّر الإله سوبك برأس التمساح جالساً جنباً إلى جنب مع الفرعون أمنحتب الثالث.",
+      "يتميز التمثال بلمعان الحجر الشفاف ودقة نحت حراشف التمساح."
+     ],
+     "sources": [
+      "https://en.wikipedia.org/wiki/Luxor_Museum",
+      "https://egymonuments.gov.eg/en/news/luxor-museum-is-a-spectacular-museum-that-includes-a-variety-of-rare-artifacts-discovered-in-luxor/"
+     ],
+     "verified": false
+    },
+    "check": "",
+    "idHint": "double-statue-of-amenhotep-iii-and-sobek"
+   },
+   {
+    "nameEn": "Luxor Temple Cachette Statues",
+    "nameAr": "تماثيل خبيئة معبد الأقصر",
+    "hintKeywords": [
+     "group of royal statues",
+     "dark granite and quartzite sculptures",
+     "standing pharaoh figures",
+     "museum gallery display"
+    ],
+    "factCard": {
+     "bulletsEn": [
+      "Collection of 26 New Kingdom statues discovered buried beneath the floor of Luxor Temple in 1989.",
+      "Hidden in antiquity, likely during the Roman era to protect sacred temple images.",
+      "Includes finely preserved sculptures of Amenhotep III, Horemheb, and various deities.",
+      "Look for the sharp facial features and smooth polish preserved by centuries of burial."
+     ],
+     "bulletsAr": [
+      "مجموعة تضم 26 تمثالاً من عصر الدولة الحديثة اكتُشفت مدفونة أسفل أرضية معبد الأقصر عام 1989.",
+      "دُفنت في العصور القديمة، ويُرجح أن ذلك تم في العصر الروماني لحماية التماثيل المقدسة.",
+      "تضم تماثيل محفوظة بعناية للملك أمنحتب الثالث وحور محب وعدد من المعبودات.",
+      "تحتفظ التماثيل بدقة ملامح الوجه وصقلها اللامع بفضل بقائها مدفونة لقرون."
+     ],
+     "sources": [
+      "https://en.wikipedia.org/wiki/Luxor_Museum",
+      "https://egymonuments.gov.eg/en/news/luxor-museum-is-a-spectacular-museum-that-includes-a-variety-of-rare-artifacts-discovered-in-luxor/"
+     ],
+     "verified": false
+    },
+    "check": "",
+    "idHint": "luxor-temple-cachette-statues"
+   },
+   {
+    "nameEn": "Reconstructed Talatat Wall of Akhenaten",
+    "nameAr": "جدار التلاتات المُعاد تركيبه لإخناتون",
+    "hintKeywords": [
+     "mosaic of small sandstone blocks",
+     "Amarna style reliefs",
+     "sun disk rays",
+     "large illuminated wall"
+    ],
+    "factCard": {
+     "bulletsEn": [
+      "Reassembled from hundreds of standardized small sandstone blocks called talatat from Akhenaten's Karnak temple.",
+      "Originally dismantled after Akhenaten's reign and reused as fill inside later Karnak pylons.",
+      "Displays the distinctive 18th Dynasty Amarna art style under the rays of the Aten sun disk.",
+      "Look for scenes of daily temple life, workshops, and royal offerings carved in sunken relief."
+     ],
+     "bulletsAr": [
+      "أُعيد تجميعه من مئات الكتل الحجرية الصغيرة الموحدة المقاس المعروفة باسم «التلاتات» من معبد إخناتون بالكرنك.",
+      "فُككت هذه الكتل بعد عهد إخناتون واستُخدمت كحشو داخل صروح الكرنك اللاحقة.",
+      "يعرض الجدار أسلوب فن العمارنة المميز من الأسرة الثامنة عشرة تحت أشعة قرص الشمس آتون.",
+      "تُصوّر النقوش الغائرة مشاهد من الحياة اليومية في المعبد والورش وتقديم القرابين الملكية."
+     ],
+     "sources": [
+      "https://en.wikipedia.org/wiki/Luxor_Museum",
+      "https://egymonuments.gov.eg/en/news/luxor-museum-is-a-spectacular-museum-that-includes-a-variety-of-rare-artifacts-discovered-in-luxor/"
+     ],
+     "verified": false
+    },
+    "check": "",
+    "idHint": "reconstructed-talatat-wall-of-akhenaten"
+   }
+  ],
+  "placeName": "Luxor Museum"
+ },
+ {
+  "place": "Luxor Corniche (Nile promenade)",
+  "subElements": [],
+  "placeName": "Luxor Corniche"
+ },
+ {
+  "place": "Luxor Souk (market)",
+  "subElements": [],
+  "placeName": "Luxor Souk"
+ },
+ {
+  "place": "Felucca Ride (boat ride)",
+  "subElements": [],
+  "placeName": "Felucca Ride"
+ },
+ {
+  "place": "Nile Terrace (demo restaurant)",
+  "subElements": [],
+  "placeName": "Nile Terrace"
+ },
+ {
+  "place": "Medinet Habu (temple of Ramesses III)",
+  "subElements": [
+   {
+    "nameEn": "Syrian Migdol High Gate",
+    "nameAr": "البوابة الشرقية المحصنة (المجدل)",
+    "hintKeywords": [
+     "fortified stone towers",
+     "crenellated battlements",
+     "narrow central gateway",
+     "two-story stone gatehouse"
+    ],
+    "factCard": {
+     "bulletsEn": [
+      "Built during the 20th Dynasty by Pharaoh Ramesses III (reigned about 1186–1155 BC) as the eastern entrance.",
+      "Modeled after fortified Syrian watchtowers ('migdol') encountered during Egyptian military campaigns.",
+      "Contained upper chambers where the pharaoh stayed with members of the royal household.",
+      "Look for the crenellated battlements at the roofline and stone brackets projecting beneath the windows."
+     ],
+     "bulletsAr": [
+      "بناها الفرعون رمسيس الثالث من الأسرة العشرين (حكم نحو 1186–1155 ق.م) كمدخل شرقي للمعبد.",
+      "صُممت على طراز الحصون السورية المعروفة باسم «المجدل» التي عرفها المصريون في حملاتهم العسكرية.",
+      "ضمّت طوابقها العليا حجرات خاصة لإقامة الملك وأفراد البلاط الملكي.",
+      "تتميز بشرفاتها المسننة في الأعلى وبروزات حجرية أسفل النوافذ."
+     ],
+     "sources": [
+      "https://en.wikipedia.org/wiki/Medinet_Habu",
+      "https://egymonuments.gov.eg/en/monuments/the-temple-of-medinet-habu"
+     ],
+     "verified": false
+    },
+    "check": "",
+    "idHint": "syrian-migdol-high-gate"
+   },
+   {
+    "nameEn": "Second Courtyard and Osiride Pillars",
+    "nameAr": "الفناء الثاني والأعمدة الأوزيرية",
+    "hintKeywords": [
+     "deeply carved painted reliefs",
+     "colossal Osiride pillars",
+     "round papyrus columns",
+     "bright blue and red pigments"
+    ],
+    "factCard": {
+     "bulletsEn": [
+      "Situated beyond the Second Pylon inside the Mortuary Temple of Ramesses III.",
+      "Flanked by round papyrus-capital columns on two sides and Osiride pillars of Ramesses III on the others.",
+      "Features exceptionally deep sunken reliefs that protected original colors from sun and wind.",
+      "Look for vivid blue, red, and ochre paint preserved on the upper walls and architraves."
+     ],
+     "bulletsAr": [
+      "يقع خلف الصرح الثاني داخل المعبد الجنائزي لرمسيس الثالث.",
+      "تحيط به أعمدة مستديرة بتيجان بردية من جهتين ودعائم أوزيرية لرمسيس الثالث من الجهتين الأخريين.",
+      "يتميز بنقوش غائرة عميقة جداً ساعدت على حماية الألوان الأصلية من الشمس والرياح.",
+      "لا تزال الألوان الزرقاء والحمراء والمغرة واضحة على الجدران العليا والعتبات الحجرية."
+     ],
+     "sources": [
+      "https://en.wikipedia.org/wiki/Medinet_Habu",
+      "https://egymonuments.gov.eg/en/monuments/the-temple-of-medinet-habu"
+     ],
+     "verified": false
+    },
+    "check": "",
+    "idHint": "second-courtyard-and-osiride-pillars"
+   },
+   {
+    "nameEn": "Sea Peoples Naval Battle Reliefs",
+    "nameAr": "نقوش معركة شعوب البحر",
+    "hintKeywords": [
+     "exterior stone wall carvings",
+     "ancient warships and archers",
+     "tangled warriors in water",
+     "dense narrative relief"
+    ],
+    "factCard": {
+     "bulletsEn": [
+      "Carved on the outer northern wall of Ramesses III's mortuary temple around the mid-12th century BC.",
+      "Records Egypt's victory over the invading coalition known as the Sea Peoples in the Battle of the Delta.",
+      "Provides one of the earliest detailed visual depictions of a naval battle in ancient history.",
+      "Look for Egyptian archers firing from ships while enemy vessels capsize in the Nile Delta."
+     ],
+     "bulletsAr": [
+      "نُقشت على الجدار الشمالي الخارجي لمعبد رمسيس الثالث الجنائزي في منتصف القرن الثاني عشر ق.م تقريباً.",
+      "توثق انتصار مصر على تحالف الغزاة المعروفين بشعوب البحر في معركة الدلتا.",
+      "تُعد من أقدم وأدق التوثيقات البصرية لمعركة بحرية في التاريخ القديم.",
+      "تُظهر النقوش الرماة المصريين يطلقون السهام من سفنهم بينما تنقلب سفن الأعداء في الدلتا."
+     ],
+     "sources": [
+      "https://en.wikipedia.org/wiki/Medinet_Habu",
+      "https://egymonuments.gov.eg/en/monuments/the-temple-of-medinet-habu"
+     ],
+     "verified": false
+    },
+    "check": "",
+    "idHint": "sea-peoples-naval-battle-reliefs"
+   }
+  ],
+  "placeName": "Medinet Habu"
+ },
+ {
+  "place": "The Ramesseum (temple of Ramesses II)",
+  "subElements": [
+   {
+    "nameEn": "Fallen Colossus of Ramesses II",
+    "nameAr": "التمثال الضخم المحطم لرمسيس الثاني",
+    "hintKeywords": [
+     "massive fallen granite torso",
+     "giant stone head and shoulders",
+     "monolithic granite fragments",
+     "open temple courtyard"
+    ],
+    "factCard": {
+     "bulletsEn": [
+      "Originally stood over 17 meters high and weighed around 1,000 tons in the first courtyard.",
+      "Carved from a single block of Aswan red granite and transported over 200 kilometers to Thebes.",
+      "Inspired Percy Bysshe Shelley's famous 1818 poem 'Ozymandias' after classical accounts of the ruin.",
+      "Look for the colossal torso and shoulders resting on the ground beside the Second Pylon."
+     ],
+     "bulletsAr": [
+      "كان يرتفع في الأصل لأكثر من 17 متراً ويزن نحو 1,000 طن في الفناء الأول للمعبد.",
+      "نُحت من كتلة واحدة من الجرانيت الأحمر الأسواني ونُقل لمسافة تتجاوز 200 كيلومتر إلى طيبة.",
+      "ألهمت أطلاله الشاعر بيرسي بيش شيلي لكتابة قصيدته الشهيرة «أوزيماندياس» عام 1818.",
+      "تستقر أجزاء الجذع والكتفين العملاقة على الأرض بجوار الصرح الثاني."
+     ],
+     "sources": [
+      "https://en.wikipedia.org/wiki/Ramesseum",
+      "https://egymonuments.gov.eg/en/monuments/the-ramesseum-the-temple-of-ramses-ii"
+     ],
+     "verified": false
+    },
+    "check": "",
+    "idHint": "fallen-colossus-of-ramesses-ii"
+   },
+   {
+    "nameEn": "Great Hypostyle Hall",
+    "nameAr": "صالة الأعمدة الكبرى",
+    "hintKeywords": [
+     "sandstone column forest",
+     "open papyrus capitals",
+     "partial stone roof",
+     "raised central aisle"
+    ],
+    "factCard": {
+     "bulletsEn": [
+      "Built during the 19th Dynasty by Pharaoh Ramesses II (reigned about 1279–1213 BC).",
+      "Originally contained 48 sandstone columns, with central rows taller to support clerestory lighting.",
+      "Served as the covered ceremonial hall leading toward the inner sanctuaries of the mortuary temple.",
+      "Look for the surviving central columns topped with open papyrus-flower capitals."
+     ],
+     "bulletsAr": [
+      "بناها الفرعون رمسيس الثاني من الأسرة التاسعة عشرة (حكم نحو 1279–1213 ق.م).",
+      "ضمت في الأصل 48 عموداً من الحجر الرملي، ارتفعت صفوفها الوسطى لتوفير إضاءة علوية.",
+      "كانت تمثل الصالة المسقوفة المخصصة للطقوس المؤدية إلى مقاصير المعبد الداخلية.",
+      "تتميز الأعمدة الوسطى الباقية بتيجانها المنحوتة على هيئة زهرة البردي المتفتحة."
+     ],
+     "sources": [
+      "https://en.wikipedia.org/wiki/Ramesseum",
+      "https://egymonuments.gov.eg/en/monuments/the-ramesseum-the-temple-of-ramses-ii"
+     ],
+     "verified": false
+    },
+    "check": "",
+    "idHint": "great-hypostyle-hall"
+   },
+   {
+    "nameEn": "Mudbrick Vaulted Granaries and Storerooms",
+    "nameAr": "مخازن الغلال المقبية من الطوب اللبن",
+    "hintKeywords": [
+     "rows of mudbrick barrel vaults",
+     "arched brick tunnels",
+     "earthen brick walls",
+     "grid of storage rooms"
+    ],
+    "factCard": {
+     "bulletsEn": [
+      "Surround the stone core of the Ramesseum as part of the temple's administrative and economic complex.",
+      "Constructed from sun-dried mudbrick using long parallel barrel-vaulted ceilings.",
+      "Stored grain, oil, wine, and supplies supporting the temple priesthood and royal estate.",
+      "Look for the curved brick arches demonstrating ancient Egyptian mudbrick vault engineering."
+     ],
+     "bulletsAr": [
+      "تحيط بالمبنى الحجري للرامسيوم كجزء من المجمع الإداري والاقتصادي التابع للمعبد.",
+      "شُيّدت من الطوب اللبن المجفف بالشمس وسُقفت بأقبية برميلية متوازية وطويلة.",
+      "استُخدمت لتخزين الحبوب والزيوت والنبيذ والمؤن اللازمة لكهنة المعبد وأملاكه.",
+      "تُظهر الأقواس المبنية بالطوب اللبن براعة المصريين القدماء في هندسة الأسقف المقبية."
+     ],
+     "sources": [
+      "https://en.wikipedia.org/wiki/Ramesseum",
+      "https://egymonuments.gov.eg/en/monuments/the-ramesseum-the-temple-of-ramses-ii"
+     ],
+     "verified": false
+    },
+    "check": "",
+    "idHint": "mudbrick-vaulted-granaries-and-storerooms"
+   }
+  ],
+  "placeName": "The Ramesseum"
+ },
+ {
+  "place": "Tombs of the Nobles (Theban necropolis)",
+  "subElements": [
+   {
+    "nameEn": "Tomb of Ramose (TT55)",
+    "nameAr": "مقبرة راموزا",
+    "hintKeywords": [
+     "unpainted white limestone reliefs",
+     "classical and Amarna art styles",
+     "lamenting women painting",
+     "columned rock hall"
+    ],
+    "factCard": {
+     "bulletsEn": [
+      "Built for Ramose, Vizier under Amenhotep III and Akhenaten during the late 18th Dynasty.",
+      "Located in Sheikh Abd el-Qurna in the Theban Necropolis on Luxor's West Bank.",
+      "Unique for displaying both traditional Theban relief carving and early Amarna-style art side by side.",
+      "Look for the unpainted low reliefs on the east wall and painted mourners on the south wall."
+     ],
+     "bulletsAr": [
+      "شُيّدت لراموزا، الذي شغل منصب الوزير في عهدي أمنحتب الثالث وإخناتون في أواخر الأسرة الثامنة عشرة.",
+      "تقع في منطقة شيخ عبد القرنة بجبانة طيبة على البر الغربي للأقصر.",
+      "تتفرد بجمعها بين أسلوب النحت الطيبي التقليدي وفن العمارنة المبكر جنباً إلى جنب.",
+      "تبرز فيها النقوش البارزة غير الملونة على الجدار الشرقي ومشهد النائحات الملون على الجدار الجنوبي."
+     ],
+     "sources": [
+      "https://en.wikipedia.org/wiki/TT55",
+      "https://egymonuments.com/details/TombsOfTheNobles"
+     ],
+     "verified": false
+    },
+    "check": "",
+    "idHint": "tomb-of-ramose"
+   },
+   {
+    "nameEn": "Tomb of Sennefer (TT96)",
+    "nameAr": "مقبرة سننفر (مقبرة العنب)",
+    "hintKeywords": [
+     "undulating grapevine ceiling",
+     "purple grape clusters",
+     "four square painted pillars",
+     "low rock-cut chamber"
+    ],
+    "factCard": {
+     "bulletsEn": [
+      "Burial tomb of Sennefer, Mayor of Thebes during the 18th Dynasty reign of Amenhotep II.",
+      "Reached via a steep rock-cut staircase descending into a low underground chamber.",
+      "Famous for its uneven natural rock ceiling painted entirely with lush grapevines and fruit clusters.",
+      "Look for scenes of Sennefer and his wife Meryt performing funerary rituals on the four pillars."
+     ],
+     "bulletsAr": [
+      "مقبرة سننفر، عمدة طيبة خلال الأسرة الثامنة عشرة في عهد الملك أمنحتب الثاني.",
+      "يُوصل إليها عبر درج صخري شديد الانحدار يهبط إلى حجرة دفن منخفضة السقف.",
+      "تشتهر بسقفها الصخري المتعرج المرسوم بالكامل بعرائش العنب وعناقيد الثمار.",
+      "تُصوّر الأعمدة الأربعة مشاهد لسننفر وزوجته ميريت أثناء أداء الطقوس الجنائزية."
+     ],
+     "sources": [
+      "https://en.wikipedia.org/wiki/TT96",
+      "https://egymonuments.com/details/TombsOfTheNobles"
+     ],
+     "verified": false
+    },
+    "check": "",
+    "idHint": "tomb-of-sennefer"
+   },
+   {
+    "nameEn": "Tomb of Nakht (TT52)",
+    "nameAr": "مقبرة نخت",
+    "hintKeywords": [
+     "bright agricultural paintings",
+     "female musicians and dancers",
+     "marsh hunting and fishing",
+     "compact painted chapel"
+    ],
+    "factCard": {
+     "bulletsEn": [
+      "Built for Nakht, a scribe and astronomer of Amun during the 18th Dynasty, likely under Thutmose IV.",
+      "Features a small T-shaped offering chapel decorated with vibrant paintings on plastered walls.",
+      "Depicts everyday agricultural work, winemaking, banquet entertainment, and marsh hunting.",
+      "Look for the famous group of three female musicians playing harp, lute, and double flute."
+     ],
+     "bulletsAr": [
+      "بُنيت لنخت، كاتب وفلكي الإله آمون خلال الأسرة الثامنة عشرة، ويُرجح أنها تعود لعهد تحتمس الرابع.",
+      "تضم مقصورة قرابين صغيرة على شكل حرف T مزينة برسوم زاهية الألوان على الجدران المكسوة بالملاط.",
+      "تُصوّر مشاهد الزراعة وعصر النبيذ والولائم وصيد الطيور والأسماك في المستنقعات.",
+      "تشتهر بلوحة العازفات الثلاث اللاتي يعزفن على القيثارة والعود والمزمار المزدوج."
+     ],
+     "sources": [
+      "https://en.wikipedia.org/wiki/TT52",
+      "https://egymonuments.com/details/TombsOfTheNobles"
+     ],
+     "verified": false
+    },
+    "check": "",
+    "idHint": "tomb-of-nakht"
+   }
+  ],
+  "placeName": "Tombs of the Nobles"
+ },
+ {
+  "place": "Esna Temple (Temple of Khnum)",
+  "subElements": [
+   {
+    "nameEn": "Roman Hypostyle Hall (Pronaos)",
+    "nameAr": "صالة الأعمدة الرومانية",
+    "hintKeywords": [
+     "24 tall sandstone columns",
+     "varied floral capitals",
+     "sunken temple pit below street",
+     "screen walls between front columns"
+    ],
+    "factCard": {
+     "bulletsEn": [
+      "Constructed mostly during the Roman era (1st to 3rd centuries AD) on earlier Ptolemaic foundations.",
+      "Stands about 9 meters below modern Esna street level as the only excavated section of the temple.",
+      "Supported by 24 sandstone columns arranged in six rows of four, each with a unique floral capital.",
+      "Look for reliefs of Roman emperors depicted as pharaohs offering to the ram-headed creator god Khnum."
+     ],
+     "bulletsAr": [
+      "شُيّدت معظم أجزائها في العصر الروماني (من القرن الأول إلى الثالث الميلادي) فوق أساسات بطلمية أقدم.",
+      "تقع على عمق نحو 9 أمتار تحت مستوى شوارع إسنا الحديثة وهي الجزء الوحيد المكشوف من المعبد.",
+      "يرفع سقفها 24 عموداً من الحجر الرملي في ستة صفوف، يتميز كل عمود بتاج نباتي مختلف التصميم.",
+      "تحمل جدرانها نقوشاً لأباطرة رومان في هيئة فراعنة يقدمون القرابين للإله خنوم ذي رأس الكبش."
+     ],
+     "sources": [
+      "https://en.wikipedia.org/wiki/Esna",
+      "https://en.wikipedia.org/wiki/Khnum"
+     ],
+     "verified": false
+    },
+    "check": "",
+    "idHint": "roman-hypostyle-hall"
+   },
+   {
+    "nameEn": "Astronomical and Zodiac Ceiling",
+    "nameAr": "السقف الفلكي ومناظر الأبراج",
+    "hintKeywords": [
+     "restored bright ceiling pigments",
+     "zodiac signs and constellations",
+     "winged sun disks",
+     "painted sandstone beams"
+    ],
+    "factCard": {
+     "bulletsEn": [
+      "Spans the ceiling bays between the columns of the Roman-era hypostyle hall at Esna.",
+      "Combines traditional Egyptian astronomical decans and sky deities with Greco-Roman zodiac signs.",
+      "Cleaned in recent restoration work that revealed vivid original blues, reds, and yellows.",
+      "Look for figures of constellations, planetary deities, and the twelve signs of the zodiac."
+     ],
+     "bulletsAr": [
+      "يمتد السقف عبر البلاطات الحجرية بين أعمدة الصالة الرومانية في معبد إسنا.",
+      "يجمع بين التقويم الفلكي المصري القديم وآلهة السماء وبين رموز الأبراج اليونانية الرومانية.",
+      "كشفت أعمال الترميم الحديثة عن ألوانه الأصلية الزاهية من الأزرق والأحمر والأصفر.",
+      "يضم السقف رسوماً للكوكبات السماوية والآلهة الفلكية وعلامات الأبراج الاثني عشر."
+     ],
+     "sources": [
+      "https://en.wikipedia.org/wiki/Esna",
+      "https://www.egypttoursportal.com/esna-temple/"
+     ],
+     "verified": false
+    },
+    "check": "",
+    "idHint": "astronomical-and-zodiac-ceiling"
+   }
+  ],
+  "placeName": "Esna Temple"
+ },
+ {
+  "place": "Mummification Museum (museum)",
+  "subElements": [
+   {
+    "nameEn": "Mummy of High Priest Masaharta",
+    "nameAr": "مومياء كبير الكهنة ماساهرتا",
+    "hintKeywords": [
+     "linen-wrapped human mummy",
+     "glass display case",
+     "darkened preserved face",
+     "dim museum lighting"
+    ],
+    "factCard": {
+     "bulletsEn": [
+      "Mummy of Masaharta, High Priest of Amun at Thebes during the 21st Dynasty.",
+      "Showcases advanced Third Intermediate Period embalming techniques used to preserve lifelike facial contours.",
+      "Transferred from the Egyptian Museum in Cairo to anchor the Mummification Museum's human remains display.",
+      "Look for the carefully wrapped linen bandages and preserved facial features."
+     ],
+     "bulletsAr": [
+      "مومياء ماساهرتا، كبير كهنة الإله آمون في طيبة خلال عصر الأسرة الحادية والعشرين.",
+      "تعرض تقنيات التحنيط المتطورة في عصر الانتقال الثالث التي حافظت على ملامح الوجه الطبيعية.",
+      "نُقلت من المتحف المصري بالقاهرة لتكون القطعة الرئيسية في قسم المومياوات البشرية بالمتحف.",
+      "تتميز بدقة لفائف الكتان المحيطة بالجثمان وبقاء تفاصيل الوجه محفوظة بوضوح."
+     ],
+     "sources": [
+      "https://en.wikipedia.org/wiki/Mummification_Museum",
+      "https://www.egypttoursportal.com/blog/egypt-attractions/luxor-attractions/mummification-museum/"
+     ],
+     "verified": false
+    },
+    "check": "",
+    "idHint": "mummy-of-high-priest-masaharta"
+   },
+   {
+    "nameEn": "Animal Mummies Gallery (Crocodiles, Cats, and Fish)",
+    "nameAr": "قاعة مومياوات الحيوانات (التماسيح والقطط والأسماك)",
+    "hintKeywords": [
+     "wrapped crocodile mummies",
+     "small animal mummy bundles",
+     "glass museum vitrines",
+     "mummified fish and cats"
+    ],
+    "factCard": {
+     "bulletsEn": [
+      "Displays mummified animals including crocodiles, cats, and Nile fish embalmed in ancient Egypt.",
+      "Illustrates how Egyptians mummified sacred creatures associated with deities like Sobek and Bastet.",
+      "Some animals were preserved as temple votive offerings while others were buried with owners.",
+      "Look for the intricate geometric linen-wrapping patterns on the smaller animal mummies."
+     ],
+     "bulletsAr": [
+      "تعرض حيوانات محنطة تشمل التماسيح والقطط وأسماك النيل التي حُنطت في مصر القديمة.",
+      "توضح كيف حنّط المصريون القدماء الكائنات المقدسة المرتبطة بآلهة مثل سوبك وباستت.",
+      "قُدمت بعض هذه الحيوانات كقرابين نذرية في المعابد بينما دُفن بعضها الآخر مع أصحابها.",
+      "تبرز في المومياوات الصغيرة أنماط اللف الهندسية الدقيقة لأشرطة الكتان."
+     ],
+     "sources": [
+      "https://en.wikipedia.org/wiki/Mummification_Museum",
+      "https://www.egypttoursportal.com/blog/egypt-attractions/luxor-attractions/mummification-museum/"
+     ],
+     "verified": false
+    },
+    "check": "",
+    "idHint": "animal-mummies-gallery"
+   },
+   {
+    "nameEn": "Embalming Tools and Canopic Jars Display",
+    "nameAr": "عرض أدوات التحنيط والأواني الكانوبية",
+    "hintKeywords": [
+     "four-headed stone jars",
+     "bronze surgical hooks and knives",
+     "natron salt samples",
+     "funerary tablets"
+    ],
+    "factCard": {
+     "bulletsEn": [
+      "Presents the surgical instruments, natron salts, resins, and oils used during the 70-day embalming process.",
+      "Includes sets of four canopic jars designed to hold the deceased's stomach, intestines, lungs, and liver.",
+      "Look for the four canopic jar lids shaped as the Four Sons of Horus."
+     ],
+     "bulletsAr": [
+      "يعرض الأدوات الجراحية وأملاح النطرون والراتنجات والزيوت المستخدمة خلال عملية التحنيط التي استغرقت 70 يوماً.",
+      "يضم مجموعات من الأواني الكانوبية الأربع المخصصة لحفظ المعدة والأمعاء والرئتين والكبد.",
+      "تتخذ أغطية الأواني الكانوبية أشكال أبناء حورس الأربعة."
+     ],
+     "sources": [
+      "https://en.wikipedia.org/wiki/Mummification_Museum",
+      "https://www.egypttoursportal.com/blog/egypt-attractions/luxor-attractions/mummification-museum/"
+     ],
+     "verified": false
+    },
+    "check": "",
+    "idHint": "embalming-tools-and-canopic-jars-display"
+   }
+  ],
+  "placeName": "Mummification Museum"
+ }
+]
