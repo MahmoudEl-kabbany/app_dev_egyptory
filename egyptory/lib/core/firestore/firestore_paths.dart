@@ -54,6 +54,9 @@ abstract final class DocIds {
   /// Blocker blocks blocked.
   static String block(String blockerUid, String blockedUid) => '${blockerUid}_$blockedUid';
 
+  /// One report per reporter and target.
+  static String report(String reporterUid, String targetId) => '${reporterUid}_$targetId';
+
   /// Cached narration for a sub-element in a language at a depth (short|deep).
   static String narration(String subElementId, String lang, String depth) =>
       '${subElementId}_${lang}_$depth';

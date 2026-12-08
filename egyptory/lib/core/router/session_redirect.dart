@@ -20,6 +20,10 @@ String? sessionRedirect({
   required UserRole? role,
   required Uri uri,
 }) {
+  final deepLink = deepLinkLocation(uri);
+  if (deepLink != null) {
+    return sessionRedirect(status: status, role: role, uri: Uri.parse(deepLink)) ?? deepLink;
+  }
   final loc = uri.path;
   final isAuthPage = loc == AppRoutes.welcome || loc == AppRoutes.signIn || loc == AppRoutes.signUp;
   final isDev = loc.startsWith(AppRoutes.dev);
@@ -46,6 +50,22 @@ String? sessionRedirect({
       return inOwnerArea ? home : null;
   }
 }
+
+/// Maps an app link to its in-app location, or returns null for normal routes.
+/// Android passes `egyptory://invite/K7PQ2M` whole, so the router sees host
+/// `invite` and path `/K7PQ2M`. Some launchers drop the host and send only
+/// `/K7PQ2M`, so a bare invite-code path is accepted too (codes are uppercase
+/// and app paths are lowercase, so the two never clash).
+String? deepLinkLocation(Uri uri) {
+  final segments = uri.pathSegments.where((s) => s.isNotEmpty).toList();
+  if (uri.host == 'invite' && segments.length == 1) return AppRoutes.invite(segments.single);
+  if (uri.host.isEmpty && segments.length == 1 && _inviteCode.hasMatch(segments.single)) {
+    return AppRoutes.invite(segments.single);
+  }
+  return null;
+}
+
+final _inviteCode = RegExp(r'^[A-HJ-NP-Z2-9]{6}$');
 
 /// Appends `?from=<original location>` so we can return after sign-in.
 String _withFrom(String target, Uri original) {

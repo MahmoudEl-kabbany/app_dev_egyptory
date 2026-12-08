@@ -4,6 +4,7 @@ import 'package:egyptory/core/models/models.dart';
 import 'package:egyptory/core/router/routes.dart';
 import 'package:egyptory/core/services/local_cache.dart';
 import 'package:egyptory/features/explore/data/places_repository.dart';
+import 'package:egyptory/features/profile/data/profile_codes.dart';
 import 'package:egyptory/features/notifications/notification_service.dart';
 import 'package:egyptory/features/profile/data/profile_repository.dart';
 import 'package:egyptory/features/profile/widgets/profile_card.dart';
@@ -34,6 +35,12 @@ class _ExpiredUser extends MockUser {
 
 void main() {
   setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
+
+  test('countryName converts ISO codes and preserves unknown legacy values', () {
+    expect(countryName('FR'), 'France');
+    expect(countryName('fr'), 'France');
+    expect(countryName('ZZ'), 'ZZ');
+  });
 
   testWidgets('Finish offers sign-in when Firebase rejects the restored session', (tester) async {
     final firestore = FakeFirebaseFirestore();

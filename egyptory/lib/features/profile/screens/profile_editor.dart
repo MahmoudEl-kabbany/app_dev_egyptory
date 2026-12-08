@@ -148,6 +148,7 @@ class _ProfileEditorState extends State<ProfileEditor> {
       }
     }
     FocusManager.instance.primaryFocus?.unfocus();
+    final messenger = ScaffoldMessenger.of(context);
     final repository = context.read<ProfileRepository>();
     final base = _onboarding ? widget.profile : _initial;
     ProfilePhotos? photos;
@@ -220,6 +221,7 @@ class _ProfileEditorState extends State<ProfileEditor> {
           _retrySkip = skip;
           _error = _needsCleanup ? context.l10n.profile_photoCleanup : context.l10n.profile_saveError;
         });
+        if (_onboarding && !_needsCleanup) showErrorSnackBar(messenger, error);
       }
       if (uploaded != null) {
         _discardUpload = uploaded;
@@ -440,7 +442,7 @@ class _ProfileEditorState extends State<ProfileEditor> {
                       children: [if (!_privacy) _details(), if (_onboarding || _privacy) _switches()],
                     ),
                   ),
-                  if (_error != null)
+                  if (_error != null && (!_onboarding || _requiresSignIn || _needsCleanup))
                     Semantics(
                       liveRegion: true,
                       child: Text(_error!, style: TextStyle(color: Theme.of(context).colorScheme.error)),

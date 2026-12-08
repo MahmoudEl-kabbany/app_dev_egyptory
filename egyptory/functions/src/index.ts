@@ -4,7 +4,7 @@
  * request changes, and hiding photos that receive several reports."
  *
  * Owners:
- *   - Mahmoud Ashraf: push notifications (onStopWritten, onVoteWritten, onJoinRequestWritten)
+ *   - Mahmoud Ashraf: push notifications (onStopWritten, onVoteWritten, onJoinRequestWritten), album sync (onTripMembersChanged), token ownership (onUserTokensChanged)
  *   - Mahmoud Magdy:  moderation + ratings + passport (onReportCreated, onReviewWritten, onCheckInWritten, setRole)
  *
  * Run locally:  npm run build && firebase emulators:start
@@ -36,17 +36,28 @@ async function getTrip(tripId: string) {
   return snap.exists ? snap : null;
 }
 
-/** True if we may send another "plan changed" push for this trip now. */
-async function claimPlanPushSlot(tripId: string): Promise<boolean> {
+/**
+ * True if we may send another push of this [kind] for the trip now (at most
+ * one per trip per kind per PLAN_PUSH_THROTTLE_SECONDS). Plan edits and votes
+ * have separate windows, so a vote right after an edit still notifies.
+ * Only claim a slot when there is someone to notify.
+ */
+async function claimPushSlot(tripId: string, kind: "plan" | "votes"): Promise<boolean> {
+  const field = kind === "plan" ? "lastPlanPushAt" : "lastVotePushAt";
   const ref = db().doc(`${Col.trips}/${tripId}`);
   return db().runTransaction(async (tx) => {
     const t = await tx.get(ref);
-    const last = t.get("lastPlanPushAt") as Timestamp | undefined;
+    const last = t.get(field) as Timestamp | undefined;
     const now = Timestamp.now();
     if (last && now.seconds - last.seconds < PLAN_PUSH_THROTTLE_SECONDS) return false;
-    tx.update(ref, { lastPlanPushAt: now });
+    tx.update(ref, { [field]: now });
     return true;
   });
+}
+
+/** Everyone in the trip except whoever made the change. */
+export function otherMembers(memberIds: string[] | undefined, actorId: string | undefined): string[] {
+  return (memberIds ?? []).filter((u) => u && u !== actorId);
 }
 
 // =============================================================================
@@ -65,8 +76,10 @@ export const onStopWritten = onDocumentWrittenWithAuthContext(
     const after = event.data?.after.data();
     if (before && after && before.placeId === after.placeId && before.order === after.order &&
         before.startTime === after.startTime && before.dayIndex === after.dayIndex) return;
-    if (!(await claimPlanPushSlot(tripId))) return;
-    const others = (trip.get("memberIds") as string[]).filter((u) => u !== event.authId);
+    const others = otherMembers(trip.get("memberIds"), event.authId);
+    // Nobody else to tell (e.g. the organizer's own plan while creating the
+    // trip): don't use up the throttle window.
+    if (others.length === 0 || !(await claimPushSlot(tripId, "plan"))) return;
     await notifyUsers(others, {
       title: `${trip.get("title") ?? "Your trip"}: plan updated`,
       body: "Someone changed the plan. Tap to see it.",
@@ -87,17 +100,99 @@ export const onVoteWritten = onDocumentWrittenWithAuthContext(
     let boost = 0;
     let veto = 0;
     votes.forEach((v) => (v.get("type") === "veto" ? veto++ : boost++));
-    await db().doc(`${Col.trips}/${tripId}/${Col.stops}/${vote.stopId}`)
-      .set({ boostCount: boost, vetoCount: veto }, { merge: true });
+    // update, not set: a vote on a stop that was removed must not recreate
+    // it as an empty stop (which would also look like a plan change).
+    try {
+      await db().doc(`${Col.trips}/${tripId}/${Col.stops}/${vote.stopId}`)
+        .update({ boostCount: boost, vetoCount: veto });
+    } catch (e) {
+      if ((e as { code?: number }).code !== 5) throw e; // 5 = NOT_FOUND
+    }
 
     const trip = await getTrip(tripId);
-    if (!trip || !(await claimPlanPushSlot(tripId))) return;
-    const others = (trip.get("memberIds") as string[]).filter((u) => u !== event.authId);
+    if (!trip) return;
+    // The rules make a vote's uid its writer, so that is who voted; the event's
+    // auth info can be missing or a service identity (emulator, admin writes).
+    const others = otherMembers(trip.get("memberIds"), (vote.uid as string | undefined) ?? event.authId);
+    if (others.length === 0 || !(await claimPushSlot(tripId, "votes"))) return;
     await notifyUsers(others, {
       title: `${trip.get("title") ?? "Your trip"}: new votes`,
       body: "Your group is voting on stops.",
       route: Routes.trip(tripId),
     });
+  },
+);
+
+/**
+ * Keep each trip photo's `tripMemberIds` equal to the trip's members, so
+ * people who join later see the group's earlier photos and people who leave
+ * stop seeing them. (Clients can't do this: only a photo's owner may edit it.)
+ */
+export const onTripMembersChanged = onDocumentWritten(
+  `${Col.trips}/{tripId}`,
+  async (event) => {
+    const before = (event.data?.before.get("memberIds") as string[] | undefined) ?? [];
+    const after = event.data?.after.exists ? ((event.data.after.get("memberIds") as string[] | undefined) ?? []) : null;
+    if (after === null) return; // trip deleted
+    if (before.length === after.length && before.every((u) => after.includes(u))) return;
+    const photos = await db().collection(Col.photos).where("tripId", "==", event.params.tripId).get();
+    for (let i = 0; i < photos.docs.length; i += 400) {
+      const batch = db().batch();
+      photos.docs.slice(i, i + 400).forEach((d) => batch.update(d.ref, { tripMemberIds: after }));
+      await batch.commit();
+    }
+  },
+);
+
+/**
+ * Keep the public "plans joined" count as a count of distinct trips joined.
+ * The marker makes retries idempotent and survives a member leaving/rejoining.
+ */
+export const onTripMembershipCounted = onDocumentWritten(
+  `${Col.trips}/{tripId}`,
+  async (event) => {
+    const beforeData = event.data?.before.data();
+    const afterData = event.data?.after.data();
+    const before = (beforeData?.memberIds as string[] | undefined) ?? [];
+    const after = (afterData?.memberIds as string[] | undefined) ?? [];
+    const organizerId = (afterData?.organizerId as string | undefined)
+      ?? (beforeData?.organizerId as string | undefined);
+    const added = after.filter((uid) => !before.includes(uid) && uid !== organizerId);
+    for (const uid of added) {
+      const profile = db().doc(`${Col.publicProfiles}/${uid}`);
+      const marker = profile.collection("joinedTrips").doc(event.params.tripId);
+      await db().runTransaction(async (tx) => {
+        const [counted, publicProfile] = await Promise.all([tx.get(marker), tx.get(profile)]);
+        if (counted.exists) return;
+        if (!publicProfile.exists) {
+          throw new Error(`Cannot count trip ${event.params.tripId}: public profile ${uid} is missing`);
+        }
+        tx.create(marker, { tripId: event.params.tripId });
+        tx.update(profile, {
+          plansJoined: ((publicProfile.get("plansJoined") as number | undefined) ?? 0) + 1,
+        });
+      });
+    }
+  },
+);
+
+/**
+ * A device token belongs to one account at a time: when a token is added to
+ * users/{uid}, remove it from every other user. Covers switching accounts on
+ * one phone even if the app couldn't drop the token at sign-out.
+ */
+export const onUserTokensChanged = onDocumentWritten(
+  `${Col.users}/{uid}`,
+  async (event) => {
+    const before = (event.data?.before.get("fcmTokens") as string[] | undefined) ?? [];
+    const after = (event.data?.after.get("fcmTokens") as string[] | undefined) ?? [];
+    const added = after.filter((t) => !before.includes(t));
+    for (const token of added) {
+      const others = await db().collection(Col.users).where("fcmTokens", "array-contains", token).get();
+      await Promise.all(others.docs
+        .filter((d) => d.id !== event.params.uid)
+        .map((d) => d.ref.update({ fcmTokens: FieldValue.arrayRemove(token) })));
+    }
   },
 );
 

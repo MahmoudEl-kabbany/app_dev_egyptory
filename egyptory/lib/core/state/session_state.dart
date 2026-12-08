@@ -34,7 +34,9 @@ enum SessionStatus {
 ///
 /// Owner: Mahmoud Magdy (accounts). Everyone reads it.
 class SessionState extends ChangeNotifier {
-  SessionState({required this._auth, required this._db}) {
+  SessionState({required FirebaseAuth auth, required Db db})
+      : _auth = auth,
+        _db = db {
     _authSub = _auth.authStateChanges().listen(_onAuthChanged);
   }
 

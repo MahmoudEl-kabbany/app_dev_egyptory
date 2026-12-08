@@ -25,14 +25,41 @@ class PosterTitle extends StatelessWidget {
   final int? maxLines;
   final TextAlign? textAlign;
 
+  /// With [maxLines] set, a long title (or a large system font) shrinks in
+  /// 5% steps, down to 60% of [size], to fit; anything still too long ends
+  /// with "…". Without [maxLines] it wraps freely, as before.
   @override
-  Widget build(BuildContext context) => Text(
-        AppTextStyles.upper(Localizations.localeOf(context).languageCode, text),
-        maxLines: maxLines,
-        textAlign: textAlign,
-        overflow: maxLines == null ? null : TextOverflow.ellipsis,
-        style: AppTextStyles.poster(context, size: size, color: color),
-      );
+  Widget build(BuildContext context) {
+    final upper = AppTextStyles.upper(Localizations.localeOf(context).languageCode, text);
+    Text build(TextStyle style) => Text(
+          upper,
+          maxLines: maxLines,
+          textAlign: textAlign,
+          overflow: maxLines == null ? null : TextOverflow.ellipsis,
+          style: style,
+        );
+    if (maxLines == null) return build(AppTextStyles.poster(context, size: size, color: color));
+    final scaler = MediaQuery.textScalerOf(context);
+    final direction = Directionality.of(context);
+    return LayoutBuilder(builder: (context, constraints) {
+      var style = AppTextStyles.poster(context, size: size, color: color);
+      if (constraints.hasBoundedWidth) {
+        for (var s = size; s >= size * 0.6; s -= size * 0.05) {
+          style = AppTextStyles.poster(context, size: s, color: color);
+          final painter = TextPainter(
+            text: TextSpan(text: upper, style: style),
+            maxLines: maxLines,
+            textDirection: direction,
+            textScaler: scaler,
+          )..layout(maxWidth: constraints.maxWidth);
+          final fits = !painter.didExceedMaxLines;
+          painter.dispose();
+          if (fits) break;
+        }
+      }
+      return build(style);
+    });
+  }
 }
 
 /// Poster image, or the illustrated fallback when [image] is null or fails to
@@ -111,7 +138,7 @@ class PosterHeader extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
-                PosterTitle(title, size: titleSize, color: AppColors.white),
+                PosterTitle(title, size: titleSize, color: AppColors.white, maxLines: 2),
                 if (titleAr != null) ArabicText(titleAr!, display: true, size: titleSize * 0.55, color: AppColors.white),
                 if (subtitle != null)
                   Padding(

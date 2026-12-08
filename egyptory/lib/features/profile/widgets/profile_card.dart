@@ -39,7 +39,7 @@ class ProfileCard extends StatelessWidget {
           if (p?.gender == Gender.female) context.l10n.profile_female,
           if (p?.gender == Gender.male) context.l10n.profile_male,
           if (p?.age != null) '${p!.age}',
-          if (p?.nationality != null) profileCountries[p!.nationality] ?? p.nationality!,
+          if (p?.nationality != null) countryName(p!.nationality!),
           for (final code in p?.languages ?? <String>[]) profileLanguages[code] ?? code,
         ];
         return Card(

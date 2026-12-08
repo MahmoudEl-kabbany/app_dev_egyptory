@@ -4,22 +4,25 @@ import 'package:provider/provider.dart';
 
 import '../../core/config/app_config.dart';
 import '../../core/router/routes.dart';
-import '../../core/services/location_service.dart';
 import '../../core/state/session_state.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/widget_gallery_screen.dart';
 import '../../core/widgets/widgets.dart';
+import '../meeting_point/widgets/location_sim_sheet.dart';
 import '../planner/widgets/osrm_check_tile.dart';
 import '../planner/widgets/planner_tester_tile.dart';
 
 /// SHARED (debug builds only). Developer tools: location simulator for the
-/// two-emulator demo, session info, language switch, and an index of every
-/// route so you can jump straight to the screen you're building.
+/// two-emulator demo, session info, OSRM and planner checks, and an index of
+/// every route so you can jump straight to the screen you're building.
 /// Open it from Settings → Developer tools, or `context.push(AppRoutes.dev)`.
 final List<RouteBase> devRoutes = [
   GoRoute(path: AppRoutes.dev, builder: (_, _) => const DevScreen()),
   // Widget gallery (Rana): every theme token, widget and button state, EN/AR.
-  GoRoute(path: widgetGalleryPath, builder: (_, _) => const WidgetGalleryScreen()),
+  GoRoute(
+    path: widgetGalleryPath,
+    builder: (_, _) => const WidgetGalleryScreen(),
+  ),
 ];
 
 /// Location of the widget gallery. Kept here (not in AppRoutes) so adding the
@@ -51,7 +54,6 @@ class DevScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final loc = context.watch<LocationService>();
     final session = context.watch<SessionState>();
     return Scaffold(
       appBar: AppBar(title: const Text('Developer tools')),
@@ -59,30 +61,12 @@ class DevScreen extends StatelessWidget {
         padding: const EdgeInsets.all(AppSpacing.md),
         children: [
           const SectionTitle('Session'),
-          Text('status: ${session.status.name}\nuid: ${session.uid}\nrole: ${session.role?.name}\n'
-              'emulators: ${AppConfig.useEmulators}'),
-          const SectionTitle('Location (demo mode)'),
-          SwitchListTile(
-            title: const Text('Simulated location'),
-            subtitle: Text(loc.isSimulated
-                ? '${loc.simulatedPosition.latitude.toStringAsFixed(5)}, ${loc.simulatedPosition.longitude.toStringAsFixed(5)}'
-                : 'Real GPS'),
-            value: loc.isSimulated,
-            onChanged: loc.setSimulated,
+          Text(
+            'status: ${session.status.name}\nuid: ${session.uid}\nrole: ${session.role?.name}\n'
+            'emulators: ${AppConfig.useEmulators}',
           ),
-          if (loc.isSimulated)
-            Wrap(
-              spacing: AppSpacing.sm,
-              children: [
-                for (final p in LocationPresets.all)
-                  ActionChip(label: Text(p.label), onPressed: () => loc.teleport(p.position)),
-                ActionChip(
-                  avatar: const Icon(Icons.directions_walk, size: 18),
-                  label: const Text('Walk to Luxor Temple'),
-                  onPressed: () => loc.walkTo(LocationPresets.luxorTemple.position),
-                ),
-              ],
-            ),
+          const SectionTitle('Location (demo mode)'),
+          const LocationSimControls(),
           const OsrmCheckTile(),
           const PlannerTesterTile(),
           const SectionTitle('Route index'),
@@ -92,6 +76,9 @@ class DevScreen extends StatelessWidget {
               title: Text(e.key),
               subtitle: Text(e.value),
               trailing: const Icon(Icons.chevron_right),
+              // go, not push: pushing a screen from another tab on top of
+              // this full-screen page stacks a second copy of the tab layout
+              // and crashes the navigator.
               onTap: () => context.go(e.value),
             ),
         ],

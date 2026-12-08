@@ -20,12 +20,19 @@ service firebase.storage {
 
     // Trip photos (Ashraf): trips/{tripId}/photos/{photoId}.jpg, trip members only.
     // Per-photo visibility is enforced on the Firestore `photos` doc.
+    // "abc123.jpg" -> "abc123" (the Firestore photos/{id} doc)
+    function photoIdOf(file) { return file.split('[.]')[0]; }
+
     match /trips/{tripId}/photos/{file} {
       allow read: if signedIn()
         && request.auth.uid in firestore.get(/databases/(default)/documents/trips/$(tripId)).data.memberIds;
-      allow write: if signedIn()
+      allow create, update: if signedIn()
         && request.auth.uid in firestore.get(/databases/(default)/documents/trips/$(tripId)).data.memberIds
         && isImage(8);
+      // Delete has no incoming file, so it needs its own rule: only the photo's
+      // owner (read from its Firestore doc; the file is named <photoId>.jpg).
+      allow delete: if signedIn()
+        && firestore.get(/databases/(default)/documents/photos/$(photoIdOf(file))).data.ownerId == request.auth.uid;
     }
 
     // Optional Snap and Listen uploads (Rana): snaps/{uid}/{id}.jpg

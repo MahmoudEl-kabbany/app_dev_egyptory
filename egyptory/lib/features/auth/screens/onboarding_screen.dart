@@ -49,6 +49,15 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     });
   }
 
+  Future<void> _signOut() async {
+    final messenger = ScaffoldMessenger.of(context);
+    try {
+      await context.read<SessionState>().signOut();
+    } catch (error) {
+      if (mounted) showErrorSnackBar(messenger, error);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -99,7 +108,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             AppButton(l10n.auth_continue, onPressed: _continue),
             Center(
               child: TextButton(
-                onPressed: () => context.read<SessionState>().signOut(),
+                onPressed: _signOut,
                 child: Text(l10n.auth_signOut),
               ),
             ),

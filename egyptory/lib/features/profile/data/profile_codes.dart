@@ -251,6 +251,8 @@ const profileCountries = <String, String>{
   "ZW": "Zimbabwe",
 };
 
+String countryName(String code) => profileCountries[code.toUpperCase()] ?? code;
+
 const profileLanguages = <String, String>{
   "ab": "Abkhazian",
   "aa": "Afar",

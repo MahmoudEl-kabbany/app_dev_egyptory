@@ -67,6 +67,13 @@ class _StaleProfileDb extends Db {
   Future<AppUser?> readCommittedUser(String uid) => server.readCommittedUser(uid);
 }
 
+class _FailingSignOutSession extends SessionState {
+  _FailingSignOutSession() : super(auth: MockFirebaseAuth(), db: Db(FakeFirebaseFirestore()));
+
+  @override
+  Future<void> signOut() => Future.error(FirebaseAuthException(code: 'network-request-failed'));
+}
+
 /// Screens tests for the restyled auth flow. The point of the restyle is that
 /// logic did not change, so these pin what each screen sends to the repositories.
 void main() {
@@ -139,6 +146,21 @@ void main() {
       await tester.tap(find.text('Sign in'));
       await tester.pumpAndSettle();
       expect(visited.last, AppRoutes.signIn);
+    });
+
+    testWidgets('onboarding sign-out failures use the shared friendly error', (tester) async {
+      final session = _FailingSignOutSession();
+      addTearDown(session.dispose);
+      await pump(
+        tester,
+        const OnboardingScreen(),
+        extra: [ChangeNotifierProvider<SessionState>.value(value: session)],
+      );
+
+      await tester.tap(find.text('Sign out'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(find.byType(SnackBar), findsOneWidget);
     });
   });
 
@@ -392,8 +414,10 @@ void main() {
       await tester.pumpAndSettle();
       expect(profiles.calls, 1);
       expect(tester.widget<TextFormField>(field(0)).controller!.text, '1995');
-      expect(find.textContaining('Please try again'), findsOneWidget);
+      expect(find.byType(SnackBar), findsOneWidget);
       await tester.ensureVisible(find.text('Retry'));
+      await tester.pump(const Duration(seconds: 5));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Retry'));
       await tester.pumpAndSettle();
       expect(profiles.calls, 2);
