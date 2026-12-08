@@ -13,6 +13,9 @@ export const Col = {
   reviews: "reviews",
   tips: "tips",
   checkIns: "checkIns",
+  restaurants: "restaurants",
+  restaurantPlanMarkers: "restaurantPlanMarkers",
+  restaurantPageTapMarkers: "restaurantPageTapMarkers",
   reports: "reports",
   moderationEvents: "moderationEvents",
 } as const;

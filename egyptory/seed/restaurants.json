@@ -7,14 +7,29 @@
       "placeId": "luxor-nile-terrace",
       "cityId": "luxor",
       "name": "Nile Terrace",
+      "nameEn": "Nile Terrace",
+      "nameAr": "نايل تراس",
       "cuisine": "Egyptian",
-      "featuredSlots": [
-        "lunch",
-        "dinner"
-      ],
-      "plansThisWeek": 128,
-      "pageTaps": 41,
-      "ratingAvg": 4.6
+      "location": {
+        "lat": 25.7005,
+        "lng": 32.6378
+      },
+      "openingHours": {
+        "mon": [{"open": 720, "close": 1380}],
+        "tue": [{"open": 720, "close": 1380}],
+        "wed": [{"open": 720, "close": 1380}],
+        "thu": [{"open": 720, "close": 1380}],
+        "fri": [{"open": 720, "close": 1380}],
+        "sat": [{"open": 720, "close": 1380}],
+        "sun": [{"open": 720, "close": 1380}]
+      },
+      "avgVisitMin": 75,
+      "tags": ["street-food", "nile", "lunch"],
+      "outdoor": false,
+      "familyFriendly": false,
+      "plansThisWeek": 0,
+      "pageTaps": 0,
+      "ratingAvg": 0
     }
   ]
 }

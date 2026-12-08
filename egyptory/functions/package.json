@@ -17,6 +17,7 @@
     "test:rules": "cd .. && firebase emulators:exec --only firestore --project demo-egyptory-rules \"node --test functions/test/rules.test.js\"",
     "test:moderation": "npm run build && cd .. && firebase emulators:exec --only firestore --project demo-egyptory-moderation \"node --test functions/test/moderation.test.js\"",
     "test:visits": "npm run build && cd .. && firebase emulators:exec --only auth,firestore,functions --project demo-egyptory-visits \"node --test functions/test/visits-and-ratings.test.js\"",
+    "test:featuring": "npm run build && cd .. && firebase emulators:exec --only auth,firestore,functions --project demo-egyptory-featuring \"node --test functions/test/featuring.test.js\"",
     "test:functions": "npm run build && cd .. && firebase emulators:exec --only firestore,functions --project demo-egyptory-push \"node --test functions/test/push.test.js\""
   },
   "dependencies": {

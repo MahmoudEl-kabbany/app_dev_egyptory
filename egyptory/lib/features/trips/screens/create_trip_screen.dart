@@ -31,11 +31,13 @@ class _CreateTripScreenState extends State<CreateTripScreen> {
   static const _maxDays = 7;
 
   String? _cityId;
-  DateTime _start = DateUtils.dateOnly(DateTime.now()).add(const Duration(days: 1));
+  DateTime _start = DateUtils.dateOnly(DateTime.now())
+      .add(const Duration(days: 1));
   int _days = 1;
   Set<String> _tastes = {};
   Pace _pace = Pace.medium;
   bool _noFeatured = false;
+  bool _isFamilyTrip = false;
   bool _busy = false;
 
   @override
@@ -73,6 +75,7 @@ class _CreateTripScreenState extends State<CreateTripScreen> {
         tastes: _tastes.toList(),
         pace: _pace,
         noFeatured: session.isPremium && _noFeatured,
+        isFamilyTrip: _isFamilyTrip,
         languages: session.user?.languages ?? const [],
       );
       try {
@@ -95,10 +98,17 @@ class _CreateTripScreenState extends State<CreateTripScreen> {
             used.addAll(stops.map((s) => s.placeId));
             await repo.replaceStops(id, d, stops);
           }
-          if (used.isEmpty) messenger.showSnackBar(SnackBar(content: Text(l10n.trips_noPlacesCity)));
+          if (used.isEmpty) {
+            messenger.showSnackBar(
+              SnackBar(content: Text(l10n.trips_noPlacesCity)),
+            );
+          }
         }
       } catch (e) {
-        showErrorSnackBar(messenger, e); // last resort: the trip still opens, without stops
+        showErrorSnackBar(
+          messenger,
+          e,
+        ); // last resort: the trip still opens, without stops
       }
       router.pushReplacement(AppRoutes.trip(id));
     } catch (e) {
@@ -137,7 +147,9 @@ class _CreateTripScreenState extends State<CreateTripScreen> {
                         children: [
                           Expanded(
                             child: PosterTitle(
-                              cityName == null ? l10n.trips_planTrip : l10n.trips_planYourTrip(cityName),
+                              cityName == null
+                                  ? l10n.trips_planTrip
+                                  : l10n.trips_planYourTrip(cityName),
                               size: 46,
                               maxLines: 2,
                             ),
@@ -176,17 +188,37 @@ class _CreateTripScreenState extends State<CreateTripScreen> {
                       Row(
                         children: [
                           Expanded(
-                            child: DaysStepper(days: _days, max: _maxDays, onChanged: (v) => setState(() => _days = v)),
+                            child: DaysStepper(
+                              days: _days,
+                              max: _maxDays,
+                              onChanged: (v) => setState(() => _days = v),
+                            ),
                           ),
                           const SizedBox(width: AppSpacing.sm),
-                          Expanded(child: _GroupPill(name: session.user?.displayName ?? '')),
+                          Expanded(
+                            child: _GroupPill(
+                              name: session.user?.displayName ?? '',
+                            ),
+                          ),
                         ],
                       ),
                       const SizedBox(height: AppSpacing.sm),
                       Align(
                         alignment: AlignmentDirectional.centerStart,
+                        child: TagChip(
+                          label: l10n.trips_familyTrip,
+                          selected: _isFamilyTrip,
+                          onTap: () =>
+                              setState(() => _isFamilyTrip = !_isFamilyTrip),
+                        ),
+                      ),
+                      const SizedBox(height: AppSpacing.sm),
+                      Align(
+                        alignment: AlignmentDirectional.centerStart,
                         child: AppButton(
-                          l10n.trips_startsOn(DateFormat('EEE d MMM').format(_start)),
+                          l10n.trips_startsOn(
+                            DateFormat('EEE d MMM').format(_start),
+                          ),
                           onPressed: _pickDate,
                           icon: Icons.event_outlined,
                           variant: AppButtonVariant.outline,
@@ -195,14 +227,26 @@ class _CreateTripScreenState extends State<CreateTripScreen> {
                         ),
                       ),
                       SectionTitle(l10n.trips_everyonesTastes),
-                      TastePicker(selected: _tastes, onChanged: (s) => setState(() => _tastes = s)),
+                      TastePicker(
+                        selected: _tastes,
+                        onChanged: (s) => setState(() => _tastes = s),
+                      ),
                       SectionTitle(l10n.trips_pace),
                       SegmentedPill<Pace>(
                         background: AppColors.skyTint,
                         items: [
-                          SegmentedItem(value: Pace.slow, label: l10n.trips_paceSlow),
-                          SegmentedItem(value: Pace.medium, label: l10n.trips_paceMedium),
-                          SegmentedItem(value: Pace.fast, label: l10n.trips_paceFast),
+                          SegmentedItem(
+                            value: Pace.slow,
+                            label: l10n.trips_paceSlow,
+                          ),
+                          SegmentedItem(
+                            value: Pace.medium,
+                            label: l10n.trips_paceMedium,
+                          ),
+                          SegmentedItem(
+                            value: Pace.fast,
+                            label: l10n.trips_paceFast,
+                          ),
                         ],
                         value: _pace,
                         onChanged: (p) => setState(() => _pace = p),
@@ -219,7 +263,11 @@ class _CreateTripScreenState extends State<CreateTripScreen> {
                                   style: Theme.of(context).textTheme.bodyMedium,
                                 ),
                               ),
-                              Switch(value: _noFeatured, onChanged: (v) => setState(() => _noFeatured = v)),
+                              Switch(
+                                value: _noFeatured,
+                                onChanged: (v) =>
+                                    setState(() => _noFeatured = v),
+                              ),
                             ],
                           ),
                         ),
@@ -228,13 +276,20 @@ class _CreateTripScreenState extends State<CreateTripScreen> {
                   ),
                 ),
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(AppSpacing.screen, 0, AppSpacing.screen, AppSpacing.md),
+                  padding: const EdgeInsets.fromLTRB(
+                    AppSpacing.screen,
+                    0,
+                    AppSpacing.screen,
+                    AppSpacing.md,
+                  ),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       AppButton(
                         l10n.trips_generate,
-                        onPressed: city == null || _busy ? null : () => _generate(city!),
+                        onPressed: city == null || _busy
+                            ? null
+                            : () => _generate(city!),
                         loading: _busy,
                       ),
                       // The AI planner can take up to ~15 s (OSRM + Gemini).
@@ -261,7 +316,11 @@ class _CreateTripScreenState extends State<CreateTripScreen> {
 
 /// City circles, shown when the screen was opened without a city.
 class _CityPicker extends StatelessWidget {
-  const _CityPicker({required this.cities, required this.selected, required this.onSelected});
+  const _CityPicker({
+    required this.cities,
+    required this.selected,
+    required this.onSelected,
+  });
   final List<City> cities;
   final String? selected;
   final ValueChanged<String> onSelected;
@@ -297,9 +356,14 @@ class _GroupPill extends StatelessWidget {
     borderRadius: BorderRadius.circular(AppRadius.chip),
     child: InkWell(
       borderRadius: BorderRadius.circular(AppRadius.chip),
-      onTap: () => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.l10n.trips_inviteAfter))),
+      onTap: () => ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(context.l10n.trips_inviteAfter))),
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: 10),
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.md,
+          vertical: 10,
+        ),
         child: Row(
           children: [
             AvatarStack(names: [name.isEmpty ? '?' : name], size: 30),
@@ -308,7 +372,8 @@ class _GroupPill extends StatelessWidget {
               child: Text(
                 context.l10n.trips_invitePlus,
                 overflow: TextOverflow.ellipsis,
-                style: Theme.of(context).textTheme.titleSmall?.copyWith(color: AppColors.lapisBlue),
+                style: Theme.of(context).textTheme.titleSmall
+                    ?.copyWith(color: AppColors.lapisBlue),
               ),
             ),
           ],

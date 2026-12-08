@@ -316,6 +316,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profile_unblocked => 'Traveler unblocked.';
 
   @override
+  String get profile_safetyActions => 'Profile safety actions';
+
+  @override
+  String get profile_premiumTitle => 'Premium demo access';
+
+  @override
+  String get profile_premiumHelp =>
+      'Hide featured places from your generated plans.';
+
+  @override
   String get safety_report => 'Report';
 
   @override
@@ -344,6 +354,173 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settings_english => 'English';
+
+  @override
+  String get owner_listingCreate => 'Add restaurant';
+
+  @override
+  String get owner_listingSelect => 'Restaurant';
+
+  @override
+  String get owner_listingCity => 'City';
+
+  @override
+  String get owner_listingNameRequired => 'Enter a restaurant name.';
+
+  @override
+  String get owner_listingIdentity => 'Identity';
+
+  @override
+  String get owner_listingNameEn => 'English display name';
+
+  @override
+  String get owner_listingNameAr => 'Arabic place name';
+
+  @override
+  String get owner_listingCuisine => 'Cuisine';
+
+  @override
+  String get owner_listingPhone => 'Phone';
+
+  @override
+  String get owner_listingLocation => 'Location';
+
+  @override
+  String get owner_listingChooseLocation => 'Choose location on map';
+
+  @override
+  String get owner_listingDragPin =>
+      'Drag pin to choose the restaurant location';
+
+  @override
+  String get owner_listingConfirmLocation => 'Use this location';
+
+  @override
+  String get owner_listingHours => 'Opening hours';
+
+  @override
+  String get owner_listingClosed => 'Closed';
+
+  @override
+  String get owner_listingOpen => 'Open';
+
+  @override
+  String get owner_listingClose => 'Close';
+
+  @override
+  String get owner_listingPlannerDetails => 'Planner details';
+
+  @override
+  String get owner_listingVisitDuration => 'Visit duration (minutes)';
+
+  @override
+  String get owner_listingOutdoor => 'Outdoor seating';
+
+  @override
+  String get owner_listingFamilyFriendly => 'Family-friendly';
+
+  @override
+  String get owner_listingTags => 'Cuisine and experience tags';
+
+  @override
+  String get owner_listingDescriptionEn => 'Description (English)';
+
+  @override
+  String get owner_listingDescriptionAr => 'Description (Arabic content)';
+
+  @override
+  String get owner_listingLocationRequired => 'Choose a location on the map.';
+
+  @override
+  String get owner_listingHoursRequired =>
+      'Add at least one valid opening window.';
+
+  @override
+  String get owner_listingSaved => 'Restaurant listing saved.';
+
+  @override
+  String get owner_listingLoadError =>
+      'Couldn\'t load your restaurant listings.';
+
+  @override
+  String get owner_listingNoRestaurants =>
+      'Add a restaurant to create its planner listing.';
+
+  @override
+  String get owner_reviewsEmpty => 'No visible restaurant reviews yet.';
+
+  @override
+  String get owner_reviewsTitle => 'Guest reviews';
+
+  @override
+  String get owner_featuredTitle => 'Get featured';
+
+  @override
+  String get owner_featuredPlans => 'Plans this week';
+
+  @override
+  String get owner_featuredPageTaps => 'Page taps';
+
+  @override
+  String get owner_featuredRating => 'Guest rating';
+
+  @override
+  String get owner_featuredPeriod => 'Campaign length';
+
+  @override
+  String get owner_featuredWeek => '1 week';
+
+  @override
+  String get owner_featuredMonth => '1 month';
+
+  @override
+  String get owner_featuredThreeMonths => '3 months';
+
+  @override
+  String get owner_featuredSlots => 'Meal times';
+
+  @override
+  String get owner_featuredLunch => 'Lunch';
+
+  @override
+  String get owner_featuredDinner => 'Dinner';
+
+  @override
+  String get owner_featuredFamilyTrips => 'Family trips';
+
+  @override
+  String get owner_featuredActive => 'Campaign active';
+
+  @override
+  String get owner_featuredPending => 'Request pending';
+
+  @override
+  String get owner_featuredExpired => 'Campaign expired';
+
+  @override
+  String get owner_featuredRequest => 'Request featuring';
+
+  @override
+  String get owner_featuredNoRestaurant =>
+      'Create a restaurant listing before requesting featuring.';
+
+  @override
+  String get owner_featuredCallout =>
+      'Featured restaurants are considered when they fit the trip route, opening hours, tastes, and campaign audience. Premium plans exclude featured places.';
+
+  @override
+  String get owner_featuredRequestSent =>
+      'Featuring request sent for approval.';
+
+  @override
+  String get owner_featuredRequestFailed =>
+      'The featuring request couldn\'t be sent.';
+
+  @override
+  String get owner_featuredSelectSlot => 'Choose lunch or dinner.';
+
+  @override
+  String get trips_familyTrip => 'Family trip';
 
   @override
   String get trips_title => 'Your trips';

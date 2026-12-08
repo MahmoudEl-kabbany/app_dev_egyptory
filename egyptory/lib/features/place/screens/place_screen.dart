@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import 'package:cloud_functions/cloud_functions.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
@@ -28,7 +31,11 @@ const double _sheetOverlap = 28;
 /// time / open status, About, "Inside this place" (its sub-elements), the Snap
 /// & Listen and Add to plan actions, and Magdy's [PlaceReviewsTab] below.
 class PlaceScreen extends StatelessWidget {
-  const PlaceScreen({super.key, required this.placeId, this.now = DateTime.now});
+  const PlaceScreen({
+    super.key,
+    required this.placeId,
+    this.now = DateTime.now,
+  });
 
   final String placeId;
 
@@ -49,39 +56,45 @@ class PlaceScreen extends StatelessWidget {
         final place = snap.data;
         if (place == null) {
           return _StateScaffold(
-            child: EmptyState(message: context.l10n.place_notFound, icon: Icons.place_outlined),
+            child: EmptyState(
+              message: context.l10n.place_notFound,
+              icon: Icons.place_outlined,
+            ),
           );
         }
-        return DefaultTabController(
-          length: 2,
-          child: Scaffold(
-            backgroundColor: AppColors.white,
-            body: NestedScrollView(
-              headerSliverBuilder: (_, _) => [
-                SliverToBoxAdapter(
-                  child: _PlaceHeader(place: place, now: now()),
-                ),
-              ],
-              body: MediaQuery.removePadding(
-                context: context,
-                removeTop: true,
-                child: Column(
-                  children: [
-                    TabBar(
-                      tabs: [
-                        Tab(text: context.l10n.place_reviews),
-                        Tab(text: context.l10n.reviews_tips),
-                      ],
-                    ),
-                    Expanded(
-                      child: TabBarView(
-                        children: [
-                          PlaceReviewsTab(placeId: place.id),
-                          PlaceTipsTab(placeId: place.id),
+        return _RestaurantPageTap(
+          restaurantId: place.restaurantId,
+          child: DefaultTabController(
+            length: 2,
+            child: Scaffold(
+              backgroundColor: AppColors.white,
+              body: NestedScrollView(
+                headerSliverBuilder: (_, _) => [
+                  SliverToBoxAdapter(
+                    child: _PlaceHeader(place: place, now: now()),
+                  ),
+                ],
+                body: MediaQuery.removePadding(
+                  context: context,
+                  removeTop: true,
+                  child: Column(
+                    children: [
+                      TabBar(
+                        tabs: [
+                          Tab(text: context.l10n.place_reviews),
+                          Tab(text: context.l10n.reviews_tips),
                         ],
                       ),
-                    ),
-                  ],
+                      Expanded(
+                        child: TabBarView(
+                          children: [
+                            PlaceReviewsTab(placeId: place.id),
+                            PlaceTipsTab(placeId: place.id),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -90,6 +103,39 @@ class PlaceScreen extends StatelessWidget {
       },
     );
   }
+}
+
+class _RestaurantPageTap extends StatefulWidget {
+  const _RestaurantPageTap({required this.restaurantId, required this.child});
+
+  final String? restaurantId;
+  final Widget child;
+
+  @override
+  State<_RestaurantPageTap> createState() => _RestaurantPageTapState();
+}
+
+class _RestaurantPageTapState extends State<_RestaurantPageTap> {
+  @override
+  void initState() {
+    super.initState();
+    if (widget.restaurantId != null) unawaited(_record());
+  }
+
+  Future<void> _record() async {
+    try {
+      await FirebaseFunctions.instanceFor(region: 'europe-west1')
+          .httpsCallable('recordRestaurantPageTap')
+          .call({'restaurantId': widget.restaurantId});
+    } catch (error) {
+      debugPrint(
+        'PlaceScreen: restaurant page tap could not be recorded: $error',
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
 }
 
 /// Loading / error / not-found: a plain white page with the back button.
@@ -105,7 +151,11 @@ class _StateScaffold extends StatelessWidget {
       child: Stack(
         children: [
           Positioned.fill(child: child),
-          const PositionedDirectional(top: AppSpacing.sm, start: AppSpacing.md, child: _Back()),
+          const PositionedDirectional(
+            top: AppSpacing.sm,
+            start: AppSpacing.md,
+            child: _Back(),
+          ),
         ],
       ),
     ),
@@ -118,7 +168,8 @@ class _Back extends StatelessWidget {
   @override
   Widget build(BuildContext context) => BackCircleButton(
     key: const ValueKey('placeBack'),
-    onPressed: () => context.canPop() ? context.pop() : context.go(AppRoutes.explore),
+    onPressed: () =>
+        context.canPop() ? context.pop() : context.go(AppRoutes.explore),
   );
 }
 
@@ -141,9 +192,15 @@ class _PlaceHeader extends StatelessWidget {
           height: placeHeaderHeight + top,
           child: _Photo(place: place),
         ),
-        PositionedDirectional(top: top + AppSpacing.sm, start: AppSpacing.md, child: const _Back()),
+        PositionedDirectional(
+          top: top + AppSpacing.sm,
+          start: AppSpacing.md,
+          child: const _Back(),
+        ),
         Padding(
-          padding: EdgeInsets.only(top: placeHeaderHeight + top - _sheetOverlap),
+          padding: EdgeInsets.only(
+            top: placeHeaderHeight + top - _sheetOverlap,
+          ),
           child: _Sheet(place: place, now: now),
         ),
       ],
@@ -183,7 +240,12 @@ class _Photo extends StatelessWidget {
         start: AppSpacing.screen,
         end: AppSpacing.screen,
         bottom: _sheetOverlap + AppSpacing.md,
-        child: PosterTitle(place.nameEn, size: 44, color: AppColors.white, maxLines: 2),
+        child: PosterTitle(
+          place.nameEn,
+          size: 44,
+          color: AppColors.white,
+          maxLines: 2,
+        ),
       ),
     ],
   );
@@ -206,10 +268,17 @@ class _Sheet extends StatelessWidget {
     return DecoratedBox(
       decoration: const BoxDecoration(
         color: AppColors.white,
-        borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.sheet)),
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(AppRadius.sheet),
+        ),
       ),
       child: Padding(
-        padding: const EdgeInsetsDirectional.fromSTEB(AppSpacing.screen, AppSpacing.lg, AppSpacing.screen, 0),
+        padding: const EdgeInsetsDirectional.fromSTEB(
+          AppSpacing.screen,
+          AppSpacing.lg,
+          AppSpacing.screen,
+          0,
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -232,7 +301,9 @@ class _Sheet extends StatelessWidget {
                 if (place.ratingAvg > 0) ...[
                   const SizedBox(width: AppSpacing.sm),
                   Semantics(
-                    label: l10n.place_ratingLabel(place.ratingAvg.toStringAsFixed(1)),
+                    label: l10n.place_ratingLabel(
+                      place.ratingAvg.toStringAsFixed(1),
+                    ),
                     excludeSemantics: true,
                     child: Pill(
                       place.ratingAvg.toStringAsFixed(1),
@@ -249,7 +320,10 @@ class _Sheet extends StatelessWidget {
               spacing: AppSpacing.chipGap,
               runSpacing: AppSpacing.chipGap,
               children: [
-                Pill(placeTypeLabel(l10n, place.type), background: AppColors.skyTint),
+                Pill(
+                  placeTypeLabel(l10n, place.type),
+                  background: AppColors.skyTint,
+                ),
                 Pill(
                   l10n.explore_hubVisit(place.avgVisitMin),
                   icon: Icons.schedule_rounded,
@@ -265,13 +339,25 @@ class _Sheet extends StatelessWidget {
                   background: open ? AppColors.success : AppColors.skyTint,
                   foreground: open ? AppColors.white : AppColors.inkMuted,
                 ),
-                if (isHiddenGem(place)) Pill(l10n.explore_hubHiddenGem, background: AppColors.goldTint),
+                if (isHiddenGem(place))
+                  Pill(
+                    l10n.explore_hubHiddenGem,
+                    background: AppColors.goldTint,
+                  ),
                 if (place.featured) const FeaturedBadge(),
               ],
             ),
             if (description.isNotEmpty) ...[
               _SectionTitle(l10n.place_about),
-              Text(description, style: AppTextStyles.body(lang, size: 15, color: AppColors.ink, height: 1.55)),
+              Text(
+                description,
+                style: AppTextStyles.body(
+                  lang,
+                  size: 15,
+                  color: AppColors.ink,
+                  height: 1.55,
+                ),
+              ),
             ],
             _InsideThisPlace(placeId: place.id),
             const SizedBox(height: AppSpacing.lg),
@@ -287,7 +373,8 @@ class _Sheet extends StatelessWidget {
               key: const ValueKey('placeAddToPlan'),
               icon: Icons.add_rounded,
               variant: AppButtonVariant.outline,
-              onPressed: () => context.push(AppRoutes.newTrip(cityId: place.cityId)),
+              onPressed: () =>
+                  context.push(AppRoutes.newTrip(cityId: place.cityId)),
             ),
             const SizedBox(height: AppSpacing.md),
             CheckInButton(place: place),
@@ -310,7 +397,9 @@ class _InsideThisPlace extends StatefulWidget {
 }
 
 class _InsideThisPlaceState extends State<_InsideThisPlace> {
-  late final Future<List<SubElement>> _subs = context.read<PlacesRepository>().getSubElements(widget.placeId);
+  late final Future<List<SubElement>> _subs = context
+      .read<PlacesRepository>()
+      .getSubElements(widget.placeId);
 
   @override
   Widget build(BuildContext context) => FutureBuilder<List<SubElement>>(
@@ -326,7 +415,10 @@ class _InsideThisPlaceState extends State<_InsideThisPlace> {
           Wrap(
             spacing: AppSpacing.chipGap,
             runSpacing: AppSpacing.chipGap,
-            children: [for (final s in subs) Pill(s.nameEn, background: AppColors.goldTint)],
+            children: [
+              for (final s in subs)
+                Pill(s.nameEn, background: AppColors.goldTint),
+            ],
           ),
         ],
       );
@@ -341,10 +433,18 @@ class _SectionTitle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsetsDirectional.only(top: AppSpacing.lg, bottom: AppSpacing.sm),
+    padding: const EdgeInsetsDirectional.only(
+      top: AppSpacing.lg,
+      bottom: AppSpacing.sm,
+    ),
     child: Text(
       text,
-      style: AppTextStyles.body(context.lang, size: 18, weight: FontWeight.w800, color: AppColors.nileNavy),
+      style: AppTextStyles.body(
+        context.lang,
+        size: 18,
+        weight: FontWeight.w800,
+        color: AppColors.nileNavy,
+      ),
     ),
   );
 }
