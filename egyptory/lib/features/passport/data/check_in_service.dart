@@ -1,10 +1,11 @@
+import 'package:cloud_functions/cloud_functions.dart';
 import 'package:latlong2/latlong.dart';
+import 'package:uuid/uuid.dart';
 
 import '../../../core/firestore/converters.dart';
 import '../../../core/firestore/db.dart';
 import '../../../core/firestore/firestore_paths.dart';
 import '../../../core/models/models.dart';
-import '../../../core/services/location_service.dart';
 
 /// CONTRACT, provided by Mahmoud Magdy (check-ins and passport).
 /// Consumed by Rana (gold places/cities on the Egypt map) and by review gating.
@@ -33,8 +34,7 @@ abstract class CheckInService {
   });
 }
 
-/// Working implementation over `checkIns`. TODO(magdy): passport stamps,
-/// unlocking a city (update publicProfiles.unlockedCityIds), anti-spam.
+/// Reads durable visit proofs and submits verified attempts through the server.
 class FirestoreCheckInService implements CheckInService {
   FirestoreCheckInService(this._db);
 
@@ -70,22 +70,46 @@ class FirestoreCheckInService implements CheckInService {
     bool simulated = false,
     double radiusMeters = 250,
   }) async {
-    final distance = Geo.meters(position, latLngFromGeo(place.location));
-    final id = DocIds.checkIn(uid, place.id);
-    final c = CheckIn(
-      id: id,
+    return checkInAttempt(
+      uid: uid,
+      place: place,
+      position: position,
+      tripId: tripId,
+      simulated: simulated,
+      radiusMeters: radiusMeters,
+      attemptId: const Uuid().v4(),
+    );
+  }
+
+  Future<CheckIn> checkInAttempt({
+    required String uid,
+    required Place place,
+    required LatLng position,
+    required String attemptId,
+    String? tripId,
+    bool simulated = false,
+    double radiusMeters = 250,
+  }) async {
+    final response = await FirebaseFunctions.instanceFor(region: 'europe-west1')
+        .httpsCallable('checkIn')
+        .call<Map<String, dynamic>>({
+          'placeId': place.id,
+          'latitude': position.latitude,
+          'longitude': position.longitude,
+          'attemptId': attemptId,
+          'tripId': tripId,
+          'simulated': simulated,
+          'radiusMeters': radiusMeters,
+        });
+    return CheckIn(
+      id: DocIds.checkIn(uid, place.id),
       uid: uid,
       placeId: place.id,
-      cityId: place.cityId,
-      tripId: tripId,
+      cityId: response.data['cityId'] as String,
       location: geoFromLatLng(position),
-      verified: distance <= radiusMeters,
+      verified: response.data['verified'] == true,
       simulated: simulated,
+      tripId: tripId,
     );
-    // Don't downgrade an earlier verified visit with an unverified attempt.
-    final previous = (await _db.checkIns.doc(id).get()).data();
-    if (previous != null && previous.verified && !c.verified) return previous;
-    await _db.checkIns.doc(id).set(c);
-    return c;
   }
 }

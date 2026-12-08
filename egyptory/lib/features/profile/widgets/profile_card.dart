@@ -5,6 +5,8 @@ import '../../../core/models/models.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/widgets.dart';
+import '../../explore/data/places_repository.dart';
+import '../data/profile_codes.dart';
 import '../data/profile_repository.dart';
 
 /// CONTRACT, provided by Mahmoud Magdy.
@@ -29,14 +31,16 @@ class ProfileCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return StreamBuilder<PublicProfile?>(
+      key: ValueKey(uid),
       stream: context.read<ProfileRepository>().watchPublicProfile(uid),
       builder: (context, snap) {
         final p = snap.data;
         final details = [
-          if (p?.gender != null) p!.gender!.name,
+          if (p?.gender == Gender.female) context.l10n.profile_female,
+          if (p?.gender == Gender.male) context.l10n.profile_male,
           if (p?.age != null) '${p!.age}',
-          if (p?.nationality != null) p!.nationality!,
-          if (p?.languages != null) p!.languages!.join(' · ').toUpperCase(),
+          if (p?.nationality != null) countryName(p!.nationality!),
+          for (final code in p?.languages ?? <String>[]) profileLanguages[code] ?? code,
         ];
         return Card(
           child: InkWell(
@@ -63,6 +67,8 @@ class ProfileCard extends StatelessWidget {
                         Text(p?.displayName ?? '…', style: Theme.of(context).textTheme.titleMedium),
                         if (details.isNotEmpty)
                           Text(details.join(' · '), style: Theme.of(context).textTheme.bodySmall),
+                        if (p?.homeCityId case final String cityId)
+                          _HomeCity(key: ValueKey(cityId), cityId: cityId),
                         if (p != null && p.tripMateRating.count > 0)
                           Row(children: [
                             RatingStars(rating: p.tripMateRating.avg, size: 14),
@@ -80,4 +86,25 @@ class ProfileCard extends StatelessWidget {
       },
     );
   }
+}
+
+class _HomeCity extends StatefulWidget {
+  const _HomeCity({super.key, required this.cityId});
+  final String cityId;
+
+  @override
+  State<_HomeCity> createState() => _HomeCityState();
+}
+
+class _HomeCityState extends State<_HomeCity> {
+  late final _city = context.read<PlacesRepository>().getCity(widget.cityId);
+
+  @override
+  Widget build(BuildContext context) => FutureBuilder<City?>(
+    future: _city,
+    builder: (context, snapshot) {
+      final name = snapshot.data?.nameEn;
+      return name == null ? const SizedBox.shrink() : Text(name, style: Theme.of(context).textTheme.bodySmall);
+    },
+  );
 }

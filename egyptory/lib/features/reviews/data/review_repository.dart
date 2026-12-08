@@ -1,3 +1,5 @@
+import 'package:cloud_functions/cloud_functions.dart';
+
 import '../../../core/firestore/db.dart';
 import '../../../core/models/models.dart';
 
@@ -19,7 +21,9 @@ class ReviewRepository {
         .where('targetType', isEqualTo: type.name)
         .where('targetId', isEqualTo: targetId)
         .where('hidden', isEqualTo: false);
-    if (nationality != null) q = q.where('authorNationality', isEqualTo: nationality);
+    if (nationality != null) {
+      q = q.where('authorNationality', isEqualTo: nationality);
+    }
     return q.orderBy('createdAt', descending: true).snapshots().map((s) => s.docs.map((d) => d.data()).toList());
   }
 
@@ -34,6 +38,42 @@ class ReviewRepository {
 
   Future<void> addTip(Tip tip) => _db.tips.add(tip);
 
-  // TODO(magdy): trip-mate rating -> update publicProfiles/{uid}.tripMateRating
-  // (Cloud Function onReviewCreated is the safest place to aggregate).
+  Future<void> saveReview(Review review) async {
+    final ref = _db.reviews.doc(review.id);
+    await _db.raw.runTransaction((tx) async {
+      final existing = await tx.get(ref);
+      if (!existing.exists) tx.set(ref, review);
+    });
+  }
+
+  Future<void> saveTip(Tip tip) async {
+    final ref = _db.tips.doc(tip.id);
+    await _db.raw.runTransaction((tx) async {
+      final existing = await tx.get(ref);
+      if (!existing.exists) tx.set(ref, tip);
+    });
+  }
+
+  Stream<List<Review>> watchFeedback(String uid, String tripId) => _db.reviews
+      .where('authorId', isEqualTo: uid)
+      .where('tripId', isEqualTo: tripId)
+      .snapshots()
+      .map((s) => s.docs.map((d) => d.data()).toList());
+  Future<void> submitFeedback({
+    required String tripId,
+    required ReviewTargetType type,
+    required String targetId,
+    required int rating,
+    String text = '',
+    String? stopId,
+  }) async {
+    await FirebaseFunctions.instanceFor(region: 'europe-west1').httpsCallable('submitTripFeedback').call({
+      'tripId': tripId,
+      'targetType': type.name,
+      'targetId': targetId,
+      'rating': rating,
+      'text': text,
+      'stopId': stopId,
+    });
+  }
 }

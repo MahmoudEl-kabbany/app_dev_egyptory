@@ -13,7 +13,9 @@ service firebase.storage {
     // Profile photos (Magdy): users/{uid}/profile.jpg
     match /users/{userId}/{file} {
       allow read: if signedIn();
-      allow write: if signedIn() && request.auth.uid == userId && isImage(5);
+      allow create, update: if signedIn() && request.auth.uid == userId && isImage(5);
+      allow delete: if signedIn() && request.auth.uid == userId
+        && file.matches('profile(-[a-f0-9]{32})?[.]jpg');
     }
 
     // Trip photos (Ashraf): trips/{tripId}/photos/{photoId}.jpg, trip members only.

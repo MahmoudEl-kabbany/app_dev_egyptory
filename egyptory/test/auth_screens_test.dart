@@ -1,4 +1,5 @@
 import 'package:egyptory/core/firestore/db.dart';
+import 'package:egyptory/core/models/app_user.dart';
 import 'package:egyptory/core/models/enums.dart';
 import 'package:egyptory/core/router/routes.dart';
 import 'package:egyptory/core/state/session_state.dart';
@@ -9,6 +10,7 @@ import 'package:egyptory/features/auth/data/auth_repository.dart';
 import 'package:egyptory/features/auth/screens/onboarding_screen.dart';
 import 'package:egyptory/features/auth/screens/sign_in_screen.dart';
 import 'package:egyptory/features/auth/screens/welcome_screen.dart';
+import 'package:egyptory/features/explore/data/places_repository.dart';
 import 'package:egyptory/features/profile/data/profile_repository.dart';
 import 'package:egyptory/l10n/app_localizations.dart';
 import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';
@@ -42,6 +44,34 @@ class RecordingAuthRepository extends AuthRepository {
     if (failWith != null) return Future.error(failWith!);
     return super.signUp(email, password);
   }
+}
+
+class _FlakyProfileRepository extends ProfileRepository {
+  _FlakyProfileRepository(super.db);
+  int calls = 0;
+
+  @override
+  Future<bool> saveProfile(AppUser user, {AppUser? original}) async {
+    if (++calls == 1) throw StateError('connection interrupted');
+    return super.saveProfile(user, original: original);
+  }
+}
+
+/// The listener sees an empty local view while transactions see the server.
+class _StaleProfileDb extends Db {
+  _StaleProfileDb(this.server) : super(FakeFirebaseFirestore());
+
+  final Db server;
+
+  @override
+  Future<AppUser?> readCommittedUser(String uid) => server.readCommittedUser(uid);
+}
+
+class _FailingSignOutSession extends SessionState {
+  _FailingSignOutSession() : super(auth: MockFirebaseAuth(), db: Db(FakeFirebaseFirestore()));
+
+  @override
+  Future<void> signOut() => Future.error(FirebaseAuthException(code: 'network-request-failed'));
 }
 
 /// Screens tests for the restyled auth flow. The point of the restyle is that
@@ -116,6 +146,21 @@ void main() {
       await tester.tap(find.text('Sign in'));
       await tester.pumpAndSettle();
       expect(visited.last, AppRoutes.signIn);
+    });
+
+    testWidgets('onboarding sign-out failures use the shared friendly error', (tester) async {
+      final session = _FailingSignOutSession();
+      addTearDown(session.dispose);
+      await pump(
+        tester,
+        const OnboardingScreen(),
+        extra: [ChangeNotifierProvider<SessionState>.value(value: session)],
+      );
+
+      await tester.tap(find.text('Sign out'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(find.byType(SnackBar), findsOneWidget);
     });
   });
 
@@ -251,17 +296,49 @@ void main() {
       auth = MockFirebaseAuth(signedIn: true, mockUser: MockUser(uid: 'u1', email: 'a@b.c'));
     });
 
-    Future<void> open(WidgetTester tester) async {
+    Future<void> open(WidgetTester tester, {ProfileRepository? profiles, Db? sessionDb}) async {
       final db = Db(firestore);
-      final session = SessionState(auth: auth, db: db);
+      final session = SessionState(auth: auth, db: sessionDb ?? db);
       addTearDown(session.dispose);
       await pump(tester, const OnboardingScreen(), extra: [
         ChangeNotifierProvider<SessionState>.value(value: session),
-        Provider<ProfileRepository>.value(value: ProfileRepository(db)),
+        Provider<ProfileRepository>.value(value: profiles ?? ProfileRepository(db)),
+        Provider<PlacesRepository>.value(value: PlacesRepository(db)),
       ]);
       await tester.pump();
       await tester.pump();
     }
+
+    for (final action in ['Finish', 'Skip optional details']) {
+      testWidgets('$action resumes the committed profile when the listener still sees it missing', (tester) async {
+        final server = Db(firestore);
+        await open(tester, sessionDb: _StaleProfileDb(server));
+        final session = tester.element(find.byType(OnboardingScreen)).read<SessionState>();
+        await tester.enterText(field(0), 'New draft');
+        await tester.tap(find.text('Continue'));
+        await tester.pumpAndSettle();
+        await ProfileRepository(server).saveProfile(
+          const AppUser(uid: 'u1', displayName: 'Saved name', role: UserRole.restaurantOwner),
+        );
+        expect(session.status, SessionStatus.needsProfile);
+        await tester.ensureVisible(find.text(action));
+        await tester.tap(find.text(action));
+        await tester.pumpAndSettle();
+        expect(session.status, SessionStatus.ready);
+        expect(session.user!.displayName, 'Saved name');
+        expect(session.role, UserRole.restaurantOwner);
+      });
+    }
+
+    testWidgets('a restored account loads its existing profile despite a missing listener snapshot', (tester) async {
+      final server = Db(firestore);
+      await ProfileRepository(server).saveProfile(const AppUser(uid: 'u1', displayName: 'Saved name'));
+      await open(tester, sessionDb: _StaleProfileDb(server));
+      await tester.pumpAndSettle();
+      final session = tester.element(find.byType(OnboardingScreen)).read<SessionState>();
+      expect(session.status, SessionStatus.ready);
+      expect(session.user!.displayName, 'Saved name');
+    });
 
     testWidgets('shows the name field and both role cards, Traveler selected', (tester) async {
       await open(tester);
@@ -273,8 +350,10 @@ void main() {
 
     testWidgets('an empty name saves nothing (same guard as before)', (tester) async {
       await open(tester);
+      await tester.enterText(field(0), '   ');
       await tester.tap(find.text('Continue'));
       await tester.pumpAndSettle();
+      expect(find.text('Enter your name to continue.'), findsOneWidget);
       expect((await firestore.doc('users/u1').get()).exists, isFalse);
     });
 
@@ -283,7 +362,19 @@ void main() {
       await tester.enterText(find.byType(TextFormField), '  Rana  ');
       await tester.tap(find.text('Continue'));
       await tester.pumpAndSettle();
+      expect((await firestore.doc('users/u1').get()).exists, isFalse);
+      await tester.enterText(field(0), '1998');
+      await tester.tap(find.byType(BackButton));
+      await tester.pumpAndSettle();
+      expect(find.text('  Rana  '), findsOneWidget);
+      await tester.tap(find.text('Continue'));
+      await tester.pumpAndSettle();
+      expect(find.text('1998'), findsOneWidget);
+      await tester.ensureVisible(find.text('Skip optional details'));
+      await tester.tap(find.text('Skip optional details'));
+      await tester.pumpAndSettle();
       final user = (await firestore.doc('users/u1').get()).data()!;
+      expect(user['birthYear'], isNull);
       expect(user['displayName'], 'Rana');
       expect(user['role'], UserRole.traveler.name);
       expect((await firestore.doc('publicProfiles/u1').get()).exists, isTrue);
@@ -296,7 +387,41 @@ void main() {
       await tester.pump();
       await tester.tap(find.text('Continue'));
       await tester.pumpAndSettle();
+      await tester.enterText(field(0), '1990');
+      await tester.ensureVisible(find.text('Finish'));
+      await tester.tap(find.text('Finish'));
+      await tester.pumpAndSettle();
+      expect((await firestore.doc('users/u1').get()).data()!['birthYear'], 1990);
       expect((await firestore.doc('users/u1').get()).data()!['role'], UserRole.restaurantOwner.name);
+    });
+
+    testWidgets('failed Finish keeps input and Retry saves the same draft', (tester) async {
+      final profiles = _FlakyProfileRepository(Db(firestore));
+      await open(tester, profiles: profiles);
+      await tester.enterText(field(0), 'Mona');
+      await tester.tap(find.text('Continue'));
+      await tester.pumpAndSettle();
+      expect(profiles.calls, 0);
+      await tester.enterText(field(0), '2999');
+      await tester.ensureVisible(find.text('Finish'));
+      await tester.tap(find.text('Finish'));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('four-digit year'), findsOneWidget);
+      expect(profiles.calls, 0);
+      await tester.enterText(field(0), '1995');
+      await tester.ensureVisible(find.text('Finish'));
+      await tester.tap(find.text('Finish'));
+      await tester.pumpAndSettle();
+      expect(profiles.calls, 1);
+      expect(tester.widget<TextFormField>(field(0)).controller!.text, '1995');
+      expect(find.byType(SnackBar), findsOneWidget);
+      await tester.ensureVisible(find.text('Retry'));
+      await tester.pump(const Duration(seconds: 5));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Retry'));
+      await tester.pumpAndSettle();
+      expect(profiles.calls, 2);
+      expect((await firestore.doc('users/u1').get())['birthYear'], 1995);
     });
   });
 }

@@ -52,6 +52,7 @@ dependencies:
   intl: ^0.20.3
   uuid: ^4.6.0
   cupertino_icons: ^1.0.8
+  cloud_functions: ^7.1.0
 
 dev_dependencies:
   flutter_test:

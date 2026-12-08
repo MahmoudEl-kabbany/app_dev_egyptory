@@ -7,6 +7,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../planner/planner_service.dart';
+import '../../profile/data/profile_codes.dart';
 import '../../profile/data/profile_repository.dart';
 import '../../reviews/data/review_repository.dart';
 import '../../trips/data/trip_repository.dart';
@@ -164,7 +165,7 @@ class _RequesterCard extends StatelessWidget {
         if (p?.gender == Gender.female) context.l10n.join_female,
         if (p?.gender == Gender.male) context.l10n.join_male,
         if (p?.age != null) '${p!.age}',
-        if (p?.nationality != null) p!.nationality!,
+        if (p?.nationality != null) countryName(p!.nationality!),
         if (p?.languages != null && p!.languages!.isNotEmpty) p.languages!.join(' · ').toUpperCase(),
       ];
 

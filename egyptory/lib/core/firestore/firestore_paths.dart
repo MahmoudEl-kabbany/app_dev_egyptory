@@ -29,6 +29,7 @@ abstract final class Col {
   static const tips = 'tips';
   static const restaurants = 'restaurants';
   static const featuringRequests = 'featuringRequests'; // restaurants/{id}/featuringRequests
+  static const visits = 'visits';
   static const checkIns = 'checkIns';
   static const reports = 'reports';
   static const blocks = 'blocks';
@@ -53,6 +54,9 @@ abstract final class DocIds {
   /// Blocker blocks blocked.
   static String block(String blockerUid, String blockedUid) => '${blockerUid}_$blockedUid';
 
+  /// One report per reporter and target.
+  static String report(String reporterUid, String targetId) => '${reporterUid}_$targetId';
+
   /// Cached narration for a sub-element in a language at a depth (short|deep).
   static String narration(String subElementId, String lang, String depth) =>
       '${subElementId}_${lang}_$depth';
@@ -70,7 +74,8 @@ abstract final class DocIds {
 
 /// Storage paths (mirrored in storage.rules).
 abstract final class StoragePaths {
-  static String profilePhoto(String uid) => 'users/$uid/profile.jpg';
+  static String profilePhoto(String uid, {String? revision}) =>
+      revision == null ? 'users/$uid/profile.jpg' : 'users/$uid/profile-$revision.jpg';
   static String tripPhoto(String tripId, String photoId) => 'trips/$tripId/photos/$photoId.jpg';
   static String snapUpload(String uid, String id) => 'snaps/$uid/$id.jpg';
 }

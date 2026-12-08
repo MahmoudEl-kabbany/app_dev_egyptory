@@ -20,7 +20,10 @@ const stamps = async (id) => {
 };
 
 before(async () => {
-  for (const u of ["a", "b"]) await db.doc(`users/${u}`).set({ displayName: u, fcmTokens: [`fake-${u}`] });
+  for (const u of ["a", "b"]) {
+    await db.doc(`users/${u}`).set({ displayName: u, fcmTokens: [`fake-${u}`] });
+    await db.doc(`publicProfiles/${u}`).set({ displayName: u, plansJoined: 0 });
+  }
 });
 
 test("an organizer alone editing their plan doesn't use up the push window", async () => {
@@ -47,4 +50,21 @@ test("the voter never gets their own push; a vote on a removed stop doesn't recr
   await settle();
   assert.deepStrictEqual(await stamps("t2"), { plan: false, votes: false });
   assert.strictEqual((await db.doc("trips/t2/stops/gone").get()).exists, false);
+});
+
+test("joining a trip increments plansJoined once for non-organizers", async () => {
+  const initialPlansJoined = (await db.doc("publicProfiles/b").get()).get("plansJoined");
+  await db.doc("trips/t3").set({ title: "T3", organizerId: "a", memberIds: ["a"] });
+  await settle();
+  assert.strictEqual((await db.doc("publicProfiles/a").get()).get("plansJoined"), 0);
+
+  await db.doc("trips/t3").update({ memberIds: FieldValue.arrayUnion("b") });
+  await settle();
+  assert.strictEqual((await db.doc("publicProfiles/b").get()).get("plansJoined"), initialPlansJoined + 1);
+
+  await db.doc("trips/t3").update({ memberIds: FieldValue.arrayRemove("b") });
+  await settle();
+  await db.doc("trips/t3").update({ memberIds: FieldValue.arrayUnion("b") });
+  await settle();
+  assert.strictEqual((await db.doc("publicProfiles/b").get()).get("plansJoined"), initialPlansJoined + 1);
 });

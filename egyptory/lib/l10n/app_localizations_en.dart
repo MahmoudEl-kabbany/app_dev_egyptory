@@ -111,6 +111,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get auth_signIn => 'Sign in';
 
   @override
+  String get auth_sessionExpired =>
+      'Your session expired. Sign in again to finish setting up your profile.';
+
+  @override
   String get auth_signUp => 'Sign up';
 
   @override
@@ -136,6 +140,93 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get auth_signOut => 'Sign out';
+
+  @override
+  String get auth_nameRequired => 'Enter your name to continue.';
+
+  @override
+  String get auth_finish => 'Finish';
+
+  @override
+  String get auth_skip => 'Skip optional details';
+
+  @override
+  String get auth_details => 'Profile details';
+
+  @override
+  String get profile_edit => 'Edit profile';
+
+  @override
+  String get profile_privacy => 'Profile privacy';
+
+  @override
+  String get profile_publicHint =>
+      'Other signed-in people can see your name, role and profile photo. Choose which details they can see.';
+
+  @override
+  String get profile_gender => 'Gender';
+
+  @override
+  String get profile_age => 'Age';
+
+  @override
+  String get profile_birthYear => 'Birth year';
+
+  @override
+  String get profile_yearError =>
+      'Enter a four-digit year from 1900 through this year.';
+
+  @override
+  String get profile_nationality => 'Nationality';
+
+  @override
+  String get profile_languages => 'Spoken languages';
+
+  @override
+  String get profile_addLanguage => 'Add a language';
+
+  @override
+  String get profile_homeCity => 'Home city';
+
+  @override
+  String get profile_cityUnavailable =>
+      'Cities are unavailable. You can choose one later.';
+
+  @override
+  String get profile_none => 'Not specified';
+
+  @override
+  String get profile_female => 'Female';
+
+  @override
+  String get profile_male => 'Male';
+
+  @override
+  String get profile_choosePhoto => 'Choose photo';
+
+  @override
+  String get profile_changePhoto => 'Change photo';
+
+  @override
+  String get profile_removePhoto => 'Remove photo';
+
+  @override
+  String get profile_saveError =>
+      'Your changes couldn’t be saved. Please try again.';
+
+  @override
+  String get profile_photoError =>
+      'Couldn’t open this photo. Try a different image.';
+
+  @override
+  String get profile_photoCleanup =>
+      'Your profile was saved. Retry to finish removing the old photo.';
+
+  @override
+  String get profile_search => 'Search';
+
+  @override
+  String get profile_clear => 'Clear selection';
 
   @override
   String get settings_title => 'Settings';
@@ -1580,5 +1671,122 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String place_ratingLabel(String rating) {
     return 'Rated $rating out of 5';
+  }
+
+  @override
+  String get passport_checkIn => 'Check in';
+
+  @override
+  String get passport_nearby => 'Move within 250 metres to check in.';
+
+  @override
+  String get passport_verified => 'Visit verified';
+
+  @override
+  String get passport_location => 'Allow location access and try again.';
+
+  @override
+  String get passport_retry => 'Could not save. Try again.';
+
+  @override
+  String get passport_title => 'Your Egypt';
+
+  @override
+  String get passport_history => 'Your visits';
+
+  @override
+  String get passport_empty => 'Check in to unlock your first city.';
+
+  @override
+  String get passport_locked => 'Locked';
+
+  @override
+  String get passport_simulated => 'Simulated visit';
+
+  @override
+  String get reviews_all => 'All';
+
+  @override
+  String get reviews_write => 'Write a review';
+
+  @override
+  String get reviews_tips => 'Local tips';
+
+  @override
+  String get reviews_addTip => 'Add a tip';
+
+  @override
+  String get reviews_text => 'Your experience';
+
+  @override
+  String get reviews_post => 'Post';
+
+  @override
+  String get reviews_saved => 'Posted';
+
+  @override
+  String get reviews_eligible => 'Check in here before writing a review.';
+
+  @override
+  String get reviews_localPreview =>
+      'Your tip will show a Local badge for this city.';
+
+  @override
+  String get reviews_feedback => 'How was your trip?';
+
+  @override
+  String get reviews_city => 'The city overall';
+
+  @override
+  String get reviews_places => 'Places you visited';
+
+  @override
+  String get reviews_mates => 'Rate your trip mates';
+
+  @override
+  String get reviews_shownAs => 'Shown as';
+
+  @override
+  String get reviews_feedbackPost => 'Post feedback';
+
+  @override
+  String get reviews_completedOnly =>
+      'Feedback opens for members after the trip is completed.';
+
+  @override
+  String get reviews_edit => 'Edit';
+
+  @override
+  String get reviews_summary => 'What these travelers say';
+
+  @override
+  String reviews_summaryCount(int count) {
+    return 'AI · $count reviews';
+  }
+
+  @override
+  String passport_progress(int count) {
+    return '$count of 27';
+  }
+
+  @override
+  String get reviews_posted => 'Already posted';
+
+  @override
+  String get reviews_chooseStars => 'Choose a city rating to post feedback.';
+
+  @override
+  String passport_unlocked(String city) {
+    return '$city unlocked';
+  }
+
+  @override
+  String passport_gem(String name) {
+    return 'Hidden gem · $name';
+  }
+
+  @override
+  String reviews_visitDetail(int day, int minutes) {
+    return 'Day $day · $minutes min';
   }
 }
