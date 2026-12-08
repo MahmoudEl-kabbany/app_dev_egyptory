@@ -1,6 +1,7 @@
 /** Mirrors lib/core/firestore/firestore_paths.dart and lib/core/router/routes.dart */
 export const Col = {
   users: "users",
+  visits: "visits",
   publicProfiles: "publicProfiles",
   places: "places",
   trips: "trips",

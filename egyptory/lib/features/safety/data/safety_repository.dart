@@ -39,5 +39,7 @@ class SafetyRepository {
     required String targetId,
     required String reason,
   }) =>
-      _db.reports.add(Report(id: '', reporterId: reporterUid, targetType: type, targetId: targetId, reason: reason));
+      _db.reports
+          .doc(DocIds.report(reporterUid, targetId))
+          .set(Report(id: '', reporterId: reporterUid, targetType: type, targetId: targetId, reason: reason));
 }

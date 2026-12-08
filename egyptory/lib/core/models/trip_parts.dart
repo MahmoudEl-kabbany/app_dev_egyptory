@@ -88,7 +88,12 @@ class Stop {
   final bool isFeatured; // always labelled "Featured" in UI
   final int boostCount; // maintained by Cloud Function from votes
   final int vetoCount;
-  final String? note; // e.g. "Hypostyle Hall, go before the heat"
+  final String? note; // e.g. "Taxi recommended · Hot hours, bring water"
+
+  /// One-sentence AI reason for the stop (planner), e.g. "Explore ancient
+  /// history through the remarkable tombs." Kept apart from [note] so a
+  /// practical note is never shown as a reason.
+  final String? reason;
 
   const Stop({
     required this.id,
@@ -104,6 +109,7 @@ class Stop {
     this.boostCount = 0,
     this.vetoCount = 0,
     this.note,
+    this.reason,
   });
 
   factory Stop.fromFirestore(DocumentSnapshot<Map<String, dynamic>> doc) =>
@@ -123,6 +129,7 @@ class Stop {
         boostCount: toInt(m['boostCount']),
         vetoCount: toInt(m['vetoCount']),
         note: m['note'] as String?,
+        reason: m['reason'] as String?,
       );
 
   Map<String, dynamic> toMap() => {
@@ -138,9 +145,19 @@ class Stop {
         'boostCount': boostCount,
         'vetoCount': vetoCount,
         'note': note,
+        'reason': reason,
       };
 
-  Stop copyWith({int? dayIndex, int? order, String? startTime, int? durationMin, int? walkMinFromPrev, String? note}) => Stop(
+  Stop copyWith({
+    int? dayIndex,
+    int? order,
+    String? startTime,
+    int? durationMin,
+    int? walkMinFromPrev,
+    String? note,
+    String? reason,
+  }) =>
+      Stop(
         id: id,
         placeId: placeId,
         placeName: placeName,
@@ -154,6 +171,7 @@ class Stop {
         durationMin: durationMin ?? this.durationMin,
         walkMinFromPrev: walkMinFromPrev ?? this.walkMinFromPrev,
         note: note ?? this.note,
+        reason: reason ?? this.reason,
       );
 }
 
@@ -192,6 +210,7 @@ class JoinRequest {
   final String? message;
   final double? matchScore; // 0-1 from MatchingService
   final String? matchReason; // one-line AI reason
+  final List<String> tastes; // requester's tastes, copied to their member doc on accept
   final DateTime? createdAt;
   final DateTime? decidedAt;
 
@@ -202,6 +221,7 @@ class JoinRequest {
     this.message,
     this.matchScore,
     this.matchReason,
+    this.tastes = const [],
     this.createdAt,
     this.decidedAt,
   });
@@ -219,6 +239,7 @@ class JoinRequest {
         message: m['message'] as String?,
         matchScore: (m['matchScore'] as num?)?.toDouble(),
         matchReason: m['matchReason'] as String?,
+        tastes: stringList(m['tastes']),
         createdAt: dateFrom(m['createdAt']),
         decidedAt: dateFrom(m['decidedAt']),
       );
@@ -229,6 +250,7 @@ class JoinRequest {
         'message': message,
         'matchScore': matchScore,
         'matchReason': matchReason,
+        'tastes': tastes,
         'createdAt': createdAt == null ? FieldValue.serverTimestamp() : tsFrom(createdAt),
         'decidedAt': tsFrom(decidedAt),
       };

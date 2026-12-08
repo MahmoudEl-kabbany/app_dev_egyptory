@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/router/app_shell.dart';
 import '../../core/router/routes.dart';
 import '../../core/widgets/widgets.dart';
+import '../profile/profile_routes.dart';
 import '../profile/screens/profile_screen.dart';
 
 /// OWNER: Mahmoud Magdy. Restaurant owner area, with its own bottom bar
@@ -46,7 +47,7 @@ final StatefulShellRoute ownerShellRoute = StatefulShellRoute.indexedStack(
       ),
     ]),
     StatefulShellBranch(routes: [
-      GoRoute(path: AppRoutes.ownerProfile, builder: (_, _) => const ProfileScreen()),
+      GoRoute(path: AppRoutes.ownerProfile, builder: (_, _) => const ProfileScreen(), routes: profileEditorRoutes()),
     ]),
   ],
 );

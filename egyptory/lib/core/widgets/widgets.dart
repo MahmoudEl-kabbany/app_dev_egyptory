@@ -4,5 +4,6 @@
 /// say so in your PR. Don't restyle existing widgets in a feature PR.
 library;
 
+export '../errors/friendly_error.dart';
 export 'common_widgets.dart';
 export 'placeholder_screen.dart';

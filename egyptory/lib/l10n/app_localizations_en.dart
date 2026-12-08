@@ -28,6 +28,35 @@ class AppLocalizationsEn extends AppLocalizations {
   String get common_error => 'Something went wrong';
 
   @override
+  String get common_errorPermission =>
+      'You don\'t have access to this. It may be private, or your access changed.';
+
+  @override
+  String get common_errorNetwork =>
+      'No connection. Check your internet and try again.';
+
+  @override
+  String get common_errorNotFound => 'This doesn\'t exist anymore.';
+
+  @override
+  String get common_errorBusy =>
+      'Too many requests right now. Wait a moment and try again.';
+
+  @override
+  String get common_errorTimeout =>
+      'This is taking too long. Please try again.';
+
+  @override
+  String get common_errorSignIn => 'Please sign in again to continue.';
+
+  @override
+  String get common_errorGeneric =>
+      'Please try again. If it keeps happening, restart the app.';
+
+  @override
+  String get common_errorDetails => 'Details';
+
+  @override
   String get common_empty => 'Nothing here yet';
 
   @override
@@ -82,6 +111,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get auth_signIn => 'Sign in';
 
   @override
+  String get auth_sessionExpired =>
+      'Your session expired. Sign in again to finish setting up your profile.';
+
+  @override
   String get auth_signUp => 'Sign up';
 
   @override
@@ -109,6 +142,93 @@ class AppLocalizationsEn extends AppLocalizations {
   String get auth_signOut => 'Sign out';
 
   @override
+  String get auth_nameRequired => 'Enter your name to continue.';
+
+  @override
+  String get auth_finish => 'Finish';
+
+  @override
+  String get auth_skip => 'Skip optional details';
+
+  @override
+  String get auth_details => 'Profile details';
+
+  @override
+  String get profile_edit => 'Edit profile';
+
+  @override
+  String get profile_privacy => 'Profile privacy';
+
+  @override
+  String get profile_publicHint =>
+      'Other signed-in people can see your name, role and profile photo. Choose which details they can see.';
+
+  @override
+  String get profile_gender => 'Gender';
+
+  @override
+  String get profile_age => 'Age';
+
+  @override
+  String get profile_birthYear => 'Birth year';
+
+  @override
+  String get profile_yearError =>
+      'Enter a four-digit year from 1900 through this year.';
+
+  @override
+  String get profile_nationality => 'Nationality';
+
+  @override
+  String get profile_languages => 'Spoken languages';
+
+  @override
+  String get profile_addLanguage => 'Add a language';
+
+  @override
+  String get profile_homeCity => 'Home city';
+
+  @override
+  String get profile_cityUnavailable =>
+      'Cities are unavailable. You can choose one later.';
+
+  @override
+  String get profile_none => 'Not specified';
+
+  @override
+  String get profile_female => 'Female';
+
+  @override
+  String get profile_male => 'Male';
+
+  @override
+  String get profile_choosePhoto => 'Choose photo';
+
+  @override
+  String get profile_changePhoto => 'Change photo';
+
+  @override
+  String get profile_removePhoto => 'Remove photo';
+
+  @override
+  String get profile_saveError =>
+      'Your changes couldn’t be saved. Please try again.';
+
+  @override
+  String get profile_photoError =>
+      'Couldn’t open this photo. Try a different image.';
+
+  @override
+  String get profile_photoCleanup =>
+      'Your profile was saved. Retry to finish removing the old photo.';
+
+  @override
+  String get profile_search => 'Search';
+
+  @override
+  String get profile_clear => 'Clear selection';
+
+  @override
   String get settings_title => 'Settings';
 
   @override
@@ -131,6 +251,821 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get trips_joinPublic => 'Join a trip';
+
+  @override
+  String get trips_upcoming => 'Upcoming';
+
+  @override
+  String get trips_past => 'Past';
+
+  @override
+  String get trips_empty => 'No trips yet. Plan one or join your friends.';
+
+  @override
+  String trips_dayCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String trips_memberCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count travelers',
+      one: '1 traveler',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String trips_planYourTrip(String city) {
+    return 'Plan your $city trip';
+  }
+
+  @override
+  String get trips_chooseCity => 'Choose a city';
+
+  @override
+  String get trips_titleLabel => 'Trip name';
+
+  @override
+  String get trips_startDate => 'Start date';
+
+  @override
+  String get trips_days => 'Days';
+
+  @override
+  String get trips_yourTastes => 'Your tastes (the AI merges everyone\'s)';
+
+  @override
+  String get trips_pace => 'Pace';
+
+  @override
+  String get trips_paceSlow => 'Slow';
+
+  @override
+  String get trips_paceMedium => 'Medium';
+
+  @override
+  String get trips_paceFast => 'Fast';
+
+  @override
+  String get trips_premiumNoFeatured =>
+      'Premium: no featured places, stops are chosen by rating and fit only';
+
+  @override
+  String get trips_generate => 'Generate my plan';
+
+  @override
+  String get trips_generating => 'Building your plan…';
+
+  @override
+  String trips_planFailed(String error) {
+    return 'Trip created, but the plan couldn\'t be generated: $error';
+  }
+
+  @override
+  String get trips_invite => 'Invite friends';
+
+  @override
+  String get trips_inviteCode => 'Invite code';
+
+  @override
+  String get trips_shareInvite => 'Share invite';
+
+  @override
+  String get trips_accessLabel => 'Friends who join can';
+
+  @override
+  String get trips_accessEdit => 'Edit';
+
+  @override
+  String get trips_accessVote => 'Vote';
+
+  @override
+  String get trips_accessView => 'View only';
+
+  @override
+  String trips_shareText(String city, String link, String code) {
+    return 'Join my $city trip on Egyptory! Open $link or enter the code $code in the app.';
+  }
+
+  @override
+  String get trips_enterCode => 'Enter the 6-character code';
+
+  @override
+  String get trips_scanQr => 'Scan QR code';
+
+  @override
+  String get trips_join => 'Join';
+
+  @override
+  String get trips_invalidCode => 'This invite code doesn\'t exist.';
+
+  @override
+  String get trips_alreadyMember => 'You\'re already in this trip.';
+
+  @override
+  String get trips_youreInvited => 'You\'re invited';
+
+  @override
+  String get trips_openTrip => 'Open trip';
+
+  @override
+  String get trips_pickTastes => 'Pick your tastes';
+
+  @override
+  String trips_joinedAs(String access) {
+    return 'You\'ll join with $access access';
+  }
+
+  @override
+  String trips_dayN(int n) {
+    return 'Day $n';
+  }
+
+  @override
+  String get trips_live => 'Live';
+
+  @override
+  String trips_conflicts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Group match · $count conflicts',
+      one: 'Group match · 1 conflict',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get trips_boost => 'Boost';
+
+  @override
+  String get trips_veto => 'Veto';
+
+  @override
+  String get trips_proposedByAi => 'Proposed by AI';
+
+  @override
+  String trips_proposedBy(String name) {
+    return 'Proposed by $name';
+  }
+
+  @override
+  String trips_voteTally(int boosts, int vetoes) {
+    return '$boosts boosts · $vetoes vetoes';
+  }
+
+  @override
+  String get trips_lockPlan => 'Lock plan (organizer)';
+
+  @override
+  String get trips_lockConfirm =>
+      'Lock the plan? Members won\'t be able to edit stops or vote.';
+
+  @override
+  String get trips_unlockPlan => 'Unlock plan';
+
+  @override
+  String get trips_locked => 'Plan locked';
+
+  @override
+  String get trips_addStop => 'Add stop';
+
+  @override
+  String get trips_removeStop => 'Remove stop';
+
+  @override
+  String trips_walkMin(int min) {
+    return '$min min walk';
+  }
+
+  @override
+  String get trips_dayPlan => 'Day plan';
+
+  @override
+  String get trips_rebuildFromHere => 'Rebuild from here';
+
+  @override
+  String get trips_markCompleted => 'Mark trip completed';
+
+  @override
+  String get trips_completedBanner =>
+      'Trip done! Rate the places and your trip mates.';
+
+  @override
+  String get trips_rateTrip => 'Rate the trip';
+
+  @override
+  String get trips_leave => 'Leave trip';
+
+  @override
+  String get trips_leaveConfirm =>
+      'Leave this trip? You\'ll need a new invite to come back.';
+
+  @override
+  String get trips_noStops => 'No stops for this day yet.';
+
+  @override
+  String get trips_menuRequests => 'Join requests';
+
+  @override
+  String get trips_menuMeet => 'Meeting point';
+
+  @override
+  String get trips_menuAlbum => 'Egyptures album';
+
+  @override
+  String get trips_settings => 'Trip settings';
+
+  @override
+  String get trips_confirm => 'Confirm';
+
+  @override
+  String get trips_viewOnly => 'You can view this plan';
+
+  @override
+  String get trips_planningHint =>
+      'Planning your days… this can take up to 15 seconds.';
+
+  @override
+  String get trips_noPlacesCity => 'No places here yet for this city.';
+
+  @override
+  String trips_stepOf(int step, int total) {
+    return 'Step $step of $total';
+  }
+
+  @override
+  String get trips_daysAndGroup => 'Days and group';
+
+  @override
+  String get trips_everyonesTastes => 'Everyone\'s tastes (AI merges them)';
+
+  @override
+  String get trips_invitePlus => '+ invite';
+
+  @override
+  String get trips_inviteAfter =>
+      'Invite friends from the plan once it\'s ready.';
+
+  @override
+  String trips_startsOn(String date) {
+    return 'Starts $date';
+  }
+
+  @override
+  String get trips_groupMatch => 'Group match';
+
+  @override
+  String get trips_groupHappy => 'Everyone\'s tastes fit today\'s plan.';
+
+  @override
+  String get trips_fixIt => 'Fix it';
+
+  @override
+  String trips_boostedBy(String name) {
+    return 'Boosted by $name';
+  }
+
+  @override
+  String trips_votedOf(int count, int total) {
+    return 'voted $count of $total';
+  }
+
+  @override
+  String get trips_vote => 'Vote';
+
+  @override
+  String trips_daysInCity(int count, String city) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days in $city',
+      one: '1 day in $city',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get trips_aiOrdered => 'AI ordered by distance, hours and heat';
+
+  @override
+  String trips_taxiMin(int min) {
+    return '$min min by taxi';
+  }
+
+  @override
+  String get trips_openTimeline => 'Day timeline';
+
+  @override
+  String get trips_moreActions => 'More';
+
+  @override
+  String get trips_completedShort => 'Done';
+
+  @override
+  String get trips_planTrip => 'Plan your trip';
+
+  @override
+  String get trips_copied => 'Code copied';
+
+  @override
+  String get trips_copyCode => 'Copy code';
+
+  @override
+  String get trips_joinCodeHint =>
+      'Ask the organizer for the 6-character code, or scan their QR.';
+
+  @override
+  String get trips_scanHint => 'Point the camera at the organizer\'s QR code.';
+
+  @override
+  String get trips_inviteHint =>
+      'Friends scan the QR or type the code in Trips → Join with a code.';
+
+  @override
+  String get trips_public => 'Public plan';
+
+  @override
+  String get trips_publicHint =>
+      'Travelers can find this plan and ask to join.';
+
+  @override
+  String get trips_limits => 'Who can ask to join';
+
+  @override
+  String get trips_womenOnly => 'Women only';
+
+  @override
+  String get trips_ageRange => 'Age range';
+
+  @override
+  String get trips_anyAge => 'Any age';
+
+  @override
+  String get trips_maxMembers => 'Max members';
+
+  @override
+  String get trips_noLimit => 'No limit';
+
+  @override
+  String get trips_saved => 'Saved';
+
+  @override
+  String get join_title => 'Join a trip';
+
+  @override
+  String get join_forYou => 'For you (AI)';
+
+  @override
+  String get join_all => 'All public plans';
+
+  @override
+  String get join_solo => 'Solo travelers';
+
+  @override
+  String join_match(int percent) {
+    return '$percent% match';
+  }
+
+  @override
+  String get join_request => 'Request to join';
+
+  @override
+  String get join_requested => 'Requested';
+
+  @override
+  String get join_cancelRequest => 'Cancel request';
+
+  @override
+  String get join_openTrip => 'Open trip';
+
+  @override
+  String get join_rejected => 'Not this time';
+
+  @override
+  String get join_viewPlan => 'View plan';
+
+  @override
+  String get join_noPlans =>
+      'No public plans you can join here yet. Try another city.';
+
+  @override
+  String join_ages(int min, int max) {
+    return 'Ages $min–$max';
+  }
+
+  @override
+  String join_agesFrom(int min) {
+    return 'Ages $min+';
+  }
+
+  @override
+  String join_agesUpTo(int max) {
+    return 'Up to $max';
+  }
+
+  @override
+  String join_spots(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count spots left',
+      one: '1 spot left',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get join_myTastes => 'Your tastes';
+
+  @override
+  String get join_pickTastesHint =>
+      'Pick your tastes to see how well each plan matches you.';
+
+  @override
+  String get join_requestSent => 'Request sent to the organizer';
+
+  @override
+  String get join_requestsTitle => 'Join requests';
+
+  @override
+  String get join_noRequests => 'No pending requests.';
+
+  @override
+  String get join_accept => 'Accept';
+
+  @override
+  String get join_reject => 'Reject';
+
+  @override
+  String join_accepted(String name) {
+    return '$name joined the trip';
+  }
+
+  @override
+  String get join_whoCanRequest => 'Who can request';
+
+  @override
+  String get join_everyone => 'Everyone';
+
+  @override
+  String get join_privateHint =>
+      'This plan is private. Make it public so travelers can find it and request to join.';
+
+  @override
+  String get join_preview => 'Plan preview';
+
+  @override
+  String join_publicPlansIn(String city) {
+    return 'Public plans in $city';
+  }
+
+  @override
+  String get join_filters => 'City and tastes';
+
+  @override
+  String get join_pick => 'Pick';
+
+  @override
+  String join_joinedOf(int count, int max) {
+    return '$count of $max joined';
+  }
+
+  @override
+  String join_joinedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count joined',
+      one: '1 joined',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String join_by(String name) {
+    return 'by $name';
+  }
+
+  @override
+  String join_bySolo(String name) {
+    return 'by $name (solo)';
+  }
+
+  @override
+  String join_newCount(int count) {
+    return '$count new';
+  }
+
+  @override
+  String join_yourPublicPlan(String title) {
+    return 'Your public plan: $title';
+  }
+
+  @override
+  String join_yourPrivatePlan(String title) {
+    return 'Your private plan: $title';
+  }
+
+  @override
+  String join_whoCanRequestLine(String who) {
+    return 'Who can request: $who';
+  }
+
+  @override
+  String get join_edit => 'Edit';
+
+  @override
+  String get join_plansJoined => 'plans joined';
+
+  @override
+  String get join_tripMateRating => 'trip-mate rating';
+
+  @override
+  String get join_citiesExplored => 'cities explored';
+
+  @override
+  String join_plansJoinedN(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count plans joined',
+      one: '1 plan joined',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get join_fromTripMates => 'From their trip mates';
+
+  @override
+  String get join_female => 'Female';
+
+  @override
+  String get join_male => 'Male';
+
+  @override
+  String get join_footnote =>
+      'Requesters choose which profile details they share. You can block or report anyone.';
+
+  @override
+  String get notif_open => 'Open';
+
+  @override
+  String get meet_share => 'Share my location';
+
+  @override
+  String get meet_shareHint =>
+      'Only members of this trip see it. Turn it off anytime.';
+
+  @override
+  String get meet_fairPoint => 'AI fair point';
+
+  @override
+  String get meet_fairNeedOne => 'Nobody is sharing a location yet.';
+
+  @override
+  String meet_fairSet(String place) {
+    return 'Meeting point set: $place';
+  }
+
+  @override
+  String get meet_point => 'Meeting point';
+
+  @override
+  String get meet_noPoint =>
+      'No meeting point yet. Long-press the map or use AI fair point.';
+
+  @override
+  String get meet_pinned => 'Pinned spot';
+
+  @override
+  String get meet_notSharing => 'Not sharing';
+
+  @override
+  String meet_away(String km, int min) {
+    return '$km km · $min min walk';
+  }
+
+  @override
+  String get meet_you => 'You';
+
+  @override
+  String get meet_simulated => 'Simulated';
+
+  @override
+  String get meet_permissionDenied =>
+      'Location permission is off. Turn it on in Settings to share.';
+
+  @override
+  String get meet_sharingOn => 'Sharing location: on';
+
+  @override
+  String get meet_sharingOff => 'Sharing location: off';
+
+  @override
+  String get meet_meetHere => 'Meet here';
+
+  @override
+  String meet_meetAt(String place) {
+    return 'Meet at $place';
+  }
+
+  @override
+  String get meet_pickPoint => 'Pick a meeting point';
+
+  @override
+  String meet_distanceMin(String distance, int min) {
+    return '$distance · $min min';
+  }
+
+  @override
+  String meet_nearbyTitle(String place, String distance) {
+    return '$place is $distance away';
+  }
+
+  @override
+  String get meet_nearbyAdd => 'Add it to today\'s plan?';
+
+  @override
+  String get meet_add => 'Add';
+
+  @override
+  String meet_added(String place, int day) {
+    return 'Added $place to day $day';
+  }
+
+  @override
+  String album_titleCity(String city) {
+    return '$city Egyptures';
+  }
+
+  @override
+  String album_photoCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count photos',
+      one: '1 photo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String album_tagged(String place) {
+    return 'Tagged: $place · you can change it any time';
+  }
+
+  @override
+  String get album_untagged => 'You can change it any time';
+
+  @override
+  String album_visGroupNames(String names) {
+    return '$names and you in this trip';
+  }
+
+  @override
+  String album_visEveryonePlace(String place) {
+    return 'Shown on the $place place page. Reportable.';
+  }
+
+  @override
+  String get album_you => 'You';
+
+  @override
+  String get album_whoCanSeeShort => 'Who can see?';
+
+  @override
+  String get album_title => 'Egyptures';
+
+  @override
+  String get album_all => 'All';
+
+  @override
+  String get album_group => 'Group';
+
+  @override
+  String get album_onlyMe => 'Only me';
+
+  @override
+  String get album_add => 'Add photos';
+
+  @override
+  String get album_empty => 'No photos yet. Add the first one!';
+
+  @override
+  String get album_gallery => 'Gallery';
+
+  @override
+  String get album_camera => 'Camera';
+
+  @override
+  String album_uploading(int done, int total) {
+    return 'Uploading $done/$total…';
+  }
+
+  @override
+  String album_uploaded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count photos added',
+      one: '1 photo added',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get album_whoCanSee => 'Who can see this photo?';
+
+  @override
+  String get album_visOnlyMeHint => 'Private to your account';
+
+  @override
+  String get album_visGroup => 'My group';
+
+  @override
+  String get album_visGroupHint => 'Everyone in this trip.';
+
+  @override
+  String get album_visEveryone => 'Everyone';
+
+  @override
+  String get album_visEveryoneHint =>
+      'All travelers, on the place\'s page too.';
+
+  @override
+  String get album_tagPlace => 'Place (optional)';
+
+  @override
+  String get album_noPlace => 'No place';
+
+  @override
+  String get album_delete => 'Delete photo';
+
+  @override
+  String get album_deleteConfirm => 'Delete this photo for everyone?';
+
+  @override
+  String get album_report => 'Report photo';
+
+  @override
+  String get album_reportReason => 'Why are you reporting this photo?';
+
+  @override
+  String get album_reasonInappropriate => 'Inappropriate';
+
+  @override
+  String get album_reasonPrivacy => 'Shows me without my consent';
+
+  @override
+  String get album_reasonSpam => 'Spam or unrelated';
+
+  @override
+  String get album_reported => 'Thanks, we\'ll review it.';
+
+  @override
+  String get album_hidden => 'Hidden after reports';
+
+  @override
+  String album_by(String name) {
+    return 'by $name';
+  }
+
+  @override
+  String loc_simulated(String place) {
+    return 'Simulated · $place';
+  }
+
+  @override
+  String get loc_gps => 'GPS';
+
+  @override
+  String get loc_title => 'Demo location';
+
+  @override
+  String get loc_useSimulated => 'Simulated location';
+
+  @override
+  String get loc_realGps => 'Real GPS';
+
+  @override
+  String get loc_walkToMeet => 'Walk to the meeting point';
+
+  @override
+  String get loc_luxor => 'Luxor';
+
+  @override
+  String get loc_cairo => 'Cairo';
 
   @override
   String get explore_title => 'Where in Egypt next?';
@@ -981,5 +1916,122 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String place_ratingLabel(String rating) {
     return 'Rated $rating out of 5';
+  }
+
+  @override
+  String get passport_checkIn => 'Check in';
+
+  @override
+  String get passport_nearby => 'Move within 250 metres to check in.';
+
+  @override
+  String get passport_verified => 'Visit verified';
+
+  @override
+  String get passport_location => 'Allow location access and try again.';
+
+  @override
+  String get passport_retry => 'Could not save. Try again.';
+
+  @override
+  String get passport_title => 'Your Egypt';
+
+  @override
+  String get passport_history => 'Your visits';
+
+  @override
+  String get passport_empty => 'Check in to unlock your first city.';
+
+  @override
+  String get passport_locked => 'Locked';
+
+  @override
+  String get passport_simulated => 'Simulated visit';
+
+  @override
+  String get reviews_all => 'All';
+
+  @override
+  String get reviews_write => 'Write a review';
+
+  @override
+  String get reviews_tips => 'Local tips';
+
+  @override
+  String get reviews_addTip => 'Add a tip';
+
+  @override
+  String get reviews_text => 'Your experience';
+
+  @override
+  String get reviews_post => 'Post';
+
+  @override
+  String get reviews_saved => 'Posted';
+
+  @override
+  String get reviews_eligible => 'Check in here before writing a review.';
+
+  @override
+  String get reviews_localPreview =>
+      'Your tip will show a Local badge for this city.';
+
+  @override
+  String get reviews_feedback => 'How was your trip?';
+
+  @override
+  String get reviews_city => 'The city overall';
+
+  @override
+  String get reviews_places => 'Places you visited';
+
+  @override
+  String get reviews_mates => 'Rate your trip mates';
+
+  @override
+  String get reviews_shownAs => 'Shown as';
+
+  @override
+  String get reviews_feedbackPost => 'Post feedback';
+
+  @override
+  String get reviews_completedOnly =>
+      'Feedback opens for members after the trip is completed.';
+
+  @override
+  String get reviews_edit => 'Edit';
+
+  @override
+  String get reviews_summary => 'What these travelers say';
+
+  @override
+  String reviews_summaryCount(int count) {
+    return 'AI · $count reviews';
+  }
+
+  @override
+  String passport_progress(int count) {
+    return '$count of 27';
+  }
+
+  @override
+  String get reviews_posted => 'Already posted';
+
+  @override
+  String get reviews_chooseStars => 'Choose a city rating to post feedback.';
+
+  @override
+  String passport_unlocked(String city) {
+    return '$city unlocked';
+  }
+
+  @override
+  String passport_gem(String name) {
+    return 'Hidden gem · $name';
+  }
+
+  @override
+  String reviews_visitDetail(int day, int minutes) {
+    return 'Day $day · $minutes min';
   }
 }

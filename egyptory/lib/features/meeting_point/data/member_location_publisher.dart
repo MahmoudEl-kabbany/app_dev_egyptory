@@ -24,10 +24,17 @@ class MemberLocationPublisher {
   StreamSubscription<dynamic>? _sub;
   DateTime _last = DateTime.fromMillisecondsSinceEpoch(0);
 
+  String? _uid;
+
   bool get isPublishing => _sub != null;
+
+  /// Who is being published. The provider stops publishing when the signed-in
+  /// user changes, so a sign-out never leaks the next user's position.
+  String? get publishingUid => isPublishing ? _uid : null;
 
   Future<void> start(String tripId, String uid, {Duration every = const Duration(seconds: 5)}) async {
     await stop();
+    _uid = uid;
     final ref = _db.members(tripId).doc(uid);
     await ref.update({'sharingLocation': true});
     final first = await _location.current();

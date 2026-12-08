@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Group trips handoff for Mahmoud Magdy</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<section class="cover">
+  <div class="cover-band">
+    <div class="kicker">Handoff · from Mahmoud Ashraf</div>
+    <h1>Group trips<br>handoff for Magdy</h1>
+    <div class="sub">What the trips module reads from your profiles, reviews and safety code, the shared helpers you can now use, and five items for you to fix or decide.</div>
+  </div>
+  <div>
+    <div class="cover-meta">
+      <div><b>Branch / PR</b><code>mahmoud/group-trips</code> → <code>main</code></div>
+      <div><b>Your code I use</b><code>ProfileRepository</code>, <code>ReviewRepository</code>, <code>SafetyRepository</code>, <code>TripFeedbackScreen</code>, <code>SessionState</code></div>
+      <div><b>Your files I changed</b>None. One test of the router redirect was updated for your Welcome screen.</div>
+      <div><b>Try it</b>Emulators + seed, then <code>flutter run -d all --dart-define=USE_EMULATORS=true --dart-define=DEMO_LOCATION=true</code></div>
+    </div>
+    <div class="columns" style="margin-top:18pt"><span style="height:60%"></span><span style="height:90%"></span><span style="height:75%"></span><span style="height:100%"></span><span style="height:75%"></span><span style="height:90%"></span><span style="height:60%"></span></div>
+  </div>
+</section>
+
+<h2>1. Your to-do list</h2>
+<table>
+  <tr><th>#</th><th>What</th><th>Where</th></tr>
+  <tr><td>1</td><td><b><code>plansJoined</code> is never updated.</b> It is on <code>publicProfiles</code> and shown on Join requests ("6 plans joined") but no code increments it (<code>citiesExplored</code> is kept by your <code>onCheckInWritten</code>). Proposal: I add an <code>onMemberCreated</code> function in the trips section that increments it when someone joins a trip (not the organizer). Tell me yes, or take it yourself.</td><td><code>functions/src/index.ts</code></td></tr>
+  <tr><td>2</td><td><b>Reports aren't de-duplicated.</b> <code>onReportCreated</code> counts every report doc, so one person reporting a photo 3 times hides it. Suggestion: report id <code>{reporterId}_{targetId}</code> in <code>SafetyRepository.report</code> (rules: create only), or count distinct reporters in the function.</td><td><code>safety_repository.dart</code>, <code>index.ts</code></td></tr>
+  <tr><td>3</td><td><b>Nationality shows as a code</b> ("FR", "EG") on Join requests. A small <code>countryName(code)</code> helper (or storing the name too) would let the card say "France", like the wireframe.</td><td>your profile model / helpers</td></tr>
+  <tr><td>4</td><td><b>Raw errors on onboarding.</b> Use the shared <code>showErrorSnackBar(messenger, e)</code> (see section 3) so users see a friendly message.</td><td><code>auth/screens/onboarding_screen.dart</code></td></tr>
+  <tr><td>5</td><td><b>Without Blaze</b> your functions <code>onReviewCreated</code> (ratings), <code>onCheckInWritten</code> (passport) and <code>setRole</code> (restaurant owner) don't run on the real project. On the emulators they do. Setup: <code>docs/guides/Firebase_Setup_Storage_Functions_Rules.pdf</code>.</td><td>n/a</td></tr>
+</table>
+
+<h2>2. What the trips module reads from your code</h2>
+<table>
+  <tr><th>Your API</th><th>Where I use it</th><th>Please keep</th></tr>
+  <tr><td><code>ProfileRepository.watchPublicProfile(uid)</code></td><td>Join requests card: name, initial, the details people chose to share (gender, age, nationality, languages), <code>plansJoined</code>, <code>tripMateRating</code>, <code>citiesExplored</code>; names on avatars everywhere</td><td>Hidden details stay <code>null</code> on <code>publicProfiles</code> (I only show non-null ones)</td></tr>
+  <tr><td><code>ReviewRepository.watchReviews(ReviewTargetType.tripMate, uid)</code></td><td>"From their trip mates": the newest review (stars, text, <code>authorName</code>)</td><td><code>authorName</code> filled; the reviews index (targetType, targetId, hidden, createdAt)</td></tr>
+  <tr><td><code>SafetyRepository.report(type: photo, …)</code></td><td>Album → someone else's photo → Report (reasons: inappropriate, privacy, spam)</td><td>The signature</td></tr>
+  <tr><td><code>SafetyRepository.watchBlockedBy(uid)</code></td><td>Join a trip hides plans from people you blocked (the rules block the other direction)</td><td>The signature</td></tr>
+  <tr><td><code>TripFeedbackScreen</code> at <code>/trips/:tripId/feedback</code></td><td>Opened from the "Trip done! Rate the trip" banner on a completed trip</td><td>The route</td></tr>
+  <tr><td><code>SessionState</code> (<code>uid</code>, <code>user</code>, <code>isPremium</code>, <code>status</code>)</td><td>Everywhere; <code>isPremium</code> shows the "no featured places" option; <code>user.gender</code> / <code>age</code> for join limits</td><td>Onboarding fills <code>gender</code> and <code>birthYear</code> (age limits fail without them)</td></tr>
+</table>
+<div class="note"><b><code>ProfileCard</code></b> is no longer used on Join requests: the design guide asks for the wireframe's layout (avatar, detail pills, match circle, stats, a trip-mate review), built from the kit. It's still yours to use elsewhere.</div>
+
+<h2>3. Shared helpers you can use now</h2>
+<table>
+  <tr><th>Helper</th><th>Use</th></tr>
+  <tr><td><code>showErrorSnackBar(messenger, e)</code></td><td>Turns any Firebase / network error into a short translated message with an icon. Grab <code>ScaffoldMessenger.of(context)</code> before any <code>await</code>.</td></tr>
+  <tr><td><code>ErrorView(error: e)</code></td><td>Same friendly message on full screens; raw details only in debug builds.</td></tr>
+  <tr><td><code>errorMessage(l10n, e)</code> / <code>errorKind(e)</code></td><td>If you need the text or the kind (permission, network, not found, busy, timeout, sign-in).</td></tr>
+  <tr><td><code>openPushRoute(router, route)</code></td><td>If you ever send pushes from your functions: put an <code>AppRoutes</code> location in <code>data.route</code>; the app opens it with <code>go</code> (safe from any screen).</td></tr>
+</table>
+
+<h2>4. Things that touch accounts</h2>
+<ul>
+  <li><b>Sign-out drops the phone's push token</b> (<code>NotificationService</code>), and a new function <code>onUserTokensChanged</code> removes a token from other accounts when it's added to one. Switching accounts on one phone no longer sends the old account's pushes. Nothing for you to do.</li>
+  <li><b>Signing out stops location sharing</b> (the meeting point publisher stops when the signed-in user changes).</li>
+  <li><b>Deep links and your Welcome screen:</b> <code>egyptory://invite/CODE</code> while signed out goes to Welcome with <code>?from=/invite/CODE</code> and resumes after sign-in. I updated the router test for your Welcome redirect.</li>
+  <li><b>Navigation tip:</b> from a full-screen page (dev tools, maps, snap), open screens in another tab with <code>context.go</code>, not <code>push</code>: pushing across tabs crashed the navigator.</li>
+</ul>
+
+<p class="small">Questions: Mahmoud Ashraf. Everything above is in the PR description too.</p>
+</body>
+</html>

@@ -71,7 +71,7 @@
 	<key>NSCameraUsageDescription</key>
 	<string>Egyptory uses the camera for Snap and Listen and for trip photos.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Egyptory lets you pick photos for Snap and Listen and your Egyptures album.</string>
+	<string>Egyptory lets you choose a profile photo and pick images for Snap and Listen and your Egyptures album.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Egyptory uses the microphone for spoken hints in Snap and Listen.</string>
 	<key>NSSpeechRecognitionUsageDescription</key>

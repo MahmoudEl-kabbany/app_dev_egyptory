@@ -13,7 +13,9 @@ import '../../explore/data/city_themes.dart';
 import '../../explore/data/places_repository.dart';
 import '../../explore/widgets/hub_place_card.dart';
 import '../../explore/widgets/place_photo.dart';
+import '../../passport/widgets/check_in_button.dart';
 import '../../reviews/widgets/place_reviews_tab.dart';
+import '../../reviews/widgets/place_tips_tab.dart';
 import '../../snap/snap_paths.dart';
 
 /// Height of the photo header.
@@ -24,8 +26,8 @@ const double _sheetOverlap = 28;
 
 /// OWNER: Rana Ali. Place page: the place's real photo with its title on a
 /// navy fade, then a white sheet with the Arabic name, rating, type / visit
-/// time / open status, About, the Snap & Listen action (only when the place
-/// has sub-elements) and Add to plan, and Magdy's [PlaceReviewsTab] below.
+/// time / open status, About, "Inside this place" (its sub-elements), the Snap
+/// & Listen and Add to plan actions, and Magdy's [PlaceReviewsTab] below.
 class PlaceScreen extends StatelessWidget {
   const PlaceScreen({super.key, required this.placeId, this.now = DateTime.now});
 
@@ -39,20 +41,52 @@ class PlaceScreen extends StatelessWidget {
     return StreamBuilder<Place?>(
       stream: context.read<PlacesRepository>().watchPlace(placeId),
       builder: (context, snap) {
-        if (snap.hasError) return _StateScaffold(child: ErrorView(error: snap.error));
-        if (snap.connectionState == ConnectionState.waiting) return const _StateScaffold(child: LoadingView());
+        if (snap.hasError) {
+          return _StateScaffold(child: ErrorView(error: snap.error));
+        }
+        if (snap.connectionState == ConnectionState.waiting) {
+          return const _StateScaffold(child: LoadingView());
+        }
         final place = snap.data;
         if (place == null) {
-          return _StateScaffold(child: EmptyState(message: context.l10n.place_notFound, icon: Icons.place_outlined));
+          return _StateScaffold(
+            child: EmptyState(message: context.l10n.place_notFound, icon: Icons.place_outlined),
+          );
         }
-        return Scaffold(
-          backgroundColor: AppColors.white,
-          body: NestedScrollView(
-            headerSliverBuilder: (_, _) => [SliverToBoxAdapter(child: _PlaceHeader(place: place, now: now()))],
-            body: MediaQuery.removePadding(
-              context: context,
-              removeTop: true,
-              child: PlaceReviewsTab(placeId: place.id), // Magdy
+        return DefaultTabController(
+          length: 2,
+          child: Scaffold(
+            backgroundColor: AppColors.white,
+            body: NestedScrollView(
+              headerSliverBuilder: (_, _) => [
+                SliverToBoxAdapter(
+                  child: _PlaceHeader(place: place, now: now()),
+                ),
+                // The tabs stick to the top while scrolling, and the tab
+                // content fills what is left: it never overflows, however
+                // tall the header is.
+                SliverPersistentHeader(
+                  pinned: true,
+                  delegate: _TabsHeader(
+                    TabBar(
+                      tabs: [
+                        Tab(text: context.l10n.place_reviews),
+                        Tab(text: context.l10n.reviews_tips),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+              body: MediaQuery.removePadding(
+                context: context,
+                removeTop: true,
+                child: TabBarView(
+                  children: [
+                    PlaceReviewsTab(placeId: place.id),
+                    PlaceTipsTab(placeId: place.id),
+                  ],
+                ),
+              ),
             ),
           ),
         );
@@ -69,16 +103,16 @@ class _StateScaffold extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-        backgroundColor: AppColors.white,
-        body: SafeArea(
-          child: Stack(
-            children: [
-              Positioned.fill(child: child),
-              const PositionedDirectional(top: AppSpacing.sm, start: AppSpacing.md, child: _Back()),
-            ],
-          ),
-        ),
-      );
+    backgroundColor: AppColors.white,
+    body: SafeArea(
+      child: Stack(
+        children: [
+          Positioned.fill(child: child),
+          const PositionedDirectional(top: AppSpacing.sm, start: AppSpacing.md, child: _Back()),
+        ],
+      ),
+    ),
+  );
 }
 
 class _Back extends StatelessWidget {
@@ -86,9 +120,9 @@ class _Back extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => BackCircleButton(
-        key: const ValueKey('placeBack'),
-        onPressed: () => context.canPop() ? context.pop() : context.go(AppRoutes.explore),
-      );
+    key: const ValueKey('placeBack'),
+    onPressed: () => context.canPop() ? context.pop() : context.go(AppRoutes.explore),
+  );
 }
 
 /// Everything above the reviews list.
@@ -129,33 +163,33 @@ class _Photo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Stack(
-        fit: StackFit.expand,
-        children: [
-          KeyedSubtree(key: const ValueKey('placePhoto'), child: PlacePhoto(place)),
-          // A light navy veil at the top so the back button sits on calm ground.
-          DecoratedBox(
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                stops: const [0, 0.25, 0.45, 1],
-                colors: [
-                  AppColors.nileNavy.withValues(alpha: 0.35),
-                  AppColors.nileNavy.withValues(alpha: 0),
-                  AppColors.nileNavy.withValues(alpha: 0),
-                  AppColors.nileNavy.withValues(alpha: 0.9),
-                ],
-              ),
-            ),
+    fit: StackFit.expand,
+    children: [
+      KeyedSubtree(key: const ValueKey('placePhoto'), child: PlacePhoto(place)),
+      // A light navy veil at the top so the back button sits on calm ground.
+      DecoratedBox(
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            stops: const [0, 0.25, 0.45, 1],
+            colors: [
+              AppColors.nileNavy.withValues(alpha: 0.35),
+              AppColors.nileNavy.withValues(alpha: 0),
+              AppColors.nileNavy.withValues(alpha: 0),
+              AppColors.nileNavy.withValues(alpha: 0.9),
+            ],
           ),
-          PositionedDirectional(
-            start: AppSpacing.screen,
-            end: AppSpacing.screen,
-            bottom: _sheetOverlap + AppSpacing.md,
-            child: PosterTitle(place.nameEn, size: 44, color: AppColors.white, maxLines: 2),
-          ),
-        ],
-      );
+        ),
+      ),
+      PositionedDirectional(
+        start: AppSpacing.screen,
+        end: AppSpacing.screen,
+        bottom: _sheetOverlap + AppSpacing.md,
+        child: PosterTitle(place.nameEn, size: 44, color: AppColors.white, maxLines: 2),
+      ),
+    ],
+  );
 }
 
 /// The white sheet with the place's details and actions.
@@ -189,7 +223,13 @@ class _Sheet extends StatelessWidget {
                       ? const SizedBox.shrink()
                       : Align(
                           alignment: AlignmentDirectional.centerStart,
-                          child: ArabicText(place.nameAr, display: true, size: 24, color: AppColors.nileNavy, maxLines: 2),
+                          child: ArabicText(
+                            place.nameAr,
+                            display: true,
+                            size: 24,
+                            color: AppColors.nileNavy,
+                            maxLines: 2,
+                          ),
                         ),
                 ),
                 if (place.ratingAvg > 0) ...[
@@ -213,7 +253,11 @@ class _Sheet extends StatelessWidget {
               runSpacing: AppSpacing.chipGap,
               children: [
                 Pill(placeTypeLabel(l10n, place.type), background: AppColors.skyTint),
-                Pill(l10n.explore_hubVisit(place.avgVisitMin), icon: Icons.schedule_rounded, background: AppColors.skyTint),
+                Pill(
+                  l10n.explore_hubVisit(place.avgVisitMin),
+                  icon: Icons.schedule_rounded,
+                  background: AppColors.skyTint,
+                ),
                 Pill(
                   switch (status) {
                     OpenStatus.openNow => l10n.explore_hubOpenNow,
@@ -230,10 +274,7 @@ class _Sheet extends StatelessWidget {
             ),
             if (description.isNotEmpty) ...[
               _SectionTitle(l10n.place_about),
-              Text(
-                description,
-                style: AppTextStyles.body(lang, size: 15, color: AppColors.ink, height: 1.55),
-              ),
+              Text(description, style: AppTextStyles.body(lang, size: 15, color: AppColors.ink, height: 1.55)),
             ],
             const SizedBox(height: AppSpacing.lg),
             _SnapListenButton(placeId: place.id),
@@ -244,7 +285,8 @@ class _Sheet extends StatelessWidget {
               variant: AppButtonVariant.outline,
               onPressed: () => context.push(AppRoutes.newTrip(cityId: place.cityId)),
             ),
-            _SectionTitle(l10n.place_reviews),
+            const SizedBox(height: AppSpacing.md),
+            CheckInButton(place: place),
           ],
         ),
       ),
@@ -269,24 +311,43 @@ class _SnapListenButtonState extends State<_SnapListenButton> {
 
   @override
   Widget build(BuildContext context) => FutureBuilder<List<SubElement>>(
-        future: _subs,
-        builder: (context, snap) {
-          final subs = snap.data ?? const <SubElement>[];
-          if (subs.isEmpty) return const SizedBox.shrink();
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              AppButton(
-                context.l10n.place_snapListen,
-                key: const ValueKey('placeSnap'),
-                icon: Icons.photo_camera_outlined,
-                onPressed: () => context.push(SnapPaths.forPlace(widget.placeId)),
-              ),
-              const SizedBox(height: AppSpacing.md - AppSpacing.xs),
-            ],
-          );
-        },
+    future: _subs,
+    builder: (context, snap) {
+      final subs = snap.data ?? const <SubElement>[];
+      if (subs.isEmpty) return const SizedBox.shrink();
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          AppButton(
+            context.l10n.place_snapListen,
+            key: const ValueKey('placeSnap'),
+            icon: Icons.photo_camera_outlined,
+            onPressed: () => context.push(SnapPaths.forPlace(widget.placeId)),
+          ),
+          const SizedBox(height: AppSpacing.md - AppSpacing.xs),
+        ],
       );
+    },
+  );
+}
+
+/// Pins the Reviews / Tips tab bar under the place header.
+class _TabsHeader extends SliverPersistentHeaderDelegate {
+  const _TabsHeader(this.tabs);
+
+  final TabBar tabs;
+
+  @override
+  double get minExtent => tabs.preferredSize.height;
+
+  @override
+  double get maxExtent => tabs.preferredSize.height;
+
+  @override
+  Widget build(BuildContext context, double shrinkOffset, bool overlapsContent) => ColoredBox(color: AppColors.white, child: tabs);
+
+  @override
+  bool shouldRebuild(_TabsHeader old) => old.tabs != tabs;
 }
 
 class _SectionTitle extends StatelessWidget {
@@ -296,10 +357,10 @@ class _SectionTitle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsetsDirectional.only(top: AppSpacing.lg, bottom: AppSpacing.sm),
-        child: Text(
-          text,
-          style: AppTextStyles.body(context.lang, size: 18, weight: FontWeight.w800, color: AppColors.nileNavy),
-        ),
-      );
+    padding: const EdgeInsetsDirectional.only(top: AppSpacing.lg, bottom: AppSpacing.sm),
+    child: Text(
+      text,
+      style: AppTextStyles.body(context.lang, size: 18, weight: FontWeight.w800, color: AppColors.nileNavy),
+    ),
+  );
 }

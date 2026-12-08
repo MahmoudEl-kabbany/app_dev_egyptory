@@ -27,13 +27,13 @@ class ProfileScreen extends StatelessWidget {
             const SizedBox(height: AppSpacing.md),
             ListTile(
               leading: const Icon(Icons.edit_outlined),
-              title: const Text('Edit profile'),
-              onTap: () => context.push(AppRoutes.profileEdit),
+              title: Text(l10n.profile_edit),
+              onTap: () => context.push(session.user!.isRestaurantOwner ? AppRoutes.ownerProfileEdit : AppRoutes.profileEdit),
             ),
             ListTile(
               leading: const Icon(Icons.lock_outline),
-              title: const Text('Privacy: what others see'),
-              onTap: () => context.push(AppRoutes.profilePrivacy),
+              title: Text(l10n.profile_privacy),
+              onTap: () => context.push(session.user!.isRestaurantOwner ? AppRoutes.ownerProfilePrivacy : AppRoutes.profilePrivacy),
             ),
             ListTile(
               leading: const Icon(Icons.settings_outlined),

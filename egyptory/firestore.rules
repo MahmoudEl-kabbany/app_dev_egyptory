@@ -35,6 +35,8 @@ service cloud.firestore {
     function trip(tripId) { return get(/databases/$(database)/documents/trips/$(tripId)).data; }
     function isMember(tripId) { return signedIn() && uid() in trip(tripId).memberIds; }
     function isOrganizer(tripId) { return signedIn() && trip(tripId).organizerId == uid(); }
+    // Public plans can be previewed ("View plan" in Join a trip): stops and days only.
+    function canPreview(tripId) { return isMember(tripId) || (signedIn() && trip(tripId).visibility == 'public'); }
     // ... and AFTER it (writes; works inside batches that create the trip)
     function tripAfter(tripId) { return getAfter(/databases/$(database)/documents/trips/$(tripId)).data; }
     function accessAfter(tripId) { return getAfter(/databases/$(database)/documents/trips/$(tripId)/members/$(uid())).data.access; }
@@ -67,6 +69,11 @@ service cloud.firestore {
       // Role can't be changed by the client after creation (use the setRole function).
       allow update: if isSelf(userId) && !changedKeys().hasAny(['role']);
       allow delete: if false;
+    }
+
+    match /users/{userId}/visits/{visitId} {
+      allow read: if isSelf(userId);
+      allow write: if false;
     }
 
     // Public projection: anyone signed in can read; owner writes, but never
@@ -111,12 +118,19 @@ service cloud.firestore {
       allow update: if signedIn() && (
         // Organizer: full control (lock, visibility, limits, accept members...)
         existing().organizerId == uid()
-        // Editors: tastes, conflicts, meeting point, title
+        // Editors: title too
         || (uid() in existing().memberIds
             && get(/databases/$(database)/documents/trips/$(tripId)/members/$(uid())).data.access in ['organizer', 'edit']
-            && onlyChanges(['mergedTastes', 'tasteConflicts', 'meetingPoint', 'title']))
-        // Any member may set the meeting point
-        || (uid() in existing().memberIds && onlyChanges(['meetingPoint']))
+            && onlyChanges(['mergedTastes', 'tasteConflicts', 'languages', 'meetingPoint', 'title']))
+        // Any member: merge group tastes/languages (after joining) and set the meeting point
+        || (uid() in existing().memberIds
+            && onlyChanges(['mergedTastes', 'tasteConflicts', 'languages', 'meetingPoint']))
+        // Leave trip: a member removes ONLY themselves (organizer can't leave; delete the trip instead)
+        || (uid() in existing().memberIds
+            && existing().organizerId != uid()
+            && onlyChanges(['memberIds'])
+            && existing().memberIds.toSet().difference(incoming().memberIds.toSet()) == [uid()].toSet()
+            && incoming().memberIds.toSet().difference(existing().memberIds.toSet()).size() == 0)
         // Self-join with invite code: add ONLY yourself, and your member doc
         // (validated below) must exist after this batch.
         || (onlyChanges(['memberIds'])
@@ -147,12 +161,12 @@ service cloud.firestore {
       }
 
       match /days/{dayId} {
-        allow read: if isMember(tripId);
+        allow read: if canPreview(tripId);
         allow write: if canEditPlan(tripId);
       }
 
       match /stops/{stopId} {
-        allow read: if isMember(tripId);
+        allow read: if canPreview(tripId);
         // boostCount / vetoCount are maintained by the onVoteWritten function.
         allow create, update: if canEditPlan(tripId)
           && (resource == null || !changedKeys().hasAny(['boostCount', 'vetoCount']));
@@ -214,25 +228,29 @@ service cloud.firestore {
     // =========================================================================
     // A review can only be posted after a check-in or a completed trip (3B / 5C).
     match /reviews/{reviewId} {
+      allow get: if signedIn() && resource == null;
       allow read: if signedIn() && (existing().hidden == false || existing().authorId == uid());
       allow create: if signedIn()
         && incoming().authorId == uid()
         && incoming().rating is int && incoming().rating >= 1 && incoming().rating <= 5
         && incoming().hidden == false
-        && (
-          (incoming().get('tripId', null) != null && completedTripMember(incoming().tripId))
-          || (incoming().targetType == 'place' && visitedPlace(incoming().targetId))
-        )
-        && (incoming().targetType != 'tripMate'
-            || (incoming().targetId != uid() && incoming().targetId in trip(incoming().tripId).memberIds));
-      allow update: if signedIn() && existing().authorId == uid() && onlyChanges(['text', 'rating']);
+        && incoming().get('tripId', null) == null
+        && !reviewId.matches('feedback_.*')
+        && incoming().targetType == 'place' && visitedPlace(incoming().targetId);
+      allow update: if signedIn() && existing().authorId == uid() && onlyChanges(['text', 'rating'])
+        && incoming().rating is int && incoming().rating >= 1 && incoming().rating <= 5
+        && incoming().text is string && incoming().text.size() <= 4000;
       allow delete: if signedIn() && existing().authorId == uid();
     }
 
     // Local tips: the "Local" badge is verified against the author's home city.
     match /tips/{tipId} {
-      allow read: if signedIn();
+      allow get: if signedIn() && resource == null;
+      allow read: if signedIn() && (existing().hidden == false || existing().authorId == uid());
       allow create: if signedIn()
+        && incoming().hidden == false
+        && incoming().text is string && incoming().text.size() > 0 && incoming().text.size() <= 4000
+        && incoming().cityId == get(/databases/$(database)/documents/places/$(incoming().placeId)).data.cityId
         && incoming().authorId == uid()
         && incoming().isLocal == (myUser().get('homeCityId', '') == incoming().cityId);
       allow update: if signedIn() && existing().authorId == uid() && onlyChanges(['text']);
@@ -242,10 +260,7 @@ service cloud.firestore {
     // Check-ins: doc id = uid_placeId (one marker per place, latest wins).
     match /checkIns/{checkInId} {
       allow read: if signedIn() && existing().uid == uid();
-      allow create, update: if signedIn()
-        && incoming().uid == uid()
-        && checkInId == uid() + '_' + incoming().placeId;
-      allow delete: if signedIn() && existing().uid == uid();
+      allow write: if false;
     }
 
     match /restaurants/{restaurantId} {
@@ -266,7 +281,9 @@ service cloud.firestore {
     }
 
     match /reports/{reportId} {
-      allow create: if signedIn() && incoming().reporterId == uid();
+      allow create: if signedIn()
+        && incoming().reporterId == uid()
+        && reportId == uid() + '_' + incoming().targetId;
       allow read, update, delete: if false;
     }
 
