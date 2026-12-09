@@ -1,0 +1,178 @@
+{
+  "_comment": "Demo users, public trips, reviews and tips for the local emulator only. Loaded by seed/demo_data.js. Trip dates are days from today (startInDays), review/tip dates are days ago (daysAgo), so the data stays current. Every account's password is demo1234.",
+  "users": [
+    { "uid": "demo-amelie", "displayName": "Amélie Durand", "gender": "female", "birthYear": 1996, "nationality": "FR", "languages": ["fr", "en"], "homeCityId": null, "showGender": true, "showAge": true },
+    { "uid": "demo-louis", "displayName": "Louis Martin", "gender": "male", "birthYear": 1989, "nationality": "FR", "languages": ["fr", "en"], "homeCityId": null },
+    { "uid": "demo-camille", "displayName": "Camille Bernard", "gender": "female", "birthYear": 2000, "nationality": "FR", "languages": ["fr", "en"], "homeCityId": null, "showGender": true },
+    { "uid": "demo-omar", "displayName": "Omar Hassan", "gender": "male", "birthYear": 1994, "nationality": "EG", "languages": ["ar", "en"], "homeCityId": "cairo" },
+    { "uid": "demo-nour", "displayName": "Nour El-Sayed", "gender": "female", "birthYear": 1998, "nationality": "EG", "languages": ["ar", "en"], "homeCityId": "luxor", "showGender": true },
+    { "uid": "demo-emily", "displayName": "Emily Carter", "gender": "female", "birthYear": 1992, "nationality": "US", "languages": ["en"], "homeCityId": null, "showAge": true },
+    { "uid": "demo-jonas", "displayName": "Jonas Weber", "gender": "male", "birthYear": 1987, "nationality": "DE", "languages": ["de", "en"], "homeCityId": null },
+    { "uid": "demo-yuki", "displayName": "Yuki Tanaka", "gender": "female", "birthYear": 1995, "nationality": "JP", "languages": ["ja", "en"], "homeCityId": null },
+    { "uid": "demo-sofia", "displayName": "Sofía García", "gender": "female", "birthYear": 1999, "nationality": "ES", "languages": ["es", "en"], "homeCityId": null, "showGender": true, "showAge": true }
+  ],
+  "trips": [
+    {
+      "id": "demo-trip-luxor-temples",
+      "cityId": "luxor",
+      "title": "Two days of Luxor temples",
+      "startInDays": 5,
+      "dayCount": 2,
+      "pace": "medium",
+      "languages": ["fr", "en"],
+      "joinLimits": { "gender": "female", "maxMembers": 4 },
+      "members": [{ "uid": "demo-amelie", "tastes": ["ancient-history", "temples", "photography"] }],
+      "stops": [
+        { "day": 0, "placeId": "luxor-karnak", "startTime": "07:00", "durationMin": 150, "reason": "Start early at the biggest temple complex while the light is soft." },
+        { "day": 0, "placeId": "luxor-museum", "startTime": "10:30", "durationMin": 90, "reason": "A calm, cool hall of statues before the midday heat." },
+        { "day": 0, "placeId": "luxor-temple", "startTime": "17:30", "durationMin": 90, "reason": "See the temple at sunset as the lights come on." },
+        { "day": 1, "placeId": "luxor-valley-of-kings", "startTime": "06:30", "durationMin": 180, "reason": "The royal tombs, first thing, before the crowds." },
+        { "day": 1, "placeId": "luxor-hatshepsut-temple", "startTime": "10:30", "durationMin": 75, "reason": "Terraces made for wide photos against the cliffs." },
+        { "day": 1, "placeId": "luxor-medinet-habu", "startTime": "12:30", "durationMin": 90, "reason": "Deeply carved, colourful walls with few visitors." }
+      ]
+    },
+    {
+      "id": "demo-trip-luxor-slow-nile",
+      "cityId": "luxor",
+      "title": "Slow evening by the Nile",
+      "startInDays": 6,
+      "dayCount": 1,
+      "pace": "slow",
+      "languages": ["de", "en"],
+      "joinLimits": { "maxMembers": 3 },
+      "members": [{ "uid": "demo-jonas", "tastes": ["nile", "sunsets", "slow-pace", "street-food"] }],
+      "stops": [
+        { "day": 0, "placeId": "luxor-corniche", "startTime": "16:00", "durationMin": 45, "reason": "An easy walk along the river to start the evening." },
+        { "day": 0, "placeId": "luxor-felucca", "startTime": "17:00", "durationMin": 90, "reason": "Sail at sunset, the slowest way to see the Nile." },
+        { "day": 0, "placeId": "luxor-souk", "startTime": "19:00", "durationMin": 90, "reason": "Street food and stalls once the day cools down." }
+      ]
+    },
+    {
+      "id": "demo-trip-cairo-fatimid",
+      "cityId": "cairo",
+      "title": "Fatimid Cairo with a local",
+      "startInDays": 3,
+      "dayCount": 1,
+      "pace": "medium",
+      "languages": ["ar", "en"],
+      "joinLimits": {},
+      "members": [{ "uid": "demo-omar", "tastes": ["islamic-history", "fatimid", "architecture", "street-food", "night"] }],
+      "stops": [
+        { "day": 0, "placeId": "cairo-al-azhar", "startTime": "10:00", "durationMin": 60, "reason": "Begin in the quiet courtyard at the heart of the old city." },
+        { "day": 0, "placeId": "cairo-beit-el-suhaymi", "startTime": "11:30", "durationMin": 75, "reason": "A merchant's house that shows how old Cairo lived." },
+        { "day": 0, "placeId": "cairo-khan-el-khalili", "startTime": "14:00", "durationMin": 120, "reason": "Lunch and wandering in the bazaar lanes." },
+        { "day": 0, "placeId": "cairo-muizz-street", "startTime": "19:30", "durationMin": 90, "reason": "The street is at its best lit up at night." }
+      ]
+    },
+    {
+      "id": "demo-trip-cairo-museums",
+      "cityId": "cairo",
+      "title": "Cairo museums, fast",
+      "startInDays": 4,
+      "dayCount": 2,
+      "pace": "fast",
+      "languages": ["en"],
+      "joinLimits": { "minAge": 25, "maxAge": 40 },
+      "members": [{ "uid": "demo-emily", "tastes": ["museums", "ancient-history", "coptic-history"] }],
+      "stops": [
+        { "day": 0, "placeId": "cairo-egyptian-museum", "startTime": "09:00", "durationMin": 180, "reason": "The big collection first, while you have the most energy." },
+        { "day": 0, "placeId": "cairo-coptic-museum", "startTime": "13:30", "durationMin": 75, "reason": "Coptic art in a small, easy museum." },
+        { "day": 0, "placeId": "cairo-hanging-church", "startTime": "15:00", "durationMin": 30, "reason": "A short stop next door in Coptic Cairo." },
+        { "day": 0, "placeId": "cairo-ben-ezra-synagogue", "startTime": "15:40", "durationMin": 20, "reason": "Another short stop in the same quarter." },
+        { "day": 1, "placeId": "cairo-citadel", "startTime": "08:30", "durationMin": 120, "reason": "City views and mosques up on the hill." },
+        { "day": 1, "placeId": "cairo-islamic-ceramics-museum", "startTime": "11:30", "durationMin": 60, "reason": "A small museum for Islamic art fans." }
+      ]
+    },
+    {
+      "id": "demo-trip-giza-pyramids",
+      "cityId": "giza",
+      "title": "Three pyramid fields in a day",
+      "startInDays": 7,
+      "dayCount": 1,
+      "pace": "medium",
+      "languages": ["ja", "en"],
+      "joinLimits": { "maxMembers": 4 },
+      "members": [{ "uid": "demo-yuki", "tastes": ["ancient-history", "photography", "hidden-gems"] }],
+      "stops": [
+        { "day": 0, "placeId": "giza-pyramids", "startTime": "07:00", "durationMin": 180, "reason": "Arrive at opening for photos before the tour buses." },
+        { "day": 0, "placeId": "giza-saqqara-step-pyramid", "startTime": "11:30", "durationMin": 120, "reason": "The older pyramids, much quieter than Giza." },
+        { "day": 0, "placeId": "giza-dahshur-pyramids", "startTime": "14:30", "durationMin": 90, "reason": "A hidden gem to end the day with almost no crowds." }
+      ]
+    },
+    {
+      "id": "demo-trip-cairo-bazaar-night",
+      "cityId": "cairo",
+      "title": "Bazaar night out",
+      "startInDays": 10,
+      "dayCount": 1,
+      "pace": "fast",
+      "languages": ["es", "en"],
+      "joinLimits": { "maxAge": 35 },
+      "members": [{ "uid": "demo-sofia", "tastes": ["bazaars", "street-food", "night", "photography"] }],
+      "stops": [
+        { "day": 0, "placeId": "cairo-khan-el-khalili", "startTime": "17:00", "durationMin": 120, "reason": "Shopping and snacks as the bazaar fills up." },
+        { "day": 0, "placeId": "cairo-muizz-street", "startTime": "19:30", "durationMin": 90, "reason": "Night photos of the lit-up street." }
+      ]
+    },
+    {
+      "id": "demo-trip-luxor-west-bank",
+      "cityId": "luxor",
+      "title": "West Bank hidden gems",
+      "startInDays": 8,
+      "dayCount": 1,
+      "pace": "medium",
+      "languages": ["fr", "en"],
+      "joinLimits": { "maxMembers": 5 },
+      "members": [
+        { "uid": "demo-louis", "tastes": ["hidden-gems", "temples", "ancient-history"] },
+        { "uid": "demo-camille", "tastes": ["hidden-gems", "photography", "slow-pace"] }
+      ],
+      "stops": [
+        { "day": 0, "placeId": "luxor-ramesseum", "startTime": "07:00", "durationMin": 75, "reason": "A quiet temple to start, with few tour groups." },
+        { "day": 0, "placeId": "luxor-tombs-of-the-nobles", "startTime": "08:45", "durationMin": 90, "reason": "Everyday life painted on small tomb walls." },
+        { "day": 0, "placeId": "luxor-medinet-habu", "startTime": "10:45", "durationMin": 90, "reason": "Colourful carvings, unhurried." }
+      ]
+    }
+  ],
+  "reviews": [
+    { "author": "demo-amelie", "placeId": "luxor-karnak", "rating": 5, "lang": "fr", "daysAgo": 12, "text": "Immense et magnifique. Venez à l'ouverture : à 7 h il n'y a presque personne et la lumière est superbe." },
+    { "author": "demo-louis", "placeId": "luxor-karnak", "rating": 4, "lang": "en", "daysAgo": 20, "text": "Huge site, plan at least three hours. It gets very hot after 11, so bring water and a hat." },
+    { "author": "demo-camille", "placeId": "luxor-karnak", "rating": 5, "lang": "en", "daysAgo": 33, "text": "The hall of columns was the highlight of my trip. A guide helped a lot to understand what we were seeing." },
+    { "author": "demo-nour", "placeId": "luxor-karnak", "rating": 5, "lang": "en", "daysAgo": 8, "text": "I grew up here and still love it. Go early in the morning and take your time in the quieter side courts." },
+    { "author": "demo-emily", "placeId": "luxor-karnak", "rating": 4, "lang": "en", "daysAgo": 15, "text": "Stunning, but crowded by mid-morning. Shade is limited, so plan around the heat." },
+    { "author": "demo-jonas", "placeId": "luxor-karnak", "rating": 5, "lang": "en", "daysAgo": 40, "text": "Worth every minute. We stayed until closing and the late afternoon light was beautiful." },
+    { "author": "demo-yuki", "placeId": "luxor-karnak", "rating": 4, "lang": "en", "daysAgo": 5, "text": "Great for photography. Some hawkers near the entrance, a polite no thank you works." },
+
+    { "author": "demo-louis", "placeId": "giza-pyramids", "rating": 4, "lang": "en", "daysAgo": 25, "text": "Unforgettable, but the touts are tiring. Buy tickets online and go at opening time." },
+    { "author": "demo-camille", "placeId": "giza-pyramids", "rating": 5, "lang": "fr", "daysAgo": 31, "text": "Un rêve d'enfant. Le point de vue panoramique vaut le détour pour les photos." },
+    { "author": "demo-amelie", "placeId": "giza-pyramids", "rating": 4, "lang": "fr", "daysAgo": 14, "text": "Très impressionnant. Beaucoup de vendeurs insistants, et il faut prévoir de l'eau et de bonnes chaussures." },
+    { "author": "demo-omar", "placeId": "giza-pyramids", "rating": 5, "lang": "en", "daysAgo": 9, "text": "Every visitor should see them once. Go on a weekday morning to avoid the biggest crowds." },
+    { "author": "demo-emily", "placeId": "giza-pyramids", "rating": 4, "lang": "en", "daysAgo": 18, "text": "Bigger than I imagined. The site is spread out, so a car between viewpoints saves energy." },
+    { "author": "demo-sofia", "placeId": "giza-pyramids", "rating": 5, "lang": "en", "daysAgo": 6, "text": "Magical at sunrise. Wear comfortable shoes, there is a lot of sand and walking." },
+    { "author": "demo-yuki", "placeId": "giza-pyramids", "rating": 5, "lang": "en", "daysAgo": 3, "text": "The best photos of my trip. Early morning light is perfect." },
+
+    { "author": "demo-omar", "placeId": "cairo-khan-el-khalili", "rating": 5, "lang": "en", "daysAgo": 11, "text": "My favourite place in Cairo at night. Sit at a café, drink tea and watch the crowd." },
+    { "author": "demo-nour", "placeId": "cairo-khan-el-khalili", "rating": 4, "lang": "en", "daysAgo": 22, "text": "Fun and lively. Always ask the price before buying and bargain kindly." },
+    { "author": "demo-camille", "placeId": "cairo-khan-el-khalili", "rating": 3, "lang": "en", "daysAgo": 28, "text": "Atmospheric, but the sellers were very pushy with tourists. Better with a local friend." },
+    { "author": "demo-emily", "placeId": "cairo-khan-el-khalili", "rating": 4, "lang": "en", "daysAgo": 16, "text": "Great for souvenirs and snacks. It gets very crowded in the evening." },
+    { "author": "demo-jonas", "placeId": "cairo-khan-el-khalili", "rating": 4, "lang": "en", "daysAgo": 35, "text": "Easy to get lost in the side lanes, in a good way. Keep your bag closed." },
+
+    { "author": "demo-louis", "placeId": "luxor-temple", "rating": 5, "lang": "fr", "daysAgo": 19, "text": "À voir absolument le soir, quand le temple est éclairé. Moins de monde qu'en journée." },
+    { "author": "demo-sofia", "placeId": "luxor-temple", "rating": 5, "lang": "en", "daysAgo": 7, "text": "We went after sunset and it was magical with the lights. Easy to reach from the corniche." },
+    { "author": "demo-nour", "placeId": "luxor-temple", "rating": 4, "lang": "en", "daysAgo": 26, "text": "Right in the city centre, so it fits any plan. Evenings are cooler and nicer." },
+
+    { "author": "demo-emily", "placeId": "cairo-egyptian-museum", "rating": 4, "lang": "en", "daysAgo": 13, "text": "So much to see that it is overwhelming. Pick a few rooms or hire a guide." },
+    { "author": "demo-jonas", "placeId": "cairo-egyptian-museum", "rating": 4, "lang": "en", "daysAgo": 29, "text": "Amazing collection, older displays with few labels. Plan at least half a day." },
+    { "author": "demo-amelie", "placeId": "cairo-egyptian-museum", "rating": 5, "lang": "fr", "daysAgo": 10, "text": "Une collection incroyable. Prenez un guide, sinon on se perd parmi tous les objets." },
+    { "author": "demo-camille", "placeId": "cairo-egyptian-museum", "rating": 4, "lang": "en", "daysAgo": 27, "text": "Loved it, but it was warm inside in the afternoon. Go in the morning." }
+  ],
+  "tips": [
+    { "author": "demo-omar", "placeId": "cairo-khan-el-khalili", "daysAgo": 4, "text": "Come after 8 pm when it cools down, and walk into the side lanes away from the main square." },
+    { "author": "demo-omar", "placeId": "cairo-muizz-street", "daysAgo": 9, "text": "Start at Bab al-Futuh and walk south, so the lit-up buildings come one after another." },
+    { "author": "demo-omar", "placeId": "cairo-al-azhar", "daysAgo": 12, "text": "Bring socks: you take off your shoes, and the courtyard stone gets hot at noon." },
+    { "author": "demo-nour", "placeId": "luxor-karnak", "daysAgo": 6, "text": "Arrive at 6 am opening. By 10 the big groups arrive and the shade is gone." },
+    { "author": "demo-nour", "placeId": "luxor-corniche", "daysAgo": 10, "text": "The stretch near Luxor Temple is the nicest at sunset. Agree on felucca prices before boarding." },
+    { "author": "demo-nour", "placeId": "luxor-valley-of-kings", "daysAgo": 15, "text": "The standard ticket covers three tombs. Pick them at the gate, and keep water with you." },
+    { "author": "demo-emily", "placeId": "cairo-egyptian-museum", "daysAgo": 13, "text": "Go straight upstairs first, then do the ground floor once the tour groups move on." }
+  ]
+}

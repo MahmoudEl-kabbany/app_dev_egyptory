@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:egyptory/app.dart';
 import 'package:egyptory/core/services/local_cache.dart';
+import 'package:egyptory/features/matching/widgets/taste_sheet.dart';
 import 'package:egyptory/features/notifications/notification_service.dart';
 import 'package:egyptory/l10n/app_localizations.dart';
 import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';
@@ -47,22 +48,58 @@ void main() {
     await tester.tap(find.widgetWithText(OutlinedButton, 'Join a trip'));
     await tester.pumpAndSettle();
 
+    // No tastes saved yet: "What do you love?" opens before anything is scored.
+    expect(find.text('WHAT DO YOU LOVE?'), findsOneWidget);
+    for (final id in ['street-food', 'bazaars', 'night']) {
+      final tile = find.byKey(ValueKey('taste_$id'));
+      await tester.scrollUntilVisible(
+        tile,
+        200,
+        scrollable: find.descendant(of: find.byType(TasteSheet), matching: find.byType(Scrollable)).first,
+      );
+      await tester.ensureVisible(tile);
+      await tester.pumpAndSettle();
+      await tester.tap(tile);
+      await tester.pumpAndSettle();
+    }
+    await tester.tap(find.byKey(const ValueKey('tasteShow')));
+    await tester.pumpAndSettle();
+
     expect(find.text('Old Cairo food walk'), findsOneWidget);
     expect(find.textContaining('1 of 4 joined'), findsOneWidget);
+    expect(find.text('Street food · Bazaars · Night outings'), findsOneWidget);
+    // Gemini isn't reachable in tests: the stub score (1 of 3 tastes shared).
+    expect(find.text('33% match'), findsOneWidget);
 
+    // Request to join no longer asks for tastes: it sends the score shown.
     await tester.tap(find.text('Request to join'));
     await tester.pumpAndSettle();
-    // no tastes saved yet: the picker opens first
-    final sheet = find.byType(BottomSheet);
-    await tester.tap(find.descendant(of: sheet, matching: find.text('Street food')));
-    await tester.tap(find.descendant(of: sheet, matching: find.text('Save')));
-    await tester.pumpAndSettle();
+    expect(find.byType(BottomSheet), findsNothing);
 
     final req = (await f.doc('trips/t1/joinRequests/bob').get()).data()!;
     expect(req['status'], 'pending');
-    expect(req['tastes'], ['street-food']);
-    expect(req['matchScore'], 1.0);
+    expect(req['tastes'], ['street-food', 'bazaars', 'night']);
+    expect(req['matchScore'], closeTo(1 / 3, 1e-9));
     expect(find.text('Cancel request'), findsOneWidget);
+  });
+
+  testWidgets('Not now: plans without scores, and a request without a score', (tester) async {
+    final f = await seed();
+    await pumpApp(tester, f, 'bob');
+    await tester.tap(find.widgetWithText(OutlinedButton, 'Join a trip'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('tasteNotNow')));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Old Cairo food walk'), findsOneWidget);
+    expect(find.textContaining('% match'), findsNothing);
+    expect(find.byKey(const ValueKey('joinPickTastes')), findsOneWidget);
+
+    await tester.tap(find.text('Request to join'));
+    await tester.pumpAndSettle();
+    final req = (await f.doc('trips/t1/joinRequests/bob').get()).data()!;
+    expect(req['matchScore'], isNull);
+    expect(req['tastes'], isEmpty);
   });
 
   testWidgets('the organizer accepts a request and the requester becomes a member', (tester) async {

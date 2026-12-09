@@ -1281,6 +1281,49 @@ class AppLocalizationsEn extends AppLocalizations {
   String get snap_step3 => 'Listen in English or Arabic';
 
   @override
+  String get matching_tasteKicker => 'Your personal match';
+
+  @override
+  String get matching_tasteTitle => 'What do you love?';
+
+  @override
+  String matching_tasteSubtitle(String city) {
+    return 'Pick 3 or more. We\'ll rank $city\'s public plans by how well they fit you.';
+  }
+
+  @override
+  String matching_tasteCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count picked',
+      one: '1 picked',
+      zero: 'Nothing picked yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String matching_tastePickMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Pick $count more',
+      one: 'Pick 1 more',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get matching_tasteShow => 'Show my matches';
+
+  @override
+  String get matching_tasteNotNow => 'Not now';
+
+  @override
+  String get matching_ranking => 'Finding your best matches…';
+
+  @override
   String get snap_identifying => 'Looking at your photo…';
 
   @override
