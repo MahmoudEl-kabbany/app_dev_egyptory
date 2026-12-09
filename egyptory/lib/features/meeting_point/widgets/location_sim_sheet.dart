@@ -11,7 +11,7 @@ import '../../../core/widgets/widgets.dart';
 
 /// Demo-location controls (proposal 5D): switch between real GPS and a
 /// simulated position, teleport to a preset, or walk to a point. Used by the
-/// [LocationChip] sheet and by Settings → Developer tools.
+/// [LocationChip] sheet and the debug Developer tools screen.
 class LocationSimControls extends StatelessWidget {
   const LocationSimControls({super.key, this.walkTarget});
 

@@ -67,7 +67,8 @@ service cloud.firestore {
       allow read: if isSelf(userId);
       allow create: if isSelf(userId) && incoming().role in ['traveler', 'restaurantOwner'];
       // Role can't be changed by the client after creation (use the setRole function).
-      allow update: if isSelf(userId) && !changedKeys().hasAny(['role']);
+      allow update: if isSelf(userId) && !changedKeys().hasAny(['role'])
+        && (!changedKeys().hasAny(['isPremium']) || onlyChanges(['isPremium']));
       allow delete: if false;
     }
 
@@ -113,7 +114,8 @@ service cloud.firestore {
       allow create: if signedIn()
         && incoming().organizerId == uid()
         && incoming().memberIds == [uid()]
-        && incoming().status == 'planning';
+        && incoming().status == 'planning'
+        && (!incoming().keys().hasAny(['isFamilyTrip']) || incoming().isFamilyTrip is bool);
 
       allow update: if signedIn() && (
         // Organizer: full control (lock, visibility, limits, accept members...)
@@ -136,7 +138,7 @@ service cloud.firestore {
         || (onlyChanges(['memberIds'])
             && incoming().memberIds.toSet().difference(existing().memberIds.toSet()) == [uid()].toSet()
             && existsAfter(/databases/$(database)/documents/trips/$(tripId)/members/$(uid())))
-      );
+      ) && (!changedKeys().hasAny(['isFamilyTrip']) || (isOrganizer(tripId) && incoming().isFamilyTrip is bool));
 
       allow delete: if signedIn() && existing().organizerId == uid();
 
@@ -191,7 +193,9 @@ service cloud.firestore {
           && incoming().status == 'pending';
         allow update: if (isOrganizer(tripId)
                 && onlyChanges(['status', 'decidedAt'])
-                && incoming().status in ['accepted', 'rejected'])
+                && incoming().status in ['accepted', 'rejected']
+                && (incoming().status != 'accepted'
+                  || !blockedEitherWay(requesterId, trip(tripId).organizerId)))
           || (isSelf(requesterId) && onlyChanges(['status']) && incoming().status == 'cancelled');
         allow delete: if isSelf(requesterId);
       }
@@ -265,24 +269,45 @@ service cloud.firestore {
 
     match /restaurants/{restaurantId} {
       allow read: if signedIn();
-      allow create: if isRestaurantOwner() && incoming().ownerId == uid();
+      allow create: if isRestaurantOwner()
+        && incoming().ownerId == uid()
+        && incoming().placeId == 'restaurant-' + restaurantId
+        && !incoming().keys().hasAny([
+          'featuredUntil', 'featuredSlots', 'featuredForFamilyTrips',
+          'plansThisWeek', 'plansThisWeekWeek', 'pageTaps', 'ratingAvg',
+          'pendingFeaturingRequestId', 'activeFeaturingRequestId'
+        ]);
       allow update: if signedIn() && existing().ownerId == uid()
-        && !changedKeys().hasAny(['ownerId', 'featuredUntil', 'featuredSlots', 'plansThisWeek', 'pageTaps', 'ratingAvg']);
+        && !changedKeys().hasAny([
+          'ownerId', 'placeId', 'featuredUntil', 'featuredSlots', 'featuredForFamilyTrips',
+          'plansThisWeek', 'plansThisWeekWeek', 'pageTaps', 'ratingAvg',
+          'pendingFeaturingRequestId', 'activeFeaturingRequestId'
+        ]);
       allow delete: if false;
 
       match /featuringRequests/{requestId} {
         allow read: if signedIn() && get(/databases/$(database)/documents/restaurants/$(restaurantId)).data.ownerId == uid();
-        allow create: if signedIn()
-          && get(/databases/$(database)/documents/restaurants/$(restaurantId)).data.ownerId == uid()
-          && incoming().ownerId == uid()
-          && incoming().status == 'pending';
+        allow create: if false; // created transactionally by requestFeaturing callable
         allow update, delete: if false; // approved by a Cloud Function / console
       }
+    }
+
+    match /restaurantPlanMarkers/{markerId} {
+      allow read, write: if false;
+    }
+
+    match /restaurantPageTapMarkers/{markerId} {
+      allow read, write: if false;
     }
 
     match /reports/{reportId} {
       allow create: if signedIn()
         && incoming().reporterId == uid()
+        && incoming().targetType in ['user', 'photo', 'review', 'tip']
+        && incoming().targetId is string
+        && incoming().reason is string
+        && incoming().reason.size() > 0
+        && incoming().reason.size() <= 100
         && reportId == uid() + '_' + incoming().targetId;
       allow read, update, delete: if false;
     }
@@ -292,8 +317,15 @@ service cloud.firestore {
       allow list: if signedIn() && existing().blockerId == uid();
       allow create: if signedIn()
         && incoming().blockerId == uid()
+        && incoming().blockedId is string
+        && incoming().blockedId != uid()
         && blockId == uid() + '_' + incoming().blockedId;
       allow delete: if signedIn() && existing().blockerId == uid();
+    }
+
+    // Internal idempotency records, written only by the Admin SDK trigger.
+    match /moderationEvents/{eventId} {
+      allow read, write: if false;
     }
 
     // =========================================================================

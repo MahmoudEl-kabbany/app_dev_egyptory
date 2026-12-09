@@ -2,9 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../../core/models/models.dart';
+import '../../../core/state/session_state.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../explore/data/places_repository.dart';
+import '../../safety/widgets/report_flow.dart';
 import '../data/review_repository.dart';
 import 'review_composer.dart';
 
@@ -65,6 +67,17 @@ class _PlaceTipsTabState extends State<PlaceTipsTab> {
                         InitialsAvatar(tip.authorName),
                         const SizedBox(width: AppSpacing.sm),
                         Expanded(child: Text(tip.authorName)),
+                        if (context.read<SessionState>().uid case final String uid when uid != tip.authorId)
+                          IconButton(
+                            tooltip: context.l10n.safety_report,
+                            icon: const Icon(Icons.flag_outlined),
+                            onPressed: () => showReportFlow(
+                              context,
+                              reporterUid: uid,
+                              targetType: ReportTargetType.tip,
+                              targetId: tip.id,
+                            ),
+                          ),
                         if (tip.isLocal)
                           FutureBuilder(
                             future: _city,

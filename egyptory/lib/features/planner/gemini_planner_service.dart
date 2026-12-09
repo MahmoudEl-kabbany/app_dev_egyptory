@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show debugPrint;
 import 'package:latlong2/latlong.dart';
 
 import '../../core/firestore/converters.dart';
@@ -65,15 +66,16 @@ class PlanDebug {
   final String? prompt;
 
   /// Minutes on the road (walking and taxi) between the stops.
-  int get totalTravelMin => scheduled.fold(0, (sum, s) => sum + s.travelMinFromPrev);
+  int get totalTravelMin =>
+      scheduled.fold(0, (sum, s) => sum + s.travelMinFromPrev);
 
   /// Minutes of outdoor visits that fall inside the hot hours (11:00-16:00).
   int get totalHotMin => scheduled.fold(0, (sum, s) {
-        if (!s.place.outdoor) return sum;
-        final from = s.startMin > heatStartMinute ? s.startMin : heatStartMinute;
-        final to = s.leaveMin < heatEndMinute ? s.leaveMin : heatEndMinute;
-        return sum + (to > from ? to - from : 0);
-      });
+    if (!s.place.outdoor) return sum;
+    final from = s.startMin > heatStartMinute ? s.startMin : heatStartMinute;
+    final to = s.leaveMin < heatEndMinute ? s.leaveMin : heatEndMinute;
+    return sum + (to > from ? to - from : 0);
+  });
 
   /// The AI reason for each stop (placeId -> one sentence). Also stored as the
   /// first line of each `Stop.note`. Empty when there are none.
@@ -105,13 +107,13 @@ class GeminiPlannerService implements PlannerService {
     this.isPremium,
     Future<List<Restaurant>> Function(String cityId)? restaurants,
     this.reasoner,
-  })  : _picker = picker ?? CodeTastePicker(),
-        _matrix = checkedMatrix != null
-            ? CachingMatrix.checked(checkedMatrix)
-            : matrix != null
-                ? CachingMatrix(matrix)
-                : CachingMatrix.checked(OsrmService().roadDistances),
-        _restaurants = restaurants ?? places.getRestaurantsInCity;
+  }) : _picker = picker ?? CodeTastePicker(),
+       _matrix = checkedMatrix != null
+           ? CachingMatrix.checked(checkedMatrix)
+           : matrix != null
+           ? CachingMatrix(matrix)
+           : CachingMatrix.checked(OsrmService().roadDistances),
+       _restaurants = restaurants ?? places.getRestaurantsInCity;
 
   /// The app's wiring: Gemini through the shared [GeminiClient] (falling back to
   /// the code picker) and OSRM through the shared [OsrmService].
@@ -120,14 +122,16 @@ class GeminiPlannerService implements PlannerService {
     required GeminiClient gemini,
     required OsrmService osrm,
     bool Function()? isPremium,
-  }) =>
-      GeminiPlannerService(
-        places: places,
-        picker: FallbackTastePicker(GeminiTastePicker.withClient(gemini), CodeTastePicker()),
-        checkedMatrix: osrm.roadDistances,
-        isPremium: isPremium,
-        reasoner: StopReasoner.withClient(gemini),
-      );
+  }) => GeminiPlannerService(
+    places: places,
+    picker: FallbackTastePicker(
+      GeminiTastePicker.withClient(gemini),
+      CodeTastePicker(),
+    ),
+    checkedMatrix: osrm.roadDistances,
+    isPremium: isPremium,
+    reasoner: StopReasoner.withClient(gemini),
+  );
 
   final PlacesRepository places;
   final TastePicker _picker;
@@ -135,6 +139,7 @@ class GeminiPlannerService implements PlannerService {
   /// Writes the one-line reasons; null means none are written.
   final StopReasoner? reasoner;
   final CachingMatrix _matrix;
+
   /// Whether the signed-in user is premium (premium users never get featured places).
   final bool Function()? isPremium;
   final Future<List<Restaurant>> Function(String cityId) _restaurants;
@@ -144,12 +149,10 @@ class GeminiPlannerService implements PlannerService {
 
   late final RouteOptimizer _optimizer = RouteOptimizer(matrix: _matrix.call);
   final Map<String, Future<List<Place>>> _cityPlaces = {};
-  final Map<String, Future<Map<String, List<MealSlot>>>> _slots = {};
 
   /// Forget the cached places and distances (after a re-seed).
   void clearCache() {
     _cityPlaces.clear();
-    _slots.clear();
     _matrix.clear();
   }
 
@@ -163,8 +166,9 @@ class GeminiPlannerService implements PlannerService {
   }
 
   @override
-  ({List<String> merged, List<String> conflicts}) mergeTastes(List<List<String>> memberTastes) =>
-      mergeMemberTastes(memberTastes);
+  ({List<String> merged, List<String> conflicts}) mergeTastes(
+    List<List<String>> memberTastes,
+  ) => mergeMemberTastes(memberTastes);
 
   /// [generatePlan] with everything the debug screen shows. Never throws.
   Future<PlanDebug> generateDetailed(PlanRequest request) async {
@@ -183,18 +187,52 @@ class GeminiPlannerService implements PlannerService {
     final trip = r.trip;
     final cityPlaces = await _loadPlaces(trip.cityId);
     if (cityPlaces.isEmpty) return const PlanDebug();
+    List<Restaurant> restaurantRows;
+    try {
+      restaurantRows = await _restaurants(trip.cityId);
+    } catch (error) {
+      debugPrint(
+        'Planner: featured campaign lookup failed; skipping featured places: $error',
+      );
+      restaurantRows = const [];
+    }
+    final activeRestaurants = restaurantRows
+        .where((restaurant) => restaurant.isFeaturedNow)
+        .toList();
+    final activePlaceIds = activeRestaurants
+        .map((restaurant) => restaurant.placeId)
+        .toSet();
+    final currentPlaces = [
+      for (final place in cityPlaces)
+        if (!place.featured || activePlaceIds.contains(place.id))
+          _copyFeatured(place, activePlaceIds.contains(place.id)),
+    ];
 
     // Tastes: the members' (merged), else what the trip already holds.
-    final merged = mergeMemberTastes(r.memberTastes.isEmpty ? [trip.mergedTastes] : r.memberTastes);
+    final merged = mergeMemberTastes(
+      r.memberTastes.isEmpty ? [trip.mergedTastes] : r.memberTastes,
+    );
     final tastes = merged.merged.isNotEmpty ? merged.merged : trip.mergedTastes;
 
     // Premium trips and premium users never get featured places.
     final noFeatured = trip.noFeatured || _premium();
-    final usable = noFeatured ? [for (final p in cityPlaces) if (!p.featured) p] : cityPlaces;
+    // Featured places are inserted only by the trusted fit/audience rule
+    // below; they are never offered as ordinary picker candidates.
+    final usable = [
+      for (final p in currentPlaces)
+        if (!p.featured) p,
+    ];
 
-    final day = DateTime(trip.startDate.year, trip.startDate.month, trip.startDate.day + r.dayIndex);
+    final day = DateTime(
+      trip.startDate.year,
+      trip.startDate.month,
+      trip.startDate.day + r.dayIndex,
+    );
     final after = r.startAfter;
-    final avoid = {...r.avoidPlaceIds, if (after != null) after.placeId}.toList();
+    final avoid = {
+      ...r.avoidPlaceIds,
+      if (after != null) after.placeId,
+    }.toList();
 
     final candidates = buildCandidates(
       cityPlaces: usable,
@@ -205,21 +243,32 @@ class GeminiPlannerService implements PlannerService {
     );
     if (candidates.isEmpty) return const PlanDebug();
 
-    final pick = await picker.pickWithSource(PickRequest(
-      candidates: candidates,
-      mergedTastes: tastes,
-      conflicts: merged.conflicts,
-      pace: trip.pace,
-    ));
+    final pick = await picker.pickWithSource(
+      PickRequest(
+        candidates: candidates,
+        mergedTastes: tastes,
+        conflicts: merged.conflicts,
+        pace: trip.pace,
+      ),
+    );
     final byId = {for (final c in candidates) c.place.id: c.place};
     final picked = [for (final id in pick.ids) ?byId[id]];
     if (picked.isEmpty) {
-      return PlanDebug(source: pick.source, fallbackReason: pick.fallbackReason, candidatesSent: candidates.length, prompt: pick.prompt);
+      return PlanDebug(
+        source: pick.source,
+        fallbackReason: pick.fallbackReason,
+        candidatesSent: candidates.length,
+        prompt: pick.prompt,
+      );
     }
 
     // "Rebuild from here": start where the kept stop ends, from where it is.
-    final startMinute = after == null ? defaultStartMinute : (_minutes(after.startTime) ?? defaultStartMinute) + after.durationMin;
-    final anchor = after == null ? null : cityPlaces.where((p) => p.id == after.placeId).firstOrNull;
+    final startMinute = after == null
+        ? defaultStartMinute
+        : (_minutes(after.startTime) ?? defaultStartMinute) + after.durationMin;
+    final anchor = after == null
+        ? null
+        : cityPlaces.where((p) => p.id == after.placeId).firstOrNull;
     final startPoint = anchor == null ? null : latLngFromGeo(anchor.location);
 
     var route = await _optimizer.optimize(
@@ -238,7 +287,10 @@ class GeminiPlannerService implements PlannerService {
         optimizer: _optimizer,
         route: route,
         picked: picked,
-        featuredRestaurants: [for (final p in cityPlaces) if (p.type == PlaceType.restaurant && p.featured) p],
+        featuredRestaurants: [
+          for (final p in currentPlaces)
+            if (p.type == PlaceType.restaurant && p.featured) p,
+        ],
         mergedTastes: tastes,
         noFeatured: noFeatured,
         isPremium: false, // already folded into noFeatured above
@@ -246,7 +298,16 @@ class GeminiPlannerService implements PlannerService {
         pace: trip.pace,
         startMinute: startMinute,
         startPoint: startPoint,
-        featuredSlots: await _featuredSlots(trip.cityId),
+        featuredSlots: {
+          for (final restaurant in activeRestaurants)
+            restaurant.placeId: restaurant.featuredSlots,
+        },
+        familyTripEligiblePlaceIds: {
+          for (final restaurant in activeRestaurants)
+            if (!restaurant.featuredForFamilyTrips ||
+                (restaurant.familyFriendly && trip.isFamilyTrip))
+              restaurant.placeId,
+        },
       );
       route = outcome.route;
       featured = outcome.inserted;
@@ -255,7 +316,13 @@ class GeminiPlannerService implements PlannerService {
 
     final firstOrder = after == null ? 0 : after.order + 1;
     var stops = [
-      for (var i = 0; i < route.stops.length; i++) _toStop(route.stops[i], r.dayIndex, firstOrder + i, hasPrev: i > 0 || after != null),
+      for (var i = 0; i < route.stops.length; i++)
+        _toStop(
+          route.stops[i],
+          r.dayIndex,
+          firstOrder + i,
+          hasPrev: i > 0 || after != null,
+        ),
     ];
     // One extra Gemini call for a reason per stop, only when Gemini made the picks.
     var reasons = const <String, String>{};
@@ -267,10 +334,19 @@ class GeminiPlannerService implements PlannerService {
       } else if (pick.source != PickSource.gemini) {
         reasonsFailure = 'skipped: the code picker chose the places (Gemini was forced off or failed)';
       } else {
-        final result = await writer.explain(stops: route.stops, tastes: tastes, conflicts: merged.conflicts);
+        final result = await writer.explain(
+          stops: route.stops,
+          tastes: tastes,
+          conflicts: merged.conflicts,
+        );
         if (result.hasReasons) {
           reasons = result.reasons;
-          stops = [for (final s in stops) reasons.containsKey(s.placeId) ? attachReason(s, reasons[s.placeId]!) : s];
+          stops = [
+            for (final s in stops)
+              reasons.containsKey(s.placeId)
+                  ? attachReason(s, reasons[s.placeId]!)
+                  : s,
+          ];
         } else {
           reasonsFailure = result.failure;
         }
@@ -295,11 +371,13 @@ class GeminiPlannerService implements PlannerService {
     );
   }
 
-  static Stop _toStop(ScheduledStop s, int dayIndex, int order, {required bool hasPrev}) {
-    final notes = [
-      ?s.note,
-      if (s.waitMin > 0) 'Wait ~${s.waitMin} min',
-    ];
+  static Stop _toStop(
+    ScheduledStop s,
+    int dayIndex,
+    int order, {
+    required bool hasPrev,
+  }) {
+    final notes = [?s.note, if (s.waitMin > 0) 'Wait ~${s.waitMin} min'];
     return Stop(
       id: '',
       dayIndex: dayIndex,
@@ -335,25 +413,34 @@ class GeminiPlannerService implements PlannerService {
     if (_centers.containsKey(cityId)) return _centers[cityId];
     try {
       final city = await places.getCity(cityId);
-      return _centers[cityId] = city == null ? null : latLngFromGeo(city.center);
+      return _centers[cityId] = city == null
+          ? null
+          : latLngFromGeo(city.center);
     } catch (_) {
       return null; // not remembered: try again next time
     }
   }
 
-  /// placeId -> the meals its restaurant is featured for. Unreadable gives an
-  /// empty map, which the rule reads as "lunch and dinner".
-  Future<Map<String, List<MealSlot>>> _featuredSlots(String cityId) {
-    return _slots[cityId] ??= () async {
-      try {
-        final docs = await _restaurants(cityId);
-        return {for (final r in docs) r.placeId: r.featuredSlots};
-      } catch (_) {
-        _slots.remove(cityId);
-        return <String, List<MealSlot>>{};
-      }
-    }();
-  }
+  static Place _copyFeatured(Place place, bool featured) => Place(
+    id: place.id,
+    cityId: place.cityId,
+    nameEn: place.nameEn,
+    nameAr: place.nameAr,
+    type: place.type,
+    eras: place.eras,
+    tags: place.tags,
+    location: place.location,
+    hours: place.hours,
+    avgVisitMin: place.avgVisitMin,
+    outdoor: place.outdoor,
+    ratingAvg: place.ratingAvg,
+    ratingCount: place.ratingCount,
+    restaurantId: place.restaurantId,
+    featured: featured,
+    imageUrl: place.imageUrl,
+    descriptionEn: place.descriptionEn,
+    descriptionAr: place.descriptionAr,
+  );
 
   bool _premium() {
     try {

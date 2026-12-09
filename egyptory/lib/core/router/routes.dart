@@ -52,6 +52,7 @@ abstract final class AppRoutes {
   static const profileEdit = '/profile/edit';
   static const profilePrivacy = '/profile/privacy';
   static const settings = '/profile/settings';
+  static const profileBlocked = '/profile/blocked';
   static String userProfile(String uid) => '/profile/user/$uid';
 
   // ---- Restaurant owner shell (Magdy) ---------------------------------------

@@ -296,6 +296,72 @@ abstract class AppLocalizations {
   /// **'Your session expired. Sign in again to finish setting up your profile.'**
   String get auth_sessionExpired;
 
+  /// No description provided for @auth_forgotPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot password?'**
+  String get auth_forgotPassword;
+
+  /// No description provided for @auth_resetEmailRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your email address first.'**
+  String get auth_resetEmailRequired;
+
+  /// No description provided for @auth_resetSent.
+  ///
+  /// In en, this message translates to:
+  /// **'If an account exists for that email, a password reset link is on its way.'**
+  String get auth_resetSent;
+
+  /// No description provided for @auth_errInvalidCredentials.
+  ///
+  /// In en, this message translates to:
+  /// **'That email and password don\'t match.'**
+  String get auth_errInvalidCredentials;
+
+  /// No description provided for @auth_errInvalidEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email address.'**
+  String get auth_errInvalidEmail;
+
+  /// No description provided for @auth_errEmailInUse.
+  ///
+  /// In en, this message translates to:
+  /// **'An account already uses that email. Try signing in instead.'**
+  String get auth_errEmailInUse;
+
+  /// No description provided for @auth_errWeakPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a stronger password and try again.'**
+  String get auth_errWeakPassword;
+
+  /// No description provided for @auth_errUserDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'This account is disabled. Contact support for help.'**
+  String get auth_errUserDisabled;
+
+  /// No description provided for @auth_errTooManyRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many attempts. Wait a moment and try again.'**
+  String get auth_errTooManyRequests;
+
+  /// No description provided for @auth_errNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t reach the sign-in service. Check your connection and try again.'**
+  String get auth_errNetwork;
+
+  /// No description provided for @auth_errGeneric.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t complete that request. Please try again.'**
+  String get auth_errGeneric;
+
   /// No description provided for @auth_signUp.
   ///
   /// In en, this message translates to:
@@ -512,6 +578,150 @@ abstract class AppLocalizations {
   /// **'Clear selection'**
   String get profile_clear;
 
+  /// No description provided for @profile_publicTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Traveler profile'**
+  String get profile_publicTitle;
+
+  /// No description provided for @profile_notFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This profile is not available.'**
+  String get profile_notFound;
+
+  /// No description provided for @profile_plansJoined.
+  ///
+  /// In en, this message translates to:
+  /// **'plans joined'**
+  String get profile_plansJoined;
+
+  /// No description provided for @profile_tripMateRating.
+  ///
+  /// In en, this message translates to:
+  /// **'trip-mate rating'**
+  String get profile_tripMateRating;
+
+  /// No description provided for @profile_citiesExplored.
+  ///
+  /// In en, this message translates to:
+  /// **'cities explored'**
+  String get profile_citiesExplored;
+
+  /// No description provided for @profile_recentReviews.
+  ///
+  /// In en, this message translates to:
+  /// **'From trip mates'**
+  String get profile_recentReviews;
+
+  /// No description provided for @profile_noReviews.
+  ///
+  /// In en, this message translates to:
+  /// **'No trip-mate reviews yet.'**
+  String get profile_noReviews;
+
+  /// No description provided for @profile_blockUser.
+  ///
+  /// In en, this message translates to:
+  /// **'Block'**
+  String get profile_blockUser;
+
+  /// No description provided for @profile_unblockUser.
+  ///
+  /// In en, this message translates to:
+  /// **'Unblock'**
+  String get profile_unblockUser;
+
+  /// No description provided for @profile_blockConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Block this traveler? They won\'t be able to request to join your public trips.'**
+  String get profile_blockConfirm;
+
+  /// No description provided for @profile_unblockConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Unblock this traveler?'**
+  String get profile_unblockConfirm;
+
+  /// No description provided for @profile_blockedUsers.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocked travelers'**
+  String get profile_blockedUsers;
+
+  /// No description provided for @profile_noBlockedUsers.
+  ///
+  /// In en, this message translates to:
+  /// **'You haven\'t blocked anyone.'**
+  String get profile_noBlockedUsers;
+
+  /// No description provided for @profile_blocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Traveler blocked.'**
+  String get profile_blocked;
+
+  /// No description provided for @profile_unblocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Traveler unblocked.'**
+  String get profile_unblocked;
+
+  /// No description provided for @profile_safetyActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile safety actions'**
+  String get profile_safetyActions;
+
+  /// No description provided for @profile_premiumTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium demo access'**
+  String get profile_premiumTitle;
+
+  /// No description provided for @profile_premiumHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide featured places from your generated plans.'**
+  String get profile_premiumHelp;
+
+  /// No description provided for @safety_report.
+  ///
+  /// In en, this message translates to:
+  /// **'Report'**
+  String get safety_report;
+
+  /// No description provided for @safety_reportReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Why are you reporting this?'**
+  String get safety_reportReason;
+
+  /// No description provided for @safety_reasonInappropriate.
+  ///
+  /// In en, this message translates to:
+  /// **'Inappropriate'**
+  String get safety_reasonInappropriate;
+
+  /// No description provided for @safety_reasonPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Shows me without my consent'**
+  String get safety_reasonPrivacy;
+
+  /// No description provided for @safety_reasonSpam.
+  ///
+  /// In en, this message translates to:
+  /// **'Spam or unrelated'**
+  String get safety_reasonSpam;
+
+  /// No description provided for @safety_reported.
+  ///
+  /// In en, this message translates to:
+  /// **'Thanks, we\'ll review it.'**
+  String get safety_reported;
+
   /// No description provided for @settings_title.
   ///
   /// In en, this message translates to:
@@ -535,6 +745,324 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'English'**
   String get settings_english;
+
+  /// No description provided for @owner_listingCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Add restaurant'**
+  String get owner_listingCreate;
+
+  /// No description provided for @owner_listingSelect.
+  ///
+  /// In en, this message translates to:
+  /// **'Restaurant'**
+  String get owner_listingSelect;
+
+  /// No description provided for @owner_listingCity.
+  ///
+  /// In en, this message translates to:
+  /// **'City'**
+  String get owner_listingCity;
+
+  /// No description provided for @owner_listingNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a restaurant name.'**
+  String get owner_listingNameRequired;
+
+  /// No description provided for @owner_listingIdentity.
+  ///
+  /// In en, this message translates to:
+  /// **'Identity'**
+  String get owner_listingIdentity;
+
+  /// No description provided for @owner_listingNameEn.
+  ///
+  /// In en, this message translates to:
+  /// **'English display name'**
+  String get owner_listingNameEn;
+
+  /// No description provided for @owner_listingNameAr.
+  ///
+  /// In en, this message translates to:
+  /// **'Arabic place name'**
+  String get owner_listingNameAr;
+
+  /// No description provided for @owner_listingCuisine.
+  ///
+  /// In en, this message translates to:
+  /// **'Cuisine'**
+  String get owner_listingCuisine;
+
+  /// No description provided for @owner_listingPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get owner_listingPhone;
+
+  /// No description provided for @owner_listingLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get owner_listingLocation;
+
+  /// No description provided for @owner_listingChooseLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose location on map'**
+  String get owner_listingChooseLocation;
+
+  /// No description provided for @owner_listingDragPin.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag pin to choose the restaurant location'**
+  String get owner_listingDragPin;
+
+  /// No description provided for @owner_listingConfirmLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Use this location'**
+  String get owner_listingConfirmLocation;
+
+  /// No description provided for @owner_listingHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening hours'**
+  String get owner_listingHours;
+
+  /// No description provided for @owner_listingClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get owner_listingClosed;
+
+  /// No description provided for @owner_listingOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get owner_listingOpen;
+
+  /// No description provided for @owner_listingClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get owner_listingClose;
+
+  /// No description provided for @owner_listingPlannerDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Planner details'**
+  String get owner_listingPlannerDetails;
+
+  /// No description provided for @owner_listingVisitDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Visit duration (minutes)'**
+  String get owner_listingVisitDuration;
+
+  /// No description provided for @owner_listingOutdoor.
+  ///
+  /// In en, this message translates to:
+  /// **'Outdoor seating'**
+  String get owner_listingOutdoor;
+
+  /// No description provided for @owner_listingFamilyFriendly.
+  ///
+  /// In en, this message translates to:
+  /// **'Family-friendly'**
+  String get owner_listingFamilyFriendly;
+
+  /// No description provided for @owner_listingTags.
+  ///
+  /// In en, this message translates to:
+  /// **'Cuisine and experience tags'**
+  String get owner_listingTags;
+
+  /// No description provided for @owner_listingDescriptionEn.
+  ///
+  /// In en, this message translates to:
+  /// **'Description (English)'**
+  String get owner_listingDescriptionEn;
+
+  /// No description provided for @owner_listingDescriptionAr.
+  ///
+  /// In en, this message translates to:
+  /// **'Description (Arabic content)'**
+  String get owner_listingDescriptionAr;
+
+  /// No description provided for @owner_listingLocationRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a location on the map.'**
+  String get owner_listingLocationRequired;
+
+  /// No description provided for @owner_listingHoursRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Add at least one valid opening window.'**
+  String get owner_listingHoursRequired;
+
+  /// No description provided for @owner_listingSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Restaurant listing saved.'**
+  String get owner_listingSaved;
+
+  /// No description provided for @owner_listingLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load your restaurant listings.'**
+  String get owner_listingLoadError;
+
+  /// No description provided for @owner_listingNoRestaurants.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a restaurant to create its planner listing.'**
+  String get owner_listingNoRestaurants;
+
+  /// No description provided for @owner_reviewsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No visible restaurant reviews yet.'**
+  String get owner_reviewsEmpty;
+
+  /// No description provided for @owner_reviewsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Guest reviews'**
+  String get owner_reviewsTitle;
+
+  /// No description provided for @owner_featuredTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Get featured'**
+  String get owner_featuredTitle;
+
+  /// No description provided for @owner_featuredPlans.
+  ///
+  /// In en, this message translates to:
+  /// **'Plans this week'**
+  String get owner_featuredPlans;
+
+  /// No description provided for @owner_featuredPageTaps.
+  ///
+  /// In en, this message translates to:
+  /// **'Page taps'**
+  String get owner_featuredPageTaps;
+
+  /// No description provided for @owner_featuredRating.
+  ///
+  /// In en, this message translates to:
+  /// **'Guest rating'**
+  String get owner_featuredRating;
+
+  /// No description provided for @owner_featuredPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Campaign length'**
+  String get owner_featuredPeriod;
+
+  /// No description provided for @owner_featuredWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'1 week'**
+  String get owner_featuredWeek;
+
+  /// No description provided for @owner_featuredMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'1 month'**
+  String get owner_featuredMonth;
+
+  /// No description provided for @owner_featuredThreeMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'3 months'**
+  String get owner_featuredThreeMonths;
+
+  /// No description provided for @owner_featuredSlots.
+  ///
+  /// In en, this message translates to:
+  /// **'Meal times'**
+  String get owner_featuredSlots;
+
+  /// No description provided for @owner_featuredLunch.
+  ///
+  /// In en, this message translates to:
+  /// **'Lunch'**
+  String get owner_featuredLunch;
+
+  /// No description provided for @owner_featuredDinner.
+  ///
+  /// In en, this message translates to:
+  /// **'Dinner'**
+  String get owner_featuredDinner;
+
+  /// No description provided for @owner_featuredFamilyTrips.
+  ///
+  /// In en, this message translates to:
+  /// **'Family trips'**
+  String get owner_featuredFamilyTrips;
+
+  /// No description provided for @owner_featuredActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Campaign active'**
+  String get owner_featuredActive;
+
+  /// No description provided for @owner_featuredPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Request pending'**
+  String get owner_featuredPending;
+
+  /// No description provided for @owner_featuredExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Campaign expired'**
+  String get owner_featuredExpired;
+
+  /// No description provided for @owner_featuredRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Request featuring'**
+  String get owner_featuredRequest;
+
+  /// No description provided for @owner_featuredNoRestaurant.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a restaurant listing before requesting featuring.'**
+  String get owner_featuredNoRestaurant;
+
+  /// No description provided for @owner_featuredCallout.
+  ///
+  /// In en, this message translates to:
+  /// **'Featured restaurants are considered when they fit the trip route, opening hours, tastes, and campaign audience. Premium plans exclude featured places.'**
+  String get owner_featuredCallout;
+
+  /// No description provided for @owner_featuredRequestSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Featuring request sent for approval.'**
+  String get owner_featuredRequestSent;
+
+  /// No description provided for @owner_featuredRequestFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The featuring request couldn\'t be sent.'**
+  String get owner_featuredRequestFailed;
+
+  /// No description provided for @owner_featuredSelectSlot.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose lunch or dinner.'**
+  String get owner_featuredSelectSlot;
+
+  /// No description provided for @trips_familyTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'Family trip'**
+  String get trips_familyTrip;
 
   /// No description provided for @trips_title.
   ///

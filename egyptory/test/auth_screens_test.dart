@@ -30,6 +30,7 @@ class RecordingAuthRepository extends AuthRepository {
 
   final calls = <String>[];
   FirebaseAuthException? failWith;
+  FirebaseAuthException? resetFailWith;
 
   @override
   Future<UserCredential> signIn(String email, String password) {
@@ -43,6 +44,13 @@ class RecordingAuthRepository extends AuthRepository {
     calls.add('signUp($email|$password)');
     if (failWith != null) return Future.error(failWith!);
     return super.signUp(email, password);
+  }
+
+  @override
+  Future<void> sendPasswordReset(String email) {
+    calls.add('sendPasswordReset($email)');
+    if (resetFailWith != null) return Future.error(resetFailWith!);
+    return Future.value();
   }
 }
 
@@ -109,19 +117,21 @@ void main() {
       ],
     );
     addTearDown(router.dispose);
-    await tester.pumpWidget(MultiProvider(
-      providers: [
-        ChangeNotifierProvider<SettingsState>(create: (_) => SettingsState()),
-        ...?extra,
-      ],
-      child: MaterialApp.router(
-        routerConfig: router,
-        supportedLocales: AppLocalizations.supportedLocales,
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        locale: const Locale('en'),
-        theme: AppTheme.light('en'),
+    await tester.pumpWidget(
+      MultiProvider(
+        providers: [
+          ChangeNotifierProvider<SettingsState>(create: (_) => SettingsState()),
+          ...?extra,
+        ],
+        child: MaterialApp.router(
+          routerConfig: router,
+          supportedLocales: AppLocalizations.supportedLocales,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          locale: const Locale('en'),
+          theme: AppTheme.light('en'),
+        ),
       ),
-    ));
+    );
     await tester.pump();
     return visited;
   }
@@ -130,7 +140,11 @@ void main() {
 
   group('welcome', () {
     testWidgets('shows the copy and sends both buttons to sign-up / sign-in, keeping ?from=', (tester) async {
-      final visited = await pump(tester, const WelcomeScreen(), start: '/start?from=${Uri.encodeComponent('/invite/ABC')}');
+      final visited = await pump(
+        tester,
+        const WelcomeScreen(),
+        start: '/start?from=${Uri.encodeComponent('/invite/ABC')}',
+      );
       expect(find.text('EVERY STONE\nHAS A STORY.'), findsOneWidget);
       expect(find.text('Create account'), findsOneWidget);
       expect(find.text('Sign in'), findsOneWidget);
@@ -151,11 +165,7 @@ void main() {
     testWidgets('onboarding sign-out failures use the shared friendly error', (tester) async {
       final session = _FailingSignOutSession();
       addTearDown(session.dispose);
-      await pump(
-        tester,
-        const OnboardingScreen(),
-        extra: [ChangeNotifierProvider<SessionState>.value(value: session)],
-      );
+      await pump(tester, const OnboardingScreen(), extra: [ChangeNotifierProvider<SessionState>.value(value: session)]);
 
       await tester.tap(find.text('Sign out'));
       await tester.pump();
@@ -168,8 +178,12 @@ void main() {
     late RecordingAuthRepository repo;
     setUp(() => repo = RecordingAuthRepository());
 
-    Future<void> open(WidgetTester tester, {bool signUp = false, String start = '/start'}) =>
-        pump(tester, SignInScreen(isSignUp: signUp), extra: [Provider<AuthRepository>.value(value: repo)], start: start);
+    Future<void> open(WidgetTester tester, {bool signUp = false, String start = '/start'}) => pump(
+      tester,
+      SignInScreen(isSignUp: signUp),
+      extra: [Provider<AuthRepository>.value(value: repo)],
+      start: start,
+    );
 
     testWidgets('empty form still goes straight to the repository, as before', (tester) async {
       await open(tester);
@@ -195,8 +209,33 @@ void main() {
       await tester.tap(find.text('Sign in').last);
       await tester.pump();
       await tester.pump();
-      expect(find.text('The password is wrong.'), findsOneWidget);
+      expect(find.text("That email and password don't match."), findsOneWidget);
+      expect(find.text('The password is wrong.'), findsNothing);
       expect(find.byType(CircularProgressIndicator), findsNothing);
+    });
+
+    testWidgets('forgot password requires an email and sends the trimmed address', (tester) async {
+      await open(tester);
+      await tester.tap(find.text('Forgot password?'));
+      await tester.pumpAndSettle();
+      expect(find.text('Enter your email address first.'), findsOneWidget);
+      expect(repo.calls, isEmpty);
+
+      await tester.enterText(field(0), '  traveler@example.com  ');
+      await tester.tap(find.text('Forgot password?'));
+      await tester.pumpAndSettle();
+      expect(repo.calls, ['sendPasswordReset(traveler@example.com)']);
+      expect(find.text('If an account exists for that email, a password reset link is on its way.'), findsOneWidget);
+    });
+
+    testWidgets('forgot password maps auth failures without showing raw details', (tester) async {
+      repo.resetFailWith = FirebaseAuthException(code: 'user-not-found', message: 'raw firebase detail');
+      await open(tester);
+      await tester.enterText(field(0), 'traveler@example.com');
+      await tester.tap(find.text('Forgot password?'));
+      await tester.pumpAndSettle();
+      expect(find.text('raw firebase detail'), findsNothing);
+      expect(find.text('If an account exists for that email, a password reset link is on its way.'), findsOneWidget);
     });
 
     testWidgets('success calls signIn with the typed values', (tester) async {
@@ -218,16 +257,24 @@ void main() {
 
     testWidgets('the footer link keeps ?from=', (tester) async {
       final from = Uri.encodeComponent('/invite/ABC');
-      final visited = await pump(tester, const SignInScreen(),
-          extra: [Provider<AuthRepository>.value(value: repo)], start: '/start?from=$from');
+      final visited = await pump(
+        tester,
+        const SignInScreen(),
+        extra: [Provider<AuthRepository>.value(value: repo)],
+        start: '/start?from=$from',
+      );
       await tester.tap(find.text('Create account'));
       await tester.pumpAndSettle();
       expect(visited.last, '${AppRoutes.signUp}?from=%2Finvite%2FABC');
     });
 
     testWidgets('the back button returns to welcome, keeping ?from=', (tester) async {
-      final visited = await pump(tester, const SignInScreen(),
-          extra: [Provider<AuthRepository>.value(value: repo)], start: '/start?from=${Uri.encodeComponent('/invite/ABC')}');
+      final visited = await pump(
+        tester,
+        const SignInScreen(),
+        extra: [Provider<AuthRepository>.value(value: repo)],
+        start: '/start?from=${Uri.encodeComponent('/invite/ABC')}',
+      );
       await tester.tap(find.byType(BackCircleButton));
       await tester.pumpAndSettle();
       expect(visited.last, '${AppRoutes.welcome}?from=%2Finvite%2FABC');
@@ -282,7 +329,8 @@ void main() {
         await tester.tap(find.text('Create account').first);
         await tester.pump();
         await tester.pump();
-        expect(find.text('Password is too weak.'), findsOneWidget);
+        expect(find.text('Choose a stronger password and try again.'), findsOneWidget);
+        expect(find.text('Password is too weak.'), findsNothing);
       });
     });
   });
@@ -293,18 +341,25 @@ void main() {
 
     setUp(() {
       firestore = FakeFirebaseFirestore();
-      auth = MockFirebaseAuth(signedIn: true, mockUser: MockUser(uid: 'u1', email: 'a@b.c'));
+      auth = MockFirebaseAuth(
+        signedIn: true,
+        mockUser: MockUser(uid: 'u1', email: 'a@b.c'),
+      );
     });
 
     Future<void> open(WidgetTester tester, {ProfileRepository? profiles, Db? sessionDb}) async {
       final db = Db(firestore);
       final session = SessionState(auth: auth, db: sessionDb ?? db);
       addTearDown(session.dispose);
-      await pump(tester, const OnboardingScreen(), extra: [
-        ChangeNotifierProvider<SessionState>.value(value: session),
-        Provider<ProfileRepository>.value(value: profiles ?? ProfileRepository(db)),
-        Provider<PlacesRepository>.value(value: PlacesRepository(db)),
-      ]);
+      await pump(
+        tester,
+        const OnboardingScreen(),
+        extra: [
+          ChangeNotifierProvider<SessionState>.value(value: session),
+          Provider<ProfileRepository>.value(value: profiles ?? ProfileRepository(db)),
+          Provider<PlacesRepository>.value(value: PlacesRepository(db)),
+        ],
+      );
       await tester.pump();
       await tester.pump();
     }
@@ -317,9 +372,8 @@ void main() {
         await tester.enterText(field(0), 'New draft');
         await tester.tap(find.text('Continue'));
         await tester.pumpAndSettle();
-        await ProfileRepository(server).saveProfile(
-          const AppUser(uid: 'u1', displayName: 'Saved name', role: UserRole.restaurantOwner),
-        );
+        await ProfileRepository(server)
+            .saveProfile(const AppUser(uid: 'u1', displayName: 'Saved name', role: UserRole.restaurantOwner));
         expect(session.status, SessionStatus.needsProfile);
         await tester.ensureVisible(find.text(action));
         await tester.tap(find.text(action));

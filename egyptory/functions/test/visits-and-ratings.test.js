@@ -73,6 +73,26 @@ test('feedback validates targets and retries both accounts without double counti
   assert.equal((await db.collection('reviews').where('authorId','==','alice').where('targetType','==','tripMate').get()).size,1);
 });
 
+test('visible restaurant reviews update restaurant and linked place ratings',async()=>{
+  await db.doc('restaurants/nile-terrace').set({placeId:'luxor-nile-terrace',ratingAvg:0});
+  await db.doc('places/luxor-nile-terrace').set({ratingAvg:0,ratingCount:0});
+  await db.doc('reviews/restaurant-one').set({targetType:'restaurant',targetId:'nile-terrace',rating:4,hidden:false});
+  await db.doc('reviews/restaurant-two').set({targetType:'restaurant',targetId:'nile-terrace',rating:5,hidden:false});
+  await waitFor(()=>db.doc('restaurants/nile-terrace').get(),r=>r.get('ratingAvg')===4.5);
+  let place=await waitFor(()=>db.doc('places/luxor-nile-terrace').get(),p=>p.get('ratingCount')===2);
+  assert.equal(place.get('ratingAvg'),4.5);
+
+  await db.doc('reviews/restaurant-two').update({hidden:true});
+  await waitFor(()=>db.doc('restaurants/nile-terrace').get(),r=>r.get('ratingAvg')===4);
+  place=await waitFor(()=>db.doc('places/luxor-nile-terrace').get(),p=>p.get('ratingCount')===1);
+  assert.equal(place.get('ratingAvg'),4);
+
+  await db.doc('reviews/restaurant-one').delete();
+  await waitFor(()=>db.doc('restaurants/nile-terrace').get(),r=>r.get('ratingAvg')===0);
+  place=await waitFor(()=>db.doc('places/luxor-nile-terrace').get(),p=>p.get('ratingCount')===0);
+  assert.equal(place.get('ratingAvg'),0);
+});
+
 test('check-in radius boundaries and legacy visit migration', async () => {
   const degrees = (meters) => meters / 6371000 * 180 / Math.PI;
   const base = {placeId:'temple',longitude:32.6390,simulated:true};

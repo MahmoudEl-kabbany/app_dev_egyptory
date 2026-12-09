@@ -5,6 +5,7 @@
  * Add a test whenever you change your section of firestore.rules.
  */
 const { test, before, after, beforeEach } = require("node:test");
+const assert = require("node:assert/strict");
 const fs = require("fs");
 const path = require("path");
 const {
@@ -131,9 +132,18 @@ test("joinRequests: blocked users cannot request; organizer decides", async () =
   await createTrip(as("alice"), "alice");
   await seed((db) => setDoc(doc(db, "blocks/alice_mallory"), { blockerId: "alice", blockedId: "mallory" }));
   await assertFails(setDoc(doc(as("mallory"), "trips/t1/joinRequests/mallory"), { requesterId: "mallory", status: "pending" }));
+  await seed((db) => setDoc(doc(db, "blocks/bob_alice"), { blockerId: "bob", blockedId: "alice" }));
+  await assertFails(setDoc(doc(as("bob"), "trips/t1/joinRequests/bob"), { requesterId: "bob", status: "pending" }));
+  await seed((db) => deleteDoc(doc(db, "blocks/bob_alice")));
   await assertSucceeds(setDoc(doc(as("bob"), "trips/t1/joinRequests/bob"), { requesterId: "bob", status: "pending" }));
   await assertFails(updateDoc(doc(as("bob"), "trips/t1/joinRequests/bob"), { status: "accepted" }));
+  await seed((db) => setDoc(doc(db, "blocks/alice_bob"), { blockerId: "alice", blockedId: "bob" }));
+  await assertFails(updateDoc(doc(as("alice"), "trips/t1/joinRequests/bob"), { status: "accepted" }));
+  await seed((db) => deleteDoc(doc(db, "blocks/alice_bob")));
   await assertSucceeds(updateDoc(doc(as("alice"), "trips/t1/joinRequests/bob"), { status: "accepted" }));
+  await assertSucceeds(setDoc(doc(as("charlie"), "trips/t1/joinRequests/charlie"), { requesterId: "charlie", status: "pending" }));
+  await seed((db) => setDoc(doc(db, "blocks/charlie_alice"), { blockerId: "charlie", blockedId: "alice" }));
+  await assertFails(updateDoc(doc(as("alice"), "trips/t1/joinRequests/charlie"), { status: "accepted" }));
 });
 
 test("votes: one per user per stop, only members", async () => {
@@ -242,6 +252,19 @@ test("photos: members upload; visibility decides who reads; only the owner edits
   await assertSucceeds(deleteDoc(doc(as("alice"), "photos/p1")));
 });
 
+test("safety: reports are valid, write-only, and internal moderation markers are private", async () => {
+  const report = { reporterId: "bob", targetType: "user", targetId: "alice", reason: "inappropriate" };
+  await assertSucceeds(setDoc(doc(as("bob"), "reports/bob_alice"), report));
+  await assertFails(getDoc(doc(as("bob"), "reports/bob_alice")));
+  await assertFails(setDoc(doc(as("bob"), "reports/bad"), { ...report, targetType: "trip" }));
+  await assertFails(setDoc(doc(as("bob"), "reports/long"), { ...report, reason: "x".repeat(101) }));
+  await assertFails(setDoc(doc(as("bob"), "moderationEvents/photo_bob_photo"), { targetId: "photo" }));
+  await assertFails(getDoc(doc(as("bob"), "moderationEvents/photo_bob_photo")));
+
+  await assertFails(setDoc(doc(as("bob"), "blocks/bob_bob"), { blockerId: "bob", blockedId: "bob" }));
+  await assertFails(setDoc(doc(as("bob"), "blocks/bob_alice"), { blockerId: "alice", blockedId: "alice" }));
+});
+
 test("trips: organizer can add invite codes for other access levels", async () => {
   await createTrip(as("alice"), "alice");
   await assertSucceeds(setDoc(doc(as("alice"), "inviteCodes/EDIT77"), { tripId: "t1", createdBy: "alice", access: "edit" }));
@@ -254,6 +277,9 @@ test("reviews: require a verified check-in", async () => {
   await assertFails(setDoc(doc(as("bob"), "reviews/r1"), review));
   await seed((db) => setDoc(doc(db, "checkIns/bob_karnak"), { uid: "bob", placeId: "karnak", verified: true }));
   await assertSucceeds(setDoc(doc(as("bob"), "reviews/r1"), review));
+  await seed((db) => setDoc(doc(db, "reviews/hidden"), { authorId: "bob", hidden: true }));
+  await assertFails(getDoc(doc(as("alice"), "reviews/hidden")));
+  await assertSucceeds(getDoc(doc(as("bob"), "reviews/hidden")));
 });
 
 test("tips: the Local badge must match the author's home city", async () => {
@@ -302,4 +328,52 @@ test("tips: reject a mismatched city and hide moderated tips from others", async
   await assertFails(setDoc(doc(as("bob"), "tips/forged"), {authorId: "bob", placeId: "p", cityId: "luxor", text: "x", isLocal: true, hidden: false}));
   await assertFails(getDoc(doc(as("alice"), "tips/hidden")));
   await assertSucceeds(getDoc(doc(as("bob"), "tips/hidden")));
+});
+
+test("premium: only the account owner can change their own entitlement", async () => {
+  await seed(async (db) => {
+    await setDoc(doc(db, "users/alice"), {role: "traveler", isPremium: false, visibility: {age: false}});
+    await setDoc(doc(db, "users/bob"), {role: "traveler", isPremium: false});
+  });
+  await assertSucceeds(updateDoc(doc(as("alice"), "users/alice"), {isPremium: true}));
+  await assertFails(updateDoc(doc(as("bob"), "users/alice"), {isPremium: true}));
+  await assertFails(updateDoc(doc(as("alice"), "users/alice"), {isPremium: false, role: "restaurantOwner"}));
+  assert.equal((await getDoc(doc(as("alice"), "users/alice"))).get("visibility.age"), false);
+});
+
+test("restaurants: owner can create stable listings but cannot forge protected fields", async () => {
+  await seed(async (db) => {
+    await setDoc(doc(db, "users/owner"), {role: "restaurantOwner"});
+    await setDoc(doc(db, "users/traveler"), {role: "traveler"});
+    await setDoc(doc(db, "restaurants/owned"), {
+      ownerId: "owner", placeId: "luxor-nile-terrace", cityId: "luxor", name: "Nile Terrace",
+    });
+  });
+  const listing = {
+    ownerId: "owner", placeId: "restaurant-new-one", cityId: "luxor", name: "Cafe",
+    nameEn: "Cafe", nameAr: "مقهى", avgVisitMin: 75, tags: [], familyFriendly: false,
+  };
+  await assertSucceeds(setDoc(doc(as("owner"), "restaurants/new-one"), listing));
+  await assertFails(setDoc(doc(as("traveler"), "restaurants/other"), {...listing, ownerId: "traveler", placeId: "restaurant-other"}));
+  await assertFails(setDoc(doc(as("owner"), "restaurants/forged"), {...listing, placeId: "restaurant-forged", pageTaps: 500}));
+  await assertFails(updateDoc(doc(as("owner"), "restaurants/owned"), {featuredUntil: new Date()}));
+  await assertFails(updateDoc(doc(as("owner"), "restaurants/owned"), {ownerId: "traveler"}));
+  await assertFails(updateDoc(doc(as("owner"), "restaurants/owned"), {placeId: "restaurant-owned"}));
+  await assertFails(setDoc(doc(as("owner"), "places/restaurant-new-one"), {nameEn: "Client write"}));
+  await assertFails(setDoc(doc(as("owner"), "restaurants/owned/featuringRequests/f1"), {
+    ownerId: "owner", periodDays: 7, slots: ["lunch"], familyTrips: false, status: "pending",
+  }));
+  await assertFails(setDoc(doc(as("owner"), "restaurantPlanMarkers/x"), {tripId: "t"}));
+  await assertFails(setDoc(doc(as("owner"), "restaurantPageTapMarkers/x"), {viewerId: "owner"}));
+});
+
+test("family trip audience belongs to the organizer and is not a premium flag", async () => {
+  await createTrip(as("alice"), "alice");
+  await seed(async (db) => {
+    await updateDoc(doc(db, "trips/t1"), {memberIds: ["alice", "bob"]});
+    await setDoc(doc(db, "trips/t1/members/bob"), {access: "edit", tastes: []});
+  });
+  await assertSucceeds(updateDoc(doc(as("alice"), "trips/t1"), {isFamilyTrip: true}));
+  await assertFails(updateDoc(doc(as("bob"), "trips/t1"), {isFamilyTrip: false}));
+  await assertFails(updateDoc(doc(as("alice"), "trips/t1"), {isFamilyTrip: "premium"}));
 });

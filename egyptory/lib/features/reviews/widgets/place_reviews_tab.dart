@@ -9,6 +9,7 @@ import '../../explore/data/places_repository.dart';
 import '../../passport/data/check_in_service.dart';
 import '../../place/data/review_summary_service.dart';
 import '../../profile/data/profile_codes.dart';
+import '../../safety/widgets/report_flow.dart';
 import '../data/review_repository.dart';
 import 'place_local_tip_preview.dart';
 import 'review_composer.dart';
@@ -111,6 +112,17 @@ class _PlaceReviewsTabState extends State<PlaceReviewsTab> {
                         const SizedBox(width: AppSpacing.sm),
                         Expanded(child: Text(review.authorName)),
                         RatingStars(rating: review.rating.toDouble()),
+                        if (context.read<SessionState>().uid case final String uid when uid != review.authorId)
+                          IconButton(
+                            tooltip: context.l10n.safety_report,
+                            icon: const Icon(Icons.flag_outlined),
+                            onPressed: () => showReportFlow(
+                              context,
+                              reporterUid: uid,
+                              targetType: ReportTargetType.review,
+                              targetId: review.id,
+                            ),
+                          ),
                       ],
                     ),
                     if (review.authorNationality != null)

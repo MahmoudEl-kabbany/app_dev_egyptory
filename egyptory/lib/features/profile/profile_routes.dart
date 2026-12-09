@@ -2,9 +2,10 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/router/app_router.dart';
 import '../../core/router/routes.dart';
-import '../../core/widgets/widgets.dart';
+import 'screens/blocked_users_screen.dart';
 import 'screens/profile_editor.dart';
 import 'screens/profile_screen.dart';
+import 'screens/public_profile_screen.dart';
 import 'screens/settings_screen.dart';
 
 /// OWNER: Mahmoud Magdy. The Profile tab and everything under it.
@@ -19,20 +20,23 @@ final GoRoute profileRoute = GoRoute(
       parentNavigatorKey: rootNavigatorKey,
       builder: (_, _) => const SettingsScreen(),
     ),
+    GoRoute(path: 'blocked', parentNavigatorKey: rootNavigatorKey, builder: (_, _) => const BlockedUsersScreen()),
     GoRoute(
       path: 'user/:uid', // /profile/user/<uid>: someone else's public profile
-      builder: (_, state) => PlaceholderScreen(
-        title: 'Traveler',
-        owner: 'Mahmoud Magdy',
-        figure: 'Fig. 8',
-        description: 'Public profile: shared details, plans joined, trip-mate rating and reviews. Block / report.',
-        params: {'uid': state.pathParameters['uid']},
-      ),
+      builder: (_, state) => PublicProfileScreen(uid: state.pathParameters['uid']!),
     ),
   ],
 );
 
 List<GoRoute> profileEditorRoutes() => [
-  GoRoute(path: 'edit', parentNavigatorKey: rootNavigatorKey, builder: (_, _) => const ProfileEditorRoute(ProfileMode.edit)),
-  GoRoute(path: 'privacy', parentNavigatorKey: rootNavigatorKey, builder: (_, _) => const ProfileEditorRoute(ProfileMode.privacy)),
+  GoRoute(
+    path: 'edit',
+    parentNavigatorKey: rootNavigatorKey,
+    builder: (_, _) => const ProfileEditorRoute(ProfileMode.edit),
+  ),
+  GoRoute(
+    path: 'privacy',
+    parentNavigatorKey: rootNavigatorKey,
+    builder: (_, _) => const ProfileEditorRoute(ProfileMode.privacy),
+  ),
 ];
