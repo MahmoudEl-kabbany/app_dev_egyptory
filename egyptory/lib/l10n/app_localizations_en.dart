@@ -592,6 +592,39 @@ class AppLocalizationsEn extends AppLocalizations {
       'Friends scan the QR or type the code in Trips → Join with a code.';
 
   @override
+  String get trips_lockTitle => 'Lock the plan?';
+
+  @override
+  String get trips_lock => 'Lock';
+
+  @override
+  String get trips_completeTitle => 'Mark the trip as done?';
+
+  @override
+  String get trips_completeConfirm =>
+      'Members can then rate the places and their trip mates. The plan can\'t be edited after this.';
+
+  @override
+  String get trips_complete => 'Mark as done';
+
+  @override
+  String get trips_leaveTitle => 'Leave this trip?';
+
+  @override
+  String get trips_removeTitle => 'Remove this stop?';
+
+  @override
+  String trips_removeConfirm(String place) {
+    return '$place will be removed from the plan for everyone.';
+  }
+
+  @override
+  String get trips_remove => 'Remove';
+
+  @override
+  String get trips_chooseCityFirst => 'Choose a city first';
+
+  @override
   String get trips_public => 'Public plan';
 
   @override
@@ -945,6 +978,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get album_whoCanSeeShort => 'Who can see?';
 
   @override
+  String get album_deleteTitle => 'Delete this photo?';
+
+  @override
   String get album_title => 'Egyptures';
 
   @override
@@ -1013,7 +1049,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get album_delete => 'Delete photo';
 
   @override
-  String get album_deleteConfirm => 'Delete this photo for everyone?';
+  String get album_deleteConfirm =>
+      'It will be removed for everyone in the trip.';
 
   @override
   String get album_report => 'Report photo';

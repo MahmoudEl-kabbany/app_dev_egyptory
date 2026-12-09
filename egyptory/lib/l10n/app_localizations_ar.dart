@@ -597,6 +597,39 @@ class AppLocalizationsAr extends AppLocalizations {
       'يمسح أصدقاؤك رمز QR أو يكتبون الرمز في الرحلات ← الانضمام برمز.';
 
   @override
+  String get trips_lockTitle => 'قفل الخطة؟';
+
+  @override
+  String get trips_lock => 'اقفل';
+
+  @override
+  String get trips_completeTitle => 'تعليم الرحلة كمنتهية؟';
+
+  @override
+  String get trips_completeConfirm =>
+      'يمكن للأعضاء بعدها تقييم الأماكن ورفاق الرحلة. لا يمكن تعديل الخطة بعد ذلك.';
+
+  @override
+  String get trips_complete => 'تعليم كمنتهية';
+
+  @override
+  String get trips_leaveTitle => 'مغادرة هذه الرحلة؟';
+
+  @override
+  String get trips_removeTitle => 'إزالة هذه المحطة؟';
+
+  @override
+  String trips_removeConfirm(String place) {
+    return 'ستتم إزالة $place من الخطة للجميع.';
+  }
+
+  @override
+  String get trips_remove => 'إزالة';
+
+  @override
+  String get trips_chooseCityFirst => 'اختر مدينة أولاً';
+
+  @override
   String get trips_public => 'خطة عامة';
 
   @override
@@ -948,6 +981,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get album_whoCanSeeShort => 'من يراها؟';
 
   @override
+  String get album_deleteTitle => 'حذف هذه الصورة؟';
+
+  @override
   String get album_title => 'صور مصرية';
 
   @override
@@ -1015,7 +1051,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get album_delete => 'حذف الصورة';
 
   @override
-  String get album_deleteConfirm => 'حذف هذه الصورة للجميع؟';
+  String get album_deleteConfirm => 'ستُحذف لكل من في الرحلة.';
 
   @override
   String get album_report => 'الإبلاغ عن الصورة';
