@@ -11,6 +11,9 @@ import 'package:google_fonts/google_fonts.dart';
 void main() {
   setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
 
+  // Dialog titles use PosterTitle, which upper-cases.
+  final removeTitle = find.textContaining(RegExp('remove this stop', caseSensitive: false));
+
   Future<FakeFirebaseFirestore> seed({String status = 'planning', String access = 'vote'}) async {
     final f = FakeFirebaseFirestore();
     await f.doc('users/bob').set({'displayName': 'Bob', 'role': 'traveler'});
@@ -64,5 +67,63 @@ void main() {
     await tester.pumpAndSettle();
     expect((await f.doc('trips/t1/votes/s1_bob').get()).exists, isFalse);
     expect(find.byIcon(Icons.drag_indicator), findsNothing);
+  });
+
+  testWidgets('editor removes a stop with a long press, after confirming', (tester) async {
+    final f = await seed(access: 'edit');
+    await openTrip(tester, f);
+
+    await tester.longPress(find.text('Karnak Temple').first);
+    await tester.pumpAndSettle();
+    expect(removeTitle, findsOneWidget);
+    // Cancel keeps it
+    await tester.tap(find.text('Cancel'));
+    await tester.pumpAndSettle();
+    expect(removeTitle, findsNothing);
+    expect((await f.collection('trips/t1/stops').get()).docs, hasLength(1));
+
+    await tester.longPress(find.text('Karnak Temple').first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Remove'));
+    await tester.pumpAndSettle();
+    expect((await f.collection('trips/t1/stops').get()).docs, isEmpty);
+  });
+
+  testWidgets('a voter cannot remove stops by long press', (tester) async {
+    final f = await seed();
+    await openTrip(tester, f);
+    await tester.longPress(find.text('Karnak Temple').first);
+    await tester.pumpAndSettle();
+    expect(removeTitle, findsNothing);
+  });
+
+  testWidgets('Plan a trip: back button, and Generate without a city flags the picker', (tester) async {
+    final f = await seed();
+    await tester.pumpWidget(EgyptoryApp(
+      auth: MockFirebaseAuth(signedIn: true, mockUser: MockUser(uid: 'bob')),
+      firestore: f,
+      cache: MemoryLocalCache(),
+      notifications: NoopNotificationService(),
+    ));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Trips'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Plan a trip'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Choose a city first'), findsNothing);
+    await tester.tap(find.text('Generate my plan'));
+    await tester.pumpAndSettle();
+    expect(find.text('Choose a city first'), findsOneWidget);
+    expect((await f.collection('trips').get()).docs, hasLength(1)); // nothing created
+
+    await tester.tap(find.text('Luxor').first); // picking a city clears the hint
+    await tester.pumpAndSettle();
+    expect(find.text('Choose a city first'), findsNothing);
+
+    await tester.tap(find.byIcon(Icons.chevron_left_rounded));
+    await tester.pumpAndSettle();
+    expect(find.text('Generate my plan'), findsNothing);
+    expect(find.text('Luxor weekend'), findsOneWidget); // back on My trips
   });
 }

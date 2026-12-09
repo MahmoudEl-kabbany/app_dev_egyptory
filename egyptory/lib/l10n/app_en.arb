@@ -391,6 +391,23 @@
   "trips_joinCodeHint": "Ask the organizer for the 6-character code, or scan their QR.",
   "trips_scanHint": "Point the camera at the organizer's QR code.",
   "trips_inviteHint": "Friends scan the QR or type the code in Trips → Join with a code.",
+  "trips_lockTitle": "Lock the plan?",
+  "trips_lock": "Lock",
+  "trips_completeTitle": "Mark the trip as done?",
+  "trips_completeConfirm": "Members can then rate the places and their trip mates. The plan can't be edited after this.",
+  "trips_complete": "Mark as done",
+  "trips_leaveTitle": "Leave this trip?",
+  "trips_removeTitle": "Remove this stop?",
+  "trips_removeConfirm": "{place} will be removed from the plan for everyone.",
+  "@trips_removeConfirm": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "trips_remove": "Remove",
+  "trips_chooseCityFirst": "Choose a city first",
   "trips_public": "Public plan",
   "trips_publicHint": "Travelers can find this plan and ask to join.",
   "trips_limits": "Who can ask to join",
@@ -687,6 +704,7 @@
   },
   "album_you": "You",
   "album_whoCanSeeShort": "Who can see?",
+  "album_deleteTitle": "Delete this photo?",
   "album_title": "Egyptures",
   "album_all": "All",
   "album_group": "Group",
@@ -723,7 +741,7 @@
   "album_tagPlace": "Place (optional)",
   "album_noPlace": "No place",
   "album_delete": "Delete photo",
-  "album_deleteConfirm": "Delete this photo for everyone?",
+  "album_deleteConfirm": "It will be removed for everyone in the trip.",
   "album_report": "Report photo",
   "album_reportReason": "Why are you reporting this photo?",
   "album_reasonInappropriate": "Inappropriate",
@@ -798,19 +816,25 @@
   "explore_hubPlaceCount": "{count, plural, =1{1 place} other{{count} places}}",
   "@explore_hubPlaceCount": {
     "placeholders": {
-      "count": {"type": "int"}
+      "count": {
+        "type": "int"
+      }
     }
   },
   "explore_hubPlacesIn": "Places in {city}",
   "@explore_hubPlacesIn": {
     "placeholders": {
-      "city": {"type": "String"}
+      "city": {
+        "type": "String"
+      }
     }
   },
   "explore_hubStartTrip": "Start a {city} trip with friends",
   "@explore_hubStartTrip": {
     "placeholders": {
-      "city": {"type": "String"}
+      "city": {
+        "type": "String"
+      }
     }
   },
   "explore_hubPlanTrip": "Plan trip",
@@ -819,7 +843,9 @@
   "explore_hubEmpty": "No places here yet. {city} is coming soon.",
   "@explore_hubEmpty": {
     "placeholders": {
-      "city": {"type": "String"}
+      "city": {
+        "type": "String"
+      }
     }
   },
   "explore_hubHiddenGem": "Hidden gem",
@@ -829,14 +855,20 @@
   "explore_hubVisit": "~{minutes} min",
   "@explore_hubVisit": {
     "placeholders": {
-      "minutes": {"type": "int"}
+      "minutes": {
+        "type": "int"
+      }
     }
   },
   "explore_hubMeta": "{type} · ~{minutes} min",
   "@explore_hubMeta": {
     "placeholders": {
-      "type": {"type": "String"},
-      "minutes": {"type": "int"}
+      "type": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
     }
   },
   "explore_hubNoMatch": "No places match these filters.",
@@ -858,6 +890,176 @@
   "explore_typeCafe": "Cafe",
   "explore_typeOther": "Place",
   "snap_title": "Snap and Listen",
+  "snap_gpsPill": "GPS · {place} · {distance}",
+  "@snap_gpsPill": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      },
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "snap_gpsPillSimulated": "GPS · {place} · {distance} (simulated)",
+  "@snap_gpsPillSimulated": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      },
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "snap_meters": "{meters} m",
+  "@snap_meters": {
+    "placeholders": {
+      "meters": {
+        "type": "int"
+      }
+    }
+  },
+  "snap_km": "{km} km",
+  "@snap_km": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "snap_close": "Close",
+  "snap_takePhoto": "Take photo",
+  "snap_chooseGallery": "Choose from gallery",
+  "snap_captureHint": "Take or choose a photo of what is in front of you.",
+  "snap_howTitle": "How it works",
+  "snap_step1": "Snap what's in front of you",
+  "snap_step2": "We match it to our notes",
+  "snap_step3": "Listen in English or Arabic",
+  "snap_identifying": "Looking at your photo…",
+  "snap_isThis": "Is this...?",
+  "snap_aiPill": "AI · from curated notes",
+  "snap_matchChip": "{name}? {percent}%",
+  "@snap_matchChip": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "snap_hintField": "Add a hint: Hathor columns",
+  "snap_mic": "Speak a hint",
+  "snap_micUnavailable": "The microphone is not available.",
+  "snap_identifyLimit": "Today's AI limit is reached. Pick what you see.",
+  "snap_identifyFailed": "We could not identify the photo. Pick what you see.",
+  "snap_noneNotMonument": "This doesn't look like a monument. Point the camera at what you want to hear about, or pick it below.",
+  "snap_noneUnclear": "The photo is too dark or blurry to tell. Try another photo, or pick it below.",
+  "snap_noneOther": "We have no notes for what this shows. If it's one of these, tap it, or add a hint.",
+  "snap_noneGeneric": "We couldn't tell what this is. Tap one of these, or add a hint to help.",
+  "snap_unsure": "We're not sure. Is it one of these? Tap it, or add a hint.",
+  "snap_tryAnother": "Try another photo",
+  "snap_play": "Play",
+  "snap_stop": "Stop",
+  "snap_short": "30 s",
+  "snap_deep": "Go deeper",
+  "snap_langEn": "EN",
+  "snap_langAr": "عربي",
+  "snap_wrongMatch": "Wrong match? Tell us what it is",
+  "snap_noVoiceEn": "This device has no English voice, so here is the text.",
+  "snap_noVoiceAr": "This device has no Arabic voice, so here is the text.",
+  "snap_fallbackLimit": "Today's AI limit is reached, so this is read from the curated notes.",
+  "snap_fallbackFailed": "The AI is not available right now, so this is read from the curated notes.",
+  "snap_noFacts": "There are no curated notes for this yet.",
+  "snap_nothingHere": "Nothing to identify here yet",
+  "snap_needsLocation": "We don't know where you are yet.",
+  "snap_openMap": "Open the map",
+  "snap_wrongTitle": "What is it?",
+  "snap_wrongNote": "Tell us more (optional)",
+  "snap_wrongSend": "Send",
+  "snap_wrongThanks": "Thanks! We'll check it.",
+  "snap_wrongFailed": "Could not send. Try again.",
+  "snap_locTitle": "Choose where you are",
+  "snap_locSearch": "Search places",
+  "snap_locFound": "{place} · {distance}",
+  "@snap_locFound": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      },
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "snap_locThings": "{count, plural, =1{1 thing to identify here} other{{count} things to identify here}}",
+  "@snap_locThings": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "snap_locNothing": "Nothing to identify here",
+  "snap_locNearest": "Nearest: {place}, {distance}",
+  "@snap_locNearest": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      },
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "snap_locUseSpot": "Use this spot",
+  "snap_locUseReal": "Use my real location",
+  "snap_locWalkTo": "Walk to {place}",
+  "@snap_locWalkTo": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "snap_locYou": "You",
+  "snap_locFinding": "Finding your location…",
+  "snap_locFindingHint": "Meanwhile, search a place above or tap the map.",
+  "snap_locAttribution": "© OpenStreetMap contributors",
+  "snap_warmTitle": "Warm narration cache",
+  "snap_warmIntro": "Pick a place to generate and cache its English and Arabic narrations (30 s and Go deeper). Each new one counts toward today's AI limit.",
+  "snap_warmThings": "{count, plural, =1{1 sub-element} other{{count} sub-elements}}",
+  "@snap_warmThings": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "snap_warmProgress": "{done} of {total}…",
+  "@snap_warmProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "snap_warmResult": "{ok} of {total} ready",
+  "@snap_warmResult": {
+    "placeholders": {
+      "ok": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "@@x-section-ui": "---------------- ui kit: core/theme + core/widgets + widget gallery (Rana Ali) ----------------",
   "ui_show": "Show",
   "ui_hide": "Hide",
@@ -1045,7 +1247,9 @@
   "place_ratingLabel": "Rated {rating} out of 5",
   "@place_ratingLabel": {
     "placeholders": {
-      "rating": {"type": "String"}
+      "rating": {
+        "type": "String"
+      }
     }
   },
   "passport_checkIn": "Check in",
@@ -1080,12 +1284,45 @@
   "passport_progress": "{count} of 27",
   "reviews_posted": "Already posted",
   "reviews_chooseStars": "Choose a city rating to post feedback.",
-  "@reviews_summaryCount": {"placeholders":{"count":{"type":"int"}}},
-  "@passport_progress": {"placeholders":{"count":{"type":"int"}}},
+  "@reviews_summaryCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@passport_progress": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "passport_unlocked": "{city} unlocked",
-  "@passport_unlocked": {"placeholders":{"city":{"type":"String"}}},
+  "@passport_unlocked": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
   "passport_gem": "Hidden gem · {name}",
-  "@passport_gem": {"placeholders":{"name":{"type":"String"}}},
+  "@passport_gem": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "reviews_visitDetail": "Day {day} · {minutes} min",
-  "@reviews_visitDetail": {"placeholders":{"day":{"type":"int"},"minutes":{"type":"int"}}}
+  "@reviews_visitDetail": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  }
 }

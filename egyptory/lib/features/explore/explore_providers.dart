@@ -3,12 +3,16 @@ import 'package:provider/single_child_widget.dart';
 
 import '../../core/firestore/db.dart';
 import '../../core/services/gemini_client.dart';
+import '../../core/services/local_cache.dart';
 import '../../core/services/osrm_service.dart';
 import '../../core/state/session_state.dart';
 import '../matching/matching_service.dart';
 import '../place/data/review_summary_service.dart';
 import '../planner/gemini_planner_service.dart';
 import '../planner/planner_service.dart';
+import '../snap/gemini_snap_service.dart';
+import '../snap/snap_context.dart';
+import '../snap/snap_devices.dart';
 import '../snap/snap_service.dart';
 import 'data/places_repository.dart';
 
@@ -48,4 +52,14 @@ final List<SingleChildWidget> exploreModuleProviders = [
   Provider<MatchingService>(create: (_) => StubMatchingService()),
   Provider<ReviewSummaryService>(create: (_) => StubReviewSummaryService()),
   Provider<NarrationPlayer>(create: (_) => NarrationPlayer(), dispose: (_, p) => p.stop()),
+  ChangeNotifierProvider<SimulatedLocation>(create: (_) => SimulatedLocation()),
+  Provider<SnapDevices>(create: (_) => SnapDevices()),
+  Provider<SnapService>(
+    create: (c) => buildSnapService(
+      gemini: c.read<GeminiClient>(),
+      db: c.read<Db>(),
+      cache: c.read<LocalCache>(),
+      uid: () => c.read<SessionState>().uid,
+    ),
+  ),
 ];

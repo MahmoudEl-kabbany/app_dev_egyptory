@@ -173,6 +173,16 @@
   "trips_joinCodeHint": "اطلب من المنظّم الرمز المكوّن من 6 أحرف، أو امسح رمز QR الخاص به.",
   "trips_scanHint": "وجّه الكاميرا إلى رمز QR الخاص بالمنظّم.",
   "trips_inviteHint": "يمسح أصدقاؤك رمز QR أو يكتبون الرمز في الرحلات ← الانضمام برمز.",
+  "trips_lockTitle": "قفل الخطة؟",
+  "trips_lock": "اقفل",
+  "trips_completeTitle": "تعليم الرحلة كمنتهية؟",
+  "trips_completeConfirm": "يمكن للأعضاء بعدها تقييم الأماكن ورفاق الرحلة. لا يمكن تعديل الخطة بعد ذلك.",
+  "trips_complete": "تعليم كمنتهية",
+  "trips_leaveTitle": "مغادرة هذه الرحلة؟",
+  "trips_removeTitle": "إزالة هذه المحطة؟",
+  "trips_removeConfirm": "ستتم إزالة {place} من الخطة للجميع.",
+  "trips_remove": "إزالة",
+  "trips_chooseCityFirst": "اختر مدينة أولاً",
   "trips_public": "خطة عامة",
   "trips_publicHint": "يمكن للمسافرين العثور على هذه الخطة وطلب الانضمام.",
   "trips_limits": "من يمكنه طلب الانضمام",
@@ -262,6 +272,7 @@
   "album_visEveryonePlace": "تظهر في صفحة {place}. يمكن الإبلاغ عنها.",
   "album_you": "أنت",
   "album_whoCanSeeShort": "من يراها؟",
+  "album_deleteTitle": "حذف هذه الصورة؟",
   "album_title": "صور مصرية",
   "album_all": "الكل",
   "album_group": "المجموعة",
@@ -281,7 +292,7 @@
   "album_tagPlace": "المكان (اختياري)",
   "album_noPlace": "بدون مكان",
   "album_delete": "حذف الصورة",
-  "album_deleteConfirm": "حذف هذه الصورة للجميع؟",
+  "album_deleteConfirm": "ستُحذف لكل من في الرحلة.",
   "album_report": "الإبلاغ عن الصورة",
   "album_reportReason": "لماذا تبلّغ عن هذه الصورة؟",
   "album_reasonInappropriate": "غير لائقة",
@@ -324,19 +335,25 @@
   "explore_hubPlaceCount": "{count, plural, =1{مكان واحد} other{{count} أماكن}}",
   "@explore_hubPlaceCount": {
     "placeholders": {
-      "count": {"type": "int"}
+      "count": {
+        "type": "int"
+      }
     }
   },
   "explore_hubPlacesIn": "أماكن في {city}",
   "@explore_hubPlacesIn": {
     "placeholders": {
-      "city": {"type": "String"}
+      "city": {
+        "type": "String"
+      }
     }
   },
   "explore_hubStartTrip": "ابدأ رحلة {city} مع أصدقائك",
   "@explore_hubStartTrip": {
     "placeholders": {
-      "city": {"type": "String"}
+      "city": {
+        "type": "String"
+      }
     }
   },
   "explore_hubPlanTrip": "خطّط رحلة",
@@ -345,7 +362,9 @@
   "explore_hubEmpty": "لا توجد أماكن هنا بعد. {city} قريبًا.",
   "@explore_hubEmpty": {
     "placeholders": {
-      "city": {"type": "String"}
+      "city": {
+        "type": "String"
+      }
     }
   },
   "explore_hubHiddenGem": "جوهرة خفية",
@@ -355,14 +374,20 @@
   "explore_hubVisit": "~{minutes} دقيقة",
   "@explore_hubVisit": {
     "placeholders": {
-      "minutes": {"type": "int"}
+      "minutes": {
+        "type": "int"
+      }
     }
   },
   "explore_hubMeta": "{type} · ~{minutes} دقيقة",
   "@explore_hubMeta": {
     "placeholders": {
-      "type": {"type": "String"},
-      "minutes": {"type": "int"}
+      "type": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
     }
   },
   "explore_hubNoMatch": "لا توجد أماكن تطابق هذه الفلاتر.",
@@ -384,6 +409,71 @@
   "explore_typeCafe": "مقهى",
   "explore_typeOther": "مكان",
   "snap_title": "صوّر واستمع",
+  "snap_gpsPill": "GPS · {place} · {distance}",
+  "snap_gpsPillSimulated": "GPS · {place} · {distance} (محاكاة)",
+  "snap_meters": "{meters} م",
+  "snap_km": "{km} كم",
+  "snap_close": "إغلاق",
+  "snap_takePhoto": "التقط صورة",
+  "snap_chooseGallery": "اختر من المعرض",
+  "snap_captureHint": "التقط أو اختر صورة لما أمامك.",
+  "snap_howTitle": "كيف يعمل",
+  "snap_step1": "صوّر ما أمامك",
+  "snap_step2": "نطابقه مع ملاحظاتنا",
+  "snap_step3": "استمع بالعربية أو الإنجليزية",
+  "snap_identifying": "نتعرّف على صورتك…",
+  "snap_isThis": "هل هذا...؟",
+  "snap_aiPill": "ذكاء اصطناعي · من ملاحظات منتقاة",
+  "snap_matchChip": "{name}؟ {percent}٪",
+  "snap_hintField": "أضف تلميحاً: أعمدة حتحور",
+  "snap_mic": "قل تلميحاً",
+  "snap_micUnavailable": "الميكروفون غير متاح.",
+  "snap_identifyLimit": "وصلت إلى حد الذكاء الاصطناعي اليوم. اختر ما تراه.",
+  "snap_identifyFailed": "لم نتمكن من التعرف على الصورة. اختر ما تراه.",
+  "snap_noneNotMonument": "لا يبدو هذا أثراً. وجّه الكاميرا إلى ما تريد أن تسمع عنه، أو اختره بالأسفل.",
+  "snap_noneUnclear": "الصورة مظلمة أو غير واضحة. جرّب صورة أخرى، أو اختر بالأسفل.",
+  "snap_noneOther": "ليست لدينا ملاحظات عمّا تظهره الصورة. إن كان أحد هذه فاضغط عليه، أو أضف تلميحاً.",
+  "snap_noneGeneric": "لم نتمكن من معرفة ما هذا. اضغط على أحد هذه، أو أضف تلميحاً للمساعدة.",
+  "snap_unsure": "لسنا متأكدين. هل هو أحد هذه؟ اضغط عليه، أو أضف تلميحاً.",
+  "snap_tryAnother": "جرّب صورة أخرى",
+  "snap_play": "تشغيل",
+  "snap_stop": "إيقاف",
+  "snap_short": "30 ث",
+  "snap_deep": "تعمّق أكثر",
+  "snap_langEn": "EN",
+  "snap_langAr": "عربي",
+  "snap_wrongMatch": "تطابق خاطئ؟ أخبرنا ما هو",
+  "snap_noVoiceEn": "لا يوجد صوت إنجليزي على هذا الجهاز، فإليك النص.",
+  "snap_noVoiceAr": "لا يوجد صوت عربي على هذا الجهاز، فإليك النص.",
+  "snap_fallbackLimit": "وصلت إلى حد الذكاء الاصطناعي اليوم، لذا نقرأ من الملاحظات المنتقاة.",
+  "snap_fallbackFailed": "الذكاء الاصطناعي غير متاح الآن، لذا نقرأ من الملاحظات المنتقاة.",
+  "snap_noFacts": "لا توجد ملاحظات منتقاة لهذا بعد.",
+  "snap_nothingHere": "لا شيء للتعرف عليه هنا بعد",
+  "snap_needsLocation": "لا نعرف مكانك بعد.",
+  "snap_openMap": "افتح الخريطة",
+  "snap_wrongTitle": "ما هو؟",
+  "snap_wrongNote": "أخبرنا المزيد (اختياري)",
+  "snap_wrongSend": "إرسال",
+  "snap_wrongThanks": "شكراً! سنراجعه.",
+  "snap_wrongFailed": "تعذّر الإرسال. حاول مرة أخرى.",
+  "snap_locTitle": "اختر مكانك",
+  "snap_locSearch": "ابحث عن الأماكن",
+  "snap_locFound": "{place} · {distance}",
+  "snap_locThings": "{count, plural, =1{شيء واحد للتعرف عليه هنا} other{{count} أشياء للتعرف عليها هنا}}",
+  "snap_locNothing": "لا شيء للتعرف عليه هنا",
+  "snap_locNearest": "الأقرب: {place}، {distance}",
+  "snap_locUseSpot": "استخدم هذا المكان",
+  "snap_locUseReal": "استخدم موقعي الحقيقي",
+  "snap_locWalkTo": "امشِ إلى {place}",
+  "snap_locYou": "أنت",
+  "snap_locFinding": "جارٍ تحديد موقعك…",
+  "snap_locFindingHint": "في الأثناء، ابحث عن مكان بالأعلى أو اضغط على الخريطة.",
+  "snap_locAttribution": "© مساهمو OpenStreetMap",
+  "snap_warmTitle": "تجهيز ذاكرة السرد",
+  "snap_warmIntro": "اختر مكاناً لإنشاء سرده بالإنجليزية والعربية (30 ث وتعمّق أكثر) وحفظه. كل سرد جديد يُحسب من حد الذكاء الاصطناعي اليوم.",
+  "snap_warmThings": "{count, plural, =1{عنصر واحد} other{{count} عناصر}}",
+  "snap_warmProgress": "{done} من {total}…",
+  "snap_warmResult": "{ok} من {total} جاهز",
   "@@x-section-ui": "---------------- ui kit: core/theme + core/widgets + widget gallery (Rana Ali) ----------------",
   "ui_show": "إظهار",
   "ui_hide": "إخفاء",

@@ -1,0 +1,462 @@
+[
+ {
+  "place": "Giza Pyramids (Giza plateau)",
+  "subElements": [
+   {
+    "nameEn": "Great Pyramid of Khufu",
+    "nameAr": "الهرم الأكبر (هرم خوفو)",
+    "hintKeywords": [
+     "stepped limestone blocks",
+     "flat truncated summit",
+     "largest pyramid",
+     "gabled entrance",
+     "no casing stones at top"
+    ],
+    "factCard": {
+     "bulletsEn": [
+      "Built around 2560 BC during the 4th Dynasty as the tomb of Pharaoh Khufu.",
+      "Originally stood about 146.6 meters tall and now stands around 138.5 meters high.",
+      "Constructed from roughly 2.3 million limestone and granite blocks.",
+      "Look for the gabled limestone beams above the original north-face entrance."
+     ],
+     "bulletsAr": [
+      "بُني نحو عام 2560 ق.م خلال الأسرة الرابعة ليكون مقبرة للفرعون خوفو.",
+      "بلغ ارتفاعه الأصلي نحو 146.6 متراً، ويبلغ ارتفاعه الحالي قرابة 138.5 متراً.",
+      "شُيّد من حوالي 2.3 مليون كتلة من الحجر الجيري والجرانيت.",
+      "تظهر فوق المدخل الأصلي في الواجهة الشمالية كتل حجرية ضخمة على شكل جملون."
+     ],
+     "sources": [
+      "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+      "https://egymonuments.gov.eg/en/monuments/pyramid-of-khufu/"
+     ],
+     "verified": false
+    },
+    "check": "Construction dates vary slightly among Egyptologists (around 2560–2550 BC), and sources differ on whether the architect Hemiunu's role was sole designer or overseer.",
+    "idHint": "great-pyramid-of-khufu"
+   },
+   {
+    "nameEn": "Pyramid of Khafre",
+    "nameAr": "هرم خفرع",
+    "hintKeywords": [
+     "smooth limestone cap at apex",
+     "pointed pyramid tip",
+     "elevated bedrock base",
+     "second largest pyramid"
+    ],
+    "factCard": {
+     "bulletsEn": [
+      "Built around 2570–2530 BC for 4th Dynasty Pharaoh Khafre, son of Khufu.",
+      "Stands on higher bedrock than Khufu's pyramid, making it appear taller from certain angles.",
+      "Originally rose about 143.5 meters high and today measures around 136.4 meters.",
+      "Look for the surviving smooth Tura limestone casing stones still clinging to the top."
+     ],
+     "bulletsAr": [
+      "بُني نحو عام 2570–2530 ق.م للفرعون خفرع من الأسرة الرابعة، ابن الملك خوفو.",
+      "يقع على قاعدة صخرية مرتفعة مقارنة بهرم خوفو، مما يجعله يبدو أطول من بعض الزوايا.",
+      "بلغ ارتفاعه الأصلي نحو 143.5 متراً، ويصل ارتفاعه اليوم إلى قرابة 136.4 متراً.",
+      "تتميز قمته ببقاء طبقة من أحجار الكساء الجيرية الملساء في جزئه العلوي."
+     ],
+     "sources": [
+      "https://en.wikipedia.org/wiki/Pyramid_of_Khafre",
+      "https://www.britannica.com/topic/Pyramids-of-Giza"
+     ],
+     "verified": false
+    },
+    "check": "",
+    "idHint": "pyramid-of-khafre"
+   },
+   {
+    "nameEn": "Great Sphinx of Giza",
+    "nameAr": "تمثال أبو الهول",
+    "hintKeywords": [
+     "recumbent lion body",
+     "human head with nemes headdress",
+     "carved bedrock limestone",
+     "missing nose",
+     "stele between paws"
+    ],
+    "factCard": {
+     "bulletsEn": [
+      "Carved directly from the Giza limestone bedrock, most likely during Pharaoh Khafre's reign around 2558–2532 BC.",
+      "Measures about 73 meters long and 20 meters high, combining a lion's body with a royal head.",
+      "Guarded the eastern approach to Khafre's pyramid complex beside his Valley Temple.",
+      "Look for the Dream Stele of Thutmose IV set between the outstretched front paws."
+     ],
+     "bulletsAr": [
+      "نُحت مباشرة في صخر هضبة الجيزة، ويُرجح أنه يعود لعهد الفرعون خفرع نحو 2558–2532 ق.م.",
+      "يبلغ طوله نحو 73 متراً وارتفاعه 20 متراً، ويجمع بين جسد أسد ورأس ملكي.",
+      "كان يقف حارساً للمدخل الشرقي لمجموعة خفرع الهرمية بجوار معبد الوادي.",
+      "تستقر بين مخالبه الأمامية لوحة الحلم الجرانيتية التي أقامها الملك تحتمس الرابع."
+     ],
+     "sources": [
+      "https://en.wikipedia.org/wiki/Great_Sphinx_of_Giza",
+      "https://egymonuments.gov.eg/en/monuments/the-great-sphinx/"
+     ],
+     "verified": false
+    },
+    "check": "Most Egyptologists attribute the Sphinx to Khafre, though a minority of scholars have proposed Khufu or Djedefre.",
+    "idHint": "great-sphinx-of-giza"
+   },
+   {
+    "nameEn": "Pyramid of Menkaure",
+    "nameAr": "هرم منكاورع",
+    "hintKeywords": [
+     "smallest main Giza pyramid",
+     "red granite lower casing",
+     "vertical central gash",
+     "three small queens pyramids"
+    ],
+    "factCard": {
+     "bulletsEn": [
+      "Built around 2510 BC during the 4th Dynasty as the tomb of Pharaoh Menkaure.",
+      "Smallest of Giza's three main pyramids, standing about 61 meters high today (originally 65 meters).",
+      "Encased in red Aswan granite on its lower courses rather than white limestone alone.",
+      "Look for the rough red granite blocks at the base and the vertical breach on the north face."
+     ],
+     "bulletsAr": [
+      "بُني نحو عام 2510 ق.م خلال الأسرة الرابعة ليكون مقبرة للفرعون منكاورع.",
+      "أصغر أهرامات الجيزة الثلاثة الرئيسية، ويبلغ ارتفاعه الحالي نحو 61 متراً (وكان أصلاً 65 متراً).",
+      "كُسيت مداميكه السفلية بالجرانيت الأحمر الأسواني بدلاً من الاقتصار على الحجر الجيري الأبيض.",
+      "تظهر عند قاعدته كتل الجرانيت الأحمر غير المصقولة، كما تظهر فتحة رأسية في واجهته الشمالية."
+     ],
+     "sources": [
+      "https://en.wikipedia.org/wiki/Pyramid_of_Menkaure",
+      "https://www.britannica.com/topic/Pyramids-of-Giza"
+     ],
+     "verified": false
+    },
+    "check": "",
+    "idHint": "pyramid-of-menkaure"
+   }
+  ],
+  "placeName": "Giza Pyramids"
+ },
+ {
+  "place": "Saqqara - Step Pyramid",
+  "subElements": [
+   {
+    "nameEn": "Step Pyramid of Djoser",
+    "nameAr": "هرم زوسر المدرج",
+    "hintKeywords": [
+     "six-stepped limestone pyramid",
+     "rectangular terraced tiers",
+     "tan desert stone",
+     "oldest monumental stone pyramid"
+    ],
+    "factCard": {
+     "bulletsEn": [
+      "Built around 2670–2650 BC during the 3rd Dynasty for Pharaoh Djoser by architect Imhotep.",
+      "Developed from a flat square mastaba into a six-stepped pyramid rising about 62.5 meters.",
+      "Recognized as the earliest colossal stone monument built in Egypt.",
+      "Look for the six distinct recessed tiers visible in the limestone masonry."
+     ],
+     "bulletsAr": [
+      "بُني نحو عام 2670–2650 ق.م خلال الأسرة الثالثة للفرعون زوسر بتصميم المهندس إمحوتب.",
+      "تطور بناؤه من مصطبة مربعة مسطحة إلى هرم من ست مصاطب متدرجة يبلغ ارتفاعه نحو 62.5 متراً.",
+      "يُعد أقدم بناء حجري ضخم في تاريخ العمارة المصرية القديمة.",
+      "تظهر في واجهته ست درجات واضحة متراجعة في البناء الحجري."
+     ],
+     "sources": [
+      "https://en.wikipedia.org/wiki/Pyramid_of_Djoser",
+      "https://egymonuments.gov.eg/en/monuments/step-pyramid-of-djoser/"
+     ],
+     "verified": false
+    },
+    "check": "",
+    "idHint": "step-pyramid-of-djoser"
+   },
+   {
+    "nameEn": "Entrance Colonnade Hall",
+    "nameAr": "بهو الأعمدة الملحق بهرم زوسر",
+    "hintKeywords": [
+     "bundled reed-like stone columns",
+     "engaged wall pillars",
+     "narrow roofed corridor",
+     "ribbed limestone shafts"
+    ],
+    "factCard": {
+     "bulletsEn": [
+      "Forms the sole monumental entrance into Djoser's walled funerary complex at Saqqara.",
+      "Lined with 40 stone columns engaged to projecting walls in 20 pairs.",
+      "Carved in limestone to imitate bundles of bound plant stems and papyrus reeds.",
+      "Look for the vertical fluting on the columns and stone ceiling slabs carved like wooden logs."
+     ],
+     "bulletsAr": [
+      "يمثل المدخل الرئيسي الوحيد إلى المجموعة الجنائزية المسورة للملك زوسر في سقارة.",
+      "يصطف على جانبيه 40 عموداً حجرياً ملتصقاً بالجدران الجانبية في 20 زوجاً.",
+      "نُحتت أعمدته من الحجر الجيري لمحاكاة حزم سيقان النباتات والبردي المربوطة معاً.",
+      "تتميز الأعمدة بتضليعها الرأسي كما نُحت السقف الحجري ليحاكي جذوع النخيل الخشبية."
+     ],
+     "sources": [
+      "https://en.wikipedia.org/wiki/Pyramid_of_Djoser",
+      "https://egymonuments.gov.eg/en/monuments/step-pyramid-of-djoser/"
+     ],
+     "verified": false
+    },
+    "check": "",
+    "idHint": "entrance-colonnade-hall"
+   },
+   {
+    "nameEn": "Heb-Sed Court and Dummy Chapels",
+    "nameAr": "فناء عيد السد والمقاصير الرمزية",
+    "hintKeywords": [
+     "curved-roof stone chapels",
+     "open ceremonial courtyard",
+     "recessed stone facades",
+     "fluted engaged columns"
+    ],
+    "factCard": {
+     "bulletsEn": [
+      "Ceremonial courtyard inside Djoser's complex built for the royal Heb-Sed jubilee festival.",
+      "Provided symbolic shrines where the king renewed his rule in the afterlife.",
+      "Flanked by rows of solid stone dummy chapels imitating wooden and reed shrines.",
+      "Look for the arched roofs and narrow stone-carved open doors on the chapel facades."
+     ],
+     "bulletsAr": [
+      "فناء احتفالي داخل مجموعة زوسر شُيّد لإقامة شعائر عيد السد الملكي.",
+      "وفّر مقاصير رمزية يجدد فيها الملك شبابه وقدرته على الحكم في العالم الآخر.",
+      "تحيط به صفوف من المقاصير الحجرية المصمتة التي تحاكي أضرحة الخشب والبوص.",
+      "تتميز واجهات المقاصير بأسقفها المقوسة وأبوابها الحجرية المنحوتة في وضع الفتح."
+     ],
+     "sources": [
+      "https://en.wikipedia.org/wiki/Pyramid_of_Djoser",
+      "https://www.britannica.com/topic/Step-Pyramid-of-Djoser"
+     ],
+     "verified": false
+    },
+    "check": "",
+    "idHint": "heb-sed-court-and-dummy-chapels"
+   },
+   {
+    "nameEn": "Southern Tomb and Cobra Frieze",
+    "nameAr": "المقبرة الجنوبية وإفريز الكوبرا",
+    "hintKeywords": [
+     "row of carved stone cobras",
+     "recessed niched stone wall",
+     "rectangular stone mastaba",
+     "uraeus frieze roofline"
+    ],
+    "factCard": {
+     "bulletsEn": [
+      "Located along the southern enclosure wall of Djoser's pyramid complex at Saqqara.",
+      "Built with a deep subterranean burial shaft mirroring the chambers beneath the Step Pyramid.",
+      "Its purpose is debated; it may have been a symbolic tomb for the king's ka.",
+      "Look for the frieze of rearing cobra heads (uraei) crowning the adjacent chapel wall."
+     ],
+     "bulletsAr": [
+      "تقع بمحاذاة السور الجنوبي لمجموعة هرم زوسر في سقارة.",
+      "تضم بئراً عميقة تحت الأرض تحاكي في تصميمها الحجرات السفلية للهرم المدرج.",
+      "يُختلف حول وظيفتها، ويُرجح أنها كانت مقبرة رمزية لقرين الملك (الكا).",
+      "يتوج الجدار المجاور للمقبرة إفريز منحوت من رؤوس أفاعي الكوبرا المنتصبة."
+     ],
+     "sources": [
+      "https://en.wikipedia.org/wiki/Pyramid_of_Djoser",
+      "https://egymonuments.gov.eg/en/monuments/step-pyramid-of-djoser/"
+     ],
+     "verified": false
+    },
+    "check": "Purpose is debated; do not state the 'internal organs' idea as fact.",
+    "idHint": "southern-tomb-and-cobra-frieze"
+   }
+  ],
+  "placeName": "Saqqara - Step Pyramid"
+ },
+ {
+  "place": "Dahshur Pyramids (Bent and Red Pyramids)",
+  "subElements": [
+   {
+    "nameEn": "Bent Pyramid",
+    "nameAr": "الهرم المنحني",
+    "hintKeywords": [
+     "bent double-angle slope",
+     "intact smooth limestone casing",
+     "steep lower half",
+     "flatter upper half"
+    ],
+    "factCard": {
+     "bulletsEn": [
+      "Built around 2600 BC by 4th Dynasty Pharaoh Sneferu, father of Khufu.",
+      "Rises at a steep 54-degree angle before abruptly shifting to a gentler 43-degree slope.",
+      "Builders changed the angle mid-construction to prevent structural instability.",
+      "Look for the remarkably intact outer casing of polished white Tura limestone."
+     ],
+     "bulletsAr": [
+      "بناه الفرعون سنفرو مؤسس الأسرة الرابعة ووالد الملك خوفو نحو عام 2600 ق.م.",
+      "يرتفع بزاوية حادة تبلغ 54 درجة ثم يتغير ميله فجأة في النصف العلوي إلى 43 درجة.",
+      "عدّل البناؤون زاوية الميل أثناء التشييد لتجنب انهيار البناء أو تصدعه.",
+      "يحتفظ بمعظم كسوته الخارجية الملساء من الحجر الجيري الأبيض الجيد من محاجر طرة."
+     ],
+     "sources": [
+      "https://en.wikipedia.org/wiki/Bent_Pyramid",
+      "https://egymonuments.gov.eg/en/monuments/bent-pyramid-of-sneferu/"
+     ],
+     "verified": false
+    },
+    "check": "",
+    "idHint": "bent-pyramid"
+   },
+   {
+    "nameEn": "Red Pyramid (North Pyramid)",
+    "nameAr": "الهرم الأحمر",
+    "hintKeywords": [
+     "reddish-pink limestone blocks",
+     "shallow 43-degree slope",
+     "smooth-sided true pyramid",
+     "high northern entrance"
+    ],
+    "factCard": {
+     "bulletsEn": [
+      "Built by Pharaoh Sneferu around 2590 BC following lessons learned from the Bent Pyramid.",
+      "First successful smooth-sided true pyramid in ancient Egypt, standing about 105 meters high.",
+      "Named for the rusty reddish hue of its exposed local limestone core blocks.",
+      "Look for the high entrance stairway on the north face leading down to corbel-vaulted chambers."
+     ],
+     "bulletsAr": [
+      "بناه الفرعون سنفرو نحو عام 2590 ق.م مستفيداً من الخبرة الهندسية للهرم المنحني.",
+      "يُعد أول هرم كامل الاستواء والانحدار في مصر القديمة، ويبلغ ارتفاعه نحو 105 أمتار.",
+      "اكتسب اسمه من اللون المحمر المميز لكتل الحجر الجيري المحلية المكونة لبدنه.",
+      "يؤدي سلم مرتفع في الواجهة الشمالية إلى مدخله الذي يفضي إلى حجرات ذات أسقف مدرجة."
+     ],
+     "sources": [
+      "https://en.wikipedia.org/wiki/Red_Pyramid",
+      "https://egymonuments.gov.eg/en/monuments/red-pyramid-of-sneferu/"
+     ],
+     "verified": false
+    },
+    "check": "",
+    "idHint": "red-pyramid"
+   }
+  ],
+  "placeName": "Dahshur Pyramids"
+ },
+ {
+  "place": "Dendera Temple (Qena, Temple of Hathor)",
+  "subElements": [
+   {
+    "nameEn": "Great Hypostyle Hall and Hathor-Headed Columns",
+    "nameAr": "صالة الأعمدة الكبرى وأعمدة حتحور",
+    "hintKeywords": [
+     "sistrum-shaped Hathor capitals",
+     "four-sided goddess faces",
+     "vivid blue astronomical ceiling",
+     "24 massive sandstone columns"
+    ],
+    "factCard": {
+     "bulletsEn": [
+      "Added in the 1st century AD during the Roman era under Emperor Tiberius onto the Ptolemaic temple.",
+      "Supported by 24 massive sandstone columns topped with four-sided capitals depicting the goddess Hathor.",
+      "Features an intact stone roof covered with vivid blue astronomical and zodiac reliefs.",
+      "Look for Hathor's cow-eared human faces carved on all four sides of every column capital."
+     ],
+     "bulletsAr": [
+      "أُضيفت في القرن الأول الميلادي خلال العصر الروماني في عهد الإمبراطور تيبيريوس إلى المعبد البطلمي.",
+      "يرفع سقفها 24 عموداً ضخماً من الحجر الرملي تتوجها تيجان رباعية الأوجه للإلهة حتحور.",
+      "تحتفظ بسقفها الحجري الكامل المزدان بنقوش فلكية وأبراج سماوية ذات ألوان زرقاء زاهية.",
+      "تظهر وجوه الإلهة حتحور ذات الأذنين البقريتين منحوتة على الجهات الأربع لكل تاج عمود."
+     ],
+     "sources": [
+      "https://en.wikipedia.org/wiki/Dendera_Temple_complex",
+      "https://egymonuments.gov.eg/en/monuments/dendera-temple/"
+     ],
+     "verified": false
+    },
+    "check": "",
+    "idHint": "great-hypostyle-hall-and-hathor-headed-columns"
+   },
+   {
+    "nameEn": "Chapel of the Dendera Zodiac (Roof Sanctuary)",
+    "nameAr": "مقصورة الأبراج الفلكية بالسطح",
+    "hintKeywords": [
+     "circular zodiac relief",
+     "rooftop stone chapel",
+     "sky figures holding celestial disk",
+     "astrological constellations"
+    ],
+    "factCard": {
+     "bulletsEn": [
+      "Located in an Osirian rooftop chapel built during the late Ptolemaic period around 50 BC.",
+      "Features a circular celestial map (now a plaster cast; the original is in the Louvre).",
+      "Combines Egyptian decan star deities with the twelve Babylonian-Greek zodiac signs.",
+      "Look for the four standing goddesses and falcon-headed gods supporting the circular sky disk."
+     ],
+     "bulletsAr": [
+      "تقع داخل مقصورة أوزيرية على سطح المعبد تعود إلى أواخر العصر البطلمي نحو عام 50 ق.م.",
+      "تضم خريطة سماوية دائرية (المعروضة حالياً نسخة جبسية بينما نُقل الأصل إلى متحف اللوفر).",
+      "تجمع الخريطة بين آلهة النجوم المصرية القديمة وعلامات الأبراج الاثني عشر.",
+      "تُصوّر النقوش أربع إلهات واقفات وآلهة برؤوس صقور يرفعون قرص السماء الدائري."
+     ],
+     "sources": [
+      "https://en.wikipedia.org/wiki/Dendera_zodiac",
+      "https://en.wikipedia.org/wiki/Dendera_Temple_complex"
+     ],
+     "verified": false
+    },
+    "check": "",
+    "idHint": "chapel-of-the-dendera-zodiac"
+   },
+   {
+    "nameEn": "Cleopatra VII and Caesarion Exterior Relief",
+    "nameAr": "نقش كليوباترا السابعة وابنها قيصرون",
+    "hintKeywords": [
+     "huge exterior rear wall reliefs",
+     "queen and young pharaoh figures",
+     "sunken sandstone carvings",
+     "royal cartouches"
+    ],
+    "factCard": {
+     "bulletsEn": [
+      "Carved on the exterior southern rear wall of the Temple of Hathor in the 1st century BC.",
+      "Depicts Queen Cleopatra VII alongside her son Ptolemy XV Caesarion offering to Dendera's deities.",
+      "Represents one of the few surviving monumental temple reliefs showing Cleopatra in Egypt.",
+      "Look for Caesarion shown at full adult pharaonic scale standing ahead of his mother."
+     ],
+     "bulletsAr": [
+      "نُقش على الجدار الخلفي الجنوبي الخارجي لمعبد حتحور في القرن الأول ق.م.",
+      "يُصوّر الملكة كليوباترا السابعة برفقة ابنها بطليموس الخامس عشر (قيصرون) وهما يقدمان القرابين لآلهة دندرة.",
+      "يُعد من النقوش الجدارية الضخمة النادرة الباقية التي تُظهر كليوباترا السابعة في مصر.",
+      "يظهر قيصرون في النقش بحجم فرعون بالغ متقدماً أمام والدته الملكة."
+     ],
+     "sources": [
+      "https://en.wikipedia.org/wiki/Dendera_Temple_complex",
+      "https://egymonuments.gov.eg/en/monuments/dendera-temple/"
+     ],
+     "verified": false
+    },
+    "check": "",
+    "idHint": "cleopatra-vii-and-caesarion-exterior-relief"
+   },
+   {
+    "nameEn": "Subterranean Crypts",
+    "nameAr": "السراديب السفلية",
+    "hintKeywords": [
+     "narrow underground stone passage",
+     "raised reliefs of lotus flowers",
+     "serpent inside oval bubble",
+     "djed pillar figure"
+    ],
+    "factCard": {
+     "bulletsEn": [
+      "Built inside the thick foundation walls of the Temple of Hathor during the Ptolemaic era.",
+      "Used by temple priests as secure chambers to store sacred ritual vessels and cult statues.",
+      "Decorated with finely preserved raised reliefs showing creation myths and ritual offerings.",
+      "Look for the relief of a serpent emerging from a lotus flower, representing the god Harsomtus."
+     ],
+     "bulletsAr": [
+      "بُنيت داخل الجدران السميكة لأساسات معبد حتحور خلال العصر البطلمي.",
+      "استخدمها الكهنة كحجرات آمنة لحفظ الأواني الطقسية المقدسة وتماثيل المعبودات.",
+      "تتزين جدرانها بنقوش بارزة محفوظة بعناية تُصوّر أساطير الخلق وتقديم القرابين.",
+      "يبرز فيها نقش ثعبان ينبثق من زهرة لوتس رمزاً للإله حورس موحد الأرضين (حارسومتوس)."
+     ],
+     "sources": [
+      "https://en.wikipedia.org/wiki/Dendera_Temple_complex",
+      "https://egymonuments.gov.eg/en/monuments/dendera-temple/"
+     ],
+     "verified": false
+    },
+    "check": "",
+    "idHint": "subterranean-crypts"
+   }
+  ],
+  "placeName": "Dendera Temple"
+ }
+]

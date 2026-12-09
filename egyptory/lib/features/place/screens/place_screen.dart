@@ -19,6 +19,7 @@ import '../../explore/widgets/place_photo.dart';
 import '../../passport/widgets/check_in_button.dart';
 import '../../reviews/widgets/place_reviews_tab.dart';
 import '../../reviews/widgets/place_tips_tab.dart';
+import '../../snap/snap_paths.dart';
 
 /// Height of the photo header.
 const double placeHeaderHeight = 300;
@@ -73,26 +74,26 @@ class PlaceScreen extends StatelessWidget {
                   SliverToBoxAdapter(
                     child: _PlaceHeader(place: place, now: now()),
                   ),
-                ],
-                body: MediaQuery.removePadding(
-                  context: context,
-                  removeTop: true,
-                  child: Column(
-                    children: [
+                  // Keep the tabs visible while the place details scroll.
+                  SliverPersistentHeader(
+                    pinned: true,
+                    delegate: _TabsHeader(
                       TabBar(
                         tabs: [
                           Tab(text: context.l10n.place_reviews),
                           Tab(text: context.l10n.reviews_tips),
                         ],
                       ),
-                      Expanded(
-                        child: TabBarView(
-                          children: [
-                            PlaceReviewsTab(placeId: place.id),
-                            PlaceTipsTab(placeId: place.id),
-                          ],
-                        ),
-                      ),
+                    ),
+                  ),
+                ],
+                body: MediaQuery.removePadding(
+                  context: context,
+                  removeTop: true,
+                  child: TabBarView(
+                    children: [
+                      PlaceReviewsTab(placeId: place.id),
+                      PlaceTipsTab(placeId: place.id),
                     ],
                   ),
                 ),
@@ -359,15 +360,8 @@ class _Sheet extends StatelessWidget {
                 ),
               ),
             ],
-            _InsideThisPlace(placeId: place.id),
             const SizedBox(height: AppSpacing.lg),
-            AppButton(
-              l10n.place_snapListen,
-              key: const ValueKey('placeSnap'),
-              icon: Icons.photo_camera_outlined,
-              onPressed: () => context.push(AppRoutes.snap),
-            ),
-            const SizedBox(height: AppSpacing.md - AppSpacing.xs),
+            _SnapListenButton(placeId: place.id),
             AppButton(
               l10n.place_addToPlan,
               key: const ValueKey('placeAddToPlan'),
@@ -385,18 +379,19 @@ class _Sheet extends StatelessWidget {
   }
 }
 
-/// The names of the place's sub-elements (halls, reliefs, obelisks), the
-/// things Snap & Listen can tell its story about. Hidden when it has none.
-class _InsideThisPlace extends StatefulWidget {
-  const _InsideThisPlace({required this.placeId});
+/// The Snap & Listen button, shown only when the place has at least one
+/// sub-element (something Snap & Listen can tell the story of). The
+/// sub-elements themselves are never listed on the page.
+class _SnapListenButton extends StatefulWidget {
+  const _SnapListenButton({required this.placeId});
 
   final String placeId;
 
   @override
-  State<_InsideThisPlace> createState() => _InsideThisPlaceState();
+  State<_SnapListenButton> createState() => _SnapListenButtonState();
 }
 
-class _InsideThisPlaceState extends State<_InsideThisPlace> {
+class _SnapListenButtonState extends State<_SnapListenButton> {
   late final Future<List<SubElement>> _subs = context
       .read<PlacesRepository>()
       .getSubElements(widget.placeId);
@@ -408,22 +403,42 @@ class _InsideThisPlaceState extends State<_InsideThisPlace> {
       final subs = snap.data ?? const <SubElement>[];
       if (subs.isEmpty) return const SizedBox.shrink();
       return Column(
-        key: const ValueKey('placeInside'),
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _SectionTitle(context.l10n.place_inside),
-          Wrap(
-            spacing: AppSpacing.chipGap,
-            runSpacing: AppSpacing.chipGap,
-            children: [
-              for (final s in subs)
-                Pill(s.nameEn, background: AppColors.goldTint),
-            ],
+          AppButton(
+            context.l10n.place_snapListen,
+            key: const ValueKey('placeSnap'),
+            icon: Icons.photo_camera_outlined,
+            onPressed: () => context.push(SnapPaths.forPlace(widget.placeId)),
           ),
+          const SizedBox(height: AppSpacing.md - AppSpacing.xs),
         ],
       );
     },
   );
+}
+
+/// Pins the Reviews / Tips tab bar under the place header.
+class _TabsHeader extends SliverPersistentHeaderDelegate {
+  const _TabsHeader(this.tabs);
+
+  final TabBar tabs;
+
+  @override
+  double get minExtent => tabs.preferredSize.height;
+
+  @override
+  double get maxExtent => tabs.preferredSize.height;
+
+  @override
+  Widget build(
+    BuildContext context,
+    double shrinkOffset,
+    bool overlapsContent,
+  ) => ColoredBox(color: AppColors.white, child: tabs);
+
+  @override
+  bool shouldRebuild(_TabsHeader old) => old.tabs != tabs;
 }
 
 class _SectionTitle extends StatelessWidget {

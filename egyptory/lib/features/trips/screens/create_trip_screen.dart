@@ -40,6 +40,10 @@ class _CreateTripScreenState extends State<CreateTripScreen> {
   bool _isFamilyTrip = false;
   bool _busy = false;
 
+  /// Set when Generate is tapped before a city is chosen: the city picker
+  /// gets a red ring and a hint until a city is picked.
+  bool _cityError = false;
+
   @override
   void initState() {
     super.initState();
@@ -142,6 +146,15 @@ class _CreateTripScreenState extends State<CreateTripScreen> {
                       AppSpacing.md,
                     ),
                     children: [
+                      Align(
+                        alignment: AlignmentDirectional.centerStart,
+                        child: BackCircleButton(
+                          onPressed: () => context.canPop()
+                              ? context.pop()
+                              : context.go(AppRoutes.trips),
+                        ),
+                      ),
+                      const SizedBox(height: AppSpacing.sm),
                       Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -170,7 +183,11 @@ class _CreateTripScreenState extends State<CreateTripScreen> {
                         _CityPicker(
                           cities: cities,
                           selected: _cityId,
-                          onSelected: (id) => setState(() => _cityId = id),
+                          error: _cityError,
+                          onSelected: (id) => setState(() {
+                            _cityId = id;
+                            _cityError = false;
+                          }),
                         ),
                         const SizedBox(height: AppSpacing.md),
                       ],
@@ -287,8 +304,13 @@ class _CreateTripScreenState extends State<CreateTripScreen> {
                     children: [
                       AppButton(
                         l10n.trips_generate,
-                        onPressed: city == null || _busy
+                        // Stays tappable without a city so the user learns
+                        // what's missing (the picker turns red) instead of
+                        // facing a greyed-out button.
+                        onPressed: _busy
                             ? null
+                            : city == null
+                            ? () => setState(() => _cityError = true)
                             : () => _generate(city!),
                         loading: _busy,
                       ),
@@ -320,28 +342,75 @@ class _CityPicker extends StatelessWidget {
     required this.cities,
     required this.selected,
     required this.onSelected,
+    this.error = false,
   });
   final List<City> cities;
   final String? selected;
   final ValueChanged<String> onSelected;
 
+  /// Red ring + "Choose a city first" after Generate was tapped without one.
+  final bool error;
+
   @override
-  Widget build(BuildContext context) => SingleChildScrollView(
-    scrollDirection: Axis.horizontal,
-    child: Row(
-      children: [
-        for (final c in cities)
-          Padding(
-            padding: const EdgeInsetsDirectional.only(end: AppSpacing.md),
-            child: CityCircle(
-              name: c.name(context.lang),
-              art: artForCity(c.id),
-              selected: c.id == selected,
-              onTap: () => onSelected(c.id),
-            ),
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      AnimatedContainer(
+        duration: const Duration(milliseconds: 200),
+        padding: const EdgeInsets.all(AppSpacing.sm),
+        decoration: BoxDecoration(
+          color: error ? AppColors.danger.withValues(alpha: 0.06) : null,
+          borderRadius: BorderRadius.circular(AppRadius.card),
+          border: Border.all(
+            color: error ? AppColors.danger : Colors.transparent,
+            width: 2,
           ),
-      ],
-    ),
+        ),
+        child: SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: Row(
+            children: [
+              for (final c in cities)
+                Padding(
+                  padding: const EdgeInsetsDirectional.only(end: AppSpacing.md),
+                  child: CityCircle(
+                    name: c.name(context.lang),
+                    art: artForCity(c.id),
+                    selected: c.id == selected,
+                    onTap: () => onSelected(c.id),
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ),
+      if (error)
+        Padding(
+          padding: const EdgeInsets.only(
+            top: AppSpacing.xs,
+            left: AppSpacing.sm,
+          ),
+          child: Row(
+            children: [
+              const Icon(
+                Icons.error_outline_rounded,
+                size: 18,
+                color: AppColors.danger,
+              ),
+              const SizedBox(width: AppSpacing.xs),
+              Flexible(
+                child: Text(
+                  context.l10n.trips_chooseCityFirst,
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    color: AppColors.danger,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+    ],
   );
 }
 
