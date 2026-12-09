@@ -15,7 +15,7 @@ import '../planner/widgets/planner_tester_tile.dart';
 /// SHARED (debug builds only). Developer tools: location simulator for the
 /// two-emulator demo, session info, OSRM and planner checks, and an index of
 /// every route so you can jump straight to the screen you're building.
-/// Open it from Settings → Developer tools, or `context.push(AppRoutes.dev)`.
+/// Open it with `context.push(AppRoutes.dev)` in debug code.
 final List<RouteBase> devRoutes = [
   GoRoute(path: AppRoutes.dev, builder: (_, _) => const DevScreen()),
   // Widget gallery (Rana): every theme token, widget and button state, EN/AR.
