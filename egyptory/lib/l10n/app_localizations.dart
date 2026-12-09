@@ -1106,6 +1106,66 @@ abstract class AppLocalizations {
   /// **'Friends scan the QR or type the code in Trips → Join with a code.'**
   String get trips_inviteHint;
 
+  /// No description provided for @trips_lockTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Lock the plan?'**
+  String get trips_lockTitle;
+
+  /// No description provided for @trips_lock.
+  ///
+  /// In en, this message translates to:
+  /// **'Lock'**
+  String get trips_lock;
+
+  /// No description provided for @trips_completeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark the trip as done?'**
+  String get trips_completeTitle;
+
+  /// No description provided for @trips_completeConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Members can then rate the places and their trip mates. The plan can\'t be edited after this.'**
+  String get trips_completeConfirm;
+
+  /// No description provided for @trips_complete.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as done'**
+  String get trips_complete;
+
+  /// No description provided for @trips_leaveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave this trip?'**
+  String get trips_leaveTitle;
+
+  /// No description provided for @trips_removeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this stop?'**
+  String get trips_removeTitle;
+
+  /// No description provided for @trips_removeConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'{place} will be removed from the plan for everyone.'**
+  String trips_removeConfirm(String place);
+
+  /// No description provided for @trips_remove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get trips_remove;
+
+  /// No description provided for @trips_chooseCityFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a city first'**
+  String get trips_chooseCityFirst;
+
   /// No description provided for @trips_public.
   ///
   /// In en, this message translates to:
@@ -1640,6 +1700,12 @@ abstract class AppLocalizations {
   /// **'Who can see?'**
   String get album_whoCanSeeShort;
 
+  /// No description provided for @album_deleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this photo?'**
+  String get album_deleteTitle;
+
   /// No description provided for @album_title.
   ///
   /// In en, this message translates to:
@@ -1757,7 +1823,7 @@ abstract class AppLocalizations {
   /// No description provided for @album_deleteConfirm.
   ///
   /// In en, this message translates to:
-  /// **'Delete this photo for everyone?'**
+  /// **'It will be removed for everyone in the trip.'**
   String get album_deleteConfirm;
 
   /// No description provided for @album_report.

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Group trips test checklist</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  td.box { width: 16pt; text-align: center; font-size: 12pt; color: var(--navy); }
+  td.who { width: 34pt; font-weight: 700; color: var(--lapis); }
+  table.tests td:nth-child(3) { width: 42%; }
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <div class="cover-band">
+    <div class="kicker">Test checklist · Group trips and joining</div>
+    <h1>Test the app<br>end to end</h1>
+    <div class="sub">36 checks over two emulators, then a side-by-side comparison of 7 screens with their wireframes. Tick each box; for anything that fails, note what you saw and take a screenshot.</div>
+  </div>
+  <div>
+    <div class="cover-meta">
+      <div><b>Where</b>The local emulators (Storage, Cloud Functions and pushes all work there)</div>
+      <div><b>Who</b>Two Android emulators: <b>A</b> (organizer) and <b>B</b> (friend)</div>
+      <div><b>Time</b>About 45 minutes</div>
+      <div><b>Report</b>Test number, what happened, a screenshot</div>
+    </div>
+    <div class="columns" style="margin-top:18pt"><span style="height:60%"></span><span style="height:90%"></span><span style="height:75%"></span><span style="height:100%"></span><span style="height:75%"></span><span style="height:90%"></span><span style="height:60%"></span></div>
+  </div>
+</section>
+
+<h2>Before you start</h2>
+<pre><span class="c"># terminal 1 (folder egyptory)</span>
+powershell -ExecutionPolicy Bypass -File scripts\kill-emulators.ps1
+firebase emulators:start
+
+<span class="c"># terminal 2, once it says "All emulators ready"</span>
+cd functions
+npm run seed:emulator
+
+<span class="c"># start both Android emulators from Android Studio, then (folder egyptory)</span>
+flutter run -d all --dart-define=USE_EMULATORS=true --dart-define=DEMO_LOCATION=true</pre>
+<ul class="check">
+  <li>Sign up as <b>A</b> on one emulator and <b>B</b> on the other, and pick a few tastes in onboarding.</li>
+  <li>Allow notifications when Android asks.</li>
+</ul>
+
+<h2>1. Create and invite</h2>
+<table class="tests">
+  <tr><th></th><th>On</th><th>Do</th><th>Expect</th></tr>
+  <tr><td class="box">☐</td><td class="who">A</td><td>1. Trips → Plan a trip (no city)</td><td>City circles, title "Plan your trip"</td></tr>
+  <tr><td class="box">☐</td><td class="who">A</td><td>2. Luxor, 2 days, a start date, 3 tastes, a pace → Generate my plan</td><td>"Up to 15 seconds" hint, then the Group plan opens</td></tr>
+  <tr><td class="box">☐</td><td class="who">A</td><td>3. Switch Day 1 / Day 2</td><td>No place on both days</td></tr>
+  <tr><td class="box">☐</td><td class="who">A</td><td>4. ⋮ → Invite friends</td><td>Code card, QR, Edit / Vote / View; copy says "Code copied"</td></tr>
+  <tr><td class="box">☐</td><td class="who">B</td><td>5. Trips → Join with a code, type it in lowercase</td><td>Types in capitals; Join → tastes → the trip opens</td></tr>
+  <tr><td class="box">☐</td><td class="who">B</td><td>6. Open the same invite again</td><td>"You're already in this trip" + Open trip</td></tr>
+  <tr><td class="box">☐</td><td class="who">B</td><td>7. Enter a wrong code</td><td>"This invite code doesn't exist."</td></tr>
+</table>
+
+<h2>2. Live plan and voting</h2>
+<table class="tests">
+  <tr><th></th><th>On</th><th>Do</th><th>Expect</th></tr>
+  <tr><td class="box">☐</td><td class="who">B</td><td>8. Boost a stop</td><td>On A within ~1 s: "Boosted by B", "voted 1 of 2"</td></tr>
+  <tr><td class="box">☐</td><td class="who">B</td><td>9. Boost again, then Veto</td><td>Boost turns off, then Veto turns navy</td></tr>
+  <tr><td class="box">☐</td><td class="who">A</td><td>10. Drag a stop by its handle; long-press a stop → confirm</td><td>Order and times update on B; the stop is removed</td></tr>
+  <tr><td class="box">☐</td><td class="who">A</td><td>11. + Add stop</td><td>Sheet with place thumbnails; the stop appears for both</td></tr>
+  <tr><td class="box">☐</td><td class="who">A</td><td>12. Look at the Group match card</td><td>A percentage (when both picked tastes)</td></tr>
+  <tr><td class="box">☐</td><td class="who">A</td><td>13. Gold timeline button</td><td>Times, walk / taxi pills, thumbnails</td></tr>
+  <tr><td class="box">☐</td><td class="who">A</td><td>14. ↻ on stop 2</td><td>Stops 1–2 unchanged, new stops after, no repeats</td></tr>
+  <tr><td class="box">☐</td><td class="who">A</td><td>15. Lock plan → confirm</td><td>"Plan locked" on both; B can't vote</td></tr>
+  <tr><td class="box">☐</td><td class="who">A</td><td>16. ⋮ → Unlock, then ⋮ → Mark trip completed</td><td>"Trip done!" card with Rate the trip</td></tr>
+</table>
+
+<h2>3. Public plans and join requests</h2>
+<table class="tests">
+  <tr><th></th><th>On</th><th>Do</th><th>Expect</th></tr>
+  <tr><td class="box">☐</td><td class="who">A</td><td>17. New trip → ⋮ → Trip settings: Public on, max 4, rename → Save</td><td>"Saved"; the new name shows</td></tr>
+  <tr><td class="box">☐</td><td class="who">B</td><td>18. Trips → Join a trip → globe → city and tastes</td><td>A's plan with a match %, "1 of 4 joined · by A"</td></tr>
+  <tr><td class="box">☐</td><td class="who">B</td><td>19. View plan, then Request to join</td><td>Stop preview; the button becomes Cancel request</td></tr>
+  <tr><td class="box">☐</td><td class="who">A</td><td>20. Join requests (or the push banner's Open)</td><td>B's card: details, stats, match circle</td></tr>
+  <tr><td class="box">☐</td><td class="who">A</td><td>21. Accept</td><td>"B joined the trip"; B gets a "You're in!" push</td></tr>
+  <tr><td class="box">☐</td><td class="who">A</td><td>22. Women only, or an age range B is outside</td><td>The plan disappears from B's list</td></tr>
+</table>
+
+<h2>4. Meeting point</h2>
+<table class="tests">
+  <tr><th></th><th>On</th><th>Do</th><th>Expect</th></tr>
+  <tr><td class="box">☐</td><td class="who">A+B</td><td>23. ⋮ → Meeting point → tap "Sharing location: off"</td><td>Turns "on"; both avatars on the light map</td></tr>
+  <tr><td class="box">☐</td><td class="who">B</td><td>24. Location button → teleport, or Walk to the meeting point</td><td>B's marker moves on A; distance and minutes update</td></tr>
+  <tr><td class="box">☐</td><td class="who">A</td><td>25. AI fair point, then long-press elsewhere</td><td>Flag + "Meet here" + halo move; "MEET AT …" updates</td></tr>
+  <tr><td class="box">☐</td><td class="who">A</td><td>26. Nearby-place card → Add (when shown)</td><td>"Added … to day N"</td></tr>
+</table>
+
+<h2>5. Album</h2>
+<table class="tests">
+  <tr><th></th><th>On</th><th>Do</th><th>Expect</th></tr>
+  <tr><td class="box">☐</td><td class="who">A</td><td>27. + Add photos → My group → Gallery or Camera</td><td>Upload progress; tile with group icon and "You"</td></tr>
+  <tr><td class="box">☐</td><td class="who">B</td><td>28. Open the album</td><td>Sees A's group photo; Only me tab empty</td></tr>
+  <tr><td class="box">☐</td><td class="who">A</td><td>29. Tap the photo → Who can see? → Everyone → Save</td><td>The icon turns into a globe</td></tr>
+  <tr><td class="box">☐</td><td class="who">B</td><td>30. Tap A's photo → Report photo (twice)</td><td>"Thanks, we'll review it."; the second report doesn't count again</td></tr>
+  <tr><td class="box">☐</td><td class="who">A</td><td>31. Delete the photo</td><td>Gone for both</td></tr>
+</table>
+
+<h2>6. Pushes and errors</h2>
+<table class="tests">
+  <tr><th></th><th>On</th><th>Do</th><th>Expect</th></tr>
+  <tr><td class="box">☐</td><td class="who">B</td><td>32. Boost while A has the app open</td><td>In-app banner on A with Open</td></tr>
+  <tr><td class="box">☐</td><td class="who">B</td><td>33. Same with A's app in the background</td><td>System notification; tap → the trip opens</td></tr>
+  <tr><td class="box">☐</td><td class="who">B</td><td>34. Boost twice within a minute</td><td>Only one push (per-trip limit)</td></tr>
+  <tr><td class="box">☐</td><td class="who">A</td><td>35. Profile → Settings → Developer tools → Trip (demo)</td><td>Friendly error screen (lock icon), no red screen</td></tr>
+  <tr><td class="box">☐</td><td class="who">A</td><td>36. Phone settings → largest font size</td><td>Text shrinks and wraps; nothing overflows</td></tr>
+</table>
+<div class="note"><b>Pushes on emulators</b> can arrive late or not at all when the app is in the background or swiped away; that's the emulator, not the app. They only go out while <code>firebase emulators:start</code> is running. If 33 fails but 32 works, note it and move on.</div>
+
+<h2>7. Compare with the wireframes</h2>
+<p>Put each screen next to its PNG in <code>docs/wireframes/</code> at the same width. Tick when they match; list any difference in spacing, size, colour, font, icon or wording. The right-hand column lists the known, deliberate differences.</p>
+<table class="tests">
+  <tr><th></th><th>Wireframe</th><th>Screen</th><th>Known differences (not bugs)</th></tr>
+  <tr><td class="box">☐</td><td>PlanTrip.png</td><td>Trips → Plan a trip</td><td>Start-date pill and pace selector added; 15 tastes; no "Deep guide" pill</td></tr>
+  <tr><td class="box">☐</td><td>GroupPlan.png</td><td>A trip</td><td>Top bar with back, location and ⋮; "dates · travelers" instead of "Salma is editing…"; drag handle for editors</td></tr>
+  <tr><td class="box">☐</td><td>Timeline.png</td><td>Gold timeline button / ⋮ → Day plan</td><td>Medium buttons; ↻ per stop for editors</td></tr>
+  <tr><td class="box">☐</td><td>Discover.png</td><td>Trips → Join a trip</td><td>No AI reason line yet (matching is a stub)</td></tr>
+  <tr><td class="box">☐</td><td>JoinRequests.png</td><td>⋮ → Join requests</td><td>"From their trip mates" only when they have a review</td></tr>
+  <tr><td class="box">☐</td><td>MeetingPoint.png</td><td>⋮ → Meeting point</td><td>Real street map; demo location button under the pill (debug builds)</td></tr>
+  <tr><td class="box">☐</td><td>Photos.png</td><td>⋮ → Egyptures album; a photo → Who can see?</td><td>Place art until a real photo loads; real member names</td></tr>
+</table>
+<h3>No wireframe: check they look like the rest</h3>
+<ul class="check">
+  <li>My trips</li>
+  <li>Invite friends</li>
+  <li>Join with a code (and the QR scanner sheet)</li>
+  <li>You're invited</li>
+  <li>Trip settings sheet</li>
+  <li>Add stop sheet</li>
+  <li>Photo viewer</li>
+</ul>
+
+<h2>Notes</h2>
+<table>
+  <tr><th>Test # / screen</th><th>What happened</th><th>Screenshot</th></tr>
+  <tr><td style="height:22pt"></td><td></td><td></td></tr>
+  <tr><td style="height:22pt"></td><td></td><td></td></tr>
+  <tr><td style="height:22pt"></td><td></td><td></td></tr>
+  <tr><td style="height:22pt"></td><td></td><td></td></tr>
+  <tr><td style="height:22pt"></td><td></td><td></td></tr>
+</table>
+
+</body>
+</html>

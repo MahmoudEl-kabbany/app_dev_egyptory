@@ -12,6 +12,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../safety/data/safety_repository.dart';
+import '../../trips/widgets/confirm_dialog.dart';
 import '../../trips/widgets/place_art.dart';
 import '../../trips/widgets/trip_live_builder.dart';
 import '../data/photo_repository.dart';
@@ -462,18 +463,14 @@ class _PhotoViewer extends StatelessWidget {
     final messenger = ScaffoldMessenger.of(context);
     final nav = Navigator.of(context);
     final l10n = context.l10n;
-    final ok =
-        await showDialog<bool>(
-          context: context,
-          builder: (ctx) => AlertDialog(
-            content: Text(l10n.album_deleteConfirm),
-            actions: [
-              TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l10n.common_cancel)),
-              FilledButton(onPressed: () => Navigator.pop(ctx, true), child: Text(l10n.album_delete)),
-            ],
-          ),
-        ) ??
-        false;
+    final ok = await confirmAction(
+      context,
+      title: l10n.album_deleteTitle,
+      message: l10n.album_deleteConfirm,
+      confirmLabel: l10n.album_delete,
+      icon: Icons.delete_outline_rounded,
+      destructive: true,
+    );
     if (!ok) return;
     try {
       await repo.delete(photo);

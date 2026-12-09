@@ -13,6 +13,7 @@ import '../data/trip_repository.dart';
 import '../logic/group_match.dart';
 import '../logic/plan_timeline.dart';
 import '../logic/vote_tally.dart';
+import '../widgets/confirm_dialog.dart';
 import '../widgets/place_art.dart';
 import '../widgets/stop_card.dart';
 import '../widgets/trip_live_builder.dart';
@@ -67,19 +68,6 @@ class _LivePlanScreenState extends State<LivePlanScreen> {
         ? _repo.clearVote(widget.tripId, s.id, live.uid)
         : _repo.vote(widget.tripId, s.id, live.uid, type),
   );
-
-  Future<bool> _confirm(String message) async =>
-      await showDialog<bool>(
-        context: context,
-        builder: (ctx) => AlertDialog(
-          content: Text(message),
-          actions: [
-            TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(ctx.l10n.common_cancel)),
-            FilledButton(onPressed: () => Navigator.pop(ctx, true), child: Text(ctx.l10n.trips_confirm)),
-          ],
-        ),
-      ) ??
-      false;
 
   Future<void> _addStop(TripLive live, List<Stop> day) async {
     final used = {for (final s in day) s.placeId};
@@ -143,9 +131,24 @@ class _LivePlanScreenState extends State<LivePlanScreen> {
       case 'unlock':
         await _run(() => _repo.setStatus(id, TripStatus.planning));
       case 'complete':
-        if (await _confirm(l10n.trips_markCompleted)) await _run(() => _repo.setStatus(id, TripStatus.completed));
+        final ok = await confirmAction(
+          context,
+          title: l10n.trips_completeTitle,
+          message: l10n.trips_completeConfirm,
+          confirmLabel: l10n.trips_complete,
+          icon: Icons.flag_rounded,
+        );
+        if (ok) await _run(() => _repo.setStatus(id, TripStatus.completed));
       case 'leave':
-        if (await _confirm(l10n.trips_leaveConfirm)) {
+        final ok = await confirmAction(
+          context,
+          title: l10n.trips_leaveTitle,
+          message: l10n.trips_leaveConfirm,
+          confirmLabel: l10n.trips_leave,
+          icon: Icons.logout_rounded,
+          destructive: true,
+        );
+        if (ok) {
           await _run(() => _repo.leaveTrip(id, live.uid));
           if (mounted) context.go(AppRoutes.trips);
         }
@@ -200,7 +203,14 @@ class _LivePlanScreenState extends State<LivePlanScreen> {
                         l10n.trips_lockPlan,
                         variant: AppButtonVariant.navy,
                         onPressed: () async {
-                          if (await _confirm(l10n.trips_lockConfirm)) await _run(() => _repo.lockPlan(widget.tripId));
+                          final ok = await confirmAction(
+                            context,
+                            title: l10n.trips_lockTitle,
+                            message: l10n.trips_lockConfirm,
+                            confirmLabel: l10n.trips_lock,
+                            icon: Icons.lock_rounded,
+                          );
+                          if (ok) await _run(() => _repo.lockPlan(widget.tripId));
                         },
                       ),
                     ),
@@ -395,7 +405,15 @@ class _LivePlanScreenState extends State<LivePlanScreen> {
           onVeto: live.canVote ? () => _vote(live, s, VoteType.veto, v) : null,
           onRemove: live.canEdit
               ? () async {
-                  if (await _confirm('${context.l10n.trips_removeStop}: ${s.placeName}?')) {
+                  final ok = await confirmAction(
+                    context,
+                    title: context.l10n.trips_removeTitle,
+                    message: context.l10n.trips_removeConfirm(s.placeName),
+                    confirmLabel: context.l10n.trips_remove,
+                    icon: Icons.delete_outline_rounded,
+                    destructive: true,
+                  );
+                  if (ok) {
                     await _saveDay(live, [...day]..removeWhere((x) => x.id == s.id));
                   }
                 }

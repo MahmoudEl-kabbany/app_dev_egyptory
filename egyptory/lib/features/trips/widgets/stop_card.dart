@@ -61,6 +61,9 @@ class StopCard extends StatelessWidget {
       children: [
         TappablePoster(
           onTap: onTap,
+          // Editors remove a stop with a long press (the screen confirms
+          // first), keeping the poster clean like the wireframe.
+          onLongPress: onRemove,
           child: PosterCard(
             height: 168,
             image: imageForPlace(place),
