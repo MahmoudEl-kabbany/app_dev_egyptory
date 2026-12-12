@@ -247,7 +247,6 @@ class _PublicPlansScreenState extends State<PublicPlansScreen> {
     builder: (ctx) => StatefulBuilder(
       builder: (ctx, setSheet) => SafeArea(
         child: PosterSheet(
-          showHandle: false, // the sheet theme draws the handle
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,

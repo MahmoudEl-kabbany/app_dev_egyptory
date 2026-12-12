@@ -191,8 +191,8 @@ void main() {
 
     tearDown(() => checkIns.unlocked.close());
 
-    Future<void> open(WidgetTester tester) async {
-      tester.view.physicalSize = const Size(390, 900);
+    Future<void> open(WidgetTester tester, {double width = 390, double textScale = 1}) async {
+      tester.view.physicalSize = Size(width, 900);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
       // Created inside the test body so its microtasks run on the test clock.
@@ -227,6 +227,10 @@ void main() {
           theme: AppTheme.light('en'),
           supportedLocales: AppLocalizations.supportedLocales,
           localizationsDelegates: AppLocalizations.localizationsDelegates,
+          builder: (context, child) => MediaQuery(
+            data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(textScale)),
+            child: child!,
+          ),
         ),
       ));
       // Let the mock auth and the fake Firestore deliver (the session loads async).
@@ -315,6 +319,12 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('poster-qena')));
       await tester.pumpAndSettle();
       expect(visited, ['/explore/city/qena']);
+    });
+
+    testWidgets('does not overflow on a 360 px phone at 1.3x text', (tester) async {
+      await open(tester, width: 360, textScale: 1.3);
+      expect(tester.takeException(), isNull);
+      expect(find.text('0 of 27 explored'), findsOneWidget);
     });
 
     testWidgets('the explored count follows the unlocked-cities stream', (tester) async {

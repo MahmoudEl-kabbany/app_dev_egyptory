@@ -32,44 +32,64 @@ class SegmentedPill<T> extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final lang = context.lang;
+    Widget segment(SegmentedItem<T> item, {required bool shrink}) {
+      final selected = item.value == value;
+      final label = Text(
+        item.label,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: AppTextStyles.body(
+          lang,
+          size: 12,
+          weight: FontWeight.w800,
+          color: selected ? AppColors.white : AppColors.nileNavy,
+          height: 1.2,
+        ),
+      );
+      final tile = Semantics(
+        button: true,
+        selected: selected,
+        label: item.label,
+        excludeSemantics: true,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: () => onChanged(item.value),
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 5),
+            decoration: BoxDecoration(
+              color: selected ? AppColors.nileNavy : Colors.transparent,
+              borderRadius: BorderRadius.circular(999),
+            ),
+            child: label,
+          ),
+        ),
+      );
+      return shrink ? Flexible(child: tile) : tile;
+    }
+
     return Directionality(
       textDirection: TextDirection.ltr,
-      child: Container(
-        padding: const EdgeInsets.all(3),
-        decoration: BoxDecoration(color: background, borderRadius: BorderRadius.circular(999)),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            for (final item in items)
-              Semantics(
-                button: true,
-                selected: item.value == value,
-                label: item.label,
-                excludeSemantics: true,
-                child: GestureDetector(
-                  behavior: HitTestBehavior.opaque,
-                  onTap: () => onChanged(item.value),
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 5),
-                    decoration: BoxDecoration(
-                      color: item.value == value ? AppColors.nileNavy : Colors.transparent,
-                      borderRadius: BorderRadius.circular(999),
-                    ),
-                    child: Text(
-                      item.label,
-                      style: AppTextStyles.body(
-                        lang,
-                        size: 12,
-                        weight: FontWeight.w800,
-                        color: item.value == value ? AppColors.white : AppColors.nileNavy,
-                        height: 1.2,
-                      ),
-                    ),
-                  ),
-                ),
+      child: LayoutBuilder(
+        // Given a width limit (a screen), the segments share it and shorten
+        // their labels instead of overflowing; with no limit it hugs its labels.
+        builder: (context, constraints) {
+          final bounded = constraints.hasBoundedWidth;
+          // Align keeps the pill as wide as its labels even in a tight parent
+          // (a ListView), starting at the left like the wireframes.
+          return Align(
+            alignment: Alignment.centerLeft,
+            widthFactor: 1,
+            heightFactor: 1,
+            child: Container(
+              padding: const EdgeInsets.all(3),
+              decoration: BoxDecoration(color: background, borderRadius: BorderRadius.circular(999)),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [for (final item in items) segment(item, shrink: bounded)],
               ),
-          ],
-        ),
+            ),
+          );
+        },
       ),
     );
   }

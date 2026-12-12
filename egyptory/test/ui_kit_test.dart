@@ -347,6 +347,35 @@ void main() {
       expect(taps, 1);
     });
 
+    testWidgets('PosterCard: tapping the footer title, a corner pill or the art all fire onTap', (tester) async {
+      var taps = 0;
+      await tester.pumpWidget(host(PosterCard(
+        onTap: () => taps++,
+        topStart: const Pill('Boosted by Omar'),
+        footer: const PosterCardFooter(title: 'Karnak Temple', subtitle: '09:00 · 3 h'),
+      )));
+      await tester.tap(find.text('Karnak Temple'));
+      await tester.tap(find.text('Boosted by Omar'));
+      await tester.tapAt(tester.getTopRight(find.byType(PosterCard)) + const Offset(-20, 60));
+      expect(taps, 3);
+    });
+
+    testWidgets('PosterCard: a button in the footer keeps its own tap, and long press works', (tester) async {
+      var card = 0, button = 0, long = 0;
+      await tester.pumpWidget(host(PosterCard(
+        onTap: () => card++,
+        onLongPress: () => long++,
+        footer: PosterCardFooter(
+          title: 'Karnak Temple',
+          trailing: TextButton(onPressed: () => button++, child: const Text('Boost')),
+        ),
+      )));
+      await tester.tap(find.text('Boost'));
+      expect([card, button], [0, 1]);
+      await tester.longPress(find.text('Karnak Temple'));
+      expect(long, 1);
+    });
+
     testWidgets('PosterCard falls back to art when the image fails to load', (tester) async {
       await tester.pumpWidget(host(PosterCard(image: MemoryImage(Uint8List(0)))));
       await tester.pump();
@@ -371,6 +400,65 @@ void main() {
         expect(tester.takeException(), isNull);
       });
     }
+  });
+
+  group('narrow phones and modal sheets', () {
+    testWidgets('SegmentedPill fits a 200 px width with long labels instead of overflowing', (tester) async {
+      await tester.pumpWidget(host(
+        SizedBox(
+          width: 200,
+          child: SegmentedPill<int>(
+            items: const [
+              SegmentedItem(value: 0, label: 'Can edit the plan'),
+              SegmentedItem(value: 1, label: 'Can vote only'),
+              SegmentedItem(value: 2, label: 'Can view'),
+            ],
+            value: 0,
+            onChanged: (_) {},
+          ),
+        ),
+        scroll: false,
+      ));
+      expect(tester.takeException(), isNull);
+      expect(tester.getSize(find.byType(SegmentedPill<int>)).width, lessThanOrEqualTo(200));
+    });
+
+    testWidgets('SegmentedPill still hugs its labels when there is room, and reports taps', (tester) async {
+      int? picked;
+      await tester.pumpWidget(host(
+        SegmentedPill<int>(
+          items: const [SegmentedItem(value: 0, label: 'EN'), SegmentedItem(value: 1, label: 'AR')],
+          value: 0,
+          onChanged: (v) => picked = v,
+        ),
+      ));
+      expect(tester.getSize(find.byType(SegmentedPill<int>)).width, lessThan(120));
+      await tester.tap(find.text('AR'));
+      expect(picked, 1);
+    });
+
+    testWidgets('PosterSheet shows its own handle on a page, and only the sheet theme handle in a modal sheet', (tester) async {
+      await tester.pumpWidget(host(const PosterSheet(child: Text('page sheet')), scroll: false));
+      expect(find.byType(SheetHandle), findsOneWidget);
+
+      await tester.pumpWidget(host(
+        Builder(
+          builder: (context) => TextButton(
+            onPressed: () => showModalBottomSheet<void>(
+              context: context,
+              builder: (_) => const PosterSheet(child: Text('modal sheet')),
+            ),
+            child: const Text('open'),
+          ),
+        ),
+        scroll: false,
+      ));
+      await tester.tap(find.text('open'));
+      await tester.pumpAndSettle();
+      expect(find.text('modal sheet'), findsOneWidget);
+      expect(find.byType(SheetHandle), findsNothing, reason: 'the sheet theme draws the one handle');
+      expect(find.bySemanticsLabel('Dismiss'), findsWidgets, reason: 'the sheet theme\'s own handle is still there');
+    });
   });
 
   group('states', () {

@@ -124,7 +124,10 @@ class _ExploreHomeScreenState extends State<ExploreHomeScreen> {
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              PosterTitle(l10n.appName, size: 30, color: AppColors.nileNavy),
+                              // Flexible so the logo shrinks instead of pushing the avatar
+                              // off a narrow phone at large text sizes.
+                              Flexible(child: PosterTitle(l10n.appName, size: 30, color: AppColors.nileNavy)),
+                              const SizedBox(width: AppSpacing.sm),
                               InitialsAvatar(name, size: 36),
                             ],
                           ),

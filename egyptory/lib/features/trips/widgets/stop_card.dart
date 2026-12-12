@@ -59,48 +59,45 @@ class StopCard extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        TappablePoster(
+        // Editors remove a stop with a long press (the screen confirms
+        // first), keeping the poster clean like the wireframe.
+        PosterCard(
+          height: 168,
+          image: imageForPlace(place),
+          art: artForPlace(place, cityId: place?.cityId),
           onTap: onTap,
-          // Editors remove a stop with a long press (the screen confirms
-          // first), keeping the poster clean like the wireframe.
           onLongPress: onRemove,
-          child: PosterCard(
-            height: 168,
-            image: imageForPlace(place),
-            art: artForPlace(place, cityId: place?.cityId),
-            onTap: onTap,
-            semanticLabel: stop.placeName,
-            topStart: Pill(who, background: AppColors.white),
-            topEnd: Row(
+          semanticLabel: stop.placeName,
+          topStart: Pill(who, background: AppColors.white),
+          topEnd: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (stop.isFeatured) const FeaturedBadge(),
+              if (dragHandle != null) ...[const SizedBox(width: AppSpacing.xs), dragHandle!],
+            ],
+          ),
+          footer: PosterCardFooter(
+            title: stop.placeName,
+            subtitle: subtitle,
+            trailing: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                if (stop.isFeatured) const FeaturedBadge(),
-                if (dragHandle != null) ...[const SizedBox(width: AppSpacing.xs), dragHandle!],
+                AppButton(
+                  l10n.trips_boost,
+                  onPressed: onBoost,
+                  variant: votes.mine == VoteType.boost ? AppButtonVariant.navy : AppButtonVariant.primary,
+                  size: AppButtonSize.compact,
+                  expand: false,
+                ),
+                const SizedBox(width: AppSpacing.xs),
+                AppButton(
+                  l10n.trips_veto,
+                  onPressed: onVeto,
+                  variant: votes.mine == VoteType.veto ? AppButtonVariant.navy : AppButtonVariant.white,
+                  size: AppButtonSize.compact,
+                  expand: false,
+                ),
               ],
-            ),
-            footer: PosterCardFooter(
-              title: stop.placeName,
-              subtitle: subtitle,
-              trailing: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  AppButton(
-                    l10n.trips_boost,
-                    onPressed: onBoost,
-                    variant: votes.mine == VoteType.boost ? AppButtonVariant.navy : AppButtonVariant.primary,
-                    size: AppButtonSize.compact,
-                    expand: false,
-                  ),
-                  const SizedBox(width: AppSpacing.xs),
-                  AppButton(
-                    l10n.trips_veto,
-                    onPressed: onVeto,
-                    variant: votes.mine == VoteType.veto ? AppButtonVariant.navy : AppButtonVariant.white,
-                    size: AppButtonSize.compact,
-                    expand: false,
-                  ),
-                ],
-              ),
             ),
           ),
         ),

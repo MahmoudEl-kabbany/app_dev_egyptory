@@ -187,25 +187,31 @@ class PosterSheet extends StatelessWidget {
 
   final Widget child;
   final EdgeInsetsGeometry padding;
+
+  /// Draw the handle. Ignored inside a modal bottom sheet, where the sheet
+  /// theme already draws one: two handles stacked looked like a bug.
   final bool showHandle;
 
   @override
-  Widget build(BuildContext context) => Container(
-        width: double.infinity,
-        padding: padding,
-        decoration: const BoxDecoration(
-          color: AppColors.white,
-          borderRadius: BorderRadiusDirectional.vertical(top: Radius.circular(AppRadius.sheet)),
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            if (showHandle) ...[const SheetHandle(), const SizedBox(height: 12)],
-            child,
-          ],
-        ),
-      );
+  Widget build(BuildContext context) {
+    final inModalSheet = context.findAncestorWidgetOfExactType<BottomSheet>() != null;
+    return Container(
+      width: double.infinity,
+      padding: padding,
+      decoration: const BoxDecoration(
+        color: AppColors.white,
+        borderRadius: BorderRadiusDirectional.vertical(top: Radius.circular(AppRadius.sheet)),
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (showHandle && !inModalSheet) ...[const SheetHandle(), const SizedBox(height: 12)],
+          child,
+        ],
+      ),
+    );
+  }
 }
 
 /// One column of a [StatsRow].

@@ -77,8 +77,9 @@ class PlanDebug {
     return sum + (to > from ? to - from : 0);
   });
 
-  /// The AI reason for each stop (placeId -> one sentence). Also stored as the
-  /// first line of each `Stop.note`. Empty when there are none.
+  /// The AI reason for each stop (placeId -> one sentence). Also stored in each
+  /// `Stop.reason` (`Stop.note` keeps only the taxi, heat, featured and wait notes).
+  /// Empty when there are none.
   final Map<String, String> reasons;
 
   /// Why [reasons] is empty: a failure, or why the call was skipped. Null when
@@ -289,7 +290,7 @@ class GeminiPlannerService implements PlannerService {
         picked: picked,
         featuredRestaurants: [
           for (final p in currentPlaces)
-            if (p.type == PlaceType.restaurant && p.featured) p,
+            if (p.type == PlaceType.restaurant && p.featured && !avoid.contains(p.id)) p,
         ],
         mergedTastes: tastes,
         noFeatured: noFeatured,

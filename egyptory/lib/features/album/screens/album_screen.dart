@@ -304,7 +304,6 @@ class _AddPhotosSheetState extends State<_AddPhotosSheet> {
     return SafeArea(
       child: SingleChildScrollView(
         child: PosterSheet(
-          showHandle: false, // the sheet theme draws the handle
           padding: const EdgeInsets.fromLTRB(AppSpacing.screen, AppSpacing.sm, AppSpacing.screen, AppSpacing.md),
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -379,42 +378,39 @@ class _PhotoTile extends StatelessWidget {
   final VoidCallback onTap;
 
   @override
-  Widget build(BuildContext context) => TappablePoster(
-    onTap: onTap,
-    child: Stack(
-      fit: StackFit.expand,
-      children: [
-        PosterCard(
-          height: double.infinity,
-          image: _imageOf(photo),
-          art: artForPlace(place),
-          onTap: onTap,
-          topEnd: CircleAvatar(
-            radius: 15,
-            backgroundColor: AppColors.white,
-            child: Icon(
-              photo.hidden ? Icons.visibility_off : visibilityIcon(photo.visibility),
-              size: 16,
-              color: AppColors.nileNavy,
-            ),
-          ),
-          footer: PosterCardFooter(
-            title: place?.name(context.lang) ?? photo.caption ?? '',
-            trailing: Text(ownerLabel, style: Theme.of(context).textTheme.titleSmall?.copyWith(color: AppColors.white)),
-            opacity: 0.85,
+  Widget build(BuildContext context) => Stack(
+    fit: StackFit.expand,
+    children: [
+      PosterCard(
+        height: double.infinity,
+        image: _imageOf(photo),
+        art: artForPlace(place),
+        onTap: onTap,
+        topEnd: CircleAvatar(
+          radius: 15,
+          backgroundColor: AppColors.white,
+          child: Icon(
+            photo.hidden ? Icons.visibility_off : visibilityIcon(photo.visibility),
+            size: 16,
+            color: AppColors.nileNavy,
           ),
         ),
-        if (photo.hidden)
-          IgnorePointer(
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                color: const Color(0x99000000),
-                borderRadius: BorderRadius.circular(AppRadius.poster),
-              ),
+        footer: PosterCardFooter(
+          title: place?.name(context.lang) ?? photo.caption ?? '',
+          trailing: Text(ownerLabel, style: Theme.of(context).textTheme.titleSmall?.copyWith(color: AppColors.white)),
+          opacity: 0.85,
+        ),
+      ),
+      if (photo.hidden)
+        IgnorePointer(
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              color: const Color(0x99000000),
+              borderRadius: BorderRadius.circular(AppRadius.poster),
             ),
           ),
-      ],
-    ),
+        ),
+    ],
   );
 }
 
@@ -494,7 +490,6 @@ class _PhotoViewer extends StatelessWidget {
       context: context,
       builder: (ctx) => SafeArea(
         child: PosterSheet(
-          showHandle: false, // the sheet theme draws the handle
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -553,7 +548,7 @@ class _PhotoViewer extends StatelessWidget {
               ),
             ),
             PosterSheet(
-              showHandle: false, // the sheet theme draws the handle
+              showHandle: false, // a page, not a modal sheet: no handle
               padding: const EdgeInsets.fromLTRB(AppSpacing.screen, AppSpacing.sm, AppSpacing.screen, AppSpacing.md),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,

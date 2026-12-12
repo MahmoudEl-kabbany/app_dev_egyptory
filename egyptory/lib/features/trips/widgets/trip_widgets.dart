@@ -75,20 +75,17 @@ class TripCard extends StatelessWidget {
       TripStatus.active => Pill(l10n.trips_live.toUpperCase(), icon: Icons.circle),
       TripStatus.completed => Pill(l10n.trips_completedShort, background: AppColors.white, icon: Icons.check),
     };
-    return TappablePoster(
+    return PosterCard(
+      height: 150,
+      art: artForCity(trip.cityId),
       onTap: onTap,
-      child: PosterCard(
-        height: 150,
-        art: artForCity(trip.cityId),
-        onTap: onTap,
-        semanticLabel: trip.title,
-        topStart: status,
-        topEnd: trip.isPublic ? Pill(l10n.trips_public, background: AppColors.goldTint, icon: Icons.public) : null,
-        footer: PosterCardFooter(
-          title: trip.title,
-          subtitle: '$cityName · ${tripDateRange(trip, context.lang)} · ${l10n.trips_dayCount(trip.dayCount)}',
-          trailing: MemberAvatars(uids: trip.memberIds),
-        ),
+      semanticLabel: trip.title,
+      topStart: status,
+      topEnd: trip.isPublic ? Pill(l10n.trips_public, background: AppColors.goldTint, icon: Icons.public) : null,
+      footer: PosterCardFooter(
+        title: trip.title,
+        subtitle: '$cityName · ${tripDateRange(trip, context.lang)} · ${l10n.trips_dayCount(trip.dayCount)}',
+        trailing: MemberAvatars(uids: trip.memberIds),
       ),
     );
   }
