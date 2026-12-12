@@ -131,9 +131,10 @@ class _CityHubScreenState extends State<CityHubScreen> {
   Widget _content(BuildContext context, _HubData data, String name, String nameAr) {
     final l10n = context.l10n;
     final themes = themesFor(data.places);
-    final chips = chipThemesFor(data.places);
     // A filter chosen earlier that this city no longer has (after a retry) is dropped.
     final selected = themes.contains(_theme) ? _theme : null;
+    // Chips are offered only when they have a place inside the selected circle.
+    final chips = chipThemesWithin(data.places, selected);
     final chip = chips.contains(_chip) ? _chip : null;
     final shown = orderForHub(filterForHub(data.places, circle: selected, chip: chip));
     final now = (widget.now ?? DateTime.now)();
@@ -233,7 +234,11 @@ class _CityHubScreenState extends State<CityHubScreen> {
                         cityId: widget.cityId,
                         themes: themes,
                         selected: selected,
-                        onChanged: (t) => setState(() => _theme = t),
+                        onChanged: (t) => setState(() {
+                          final next = tapCircle(data.places, circle: t, chip: chip);
+                          _theme = next.circle;
+                          _chip = next.chip;
+                        }),
                       ),
                     ],
                     const SizedBox(height: AppSpacing.md),
@@ -292,8 +297,9 @@ class _CityHubScreenState extends State<CityHubScreen> {
   }
 }
 
-/// Up to four theme circles spread like the wireframe's row (76px each, equal
-/// gaps); tapping the selected one clears the filter.
+/// The four theme circles spread like the wireframe's row (76px each, equal
+/// gaps), the same in every city. A circle the city has no place for is faded
+/// and not tappable; tapping the selected one clears the filter.
 class _ThemeRow extends StatelessWidget {
   const _ThemeRow({required this.cityId, required this.themes, required this.selected, required this.onChanged});
 
@@ -321,13 +327,14 @@ class _ThemeRow extends StatelessWidget {
           final gap = ((box.maxWidth - maxCityThemes * 76) / (maxCityThemes - 1)).clamp(0.0, 40.0);
           return Row(
             children: [
-              for (var i = 0; i < themes.length; i++) ...[
+              for (var i = 0; i < circleThemes.length; i++) ...[
                 if (i > 0) SizedBox(width: gap),
                 ThemeCircle(
-                  art: artForTheme(themes[i], cityId),
-                  label: _label(themes[i], context),
-                  selected: themes[i] == selected,
-                  onTap: () => onChanged(themes[i] == selected ? null : themes[i]),
+                  art: artForTheme(circleThemes[i], cityId),
+                  label: _label(circleThemes[i], context),
+                  selected: circleThemes[i] == selected,
+                  enabled: themes.contains(circleThemes[i]),
+                  onTap: () => onChanged(circleThemes[i] == selected ? null : circleThemes[i]),
                 ),
               ],
             ],

@@ -77,12 +77,13 @@ void main() {
         'aswan-unfinished-obelisk': PosterArtKind.temple,
         'aswan-nubian-museum': PosterArtKind.museum,
         'aswan-elephantine': PosterArtKind.nile,
-        'aswan-high-dam': PosterArtKind.pyramids, // only a fallback: the photo shows first
+        'aswan-high-dam': PosterArtKind.nile, // only a fallback: the photo shows first
         // Restaurants
         'cairo-felfela': PosterArtKind.market,
         'giza-khufus': PosterArtKind.pyramids,
         'giza-andrea-mariouteya': PosterArtKind.market,
         'luxor-sofra': PosterArtKind.market,
+        'cairo-abou-haidar': PosterArtKind.market,
       };
       final places = seededPlaces();
       expect({for (final p in places) p.id}, expected.keys.toSet(), reason: 'a seeded place was added or removed: map it here');

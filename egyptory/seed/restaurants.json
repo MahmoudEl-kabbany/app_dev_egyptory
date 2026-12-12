@@ -185,6 +185,37 @@
       "plansThisWeek": 0,
       "pageTaps": 0,
       "ratingAvg": 0
+    },
+    {
+      "id": "abou-haidar",
+      "ownerId": "REPLACE_WITH_OWNER_UID",
+      "placeId": "cairo-abou-haidar",
+      "cityId": "cairo",
+      "name": "Abou Haidar",
+      "nameEn": "Abou Haidar",
+      "nameAr": "أبو حيدر",
+      "cuisine": "Egyptian",
+      "location": {
+        "lat": 30.0889,
+        "lng": 31.3226
+      },
+      "openingHours": {
+        "mon": [{"open": 720, "close": 1439}],
+        "tue": [{"open": 720, "close": 1439}],
+        "wed": [{"open": 720, "close": 1439}],
+        "thu": [{"open": 720, "close": 1439}],
+        "fri": [{"open": 720, "close": 1439}],
+        "sat": [{"open": 720, "close": 1439}],
+        "sun": [{"open": 720, "close": 1439}]
+      },
+      "avgVisitMin": 45,
+      "tags": ["street-food", "lunch", "dinner", "local-favourite"],
+      "outdoor": false,
+      "familyFriendly": false,
+      "descriptionEn": "A long-running Heliopolis shawarma spot, known for beef shawarma and mango juice.",
+      "plansThisWeek": 0,
+      "pageTaps": 0,
+      "ratingAvg": 0
     }
   ]
 }

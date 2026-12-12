@@ -44,7 +44,14 @@ enum CityTheme {
   bool get isChip => this == CityTheme.hiddenGems || this == CityTheme.food;
 
   /// Whether [place] is in this theme: its main theme for a circle, a tag for a chip.
-  bool matches(Place place) => isChip ? place.tags.any((t) => tags.contains(_norm(t))) : primaryTheme(place) == this;
+  ///
+  /// Food holds every restaurant and every street-food place, whatever its tags,
+  /// so a restaurant can never be missing from it.
+  bool matches(Place place) {
+    if (!isChip) return primaryTheme(place) == this;
+    if (this == CityTheme.food && place.type == PlaceType.restaurant) return true;
+    return place.tags.any((t) => tags.contains(_norm(t)));
+  }
 }
 
 /// Kinds of place an Islamic era alone can make "Islamic" (not a synagogue or
@@ -58,7 +65,13 @@ const Set<PlaceType> _islamicByEraTypes = {PlaceType.mosque, PlaceType.monument,
 ///    on a mosque, monument, market or museum.
 /// 3. Pharaonic: an ancient tag or era.
 /// 4. Nile: a nile / corniche / felucca tag.
+///
+/// A restaurant never has one, and a place that matches none is "other": it is
+/// still listed when no filter is on.
 CityTheme? primaryTheme(Place place) {
+  // A restaurant is found under Food, not in a heritage circle (Khufu's, near
+  // the Pyramids, is not "Pharaonic"; Nile Terrace is not "Nile").
+  if (place.type == PlaceType.restaurant) return null;
   final tags = {for (final t in place.tags) _norm(t)};
   final eras = [for (final e in place.eras) _norm(e)];
   bool tagged(CityTheme t) => tags.any(t.tags.contains);
@@ -83,23 +96,29 @@ String _norm(String s) => s.trim().toLowerCase();
 /// Whether [place] gets the "Hidden gem" chip.
 bool isHiddenGem(Place place) => place.tags.any((t) => _norm(t) == hiddenGemTag);
 
+/// The four circle themes, in the order every city shows them.
+final List<CityTheme> circleThemes = [for (final t in CityTheme.values) if (!t.isChip) t];
+
 /// The circle themes (not Hidden gems or Food) that have at least one place,
-/// the most places first (ties in the order of [CityTheme]), at most
-/// [maxCityThemes].
-List<CityTheme> themesFor(List<Place> places) {
-  final counts = {for (final t in CityTheme.values) if (!t.isChip) t: places.where(t.matches).length};
-  final themes = [for (final t in counts.keys) if (counts[t]! > 0) t];
-  // List.sort is not stable, so break ties by the enum order explicitly.
-  themes.sort((a, b) {
-    final byCount = counts[b]!.compareTo(counts[a]!);
-    return byCount != 0 ? byCount : a.index.compareTo(b.index);
-  });
-  return themes.take(maxCityThemes).toList();
-}
+/// always in the same order in every city: Islamic, Coptic, Pharaonic, Nile.
+List<CityTheme> themesFor(List<Place> places) =>
+    [for (final t in CityTheme.values) if (!t.isChip && places.any(t.matches)) t].take(maxCityThemes).toList();
 
 /// The chip themes (Hidden gems, Food) that at least one place has, in that order.
 List<CityTheme> chipThemesFor(List<Place> places) =>
     [for (final t in CityTheme.values) if (t.isChip && places.any(t.matches)) t];
+
+/// The chips worth showing while [circle] is selected (or none): only those with
+/// at least one place inside the circle, so a chip never leads to an empty list.
+List<CityTheme> chipThemesWithin(List<Place> places, CityTheme? circle) => chipThemesFor(filterForHub(places, circle: circle));
+
+/// The filters after the user chooses [circle] (null = tapped the selected one
+/// again, which clears it). A chip that would leave no place under the new
+/// circle is dropped, so no tap ever leads to an empty list.
+({CityTheme? circle, CityTheme? chip}) tapCircle(List<Place> places, {CityTheme? circle, CityTheme? chip}) {
+  final keep = chip != null && filterForHub(places, circle: circle, chip: chip).isNotEmpty;
+  return (circle: circle, chip: keep ? chip : null);
+}
 
 /// The places that match the selected circle and chip (either may be null; both must match).
 List<Place> filterForHub(Iterable<Place> places, {CityTheme? circle, CityTheme? chip}) => [

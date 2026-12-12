@@ -284,6 +284,78 @@
       "featured": false,
       "restaurantId": "sofra",
       "subElements": []
+    },
+    {
+      "id": "cairo-abou-haidar",
+      "cityId": "cairo",
+      "nameEn": "Abou Haidar",
+      "nameAr": "أبو حيدر",
+      "type": "restaurant",
+      "location": {
+        "lat": 30.0889,
+        "lng": 31.3226
+      },
+      "tags": [
+        "street-food",
+        "lunch",
+        "dinner",
+        "local-favourite"
+      ],
+      "eras": [
+        "modern"
+      ],
+      "openingHours": {
+        "mon": [
+          {
+            "open": 720,
+            "close": 1439
+          }
+        ],
+        "tue": [
+          {
+            "open": 720,
+            "close": 1439
+          }
+        ],
+        "wed": [
+          {
+            "open": 720,
+            "close": 1439
+          }
+        ],
+        "thu": [
+          {
+            "open": 720,
+            "close": 1439
+          }
+        ],
+        "fri": [
+          {
+            "open": 720,
+            "close": 1439
+          }
+        ],
+        "sat": [
+          {
+            "open": 720,
+            "close": 1439
+          }
+        ],
+        "sun": [
+          {
+            "open": 720,
+            "close": 1439
+          }
+        ]
+      },
+      "avgVisitMin": 45,
+      "outdoor": false,
+      "descriptionEn": "A long-running Heliopolis shawarma spot, known for beef shawarma and mango juice.",
+      "ratingAvg": 0,
+      "ratingCount": 0,
+      "featured": false,
+      "restaurantId": "abou-haidar",
+      "subElements": []
     }
   ]
 }

@@ -144,7 +144,7 @@ class _AlbumScreenState extends State<AlbumScreen> {
                           child: Text(l10n.album_uploading(_upload!.done, _upload!.total), textAlign: TextAlign.center),
                         ),
                       ],
-                      const _Legend(),
+                      const AlbumLegend(),
                       Expanded(
                         child: sharedSnap.hasError || mineSnap.hasError
                             ? ErrorView(error: sharedSnap.error ?? mineSnap.error)
@@ -218,14 +218,14 @@ class _AlbumScreenState extends State<AlbumScreen> {
         final p = photos[i];
         final place = p.placeId == null ? null : live.places[p.placeId];
         final mine = p.ownerId == _uid;
-        return _PhotoTile(
+        return AlbumPhotoTile(
           key: ValueKey(p.id),
           photo: p,
           place: place,
           ownerLabel: mine ? context.l10n.album_you : (_names[p.ownerId] ?? '…'),
           onTap: () => showDialog<void>(
             context: context,
-            builder: (_) => _PhotoViewer(
+            builder: (_) => AlbumPhotoViewer(
               photo: p,
               ownerName: context.read<Db>().publicProfile(p.ownerId).get().then((s) => s.data()?.displayName ?? '?'),
               place: place,
@@ -241,9 +241,10 @@ class _AlbumScreenState extends State<AlbumScreen> {
   }
 }
 
-/// "Only me · My group · Everyone" icon key above the grid.
-class _Legend extends StatelessWidget {
-  const _Legend();
+/// "Only me · My group · Everyone" icon key above the grid. Public so the
+/// Passport's city album shows the same one.
+class AlbumLegend extends StatelessWidget {
+  const AlbumLegend({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -364,8 +365,8 @@ ImageProvider? _imageOf(TripPhoto p) => p.url == null ? null : CachedNetworkImag
 
 /// One photo in the grid: the picture (or the place's art while it loads),
 /// its visibility icon, and a navy footer with the place and who took it.
-class _PhotoTile extends StatelessWidget {
-  const _PhotoTile({
+class AlbumPhotoTile extends StatelessWidget {
+  const AlbumPhotoTile({
     super.key,
     required this.photo,
     required this.place,
@@ -396,7 +397,7 @@ class _PhotoTile extends StatelessWidget {
           ),
         ),
         footer: PosterCardFooter(
-          title: place?.name(context.lang) ?? photo.caption ?? '',
+          title: (photo.caption?.isNotEmpty ?? false) ? photo.caption! : (place?.name(context.lang) ?? ''),
           trailing: Text(ownerLabel, style: Theme.of(context).textTheme.titleSmall?.copyWith(color: AppColors.white)),
           opacity: 0.85,
         ),
@@ -414,8 +415,9 @@ class _PhotoTile extends StatelessWidget {
   );
 }
 
-class _PhotoViewer extends StatelessWidget {
-  const _PhotoViewer({
+class AlbumPhotoViewer extends StatelessWidget {
+  const AlbumPhotoViewer({
+    super.key,
     required this.photo,
     required this.ownerName,
     required this.place,
