@@ -185,7 +185,17 @@
     { "author": "demo-jonas", "placeId": "giza-pyramids", "rating": 4, "lang": "de", "daysAgo": 16, "text": "Beeindruckend, aber sehr touristisch. Händler und Kamelführer sprechen einen ständig an, ein freundliches Nein genügt." },
     { "author": "demo-lena", "placeId": "giza-pyramids", "rating": 5, "lang": "de", "daysAgo": 11, "text": "Früh am Morgen waren kaum Leute da und das Licht war schön zum Fotografieren. Wir haben uns vorher über die Tickets informiert, das hat Stress gespart." },
     { "author": "demo-felix", "placeId": "giza-pyramids", "rating": 3, "lang": "de", "daysAgo": 18, "text": "Hitze und Menschenmengen haben es anstrengend gemacht. Mit einem guten Guide und genug Wasser war es trotzdem ein Erlebnis." },
-    { "author": "demo-lena", "placeId": "cairo-khan-el-khalili", "rating": 4, "lang": "de", "daysAgo": 8, "text": "Lebendiger Markt, abends ist viel los. Handeln gehört dazu: freundlich bleiben und sich nicht hetzen lassen." }
+    { "author": "demo-lena", "placeId": "cairo-khan-el-khalili", "rating": 4, "lang": "de", "daysAgo": 8, "text": "Lebendiger Markt, abends ist viel los. Handeln gehört dazu: freundlich bleiben und sich nicht hetzen lassen." },
+    { "author": "demo-amelie", "placeId": "luxor-temple", "rating": 5, "lang": "fr", "daysAgo": 6, "text": "Très beau en fin de journée : la lumière est douce et il y a moins de monde. Une heure suffit pour tout voir." },
+    { "author": "demo-camille", "placeId": "luxor-temple", "rating": 4, "lang": "fr", "daysAgo": 9, "text": "Plus petit que Karnak mais facile à visiter. Prenez un guide si vous voulez comprendre ce que vous regardez." },
+    { "author": "demo-jonas", "placeId": "luxor-temple", "rating": 4, "lang": "de", "daysAgo": 11, "text": "Schön, besonders am späten Nachmittag, da war es angenehm kühl und nicht überfüllt." },
+    { "author": "demo-lena", "placeId": "luxor-temple", "rating": 5, "lang": "de", "daysAgo": 5, "text": "Sehr stimmungsvoll bei Sonnenuntergang, tolle Fotos. Wasser mitnehmen nicht vergessen." },
+    { "author": "demo-felix", "placeId": "luxor-temple", "rating": 4, "lang": "de", "daysAgo": 14, "text": "Ein Guide hat sich gelohnt, sonst hätte ich vieles nicht verstanden. Kein Muss, aber sehr sehenswert." },
+    { "author": "demo-louis", "placeId": "cairo-egyptian-museum", "rating": 4, "lang": "fr", "daysAgo": 7, "text": "Très riche mais fatigant : il y a tellement de choses qu'il faut choisir. Un guide aide beaucoup." },
+    { "author": "demo-lena", "placeId": "cairo-egyptian-museum", "rating": 4, "lang": "de", "daysAgo": 10, "text": "Sehr viel zu sehen, plant genug Zeit ein. Vormittags kann es voll werden." },
+    { "author": "demo-felix", "placeId": "cairo-egyptian-museum", "rating": 3, "lang": "de", "daysAgo": 13, "text": "Interessant, aber ich fand die Beschilderung teilweise knapp. Ein Audioguide oder Guide ist empfehlenswert." },
+    { "author": "demo-amelie", "placeId": "cairo-khan-el-khalili", "rating": 4, "lang": "fr", "daysAgo": 4, "text": "Ambiance incroyable, mais il faut aimer la foule. Marchandez avec le sourire et ne vous pressez pas." },
+    { "author": "demo-louis", "placeId": "cairo-khan-el-khalili", "rating": 3, "lang": "fr", "daysAgo": 15, "text": "Très animé, parfois épuisant. On vous sollicite souvent : soyez patient et gardez votre sac devant vous." }
   ],
   "tips": [
     { "author": "demo-omar", "placeId": "cairo-khan-el-khalili", "daysAgo": 4, "text": "Come after 8 pm when it cools down, and walk into the side lanes away from the main square." },
