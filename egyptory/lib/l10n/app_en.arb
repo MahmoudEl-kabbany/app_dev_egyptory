@@ -872,6 +872,128 @@
     }
   },
   "explore_hubNoMatch": "No places match these filters.",
+  "explore_todayTitle": "Explore today",
+  "explore_todayHeader": "Today in {city}",
+  "@explore_todayHeader": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "explore_todayTotals": "{time} · {distance} on the road",
+  "@explore_todayTotals": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "explore_todayHours": "{hours} h",
+  "@explore_todayHours": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "explore_todayHoursMin": "{hours} h {minutes} min",
+  "@explore_todayHoursMin": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "explore_todayMinutes": "{minutes} min",
+  "@explore_todayMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "explore_todayOpenMap": "Pick a spot on the map",
+  "explore_todayFrom": "Starting from",
+  "explore_todayCentre": "Starting from the centre of {city}",
+  "@explore_todayCentre": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "explore_todayPickCity": "Where are you today?",
+  "explore_todayPickCityHint": "You're far from our cities, or we can't see where you are. Pick a city and we'll start from its centre.",
+  "explore_todayLocationUnavailable": "We can't see where you are. Pick a city to start from its centre.",
+  "explore_todayLength": "How long?",
+  "explore_todayHalfDay": "Half day · 4 h",
+  "explore_todayFullDay": "Full day · 8 h",
+  "explore_todayStartAt": "Start at",
+  "explore_todayEarlier": "30 minutes earlier",
+  "explore_todayLater": "30 minutes later",
+  "explore_todayMood": "Mood · pick up to 2",
+  "explore_todayMoodRelaxed": "Slow and relaxed",
+  "explore_todayMoodFoodie": "Foodie",
+  "explore_todayMoodHistory": "History",
+  "explore_todayMoodPhotos": "Photos",
+  "explore_todayMoodGems": "Hidden gems",
+  "explore_todayPlan": "Plan my day",
+  "explore_todayReplan": "Replan",
+  "explore_todayPlanning": "Planning your day…",
+  "explore_todayLegWalk": "{minutes} min walk · {distance}",
+  "@explore_todayLegWalk": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      },
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "explore_todayLegTaxi": "{minutes} min by taxi · {distance}",
+  "@explore_todayLegTaxi": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      },
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "explore_todayLegFirstWalk": "{minutes} min walk from you · {distance}",
+  "@explore_todayLegFirstWalk": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      },
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "explore_todayLegFirstTaxi": "{minutes} min by taxi from you · {distance}",
+  "@explore_todayLegFirstTaxi": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      },
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "explore_todayNoCandidates": "We couldn't find open places for that. Try another city, another mood or a different start time.",
+  "explore_todayAiFailed": "The AI is resting, so this plan is ordered by code only and has no reasons.",
+  "explore_todayError": "We couldn't plan your day. Try again.",
   "explore_themeIslamic": "Islamic",
   "explore_themeCoptic": "Coptic",
   "explore_themePharaonic": "Pharaonic",

@@ -17,6 +17,7 @@ import '../snap/snap_context.dart';
 import '../snap/snap_devices.dart';
 import '../snap/snap_service.dart';
 import 'data/places_repository.dart';
+import 'today/today_planner.dart';
 
 /// Switch back to the offline stub planner (first four places, nearest
 /// neighbour, no AI) for offline demos: `flutter run --dart-define=STUB_PLANNER=true`.
@@ -49,6 +50,17 @@ final List<SingleChildWidget> exploreModuleProviders = [
       gemini: c.read<GeminiClient>(),
       osrm: c.read<OsrmService>(),
       isPremium: () => c.read<SessionState>().isPremium,
+    ),
+  ),
+  Provider<TodayPlanner>(
+    create: (c) => buildTodayPlanner(
+      places: c.read<PlacesRepository>(),
+      gemini: c.read<GeminiClient>(),
+      osrm: c.read<OsrmService>(),
+      db: c.read<Db>(),
+      uid: () => c.read<SessionState>().uid,
+      isPremium: () => c.read<SessionState>().isPremium,
+      stub: useStubPlanner,
     ),
   ),
   Provider<MatchingService>(

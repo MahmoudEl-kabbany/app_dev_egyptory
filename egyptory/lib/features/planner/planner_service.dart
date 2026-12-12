@@ -1,3 +1,5 @@
+import 'package:latlong2/latlong.dart';
+
 import '../../core/firestore/converters.dart';
 import '../../core/models/models.dart';
 import '../../core/services/location_service.dart';
@@ -20,12 +22,33 @@ class PlanRequest {
   /// here"). Optional: callers that don't know about it keep working.
   final List<String> avoidPlaceIds;
 
+  /// Where the day starts (Explore today: "from here"). The first stop is
+  /// chosen with the walk from here counted, and the first leg is timed from
+  /// here. Optional: trip plans leave it null.
+  final LatLng? startPoint;
+
+  /// Mood tags (taste slugs such as `street-food`) that REPLACE the trip's
+  /// tastes for this plan (Explore today). Empty: the trip's tastes are used.
+  final List<String> moodTags;
+
+  /// Minutes the day may last, counted from the start time: later stops are
+  /// dropped. Null: no limit besides the usual end of day.
+  final int? timeBudgetMin;
+
+  /// The minute of the day (since midnight) the day starts at. Null: 09:00, or
+  /// where [startAfter] ends.
+  final int? startMinute;
+
   const PlanRequest({
     required this.trip,
     required this.dayIndex,
     this.memberTastes = const [],
     this.startAfter,
     this.avoidPlaceIds = const [],
+    this.startPoint,
+    this.moodTags = const [],
+    this.timeBudgetMin,
+    this.startMinute,
   });
 }
 

@@ -13,12 +13,9 @@ import '../data/city_themes.dart';
 import '../data/egypt_paths.dart';
 import '../data/places_repository.dart';
 import '../data/poster_looks.dart';
+import '../today/today_paths.dart';
 import '../widgets/hub_place_card.dart';
 import '../widgets/theme_circle.dart';
-
-/// "Explore today" is not built yet (the route is a placeholder): the hub's
-/// button shows "Coming soon" instead. Flip this to true when it is.
-const bool exploreTodayReady = false;
 
 /// Height of the hero art in the wireframe (CityHub.png), below the status bar.
 const double _heroHeight = 362;
@@ -89,15 +86,7 @@ class _CityHubScreenState extends State<CityHubScreen> {
 
   void _snap() => context.push(AppRoutes.snap);
 
-  void _today() {
-    if (exploreTodayReady) {
-      context.push(AppRoutes.exploreToday);
-    } else {
-      ScaffoldMessenger.of(context)
-        ..hideCurrentSnackBar()
-        ..showSnackBar(SnackBar(content: Text(context.l10n.common_comingSoon)));
-    }
-  }
+  void _today() => context.push(exploreTodayPath(cityId: widget.cityId));
 
   /// The city's names: its document, else the governorate list, else the id.
   (String, String) _names(City? city) {

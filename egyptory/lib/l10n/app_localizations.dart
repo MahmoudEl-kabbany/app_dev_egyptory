@@ -2630,6 +2630,210 @@ abstract class AppLocalizations {
   /// **'No places match these filters.'**
   String get explore_hubNoMatch;
 
+  /// No description provided for @explore_todayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore today'**
+  String get explore_todayTitle;
+
+  /// No description provided for @explore_todayHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Today in {city}'**
+  String explore_todayHeader(String city);
+
+  /// No description provided for @explore_todayTotals.
+  ///
+  /// In en, this message translates to:
+  /// **'{time} · {distance} on the road'**
+  String explore_todayTotals(String time, String distance);
+
+  /// No description provided for @explore_todayHours.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} h'**
+  String explore_todayHours(String hours);
+
+  /// No description provided for @explore_todayHoursMin.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} h {minutes} min'**
+  String explore_todayHoursMin(String hours, String minutes);
+
+  /// No description provided for @explore_todayMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min'**
+  String explore_todayMinutes(String minutes);
+
+  /// No description provided for @explore_todayOpenMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a spot on the map'**
+  String get explore_todayOpenMap;
+
+  /// No description provided for @explore_todayFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting from'**
+  String get explore_todayFrom;
+
+  /// No description provided for @explore_todayCentre.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting from the centre of {city}'**
+  String explore_todayCentre(String city);
+
+  /// No description provided for @explore_todayPickCity.
+  ///
+  /// In en, this message translates to:
+  /// **'Where are you today?'**
+  String get explore_todayPickCity;
+
+  /// No description provided for @explore_todayPickCityHint.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re far from our cities, or we can\'t see where you are. Pick a city and we\'ll start from its centre.'**
+  String get explore_todayPickCityHint;
+
+  /// No description provided for @explore_todayLocationUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'We can\'t see where you are. Pick a city to start from its centre.'**
+  String get explore_todayLocationUnavailable;
+
+  /// No description provided for @explore_todayLength.
+  ///
+  /// In en, this message translates to:
+  /// **'How long?'**
+  String get explore_todayLength;
+
+  /// No description provided for @explore_todayHalfDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Half day · 4 h'**
+  String get explore_todayHalfDay;
+
+  /// No description provided for @explore_todayFullDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Full day · 8 h'**
+  String get explore_todayFullDay;
+
+  /// No description provided for @explore_todayStartAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Start at'**
+  String get explore_todayStartAt;
+
+  /// No description provided for @explore_todayEarlier.
+  ///
+  /// In en, this message translates to:
+  /// **'30 minutes earlier'**
+  String get explore_todayEarlier;
+
+  /// No description provided for @explore_todayLater.
+  ///
+  /// In en, this message translates to:
+  /// **'30 minutes later'**
+  String get explore_todayLater;
+
+  /// No description provided for @explore_todayMood.
+  ///
+  /// In en, this message translates to:
+  /// **'Mood · pick up to 2'**
+  String get explore_todayMood;
+
+  /// No description provided for @explore_todayMoodRelaxed.
+  ///
+  /// In en, this message translates to:
+  /// **'Slow and relaxed'**
+  String get explore_todayMoodRelaxed;
+
+  /// No description provided for @explore_todayMoodFoodie.
+  ///
+  /// In en, this message translates to:
+  /// **'Foodie'**
+  String get explore_todayMoodFoodie;
+
+  /// No description provided for @explore_todayMoodHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get explore_todayMoodHistory;
+
+  /// No description provided for @explore_todayMoodPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos'**
+  String get explore_todayMoodPhotos;
+
+  /// No description provided for @explore_todayMoodGems.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden gems'**
+  String get explore_todayMoodGems;
+
+  /// No description provided for @explore_todayPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan my day'**
+  String get explore_todayPlan;
+
+  /// No description provided for @explore_todayReplan.
+  ///
+  /// In en, this message translates to:
+  /// **'Replan'**
+  String get explore_todayReplan;
+
+  /// No description provided for @explore_todayPlanning.
+  ///
+  /// In en, this message translates to:
+  /// **'Planning your day…'**
+  String get explore_todayPlanning;
+
+  /// No description provided for @explore_todayLegWalk.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min walk · {distance}'**
+  String explore_todayLegWalk(String minutes, String distance);
+
+  /// No description provided for @explore_todayLegTaxi.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min by taxi · {distance}'**
+  String explore_todayLegTaxi(String minutes, String distance);
+
+  /// No description provided for @explore_todayLegFirstWalk.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min walk from you · {distance}'**
+  String explore_todayLegFirstWalk(String minutes, String distance);
+
+  /// No description provided for @explore_todayLegFirstTaxi.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min by taxi from you · {distance}'**
+  String explore_todayLegFirstTaxi(String minutes, String distance);
+
+  /// No description provided for @explore_todayNoCandidates.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t find open places for that. Try another city, another mood or a different start time.'**
+  String get explore_todayNoCandidates;
+
+  /// No description provided for @explore_todayAiFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The AI is resting, so this plan is ordered by code only and has no reasons.'**
+  String get explore_todayAiFailed;
+
+  /// No description provided for @explore_todayError.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t plan your day. Try again.'**
+  String get explore_todayError;
+
   /// No description provided for @explore_themeIslamic.
   ///
   /// In en, this message translates to:

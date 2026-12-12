@@ -18,6 +18,7 @@ import '../data/egypt_paths.dart';
 import '../data/featured_cities.dart';
 import '../data/places_repository.dart';
 import '../data/poster_looks.dart';
+import '../today/today_paths.dart';
 import '../widgets/city_art_poster.dart';
 import '../widgets/egypt_map.dart';
 import '../widgets/egypt_map_painter.dart' show MapColors;
@@ -150,6 +151,15 @@ class _ExploreHomeScreenState extends State<ExploreHomeScreen> {
                             ),
                             if (!_hintSeen)
                               PositionedDirectional(top: 14, end: 14, child: IgnorePointer(child: Pill(l10n.explore_tapToZoom))),
+                            PositionedDirectional(
+                              bottom: 14,
+                              start: 14,
+                              child: GestureDetector(
+                                key: const ValueKey('exploreTodayPill'),
+                                onTap: () => context.push(exploreTodayPath()),
+                                child: Pill(l10n.explore_hubToday, icon: Icons.today_outlined),
+                              ),
+                            ),
                             PositionedDirectional(
                               bottom: 14,
                               end: 14,

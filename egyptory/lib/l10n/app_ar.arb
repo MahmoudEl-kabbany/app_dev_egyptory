@@ -391,6 +391,128 @@
     }
   },
   "explore_hubNoMatch": "لا توجد أماكن تطابق هذه الفلاتر.",
+  "explore_todayTitle": "استكشف اليوم",
+  "explore_todayHeader": "اليوم في {city}",
+  "@explore_todayHeader": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "explore_todayTotals": "{time} · {distance} على الطريق",
+  "@explore_todayTotals": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "explore_todayHours": "{hours} س",
+  "@explore_todayHours": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "explore_todayHoursMin": "{hours} س {minutes} د",
+  "@explore_todayHoursMin": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "explore_todayMinutes": "{minutes} د",
+  "@explore_todayMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "explore_todayOpenMap": "اختر مكاناً على الخريطة",
+  "explore_todayFrom": "نبدأ من",
+  "explore_todayCentre": "نبدأ من وسط {city}",
+  "@explore_todayCentre": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "explore_todayPickCity": "أين أنت اليوم؟",
+  "explore_todayPickCityHint": "أنت بعيد عن مدننا، أو لا نعرف مكانك. اختر مدينة ونبدأ من وسطها.",
+  "explore_todayLocationUnavailable": "لا نعرف مكانك. اختر مدينة لنبدأ من وسطها.",
+  "explore_todayLength": "كم من الوقت؟",
+  "explore_todayHalfDay": "نصف يوم · 4 س",
+  "explore_todayFullDay": "يوم كامل · 8 س",
+  "explore_todayStartAt": "نبدأ الساعة",
+  "explore_todayEarlier": "قبل 30 دقيقة",
+  "explore_todayLater": "بعد 30 دقيقة",
+  "explore_todayMood": "المزاج · اختر حتى 2",
+  "explore_todayMoodRelaxed": "هادئ ومريح",
+  "explore_todayMoodFoodie": "محب للأكل",
+  "explore_todayMoodHistory": "التاريخ",
+  "explore_todayMoodPhotos": "الصور",
+  "explore_todayMoodGems": "أماكن مخفية",
+  "explore_todayPlan": "خطط يومي",
+  "explore_todayReplan": "أعد التخطيط",
+  "explore_todayPlanning": "نخطط يومك…",
+  "explore_todayLegWalk": "{minutes} د مشياً · {distance}",
+  "@explore_todayLegWalk": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      },
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "explore_todayLegTaxi": "{minutes} د بالتاكسي · {distance}",
+  "@explore_todayLegTaxi": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      },
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "explore_todayLegFirstWalk": "{minutes} د مشياً من مكانك · {distance}",
+  "@explore_todayLegFirstWalk": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      },
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "explore_todayLegFirstTaxi": "{minutes} د بالتاكسي من مكانك · {distance}",
+  "@explore_todayLegFirstTaxi": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      },
+      "distance": {
+        "type": "String"
+      }
+    }
+  },
+  "explore_todayNoCandidates": "لم نجد أماكن مفتوحة لذلك. جرّب مدينة أخرى أو مزاجاً آخر أو وقت بدء مختلفاً.",
+  "explore_todayAiFailed": "الذكاء الاصطناعي يرتاح، لذا رُتّبت هذه الخطة بالكود فقط وبلا أسباب.",
+  "explore_todayError": "لم نتمكن من تخطيط يومك. حاول مرة أخرى.",
   "explore_themeIslamic": "إسلامي",
   "explore_themeCoptic": "قبطي",
   "explore_themePharaonic": "فرعوني",

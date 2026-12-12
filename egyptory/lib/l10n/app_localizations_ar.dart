@@ -1500,6 +1500,132 @@ class AppLocalizationsAr extends AppLocalizations {
   String get explore_hubNoMatch => 'لا توجد أماكن تطابق هذه الفلاتر.';
 
   @override
+  String get explore_todayTitle => 'استكشف اليوم';
+
+  @override
+  String explore_todayHeader(String city) {
+    return 'اليوم في $city';
+  }
+
+  @override
+  String explore_todayTotals(String time, String distance) {
+    return '$time · $distance على الطريق';
+  }
+
+  @override
+  String explore_todayHours(String hours) {
+    return '$hours س';
+  }
+
+  @override
+  String explore_todayHoursMin(String hours, String minutes) {
+    return '$hours س $minutes د';
+  }
+
+  @override
+  String explore_todayMinutes(String minutes) {
+    return '$minutes د';
+  }
+
+  @override
+  String get explore_todayOpenMap => 'اختر مكاناً على الخريطة';
+
+  @override
+  String get explore_todayFrom => 'نبدأ من';
+
+  @override
+  String explore_todayCentre(String city) {
+    return 'نبدأ من وسط $city';
+  }
+
+  @override
+  String get explore_todayPickCity => 'أين أنت اليوم؟';
+
+  @override
+  String get explore_todayPickCityHint =>
+      'أنت بعيد عن مدننا، أو لا نعرف مكانك. اختر مدينة ونبدأ من وسطها.';
+
+  @override
+  String get explore_todayLocationUnavailable =>
+      'لا نعرف مكانك. اختر مدينة لنبدأ من وسطها.';
+
+  @override
+  String get explore_todayLength => 'كم من الوقت؟';
+
+  @override
+  String get explore_todayHalfDay => 'نصف يوم · 4 س';
+
+  @override
+  String get explore_todayFullDay => 'يوم كامل · 8 س';
+
+  @override
+  String get explore_todayStartAt => 'نبدأ الساعة';
+
+  @override
+  String get explore_todayEarlier => 'قبل 30 دقيقة';
+
+  @override
+  String get explore_todayLater => 'بعد 30 دقيقة';
+
+  @override
+  String get explore_todayMood => 'المزاج · اختر حتى 2';
+
+  @override
+  String get explore_todayMoodRelaxed => 'هادئ ومريح';
+
+  @override
+  String get explore_todayMoodFoodie => 'محب للأكل';
+
+  @override
+  String get explore_todayMoodHistory => 'التاريخ';
+
+  @override
+  String get explore_todayMoodPhotos => 'الصور';
+
+  @override
+  String get explore_todayMoodGems => 'أماكن مخفية';
+
+  @override
+  String get explore_todayPlan => 'خطط يومي';
+
+  @override
+  String get explore_todayReplan => 'أعد التخطيط';
+
+  @override
+  String get explore_todayPlanning => 'نخطط يومك…';
+
+  @override
+  String explore_todayLegWalk(String minutes, String distance) {
+    return '$minutes د مشياً · $distance';
+  }
+
+  @override
+  String explore_todayLegTaxi(String minutes, String distance) {
+    return '$minutes د بالتاكسي · $distance';
+  }
+
+  @override
+  String explore_todayLegFirstWalk(String minutes, String distance) {
+    return '$minutes د مشياً من مكانك · $distance';
+  }
+
+  @override
+  String explore_todayLegFirstTaxi(String minutes, String distance) {
+    return '$minutes د بالتاكسي من مكانك · $distance';
+  }
+
+  @override
+  String get explore_todayNoCandidates =>
+      'لم نجد أماكن مفتوحة لذلك. جرّب مدينة أخرى أو مزاجاً آخر أو وقت بدء مختلفاً.';
+
+  @override
+  String get explore_todayAiFailed =>
+      'الذكاء الاصطناعي يرتاح، لذا رُتّبت هذه الخطة بالكود فقط وبلا أسباب.';
+
+  @override
+  String get explore_todayError => 'لم نتمكن من تخطيط يومك. حاول مرة أخرى.';
+
+  @override
   String get explore_themeIslamic => 'إسلامي';
 
   @override
