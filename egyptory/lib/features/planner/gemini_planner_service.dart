@@ -209,10 +209,11 @@ class GeminiPlannerService implements PlannerService {
           _copyFeatured(place, activePlaceIds.contains(place.id)),
     ];
 
-    // Tastes: the members' (merged), else what the trip already holds.
-    final merged = mergeMemberTastes(
-      r.memberTastes.isEmpty ? [trip.mergedTastes] : r.memberTastes,
-    );
+    // Tastes: the mood tags of an Explore today plan, else the members'
+    // (merged), else what the trip already holds.
+    final merged = r.moodTags.isNotEmpty
+        ? mergeMemberTastes([r.moodTags])
+        : mergeMemberTastes(r.memberTastes.isEmpty ? [trip.mergedTastes] : r.memberTastes);
     final tastes = merged.merged.isNotEmpty ? merged.merged : trip.mergedTastes;
 
     // Premium trips and premium users never get featured places.
@@ -264,13 +265,15 @@ class GeminiPlannerService implements PlannerService {
     }
 
     // "Rebuild from here": start where the kept stop ends, from where it is.
-    final startMinute = after == null
-        ? defaultStartMinute
-        : (_minutes(after.startTime) ?? defaultStartMinute) + after.durationMin;
+    final startMinute = r.startMinute ??
+        (after == null
+            ? defaultStartMinute
+            : (_minutes(after.startTime) ?? defaultStartMinute) + after.durationMin);
     final anchor = after == null
         ? null
         : cityPlaces.where((p) => p.id == after.placeId).firstOrNull;
-    final startPoint = anchor == null ? null : latLngFromGeo(anchor.location);
+    // "From here" (Explore today) wins over the end of a kept stop.
+    final startPoint = r.startPoint ?? (anchor == null ? null : latLngFromGeo(anchor.location));
 
     var route = await _optimizer.optimize(
       places: picked,
@@ -315,6 +318,25 @@ class GeminiPlannerService implements PlannerService {
       replaced = outcome.replaced;
     }
 
+    // The time budget: stops that would end after it are dropped (the code
+    // decides time, never the model). At least the first stop stays.
+    final budget = r.timeBudgetMin;
+    if (budget != null && route.stops.isNotEmpty) {
+      final limit = startMinute + budget;
+      final kept = [
+        for (final s in route.stops)
+          if (s.leaveMin <= limit) s,
+      ];
+      final keep = kept.isEmpty ? [route.stops.first] : kept;
+      if (keep.length < route.stops.length) {
+        route = OptimizedRoute(
+          stops: keep,
+          droppedPlaceIds: [...route.droppedPlaceIds, for (final s in route.stops.skip(keep.length)) s.place.id],
+          notes: route.notes,
+        );
+      }
+    }
+
     final firstOrder = after == null ? 0 : after.order + 1;
     var stops = [
       for (var i = 0; i < route.stops.length; i++)
@@ -322,7 +344,7 @@ class GeminiPlannerService implements PlannerService {
           route.stops[i],
           r.dayIndex,
           firstOrder + i,
-          hasPrev: i > 0 || after != null,
+          hasPrev: i > 0 || after != null || r.startPoint != null,
         ),
     ];
     // One extra Gemini call for a reason per stop, only when Gemini made the picks.

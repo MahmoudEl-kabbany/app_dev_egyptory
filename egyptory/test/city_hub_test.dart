@@ -111,6 +111,13 @@ void main() {
           routes: [
             GoRoute(path: 'city/:cityId', builder: (_, s) => CityHubScreen(cityId: s.pathParameters['cityId']!, now: () => monday)),
             GoRoute(
+              path: 'today',
+              builder: (_, s) {
+                visited.add(s.uri.toString());
+                return const Scaffold(body: Text('EXPLORE TODAY'));
+              },
+            ),
+            GoRoute(
               path: 'place/:placeId',
               builder: (_, s) {
                 visited.add(s.uri.toString());
@@ -503,14 +510,12 @@ void main() {
       expect(visited.single, '/snap');
     });
 
-    testWidgets('Explore today says "Coming soon" while it is not built, and goes nowhere', (tester) async {
-      expect(exploreTodayReady, isFalse);
+    testWidgets('Explore today opens /explore/today for this city', (tester) async {
       await pumpHub(tester, FakeRepo(places: luxorPlaces()));
       await tester.tap(find.text('Explore today'));
-      await tester.pump();
-      expect(find.text('Coming soon'), findsOneWidget);
-      expect(find.byType(SnackBar), findsOneWidget);
-      expect(visited, isEmpty);
+      await tester.pumpAndSettle();
+      expect(visited.single, '/explore/today?cityId=luxor');
+      expect(find.text('Coming soon'), findsNothing);
     });
 
     testWidgets('the back button returns to where you came from', (tester) async {

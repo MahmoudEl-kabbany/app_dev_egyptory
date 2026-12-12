@@ -1,10 +1,10 @@
 import 'package:go_router/go_router.dart';
 
 import '../../core/router/routes.dart';
-import '../../core/widgets/widgets.dart';
 import '../place/screens/place_screen.dart';
 import 'screens/city_hub_screen.dart';
 import 'screens/explore_home_screen.dart';
+import 'screens/explore_today_screen.dart';
 
 /// OWNER: Rana Ali. The Explore tab: Egypt map, city hub, Explore today,
 /// place page. Paths are relative to /explore.
@@ -18,11 +18,7 @@ final GoRoute exploreRoute = GoRoute(
     ),
     GoRoute(
       path: 'today', // /explore/today
-      builder: (_, _) => const PlaceholderScreen(
-        title: 'Explore today',
-        owner: 'Rana Ali',
-        description: 'A one-day route from where the user stands (LocationService), by district, time and mood. (Should)',
-      ),
+      builder: (_, state) => ExploreTodayScreen(cityId: state.uri.queryParameters['cityId']),
     ),
     GoRoute(
       path: 'place/:placeId', // /explore/place/<id>

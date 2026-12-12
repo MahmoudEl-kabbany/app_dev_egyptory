@@ -1501,6 +1501,132 @@ class AppLocalizationsEn extends AppLocalizations {
   String get explore_hubNoMatch => 'No places match these filters.';
 
   @override
+  String get explore_todayTitle => 'Explore today';
+
+  @override
+  String explore_todayHeader(String city) {
+    return 'Today in $city';
+  }
+
+  @override
+  String explore_todayTotals(String time, String distance) {
+    return '$time · $distance on the road';
+  }
+
+  @override
+  String explore_todayHours(String hours) {
+    return '$hours h';
+  }
+
+  @override
+  String explore_todayHoursMin(String hours, String minutes) {
+    return '$hours h $minutes min';
+  }
+
+  @override
+  String explore_todayMinutes(String minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String get explore_todayOpenMap => 'Pick a spot on the map';
+
+  @override
+  String get explore_todayFrom => 'Starting from';
+
+  @override
+  String explore_todayCentre(String city) {
+    return 'Starting from the centre of $city';
+  }
+
+  @override
+  String get explore_todayPickCity => 'Where are you today?';
+
+  @override
+  String get explore_todayPickCityHint =>
+      'You\'re far from our cities, or we can\'t see where you are. Pick a city and we\'ll start from its centre.';
+
+  @override
+  String get explore_todayLocationUnavailable =>
+      'We can\'t see where you are. Pick a city to start from its centre.';
+
+  @override
+  String get explore_todayLength => 'How long?';
+
+  @override
+  String get explore_todayHalfDay => 'Half day · 4 h';
+
+  @override
+  String get explore_todayFullDay => 'Full day · 8 h';
+
+  @override
+  String get explore_todayStartAt => 'Start at';
+
+  @override
+  String get explore_todayEarlier => '30 minutes earlier';
+
+  @override
+  String get explore_todayLater => '30 minutes later';
+
+  @override
+  String get explore_todayMood => 'Mood · pick up to 2';
+
+  @override
+  String get explore_todayMoodRelaxed => 'Slow and relaxed';
+
+  @override
+  String get explore_todayMoodFoodie => 'Foodie';
+
+  @override
+  String get explore_todayMoodHistory => 'History';
+
+  @override
+  String get explore_todayMoodPhotos => 'Photos';
+
+  @override
+  String get explore_todayMoodGems => 'Hidden gems';
+
+  @override
+  String get explore_todayPlan => 'Plan my day';
+
+  @override
+  String get explore_todayReplan => 'Replan';
+
+  @override
+  String get explore_todayPlanning => 'Planning your day…';
+
+  @override
+  String explore_todayLegWalk(String minutes, String distance) {
+    return '$minutes min walk · $distance';
+  }
+
+  @override
+  String explore_todayLegTaxi(String minutes, String distance) {
+    return '$minutes min by taxi · $distance';
+  }
+
+  @override
+  String explore_todayLegFirstWalk(String minutes, String distance) {
+    return '$minutes min walk from you · $distance';
+  }
+
+  @override
+  String explore_todayLegFirstTaxi(String minutes, String distance) {
+    return '$minutes min by taxi from you · $distance';
+  }
+
+  @override
+  String get explore_todayNoCandidates =>
+      'We couldn\'t find open places for that. Try another city, another mood or a different start time.';
+
+  @override
+  String get explore_todayAiFailed =>
+      'The AI is resting, so this plan is ordered by code only and has no reasons.';
+
+  @override
+  String get explore_todayError => 'We couldn\'t plan your day. Try again.';
+
+  @override
   String get explore_themeIslamic => 'Islamic';
 
   @override
