@@ -204,15 +204,19 @@ void main() {
   });
 
   group('themes', () {
-    testWidgets('circles: only themes with a place, never Hidden gems or Food, art not icons', (tester) async {
+    testWidgets('circles: the same four in every city, empty ones faded, never Hidden gems or Food, art not icons', (tester) async {
       await pumpHub(tester, FakeRepo(places: luxorPlaces()));
       final circles = tester.widgetList<ThemeCircle>(find.byType(ThemeCircle)).toList();
-      // One place each, so enum order: Islamic, Pharaonic, Nile. Food and Hidden gems are chips now.
-      expect([for (final c in circles) c.label], ['Islamic', 'Pharaonic', 'Nile']);
-      expect([for (final c in circles) c.art], [PosterArtKind.minaret, PosterArtKind.temple, PosterArtKind.nile]);
+      // Always Islamic, Coptic, Pharaonic, Nile. Food and Hidden gems are chips.
+      expect([for (final c in circles) c.label], ['Islamic', 'Coptic', 'Pharaonic', 'Nile']);
+      expect([for (final c in circles) c.art], [PosterArtKind.minaret, PosterArtKind.coptic, PosterArtKind.temple, PosterArtKind.nile]);
+      // Luxor has no Coptic place: that circle is faded and cannot be tapped.
+      expect([for (final c in circles) c.enabled], [true, false, true, true]);
       expect(find.descendant(of: find.byType(ThemeCircle), matching: find.byType(Icon)), findsNothing);
-      expect(find.descendant(of: find.byType(ThemeCircle), matching: find.byType(PlaceArt)), findsNWidgets(3));
-      expect(find.text('Coptic'), findsNothing);
+      expect(find.descendant(of: find.byType(ThemeCircle), matching: find.byType(PlaceArt)), findsNWidgets(4));
+      await tester.tap(find.text('Coptic'));
+      await tester.pumpAndSettle();
+      expect(find.byType(HubPlaceCard), findsNWidgets(6), reason: 'a faded circle does nothing');
     });
 
     testWidgets('Qena and Giza use their landmark drawings for the hero', (tester) async {
@@ -230,7 +234,7 @@ void main() {
         place('mummy', 'Mummification Museum', type: PlaceType.museum, tags: ['hidden-gems', 'pharaonic', 'museum', 'corniche'], eras: ['pharaonic']),
         place('felucca', 'Felucca at sunset', type: PlaceType.viewpoint, tags: ['sunsets', 'nile']),
       ]));
-      expect([for (final c in tester.widgetList<ThemeCircle>(find.byType(ThemeCircle))) c.label], ['Pharaonic', 'Nile']);
+      expect([for (final c in tester.widgetList<ThemeCircle>(find.byType(ThemeCircle))) if (c.enabled) c.label], ['Pharaonic', 'Nile']);
       await tester.tap(find.text('Nile'));
       await tester.pumpAndSettle();
       expect(cardOrder(tester), ['Felucca at sunset']);
@@ -238,13 +242,13 @@ void main() {
 
     testWidgets('Pharaonic shows pyramids outside the temple cities', (tester) async {
       await pumpHub(tester, FakeRepo(places: [place('a', 'A', tags: ['pharaonic'])]), cityId: 'giza');
-      expect(tester.widget<ThemeCircle>(find.byType(ThemeCircle)).art, PosterArtKind.pyramids);
+      expect(tester.widget<ThemeCircle>(find.widgetWithText(ThemeCircle, 'Pharaonic')).art, PosterArtKind.pyramids);
     });
 
-    testWidgets('a city with one kind of place shows one circle', (tester) async {
+    testWidgets('a city with one kind of place still shows four circles, one of them active', (tester) async {
       await pumpHub(tester, FakeRepo(places: [place('a', 'A', tags: ['ancient-history']), place('b', 'B', eras: ['pharaonic'])]));
-      expect(find.byType(ThemeCircle), findsOneWidget);
-      expect(find.text('Pharaonic'), findsOneWidget);
+      expect(find.byType(ThemeCircle), findsNWidgets(4));
+      expect([for (final c in tester.widgetList<ThemeCircle>(find.byType(ThemeCircle))) if (c.enabled) c.label], ['Pharaonic']);
     });
 
     testWidgets('a city whose places match no theme shows no theme row and no chips', (tester) async {
@@ -314,7 +318,7 @@ void main() {
       expect(cardOrder(tester), ['Nile Terrace', 'Luxor Souk']);
       final shape = tester.widget<Material>(find.ancestor(of: find.text('Food'), matching: find.byType(Material)).first).shape! as StadiumBorder;
       expect(shape.side.color, const Color(0xFFFFC72C));
-      expect(find.byType(ThemeCircle), findsNWidgets(3), reason: 'the circles stay');
+      expect(find.byType(ThemeCircle), findsNWidgets(4), reason: 'the circles stay');
 
       await tester.tap(find.text('Food'));
       await tester.pumpAndSettle();
@@ -342,12 +346,23 @@ void main() {
       await tester.tap(find.text('Hidden gems'));
       await tester.pumpAndSettle();
       expect(cardOrder(tester), ['Medinet Habu']);
-      // Nothing is both Pharaonic and Food: a short message instead of cards.
+      // Nothing is both Pharaonic and Food: the Food chip is not offered inside
+      // Pharaonic, so an empty list is never reachable.
+      expect(find.text('Food'), findsNothing);
+      expect(find.text('No places match these filters.'), findsNothing);
+    });
+
+    testWidgets('choosing a circle drops a chip that would leave nothing', (tester) async {
+      await pumpHub(tester, FakeRepo(places: luxorPlaces()));
       await tester.tap(find.text('Food'));
       await tester.pumpAndSettle();
-      expect(find.byType(HubPlaceCard), findsNothing);
-      expect(find.text('No places match these filters.'), findsOneWidget);
-      expect(find.text('Start a Luxor trip with friends'), findsOneWidget);
+      expect(cardOrder(tester), ['Nile Terrace', 'Luxor Souk']);
+      await tester.tap(find.text('Pharaonic'));
+      await tester.pumpAndSettle();
+      // Food is cleared, since no Pharaonic place is Food; the circle's places show.
+      expect(cardOrder(tester), ['Karnak Temple']);
+      expect(find.text('Food'), findsNothing);
+      expect(find.text('No places match these filters.'), findsNothing);
     });
   });
 
@@ -649,11 +664,11 @@ void main() {
       expect(maxCityThemes, 4);
     });
 
-    test('themesFor puts the theme with more places first', () {
+    test('themesFor keeps the same order whatever the counts', () {
       final r = themesFor([
         place('a', 'A', tags: ['nile']),
+        place('a2', 'A2', tags: ['nile']),
         place('b', 'B', tags: ['coptic']),
-        place('c', 'C', tags: ['coptic-history']),
       ]);
       expect(r, [CityTheme.coptic, CityTheme.nile]);
     });

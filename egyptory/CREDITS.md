@@ -43,3 +43,16 @@ All were cropped/resized (1200 px header, 700 px card). Public domain and CC0 ph
 | aswan-nubian-museum | Aswan Nubian Museum entrance.jpg | Marc Ryckaert | CC BY 3.0 | https://commons.wikimedia.org/wiki/File:Aswan_Nubian_Museum_entrance.jpg |
 | aswan-elephantine | Aswan Elephantine Island R02.jpg | Marc Ryckaert | CC BY 3.0 | https://commons.wikimedia.org/wiki/File:Aswan_Elephantine_Island_R02.jpg |
 | aswan-high-dam | Aswan High Dam-1.jpg | شرف الدين | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Aswan_High_Dam-1.jpg |
+
+## Restaurant photos (course demo only)
+
+These six photos were not made by us and are not under a free licence. They are in the demo only because it is shown to the course instructor and not published. Replace them with licensed or own photos before any real release.
+
+| Place id | File | Author | License | Source |
+|---|---|---|---|---|
+| cairo-felfela | cairo-felfela.jpeg | Collected by the student from public web pages | Not free-licensed: used for the course demo only | Felfela restaurant, Cairo (public photo) |
+| cairo-abou-haidar | cairo-abou-haidar.jpeg | Collected by the student from public web pages | Not free-licensed: used for the course demo only | Abou Haidar, Heliopolis (public photo) |
+| giza-khufus | giza-khufus.jpeg | Collected by the student from public web pages | Not free-licensed: used for the course demo only | Khufu's Restaurant, Giza (public photo) |
+| giza-andrea-mariouteya | giza-andrea-mariouteya.jpeg | Collected by the student from public web pages | Not free-licensed: used for the course demo only | Andrea El Mariouteya (public photo) |
+| luxor-sofra | luxor-sofra.jpeg | Collected by the student from public web pages | Not free-licensed: used for the course demo only | Sofra Restaurant, Luxor (public photo) |
+| luxor-nile-terrace | luxor-nile-terrace.jpg | Collected by the student from public web pages | Not free-licensed: used for the course demo only | Steigenberger Nile Palace, Luxor (public photo) |

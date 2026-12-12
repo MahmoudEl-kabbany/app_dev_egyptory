@@ -232,6 +232,7 @@
     { "id": "felfela", "ownerId": "demo-owner-felfela", "featuredDays": 20, "slots": ["lunch", "dinner"], "familyTrips": true, "pageTaps": 21 },
     { "id": "andrea-mariouteya", "ownerId": "demo-owner-andrea", "featuredDays": 12, "slots": ["lunch"], "familyTrips": false, "pageTaps": 15 },
     { "id": "abou-tarek", "ownerId": "demo-owner-abou-tarek" },
+    { "id": "abou-haidar", "ownerId": "demo-owner-abou-haidar" },
     { "id": "khufus", "ownerId": "demo-owner-khufus" },
     { "id": "sofra", "ownerId": "demo-owner-sofra" }
   ],

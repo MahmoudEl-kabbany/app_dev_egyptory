@@ -85,7 +85,7 @@ void main() {
     }
   });
 
-  test('restaurants: a restaurant place each, 2 per city in Cairo, Giza and Luxor', () {
+  test('restaurants: a restaurant place each, 3 in Cairo, 2 in Giza and Luxor', () {
     final byCity = <String, int>{};
     for (final r in restaurants) {
       final place = places[r['placeId']];
@@ -95,9 +95,8 @@ void main() {
       expect(place['restaurantId'], r['id'], reason: 'the place should point back to ${r['id']}');
       byCity[r['cityId'] as String] = (byCity[r['cityId']] ?? 0) + 1;
     }
-    for (final city in ['cairo', 'giza', 'luxor']) {
-      expect(byCity[city], 2, reason: city);
-    }
+    // Cairo has a third, Abou Haidar (added for the demo).
+    expect({for (final c in ['cairo', 'giza', 'luxor']) c: byCity[c]}, {'cairo': 3, 'giza': 2, 'luxor': 2});
   });
 
   test('demo data: owner, restaurants and who is featured', () {

@@ -12,8 +12,8 @@ import 'place_art_test.dart' show seededPlaces;
 void main() {
   final seededIds = {for (final p in seededPlaces()) p.id};
 
-  test('every seeded place has a photo, except the restaurants that have none', () {
-    expect(seededIds.difference(placesWithPhoto), {'luxor-nile-terrace', 'cairo-felfela', 'giza-khufus', 'giza-andrea-mariouteya', 'luxor-sofra'});
+  test('every seeded place has a photo', () {
+    expect(seededIds.difference(placesWithPhoto), isEmpty);
     expect(placesWithPhoto.difference(seededIds), isEmpty, reason: 'a photo for a place that is not seeded');
   });
 
@@ -31,11 +31,11 @@ void main() {
   test('the asset paths', () {
     expect(placePhotoAsset('luxor-karnak'), 'assets/images/place_luxor-karnak.jpg');
     expect(placePhotoAsset('luxor-karnak', card: true), 'assets/images/place_luxor-karnak_card.jpg');
-    expect(placePhotoAsset('luxor-nile-terrace'), isNull);
+    expect(placePhotoAsset('not-a-seeded-place'), isNull);
   });
 
   testWidgets('a place without a photo shows its kind scene', (tester) async {
-    const terrace = Place(id: 'luxor-nile-terrace', cityId: 'luxor', nameEn: 'T', nameAr: '', location: GeoPoint(0, 0), type: PlaceType.restaurant);
+    const terrace = Place(id: 'not-a-seeded-place', cityId: 'luxor', nameEn: 'T', nameAr: '', location: GeoPoint(0, 0), type: PlaceType.restaurant);
     await tester.pumpWidget(const Center(child: SizedBox(width: 300, height: 130, child: PlacePhoto(terrace))));
     expect(find.byType(Image), findsNothing);
     expect(find.byType(PlaceArt), findsOneWidget);
