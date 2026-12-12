@@ -9,7 +9,9 @@
     { "uid": "demo-emily", "displayName": "Emily Carter", "gender": "female", "birthYear": 1992, "nationality": "US", "languages": ["en"], "homeCityId": null, "showAge": true },
     { "uid": "demo-jonas", "displayName": "Jonas Weber", "gender": "male", "birthYear": 1987, "nationality": "DE", "languages": ["de", "en"], "homeCityId": null },
     { "uid": "demo-yuki", "displayName": "Yuki Tanaka", "gender": "female", "birthYear": 1995, "nationality": "JP", "languages": ["ja", "en"], "homeCityId": null },
-    { "uid": "demo-sofia", "displayName": "Sofía García", "gender": "female", "birthYear": 1999, "nationality": "ES", "languages": ["es", "en"], "homeCityId": null, "showGender": true, "showAge": true }
+    { "uid": "demo-sofia", "displayName": "Sofía García", "gender": "female", "birthYear": 1999, "nationality": "ES", "languages": ["es", "en"], "homeCityId": null, "showGender": true, "showAge": true },
+    { "uid": "demo-lena", "displayName": "Lena Fischer", "gender": "female", "birthYear": 1995, "nationality": "DE", "languages": ["de", "en"], "homeCityId": null, "showGender": true },
+    { "uid": "demo-felix", "displayName": "Felix Wagner", "gender": "male", "birthYear": 1990, "nationality": "DE", "languages": ["de", "en"], "homeCityId": null }
   ],
   "trips": [
     {
@@ -132,7 +134,20 @@
         { "day": 0, "placeId": "luxor-tombs-of-the-nobles", "startTime": "08:45", "durationMin": 90, "reason": "Everyday life painted on small tomb walls." },
         { "day": 0, "placeId": "luxor-medinet-habu", "startTime": "10:45", "durationMin": 90, "reason": "Colourful carvings, unhurried." }
       ]
-    }
+    },
+    { "id": "demo-trip-emily-cairo-weekend", "cityId": "cairo", "title": "Cairo weekend with Amélie", "startInDays": -30, "dayCount": 2, "pace": "medium", "languages": ["en", "fr"], "joinLimits": {}, "status": "completed", "visibility": "private",
+      "members": [{ "uid": "demo-emily", "tastes": ["museums", "ancient-history", "architecture"] }, { "uid": "demo-amelie", "tastes": ["islamic-history", "architecture", "photography"] }],
+      "stops": [
+        { "day": 0, "placeId": "cairo-egyptian-museum", "startTime": "09:30", "durationMin": 150, "reason": "Start with the museum before the tour groups arrive." },
+        { "day": 0, "placeId": "cairo-khan-el-khalili", "startTime": "15:00", "durationMin": 90, "reason": "The bazaar is livelier in the late afternoon." },
+        { "day": 1, "placeId": "cairo-citadel", "startTime": "09:30", "durationMin": 120, "reason": "Morning light is best at the citadel." },
+        { "day": 1, "placeId": "cairo-al-azhar", "startTime": "13:30", "durationMin": 60, "reason": "A short stop in the mosque courtyard." }
+      ],
+      "photos": [
+        { "file": "cairo_muhammad_ali_mosque.jpg", "owner": "demo-emily", "placeId": "cairo-citadel", "visibility": "everyone", "caption": "Courtyard of the Muhammad Ali Mosque" },
+        { "file": "cairo_bab_al_futuh.jpg", "owner": "demo-emily", "placeId": "cairo-muizz-street", "visibility": "everyone", "caption": "Bab al-Futuh" },
+        { "file": "cairo_al_azhar_courtyard.jpg", "owner": "demo-amelie", "placeId": "cairo-al-azhar", "visibility": "group", "caption": "Al-Azhar courtyard" }
+      ] }
   ],
   "reviews": [
     { "author": "demo-amelie", "placeId": "luxor-karnak", "rating": 5, "lang": "fr", "daysAgo": 12, "text": "Immense et magnifique. Venez à l'ouverture : à 7 h il n'y a presque personne et la lumière est superbe." },
@@ -164,7 +179,13 @@
     { "author": "demo-emily", "placeId": "cairo-egyptian-museum", "rating": 4, "lang": "en", "daysAgo": 13, "text": "So much to see that it is overwhelming. Pick a few rooms or hire a guide." },
     { "author": "demo-jonas", "placeId": "cairo-egyptian-museum", "rating": 4, "lang": "en", "daysAgo": 29, "text": "Amazing collection, older displays with few labels. Plan at least half a day." },
     { "author": "demo-amelie", "placeId": "cairo-egyptian-museum", "rating": 5, "lang": "fr", "daysAgo": 10, "text": "Une collection incroyable. Prenez un guide, sinon on se perd parmi tous les objets." },
-    { "author": "demo-camille", "placeId": "cairo-egyptian-museum", "rating": 4, "lang": "en", "daysAgo": 27, "text": "Loved it, but it was warm inside in the afternoon. Go in the morning." }
+    { "author": "demo-camille", "placeId": "cairo-egyptian-museum", "rating": 4, "lang": "en", "daysAgo": 27, "text": "Loved it, but it was warm inside in the afternoon. Go in the morning." },
+    { "author": "demo-lena", "placeId": "luxor-karnak", "rating": 5, "lang": "de", "daysAgo": 9, "text": "Riesige Anlage, wir haben fast drei Stunden gebraucht. Am besten früh am Morgen kommen, später wird es voll und sehr heiß." },
+    { "author": "demo-felix", "placeId": "luxor-karnak", "rating": 4, "lang": "de", "daysAgo": 14, "text": "Beeindruckend, aber mittags ohne Schatten anstrengend. Wasser und Hut mitnehmen, und ein Guide hat sich für uns gelohnt." },
+    { "author": "demo-jonas", "placeId": "giza-pyramids", "rating": 4, "lang": "de", "daysAgo": 16, "text": "Beeindruckend, aber sehr touristisch. Händler und Kamelführer sprechen einen ständig an, ein freundliches Nein genügt." },
+    { "author": "demo-lena", "placeId": "giza-pyramids", "rating": 5, "lang": "de", "daysAgo": 11, "text": "Früh am Morgen waren kaum Leute da und das Licht war schön zum Fotografieren. Wir haben uns vorher über die Tickets informiert, das hat Stress gespart." },
+    { "author": "demo-felix", "placeId": "giza-pyramids", "rating": 3, "lang": "de", "daysAgo": 18, "text": "Hitze und Menschenmengen haben es anstrengend gemacht. Mit einem guten Guide und genug Wasser war es trotzdem ein Erlebnis." },
+    { "author": "demo-lena", "placeId": "cairo-khan-el-khalili", "rating": 4, "lang": "de", "daysAgo": 8, "text": "Lebendiger Markt, abends ist viel los. Handeln gehört dazu: freundlich bleiben und sich nicht hetzen lassen." }
   ],
   "tips": [
     { "author": "demo-omar", "placeId": "cairo-khan-el-khalili", "daysAgo": 4, "text": "Come after 8 pm when it cools down, and walk into the side lanes away from the main square." },
@@ -174,5 +195,33 @@
     { "author": "demo-nour", "placeId": "luxor-corniche", "daysAgo": 10, "text": "The stretch near Luxor Temple is the nicest at sunset. Agree on felucca prices before boarding." },
     { "author": "demo-nour", "placeId": "luxor-valley-of-kings", "daysAgo": 15, "text": "The standard ticket covers three tombs. Pick them at the gate, and keep water with you." },
     { "author": "demo-emily", "placeId": "cairo-egyptian-museum", "daysAgo": 13, "text": "Go straight upstairs first, then do the ground floor once the tour groups move on." }
+  ],
+  "owner": { "uid": "demo-owner", "displayName": "Nile Terrace Owner", "restaurantId": "nile-terrace" },
+  "restaurantDemo": [
+    { "id": "nile-terrace", "ownerId": "demo-owner", "featuredDays": 25, "slots": ["lunch", "dinner"], "familyTrips": false, "pageTaps": 34 },
+    { "id": "felfela", "ownerId": "demo-owner-felfela", "featuredDays": 20, "slots": ["lunch", "dinner"], "familyTrips": true, "pageTaps": 21 },
+    { "id": "andrea-mariouteya", "ownerId": "demo-owner-andrea", "featuredDays": 12, "slots": ["lunch"], "familyTrips": false, "pageTaps": 15 },
+    { "id": "abou-tarek", "ownerId": "demo-owner-abou-tarek" },
+    { "id": "khufus", "ownerId": "demo-owner-khufus" },
+    { "id": "sofra", "ownerId": "demo-owner-sofra" }
+  ],
+  "restaurantReviews": [
+    { "author": "demo-emily", "restaurantId": "nile-terrace", "rating": 5, "lang": "en", "daysAgo": 9, "text": "Lovely spot for lunch and the staff were friendly. Ask for a table with a view." },
+    { "author": "demo-amelie", "restaurantId": "nile-terrace", "rating": 4, "lang": "fr", "daysAgo": 14, "text": "Très bon déjeuner, service aimable. Prévoyez un peu d'attente aux heures de pointe." },
+    { "author": "demo-jonas", "restaurantId": "nile-terrace", "rating": 4, "lang": "de", "daysAgo": 21, "text": "Gutes Essen und ein entspannter Ort nach einem langen Tempeltag." }
+  ],
+  "visits": [
+    { "user": "demo-emily", "placeId": "cairo-egyptian-museum", "daysAgo": 30, "tripId": "demo-trip-emily-cairo-weekend" },
+    { "user": "demo-emily", "placeId": "cairo-khan-el-khalili", "daysAgo": 30, "tripId": "demo-trip-emily-cairo-weekend" },
+    { "user": "demo-emily", "placeId": "cairo-citadel", "daysAgo": 29, "tripId": "demo-trip-emily-cairo-weekend" },
+    { "user": "demo-emily", "placeId": "giza-pyramids", "daysAgo": 20, "tripId": null },
+    { "user": "demo-emily", "placeId": "luxor-karnak", "daysAgo": 12, "tripId": null },
+    { "user": "demo-emily", "placeId": "luxor-temple", "daysAgo": 12, "tripId": null }
+  ],
+  "joinRequests": [
+    { "tripId": "demo-trip-cairo-fatimid", "user": "demo-amelie", "tastes": ["islamic-history", "architecture", "photography"], "matchScore": 0.88, "matchReason": "You both picked Islamic history and architecture.", "message": "Hi Omar, I am in Cairo that weekend and would love to join.", "daysAgo": 2 },
+    { "tripId": "demo-trip-cairo-fatimid", "user": "demo-sofia", "tastes": ["bazaars", "street-food", "night", "photography"], "matchScore": 0.78, "matchReason": "You both picked street food and night outings.", "message": null, "daysAgo": 1 },
+    { "tripId": "demo-trip-cairo-fatimid", "user": "demo-jonas", "tastes": ["nile", "sunsets", "slow-pace", "street-food"], "matchScore": 0.46, "matchReason": "You share a love of street food, though you prefer a slower pace than this medium-paced plan.", "message": null, "daysAgo": 1 },
+    { "tripId": "demo-trip-cairo-fatimid", "user": "demo-yuki", "tastes": ["ancient-history", "hidden-gems", "photography"], "matchScore": 0.18, "matchReason": "Your tastes lean toward ancient history, while this plan focuses on Islamic and Fatimid Cairo.", "message": null, "daysAgo": 0 }
   ]
 }

@@ -12,7 +12,14 @@
  * touches a real project.
  *
  * Each demo account can sign in with its email (<name>@demo.egyptory.test,
- * e.g. amelie@demo.egyptory.test) and the password demo1234.
+ * e.g. amelie@demo.egyptory.test) and the password demo1234. The restaurant
+ * owner is owner@demo.egyptory.test (it owns Nile Terrace).
+ *
+ * It also fills: Emily's check-ins (passport), her past Cairo trip with album
+ * photos (uploaded to the Storage emulator from docs/demo_photos), join requests
+ * on Omar's trip, restaurant reviews, and who is featured. Photo URLs use
+ * DEMO_STORAGE_URL_HOST, default 10.0.2.2:9199 (the host an Android emulator
+ * uses to reach this computer).
  *
  * Safe to re-run: every document has a fixed id and is overwritten. Trip
  * dates are counted from today, so the plans stay upcoming.
@@ -24,24 +31,29 @@ const { createRequire } = require("module");
 
 process.env.FIRESTORE_EMULATOR_HOST ||= "127.0.0.1:8085";
 process.env.FIREBASE_AUTH_EMULATOR_HOST ||= "127.0.0.1:9099";
+process.env.FIREBASE_STORAGE_EMULATOR_HOST ||= "127.0.0.1:9199";
+const BUCKET = "egyptory-d3510.firebasestorage.app";
+const STORAGE_URL_HOST = process.env.DEMO_STORAGE_URL_HOST || "10.0.2.2:9199";
 
 // firebase-admin is installed in functions/; load it from there.
 const requireFromFunctions = createRequire(path.join(__dirname, "..", "functions", "package.json"));
 const { initializeApp } = requireFromFunctions("firebase-admin/app");
-const { getFirestore, Timestamp } = requireFromFunctions("firebase-admin/firestore");
+const { getFirestore, Timestamp, GeoPoint } = requireFromFunctions("firebase-admin/firestore");
 const { getAuth } = requireFromFunctions("firebase-admin/auth");
+const { getStorage } = requireFromFunctions("firebase-admin/storage");
 
 const args = process.argv.slice(2);
 const projectIdx = args.indexOf("--project");
 const projectId = projectIdx >= 0 && args[projectIdx + 1] ? args[projectIdx + 1] : "egyptory-d3510";
 
-initializeApp({ projectId });
+initializeApp({ projectId, storageBucket: BUCKET });
 const db = getFirestore();
 const auth = getAuth();
 
 const PASSWORD = "demo1234";
 const read = (f) => JSON.parse(fs.readFileSync(path.join(__dirname, f), "utf8"));
 const data = read("demo_data.json");
+const photoDir = path.join(__dirname, "..", "..", "docs", "demo_photos");
 
 // Places from the main seed, for names and city ids (and to catch typos).
 const places = {};
@@ -52,6 +64,7 @@ const place = (id) => {
   if (!places[id]) throw new Error(`Unknown placeId "${id}" in demo_data.json`);
   return places[id];
 };
+const restaurants = Object.fromEntries(read("restaurants.json").restaurants.map((r) => [r.id, r]));
 const users = Object.fromEntries(data.users.map((u) => [u.uid, u]));
 const user = (uid) => {
   if (!users[uid]) throw new Error(`Unknown user "${uid}" in demo_data.json`);
@@ -72,6 +85,8 @@ async function upsertAuthUser(u) {
     if (e.code !== "auth/user-not-found") throw e;
     await auth.createUser({ uid: u.uid, ...props });
   }
+  // setRole (a callable) normally does this after onboarding.
+  await auth.setCustomUserClaims(u.uid, { role: u.role ?? "traveler" });
 }
 
 async function commitInChunks(writes) {
@@ -89,7 +104,17 @@ async function main() {
 
   // Users: auth account + private profile + public projection (same fields
   // and visibility rules as PublicProfile.projectionOf).
-  for (const u of data.users) {
+  const owner = {
+    uid: data.owner.uid,
+    displayName: data.owner.displayName,
+    gender: "male",
+    birthYear: 1980,
+    nationality: "EG",
+    languages: ["ar", "en"],
+    homeCityId: "luxor",
+    role: "restaurantOwner",
+  };
+  for (const u of [...data.users, owner]) {
     await upsertAuthUser(u);
     const visibility = { gender: !!u.showGender, age: !!u.showAge, nationality: true, languages: true, homeCity: true };
     writes.push((b) =>
@@ -97,7 +122,7 @@ async function main() {
         displayName: u.displayName,
         email: emailOf(u.uid),
         photoUrl: null,
-        role: "traveler",
+        role: u.role ?? "traveler",
         gender: u.gender,
         birthYear: u.birthYear,
         nationality: u.nationality,
@@ -116,7 +141,7 @@ async function main() {
         {
           displayName: u.displayName,
           photoUrl: null,
-          role: "traveler",
+          role: u.role ?? "traveler",
           gender: visibility.gender ? u.gender : null,
           age: visibility.age ? today.getFullYear() - u.birthYear : null,
           nationality: u.nationality,
@@ -130,6 +155,7 @@ async function main() {
 
   // Public trips with members, days and stops.
   let stopCount = 0;
+  let photoCount = 0;
   for (const t of data.trips) {
     const memberIds = t.members.map((m) => user(m.uid).uid);
     const mergedTastes = [...new Set(t.members.flatMap((m) => m.tastes))];
@@ -144,8 +170,8 @@ async function main() {
         dayCount: t.dayCount,
         organizerId: memberIds[0],
         memberIds,
-        status: "planning",
-        visibility: "public",
+        status: t.status ?? "planning",
+        visibility: t.visibility ?? "public",
         joinLimits: { gender: null, minAge: null, maxAge: null, maxMembers: null, ...t.joinLimits },
         inviteCode: null,
         accessCodes: {},
@@ -199,6 +225,36 @@ async function main() {
       );
       stopCount++;
     }
+    for (const [i, ph] of (t.photos ?? []).entries()) {
+      const id = `demo-photo-${t.id.replace(/^demo-trip-/, "")}-${i + 1}`;
+      const storagePath = `trips/${t.id}/photos/${id}.jpg`;
+      const token = `demo-${id}`;
+      await getStorage()
+        .bucket()
+        .file(storagePath)
+        .save(fs.readFileSync(path.join(photoDir, ph.file)), {
+          contentType: "image/jpeg",
+          metadata: { contentType: "image/jpeg", metadata: { firebaseStorageDownloadTokens: token } },
+        });
+      const url = `http://${STORAGE_URL_HOST}/v0/b/${BUCKET}/o/${encodeURIComponent(storagePath)}?alt=media&token=${token}`;
+      const pl = place(ph.placeId);
+      writes.push((b) =>
+        b.set(db.doc(`photos/${id}`), {
+          ownerId: user(ph.owner).uid,
+          tripId: t.id,
+          placeId: pl.id,
+          storagePath,
+          url,
+          visibility: ph.visibility,
+          tripMemberIds: memberIds,
+          caption: ph.caption,
+          reportCount: 0,
+          hidden: false,
+          createdAt: ts(daysFromToday(t.startInDays + 1)),
+        }),
+      );
+      photoCount++;
+    }
   }
 
   // Reviews of places. Cloud Functions recompute each place's ratingAvg and
@@ -242,11 +298,104 @@ async function main() {
     );
   });
 
+  // Reviews of restaurants (a Cloud Function recomputes the restaurant rating).
+  for (const r of data.restaurantReviews) {
+    const a = user(r.author);
+    writes.push((b) =>
+      b.set(db.doc(`reviews/demo-restaurant-${r.restaurantId}-${a.uid.replace(/^demo-/, "")}`), {
+        targetType: "restaurant",
+        targetId: r.restaurantId,
+        cityId: restaurants[r.restaurantId].cityId,
+        authorId: a.uid,
+        authorName: a.displayName,
+        authorNationality: a.nationality,
+        authorLanguage: r.lang,
+        rating: r.rating,
+        text: r.text,
+        tripId: null,
+        hidden: false,
+        createdAt: ts(daysFromToday(-r.daysAgo)),
+      }),
+    );
+  }
+
+  // Restaurants: one owner for Nile Terrace (the owner demo account), a
+  // placeholder owner id for the rest, and one featured restaurant per city.
+  for (const r of data.restaurantDemo) {
+    const base = restaurants[r.id];
+    if (!base) throw new Error(`Unknown restaurant "${r.id}" in demo_data.json`);
+    const update = { ownerId: r.ownerId, pageTaps: r.pageTaps ?? 0 };
+    if (r.featuredDays) {
+      const requestId = `demo-feat-${r.id}`;
+      update.featuredUntil = ts(daysFromToday(r.featuredDays));
+      update.featuredSlots = r.slots;
+      update.featuredForFamilyTrips = !!r.familyTrips;
+      update.activeFeaturingRequestId = requestId;
+      writes.push((b) =>
+        b.set(db.doc(`restaurants/${r.id}/featuringRequests/${requestId}`), {
+          ownerId: r.ownerId,
+          periodDays: 30,
+          slots: r.slots,
+          familyTrips: !!r.familyTrips,
+          status: "approved",
+          createdAt: ts(daysFromToday(r.featuredDays - 30)),
+        }),
+      );
+      writes.push((b) => b.set(db.doc(`places/${base.placeId}`), { featured: true }, { merge: true }));
+    }
+    writes.push((b) => b.set(db.doc(`restaurants/${r.id}`), update, { merge: true }));
+  }
+
+  // Emily's check-ins: a visit-history entry plus the marker the passport
+  // function reads, and the unlocked cities on her public profile.
+  const unlocked = {};
+  for (const v of data.visits) {
+    const p = place(v.placeId);
+    const uid = user(v.user).uid;
+    const visit = {
+      uid,
+      placeId: p.id,
+      cityId: p.cityId,
+      tripId: v.tripId,
+      location: new GeoPoint(p.location.lat, p.location.lng),
+      simulated: false,
+      verified: true,
+      createdAt: ts(daysFromToday(-v.daysAgo)),
+    };
+    (unlocked[uid] ??= new Set()).add(p.cityId);
+    writes.push((b) => b.set(db.doc(`users/${uid}/visits/demo-visit-${p.id}`), visit));
+    writes.push((b) => b.set(db.doc(`checkIns/${uid}_${p.id}`), { ...visit, historyStarted: true }));
+  }
+  for (const [uid, cities] of Object.entries(unlocked)) {
+    writes.push((b) =>
+      b.set(db.doc(`publicProfiles/${uid}`), { unlockedCityIds: [...cities], citiesExplored: cities.size }, { merge: true }),
+    );
+  }
+
+  // Join requests, as saved by the Join a trip flow (score 0..1 and one reason).
+  for (const j of data.joinRequests) {
+    const uid = user(j.user).uid;
+    writes.push((b) =>
+      b.set(db.doc(`trips/${j.tripId}/joinRequests/${uid}`), {
+        requesterId: uid,
+        status: "pending",
+        message: j.message,
+        matchScore: j.matchScore,
+        matchReason: j.matchReason,
+        tastes: j.tastes,
+        createdAt: ts(daysFromToday(-j.daysAgo)),
+        decidedAt: null,
+      }),
+    );
+  }
+
   await commitInChunks(writes);
   console.log(
-    `✔ ${data.users.length} users, ${data.trips.length} public trips (${stopCount} stops), ${data.reviews.length} reviews, ${data.tips.length} tips`,
+    `✔ ${data.users.length} users + 1 owner, ${data.trips.length} trips (${stopCount} stops, ${photoCount} album photos), ` +
+      `${data.reviews.length} place reviews, ${data.restaurantReviews.length} restaurant reviews, ${data.tips.length} tips, ` +
+      `${data.visits.length} check-ins, ${data.joinRequests.length} join requests, ${data.restaurantDemo.length} restaurants updated`,
   );
-  console.log(`  Sign in as any of them, e.g. ${emailOf(data.users[0].uid)} / ${PASSWORD}`);
+  console.log(`  Sign in as any of them, e.g. ${emailOf(data.users[0].uid)} / ${PASSWORD}; restaurant owner: ${emailOf(owner.uid)}`);
 }
 
 main().catch((e) => {

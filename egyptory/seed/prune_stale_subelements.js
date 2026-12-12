@@ -36,7 +36,7 @@ const projectId = projectIdx >= 0 && args[projectIdx + 1] ? args[projectIdx + 1]
 initializeApp({ projectId });
 const db = getFirestore();
 
-const seedFiles = ["places_cairo.json", "places_giza.json", "places_luxor.json", "places_qena.json"];
+const seedFiles = fs.readdirSync(__dirname).filter((f) => f.startsWith("places_") && f.endsWith(".json")); // every places_*.json, like seed.js
 
 async function main() {
   console.log(`${apply ? "APPLY" : "DRY RUN"} against emulator ${process.env.FIRESTORE_EMULATOR_HOST}, project ${projectId}`);

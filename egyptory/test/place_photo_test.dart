@@ -12,8 +12,8 @@ import 'place_art_test.dart' show seededPlaces;
 void main() {
   final seededIds = {for (final p in seededPlaces()) p.id};
 
-  test('every seeded place has a photo, except the demo restaurant', () {
-    expect(seededIds.difference(placesWithPhoto), {'luxor-nile-terrace'});
+  test('every seeded place has a photo, except the restaurants that have none', () {
+    expect(seededIds.difference(placesWithPhoto), {'luxor-nile-terrace', 'cairo-felfela', 'giza-khufus', 'giza-andrea-mariouteya', 'luxor-sofra'});
     expect(placesWithPhoto.difference(seededIds), isEmpty, reason: 'a photo for a place that is not seeded');
   });
 

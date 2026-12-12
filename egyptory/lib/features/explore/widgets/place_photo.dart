@@ -17,6 +17,9 @@ const Set<String> placesWithPhoto = {
   'luxor-museum', 'luxor-corniche', 'luxor-souk', 'luxor-felucca', 'luxor-medinet-habu',
   'luxor-ramesseum', 'luxor-tombs-of-the-nobles', 'luxor-esna-temple',
   'luxor-mummification-museum', 'qena-dendera-temple',
+  'alexandria-qaitbay-citadel', 'alexandria-bibliotheca', 'alexandria-pompeys-pillar',
+  'alexandria-kom-el-shoqafa', 'alexandria-montazah-gardens',
+  'aswan-philae', 'aswan-unfinished-obelisk', 'aswan-nubian-museum', 'aswan-elephantine', 'aswan-high-dam',
 };
 
 /// The asset path of [placeId]'s photo ([card] for the smaller card size), or

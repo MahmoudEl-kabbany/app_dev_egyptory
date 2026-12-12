@@ -33,3 +33,13 @@ All were cropped/resized (1200 px header, 700 px card). Public domain and CC0 ph
 | luxor-esna-temple | Khnum tempel in Esna 1.jpg | Leon petrosyan | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Khnum_tempel_in_Esna_1.jpg |
 | luxor-mummification-museum | Musée Momification - Louxor (EG) - 2025-12-10 - 7.jpg | Chabe01 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Mus%C3%A9e_Momification_-_Louxor_(EG)_-_2025-12-10_-_7.jpg |
 | qena-dendera-temple | Dendera 7 977.PNG | Ijanderson977 | Public domain | https://commons.wikimedia.org/wiki/File:Dendera_7_977.PNG |
+| alexandria-qaitbay-citadel | Citadel of Qaitbay 014.JPG | لا روسا | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Citadel_of_Qaitbay_014.JPG |
+| alexandria-bibliotheca | Egypt, Alexandria, Bibliotheca Alexandrina.jpg | Vyacheslav Argenberg | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Egypt,_Alexandria,_Bibliotheca_Alexandrina.jpg |
+| alexandria-pompeys-pillar | Pompey's Pillar (Archaeological site in Alexandria in 2017) , photo by Hatem Moushir 39.jpg | Hatem Moushir | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Pompey's_Pillar_(Archaeological_site_in_Alexandria_in_2017)_,_photo_by_Hatem_Moushir_39.jpg |
+| alexandria-kom-el-shoqafa | Catacombs of Kom El Shoqafa 08.jpg | Slyronit | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Catacombs_of_Kom_El_Shoqafa_08.jpg |
+| alexandria-montazah-gardens | Alexandria - Montaza Palace garden.JPG | Daniel Mayer | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Alexandria_-_Montaza_Palace_garden.JPG |
+| aswan-philae | Philae Temple R05.jpg | Marc Ryckaert | CC BY 3.0 | https://commons.wikimedia.org/wiki/File:Philae_Temple_R05.jpg |
+| aswan-unfinished-obelisk | Assuan Unvollendeter Obelisk 34.jpg | Olaf Tausch | CC BY 3.0 | https://commons.wikimedia.org/wiki/File:Assuan_Unvollendeter_Obelisk_34.jpg |
+| aswan-nubian-museum | Aswan Nubian Museum entrance.jpg | Marc Ryckaert | CC BY 3.0 | https://commons.wikimedia.org/wiki/File:Aswan_Nubian_Museum_entrance.jpg |
+| aswan-elephantine | Aswan Elephantine Island R02.jpg | Marc Ryckaert | CC BY 3.0 | https://commons.wikimedia.org/wiki/File:Aswan_Elephantine_Island_R02.jpg |
+| aswan-high-dam | Aswan High Dam-1.jpg | شرف الدين | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Aswan_High_Dam-1.jpg |

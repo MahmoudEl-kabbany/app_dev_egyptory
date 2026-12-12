@@ -1,5 +1,5 @@
 {
-  "_note": "Demo restaurant (Fig. 11). ownerId is replaced by the --owner flag of the seed script.",
+  "_note": "Restaurants for the demo (Fig. 11). ownerId is replaced by the --owner flag of the seed script; seed/demo_data.js then gives each restaurant but Nile Terrace its own placeholder owner and sets who is featured. Opening hours are demo defaults.",
   "restaurants": [
     {
       "id": "nile-terrace",
@@ -27,6 +27,161 @@
       "tags": ["street-food", "nile", "lunch"],
       "outdoor": false,
       "familyFriendly": false,
+      "plansThisWeek": 0,
+      "pageTaps": 0,
+      "ratingAvg": 0
+    },
+    {
+      "id": "abou-tarek",
+      "ownerId": "REPLACE_WITH_OWNER_UID",
+      "placeId": "cairo-abou-tarek",
+      "cityId": "cairo",
+      "name": "Koshary Abou Tarek",
+      "nameEn": "Koshary Abou Tarek",
+      "nameAr": "كشري أبو طارق",
+      "cuisine": "Egyptian",
+      "location": {
+        "lat": 30.0466,
+        "lng": 31.2394
+      },
+      "openingHours": {
+        "mon": [{"open": 480, "close": 1439}],
+        "tue": [{"open": 480, "close": 1439}],
+        "wed": [{"open": 480, "close": 1439}],
+        "thu": [{"open": 480, "close": 1439}],
+        "fri": [{"open": 480, "close": 1439}],
+        "sat": [{"open": 480, "close": 1439}],
+        "sun": [{"open": 480, "close": 1439}]
+      },
+      "avgVisitMin": 75,
+      "tags": ["street-food", "lunch", "local-favourite"],
+      "outdoor": false,
+      "familyFriendly": false,
+      "descriptionEn": "Famous koshary spot downtown.",
+      "plansThisWeek": 0,
+      "pageTaps": 0,
+      "ratingAvg": 0
+    },
+    {
+      "id": "felfela",
+      "ownerId": "REPLACE_WITH_OWNER_UID",
+      "placeId": "cairo-felfela",
+      "cityId": "cairo",
+      "name": "Felfela",
+      "nameEn": "Felfela",
+      "nameAr": "فلفلة",
+      "cuisine": "Egyptian",
+      "location": {
+        "lat": 30.0477,
+        "lng": 31.2388
+      },
+      "openingHours": {
+        "mon": [{"open": 540, "close": 1439}],
+        "tue": [{"open": 540, "close": 1439}],
+        "wed": [{"open": 540, "close": 1439}],
+        "thu": [{"open": 540, "close": 1439}],
+        "fri": [{"open": 540, "close": 1439}],
+        "sat": [{"open": 540, "close": 1439}],
+        "sun": [{"open": 540, "close": 1439}]
+      },
+      "avgVisitMin": 75,
+      "tags": ["lunch", "dinner", "local-favourite"],
+      "outdoor": false,
+      "familyFriendly": true,
+      "descriptionEn": "A long-running downtown Cairo restaurant serving Egyptian food, open since 1959.",
+      "plansThisWeek": 0,
+      "pageTaps": 0,
+      "ratingAvg": 0
+    },
+    {
+      "id": "khufus",
+      "ownerId": "REPLACE_WITH_OWNER_UID",
+      "placeId": "giza-khufus",
+      "cityId": "giza",
+      "name": "Khufu's Restaurant",
+      "nameEn": "Khufu's Restaurant",
+      "nameAr": "مطعم خوفو",
+      "cuisine": "Egyptian",
+      "location": {
+        "lat": 29.9771,
+        "lng": 31.133
+      },
+      "openingHours": {
+        "mon": [{"open": 480, "close": 1020}],
+        "tue": [{"open": 480, "close": 1020}],
+        "wed": [{"open": 480, "close": 1020}],
+        "thu": [{"open": 480, "close": 1020}],
+        "fri": [{"open": 480, "close": 1020}],
+        "sat": [{"open": 480, "close": 1020}],
+        "sun": [{"open": 480, "close": 1020}]
+      },
+      "avgVisitMin": 75,
+      "tags": ["lunch", "pyramids", "viewpoint"],
+      "outdoor": true,
+      "familyFriendly": true,
+      "descriptionEn": "A restaurant beside the Giza pyramids with a view of the Great Pyramid.",
+      "plansThisWeek": 0,
+      "pageTaps": 0,
+      "ratingAvg": 0
+    },
+    {
+      "id": "andrea-mariouteya",
+      "ownerId": "REPLACE_WITH_OWNER_UID",
+      "placeId": "giza-andrea-mariouteya",
+      "cityId": "giza",
+      "name": "Andrea El Mariouteya",
+      "nameEn": "Andrea El Mariouteya",
+      "nameAr": "أندريا المريوطية",
+      "cuisine": "Egyptian grills",
+      "location": {
+        "lat": 29.9866,
+        "lng": 31.1486
+      },
+      "openingHours": {
+        "mon": [{"open": 720, "close": 1439}],
+        "tue": [{"open": 720, "close": 1439}],
+        "wed": [{"open": 720, "close": 1439}],
+        "thu": [{"open": 720, "close": 1439}],
+        "fri": [{"open": 720, "close": 1439}],
+        "sat": [{"open": 720, "close": 1439}],
+        "sun": [{"open": 720, "close": 1439}]
+      },
+      "avgVisitMin": 75,
+      "tags": ["lunch", "dinner", "local-favourite"],
+      "outdoor": true,
+      "familyFriendly": true,
+      "descriptionEn": "A family-run restaurant known for Egyptian grills and roast chicken.",
+      "plansThisWeek": 0,
+      "pageTaps": 0,
+      "ratingAvg": 0
+    },
+    {
+      "id": "sofra",
+      "ownerId": "REPLACE_WITH_OWNER_UID",
+      "placeId": "luxor-sofra",
+      "cityId": "luxor",
+      "name": "Sofra Restaurant",
+      "nameEn": "Sofra Restaurant",
+      "nameAr": "صوفرا",
+      "cuisine": "Egyptian",
+      "location": {
+        "lat": 25.6992,
+        "lng": 32.6395
+      },
+      "openingHours": {
+        "mon": [{"open": 660, "close": 1380}],
+        "tue": [{"open": 660, "close": 1380}],
+        "wed": [{"open": 660, "close": 1380}],
+        "thu": [{"open": 660, "close": 1380}],
+        "fri": [{"open": 660, "close": 1380}],
+        "sat": [{"open": 660, "close": 1380}],
+        "sun": [{"open": 660, "close": 1380}]
+      },
+      "avgVisitMin": 75,
+      "tags": ["lunch", "dinner", "local-favourite"],
+      "outdoor": false,
+      "familyFriendly": true,
+      "descriptionEn": "Egyptian food in an old 1930s house in Luxor, known for its mezze and roast chicken.",
       "plansThisWeek": 0,
       "pageTaps": 0,
       "ratingAvg": 0

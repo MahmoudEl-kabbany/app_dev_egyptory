@@ -1,0 +1,419 @@
+{
+  "_note": "Fact cards are DRAFTS (verified:false). Opening hours are demo defaults: confirm before relying on them.",
+  "places": [
+    {
+      "id": "aswan-philae",
+      "cityId": "aswan",
+      "nameEn": "Philae Temple",
+      "nameAr": "معبد فيلة",
+      "type": "temple",
+      "location": {
+        "lat": 24.0253,
+        "lng": 32.884
+      },
+      "tags": [
+        "ancient-history",
+        "temples",
+        "photography"
+      ],
+      "eras": [
+        "ptolemaic"
+      ],
+      "openingHours": {
+        "mon": [
+          {
+            "open": 420,
+            "close": 960
+          }
+        ],
+        "tue": [
+          {
+            "open": 420,
+            "close": 960
+          }
+        ],
+        "wed": [
+          {
+            "open": 420,
+            "close": 960
+          }
+        ],
+        "thu": [
+          {
+            "open": 420,
+            "close": 960
+          }
+        ],
+        "fri": [
+          {
+            "open": 420,
+            "close": 960
+          }
+        ],
+        "sat": [
+          {
+            "open": 420,
+            "close": 960
+          }
+        ],
+        "sun": [
+          {
+            "open": 420,
+            "close": 960
+          }
+        ]
+      },
+      "avgVisitMin": 120,
+      "outdoor": true,
+      "descriptionEn": "Temple complex of the goddess Isis, moved to Agilkia Island after the High Dam was built.",
+      "ratingAvg": 0,
+      "ratingCount": 0,
+      "featured": false,
+      "subElements": [
+        {
+          "id": "trajans-kiosk",
+          "nameEn": "Trajan's Kiosk",
+          "nameAr": "كشك تراجان",
+          "hintKeywords": [
+            "open pillared kiosk",
+            "composite capitals",
+            "riverside pavilion",
+            "stone screen walls",
+            "Nile-side temple court"
+          ],
+          "factCard": {
+            "bulletsEn": [
+              "A Roman-era kiosk beside the Temple of Isis, attributed to the emperor Trajan in the 2nd century AD.",
+              "The Philae complex was moved block by block to Agilkia Island to save it from flooding after the Aswan dams.",
+              "About 40,000 blocks were numbered and reassembled on Agilkia; the work ended in 1979.",
+              "Philae is part of a UNESCO World Heritage site, the Nubian Monuments from Abu Simbel to Philae."
+            ],
+            "bulletsAr": [
+              "كشك من العصر الروماني بجوار معبد إيزيس، يُنسب إلى الإمبراطور تراجان في القرن الثاني الميلادي.",
+              "نُقل مجمّع فيلة حجراً حجراً إلى جزيرة أجيلكيا لإنقاذه من الغرق بعد بناء السدود في أسوان.",
+              "رُقّمت نحو 40 ألف كتلة حجرية وأُعيد تركيبها في أجيلكيا، وانتهى العمل عام 1979م.",
+              "فيلة جزء من موقع للتراث العالمي لليونسكو هو آثار النوبة من أبو سمبل إلى فيلة."
+            ],
+            "sources": [
+              "https://en.wikipedia.org/wiki/Trajan%27s_Kiosk",
+              "https://whc.unesco.org/en/documents/108574"
+            ],
+            "verified": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "aswan-unfinished-obelisk",
+      "cityId": "aswan",
+      "nameEn": "Unfinished Obelisk",
+      "nameAr": "المسلة الناقصة",
+      "type": "monument",
+      "location": {
+        "lat": 24.0777,
+        "lng": 32.8905
+      },
+      "tags": [
+        "ancient-history",
+        "hidden-gems",
+        "photography"
+      ],
+      "eras": [
+        "pharaonic"
+      ],
+      "openingHours": {
+        "mon": [
+          {
+            "open": 420,
+            "close": 1020
+          }
+        ],
+        "tue": [
+          {
+            "open": 420,
+            "close": 1020
+          }
+        ],
+        "wed": [
+          {
+            "open": 420,
+            "close": 1020
+          }
+        ],
+        "thu": [
+          {
+            "open": 420,
+            "close": 1020
+          }
+        ],
+        "fri": [
+          {
+            "open": 420,
+            "close": 1020
+          }
+        ],
+        "sat": [
+          {
+            "open": 420,
+            "close": 1020
+          }
+        ],
+        "sun": [
+          {
+            "open": 420,
+            "close": 1020
+          }
+        ]
+      },
+      "avgVisitMin": 45,
+      "outdoor": true,
+      "descriptionEn": "A huge obelisk left in the granite quarry, cracked before it could be cut free.",
+      "ratingAvg": 0,
+      "ratingCount": 0,
+      "featured": false,
+      "subElements": [
+        {
+          "id": "unfinished-obelisk",
+          "nameEn": "Unfinished Obelisk",
+          "nameAr": "المسلة الناقصة",
+          "hintKeywords": [
+            "huge granite obelisk",
+            "still attached to bedrock",
+            "long crack in the stone",
+            "quarry trenches",
+            "pounding stones"
+          ],
+          "factCard": {
+            "bulletsEn": [
+              "The largest known ancient Egyptian obelisk, left lying in the granite quarry at Aswan.",
+              "It is about 42 metres long and would have weighed roughly 1,000 to 1,200 tonnes.",
+              "It is usually linked to Queen Hatshepsut, around 1490 BC.",
+              "Cracks appeared in the granite while it was being cut, so the work was abandoned."
+            ],
+            "bulletsAr": [
+              "أكبر مسلة مصرية قديمة معروفة، تُركت في محجر الجرانيت بأسوان.",
+              "يبلغ طولها نحو 42 متراً ويُقدَّر وزنها بنحو 1000 إلى 1200 طن.",
+              "تُنسب عادةً إلى الملكة حتشبسوت نحو عام 1490 ق.م.",
+              "ظهرت شروخ في الجرانيت أثناء قطعها، فتوقف العمل فيها."
+            ],
+            "sources": [
+              "https://en.wikipedia.org/wiki/Unfinished_obelisk",
+              "https://egymonuments.gov.eg/en/monuments/the-unfinished-obelisk/"
+            ],
+            "verified": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "aswan-nubian-museum",
+      "cityId": "aswan",
+      "nameEn": "Nubian Museum",
+      "nameAr": "المتحف النوبي",
+      "type": "museum",
+      "location": {
+        "lat": 24.0838,
+        "lng": 32.889
+      },
+      "tags": [
+        "museums",
+        "indoor",
+        "slow-pace"
+      ],
+      "eras": [
+        "modern"
+      ],
+      "openingHours": {
+        "mon": [
+          {
+            "open": 540,
+            "close": 1020
+          }
+        ],
+        "tue": [
+          {
+            "open": 540,
+            "close": 1020
+          }
+        ],
+        "wed": [
+          {
+            "open": 540,
+            "close": 1020
+          }
+        ],
+        "thu": [
+          {
+            "open": 540,
+            "close": 1020
+          }
+        ],
+        "fri": [
+          {
+            "open": 540,
+            "close": 1020
+          }
+        ],
+        "sat": [
+          {
+            "open": 540,
+            "close": 1020
+          }
+        ],
+        "sun": [
+          {
+            "open": 540,
+            "close": 1020
+          }
+        ]
+      },
+      "avgVisitMin": 90,
+      "outdoor": false,
+      "descriptionEn": "Museum of Nubian history and culture in Aswan.",
+      "ratingAvg": 0,
+      "ratingCount": 0,
+      "featured": false,
+      "subElements": []
+    },
+    {
+      "id": "aswan-elephantine",
+      "cityId": "aswan",
+      "nameEn": "Elephantine Island",
+      "nameAr": "جزيرة الفنتين",
+      "type": "other",
+      "location": {
+        "lat": 24.087,
+        "lng": 32.886
+      },
+      "tags": [
+        "nile",
+        "slow-pace",
+        "hidden-gems"
+      ],
+      "eras": [
+        "pharaonic"
+      ],
+      "openingHours": {
+        "mon": [
+          {
+            "open": 480,
+            "close": 1020
+          }
+        ],
+        "tue": [
+          {
+            "open": 480,
+            "close": 1020
+          }
+        ],
+        "wed": [
+          {
+            "open": 480,
+            "close": 1020
+          }
+        ],
+        "thu": [
+          {
+            "open": 480,
+            "close": 1020
+          }
+        ],
+        "fri": [
+          {
+            "open": 480,
+            "close": 1020
+          }
+        ],
+        "sat": [
+          {
+            "open": 480,
+            "close": 1020
+          }
+        ],
+        "sun": [
+          {
+            "open": 480,
+            "close": 1020
+          }
+        ]
+      },
+      "avgVisitMin": 120,
+      "outdoor": true,
+      "descriptionEn": "An island in the Nile at Aswan with ancient ruins and Nubian villages.",
+      "ratingAvg": 0,
+      "ratingCount": 0,
+      "featured": false,
+      "subElements": []
+    },
+    {
+      "id": "aswan-high-dam",
+      "cityId": "aswan",
+      "nameEn": "Aswan High Dam",
+      "nameAr": "السد العالي",
+      "type": "monument",
+      "location": {
+        "lat": 23.9708,
+        "lng": 32.8775
+      },
+      "tags": [
+        "architecture",
+        "photography",
+        "history"
+      ],
+      "eras": [
+        "modern"
+      ],
+      "openingHours": {
+        "mon": [
+          {
+            "open": 480,
+            "close": 1020
+          }
+        ],
+        "tue": [
+          {
+            "open": 480,
+            "close": 1020
+          }
+        ],
+        "wed": [
+          {
+            "open": 480,
+            "close": 1020
+          }
+        ],
+        "thu": [
+          {
+            "open": 480,
+            "close": 1020
+          }
+        ],
+        "fri": [
+          {
+            "open": 480,
+            "close": 1020
+          }
+        ],
+        "sat": [
+          {
+            "open": 480,
+            "close": 1020
+          }
+        ],
+        "sun": [
+          {
+            "open": 480,
+            "close": 1020
+          }
+        ]
+      },
+      "avgVisitMin": 60,
+      "outdoor": true,
+      "descriptionEn": "The dam on the Nile that created Lake Nasser.",
+      "ratingAvg": 0,
+      "ratingCount": 0,
+      "featured": false,
+      "subElements": []
+    }
+  ]
+}

@@ -1,0 +1,289 @@
+{
+  "_note": "Fact cards are DRAFTS (verified:false). Opening hours are demo defaults: confirm before relying on them.",
+  "places": [
+    {
+      "id": "cairo-felfela",
+      "cityId": "cairo",
+      "nameEn": "Felfela",
+      "nameAr": "فلفلة",
+      "type": "restaurant",
+      "location": {
+        "lat": 30.0477,
+        "lng": 31.2388
+      },
+      "tags": [
+        "lunch",
+        "dinner",
+        "local-favourite"
+      ],
+      "eras": [
+        "modern"
+      ],
+      "openingHours": {
+        "mon": [
+          {
+            "open": 540,
+            "close": 1439
+          }
+        ],
+        "tue": [
+          {
+            "open": 540,
+            "close": 1439
+          }
+        ],
+        "wed": [
+          {
+            "open": 540,
+            "close": 1439
+          }
+        ],
+        "thu": [
+          {
+            "open": 540,
+            "close": 1439
+          }
+        ],
+        "fri": [
+          {
+            "open": 540,
+            "close": 1439
+          }
+        ],
+        "sat": [
+          {
+            "open": 540,
+            "close": 1439
+          }
+        ],
+        "sun": [
+          {
+            "open": 540,
+            "close": 1439
+          }
+        ]
+      },
+      "avgVisitMin": 75,
+      "outdoor": false,
+      "descriptionEn": "A long-running downtown Cairo restaurant serving Egyptian food, open since 1959.",
+      "ratingAvg": 0,
+      "ratingCount": 0,
+      "featured": false,
+      "restaurantId": "felfela",
+      "subElements": []
+    },
+    {
+      "id": "giza-khufus",
+      "cityId": "giza",
+      "nameEn": "Khufu's Restaurant",
+      "nameAr": "مطعم خوفو",
+      "type": "restaurant",
+      "location": {
+        "lat": 29.9771,
+        "lng": 31.133
+      },
+      "tags": [
+        "lunch",
+        "pyramids",
+        "viewpoint"
+      ],
+      "eras": [
+        "modern"
+      ],
+      "openingHours": {
+        "mon": [
+          {
+            "open": 480,
+            "close": 1020
+          }
+        ],
+        "tue": [
+          {
+            "open": 480,
+            "close": 1020
+          }
+        ],
+        "wed": [
+          {
+            "open": 480,
+            "close": 1020
+          }
+        ],
+        "thu": [
+          {
+            "open": 480,
+            "close": 1020
+          }
+        ],
+        "fri": [
+          {
+            "open": 480,
+            "close": 1020
+          }
+        ],
+        "sat": [
+          {
+            "open": 480,
+            "close": 1020
+          }
+        ],
+        "sun": [
+          {
+            "open": 480,
+            "close": 1020
+          }
+        ]
+      },
+      "avgVisitMin": 75,
+      "outdoor": true,
+      "descriptionEn": "A restaurant beside the Giza pyramids with a view of the Great Pyramid.",
+      "ratingAvg": 0,
+      "ratingCount": 0,
+      "featured": false,
+      "restaurantId": "khufus",
+      "subElements": []
+    },
+    {
+      "id": "giza-andrea-mariouteya",
+      "cityId": "giza",
+      "nameEn": "Andrea El Mariouteya",
+      "nameAr": "أندريا المريوطية",
+      "type": "restaurant",
+      "location": {
+        "lat": 29.9866,
+        "lng": 31.1486
+      },
+      "tags": [
+        "lunch",
+        "dinner",
+        "local-favourite"
+      ],
+      "eras": [
+        "modern"
+      ],
+      "openingHours": {
+        "mon": [
+          {
+            "open": 720,
+            "close": 1439
+          }
+        ],
+        "tue": [
+          {
+            "open": 720,
+            "close": 1439
+          }
+        ],
+        "wed": [
+          {
+            "open": 720,
+            "close": 1439
+          }
+        ],
+        "thu": [
+          {
+            "open": 720,
+            "close": 1439
+          }
+        ],
+        "fri": [
+          {
+            "open": 720,
+            "close": 1439
+          }
+        ],
+        "sat": [
+          {
+            "open": 720,
+            "close": 1439
+          }
+        ],
+        "sun": [
+          {
+            "open": 720,
+            "close": 1439
+          }
+        ]
+      },
+      "avgVisitMin": 75,
+      "outdoor": true,
+      "descriptionEn": "A family-run restaurant known for Egyptian grills and roast chicken.",
+      "ratingAvg": 0,
+      "ratingCount": 0,
+      "featured": false,
+      "restaurantId": "andrea-mariouteya",
+      "subElements": []
+    },
+    {
+      "id": "luxor-sofra",
+      "cityId": "luxor",
+      "nameEn": "Sofra Restaurant",
+      "nameAr": "صوفرا",
+      "type": "restaurant",
+      "location": {
+        "lat": 25.6992,
+        "lng": 32.6395
+      },
+      "tags": [
+        "lunch",
+        "dinner",
+        "local-favourite"
+      ],
+      "eras": [
+        "modern"
+      ],
+      "openingHours": {
+        "mon": [
+          {
+            "open": 660,
+            "close": 1380
+          }
+        ],
+        "tue": [
+          {
+            "open": 660,
+            "close": 1380
+          }
+        ],
+        "wed": [
+          {
+            "open": 660,
+            "close": 1380
+          }
+        ],
+        "thu": [
+          {
+            "open": 660,
+            "close": 1380
+          }
+        ],
+        "fri": [
+          {
+            "open": 660,
+            "close": 1380
+          }
+        ],
+        "sat": [
+          {
+            "open": 660,
+            "close": 1380
+          }
+        ],
+        "sun": [
+          {
+            "open": 660,
+            "close": 1380
+          }
+        ]
+      },
+      "avgVisitMin": 75,
+      "outdoor": false,
+      "descriptionEn": "Egyptian food in an old 1930s house in Luxor, known for its mezze and roast chicken.",
+      "ratingAvg": 0,
+      "ratingCount": 0,
+      "featured": false,
+      "restaurantId": "sofra",
+      "subElements": []
+    }
+  ]
+}

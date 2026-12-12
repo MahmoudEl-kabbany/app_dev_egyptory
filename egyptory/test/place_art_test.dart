@@ -12,8 +12,8 @@ import 'package:flutter_test/flutter_test.dart';
 
 /// Every place in the seed, built from its JSON (only what [artFor] reads).
 List<Place> seededPlaces() => [
-      for (final f in ['cairo', 'giza', 'luxor', 'qena'])
-        for (final m in (jsonDecode(File('seed/places_$f.json').readAsStringSync()) as Map<String, dynamic>)['places'] as List)
+      for (final f in Directory('seed').listSync().whereType<File>().where((f) => RegExp(r'places_[a-z]+\.json$').hasMatch(f.path)))
+        for (final m in (jsonDecode(f.readAsStringSync()) as Map<String, dynamic>)['places'] as List)
           Place(
             id: (m as Map<String, dynamic>)['id'] as String,
             cityId: m['cityId'] as String,
@@ -66,6 +66,23 @@ void main() {
         'luxor-mummification-museum': PosterArtKind.museum,
         // Qena
         'qena-dendera-temple': PosterArtKind.temple,
+        // Alexandria
+        'alexandria-qaitbay-citadel': PosterArtKind.minaret,
+        'alexandria-bibliotheca': PosterArtKind.museum,
+        'alexandria-pompeys-pillar': PosterArtKind.temple,
+        'alexandria-kom-el-shoqafa': PosterArtKind.temple,
+        'alexandria-montazah-gardens': PosterArtKind.nile,
+        // Aswan
+        'aswan-philae': PosterArtKind.temple,
+        'aswan-unfinished-obelisk': PosterArtKind.temple,
+        'aswan-nubian-museum': PosterArtKind.museum,
+        'aswan-elephantine': PosterArtKind.nile,
+        'aswan-high-dam': PosterArtKind.pyramids, // only a fallback: the photo shows first
+        // Restaurants
+        'cairo-felfela': PosterArtKind.market,
+        'giza-khufus': PosterArtKind.pyramids,
+        'giza-andrea-mariouteya': PosterArtKind.market,
+        'luxor-sofra': PosterArtKind.market,
       };
       final places = seededPlaces();
       expect({for (final p in places) p.id}, expected.keys.toSet(), reason: 'a seeded place was added or removed: map it here');

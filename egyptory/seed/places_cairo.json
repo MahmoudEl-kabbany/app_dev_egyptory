@@ -949,7 +949,8 @@
       "descriptionEn": "Famous koshary spot downtown.",
       "ratingAvg": 4.5,
       "ratingCount": 0,
-      "featured": false
+      "featured": false,
+      "restaurantId": "abou-tarek"
     },
     {
       "id": "cairo-beit-el-suhaymi",
