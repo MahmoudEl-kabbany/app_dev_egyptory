@@ -1551,6 +1551,17 @@ class AppLocalizationsAr extends AppLocalizations {
   String get explore_typeOther => 'مكان';
 
   @override
+  String get explore_passportGold => 'الذهبي = تمت زيارته';
+
+  @override
+  String explore_passportVisited(String date) {
+    return 'زرتها $date';
+  }
+
+  @override
+  String get explore_passportStampLine => 'يُختم الجواز باهتزازة خفيفة.';
+
+  @override
   String get snap_title => 'صوّر واستمع';
 
   @override

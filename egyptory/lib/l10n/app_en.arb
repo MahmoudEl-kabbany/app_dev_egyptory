@@ -889,6 +889,10 @@
   "explore_typeRestaurant": "Restaurant",
   "explore_typeCafe": "Cafe",
   "explore_typeOther": "Place",
+  "explore_passportGold": "Gold = explored",
+  "explore_passportVisited": "Visited {date}",
+  "@explore_passportVisited": { "placeholders": { "date": { "type": "String" } } },
+  "explore_passportStampLine": "The stamp lands with a haptic thunk.",
   "snap_title": "Snap and Listen",
   "snap_gpsPill": "GPS · {place} · {distance}",
   "@snap_gpsPill": {

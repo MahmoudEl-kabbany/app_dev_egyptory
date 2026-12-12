@@ -2732,6 +2732,24 @@ abstract class AppLocalizations {
   /// **'Place'**
   String get explore_typeOther;
 
+  /// No description provided for @explore_passportGold.
+  ///
+  /// In en, this message translates to:
+  /// **'Gold = explored'**
+  String get explore_passportGold;
+
+  /// No description provided for @explore_passportVisited.
+  ///
+  /// In en, this message translates to:
+  /// **'Visited {date}'**
+  String explore_passportVisited(String date);
+
+  /// No description provided for @explore_passportStampLine.
+  ///
+  /// In en, this message translates to:
+  /// **'The stamp lands with a haptic thunk.'**
+  String get explore_passportStampLine;
+
   /// No description provided for @snap_title.
   ///
   /// In en, this message translates to:

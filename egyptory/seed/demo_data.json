@@ -147,6 +147,26 @@
         { "file": "cairo_muhammad_ali_mosque.jpg", "owner": "demo-emily", "placeId": "cairo-citadel", "visibility": "everyone", "caption": "Courtyard of the Muhammad Ali Mosque" },
         { "file": "cairo_bab_al_futuh.jpg", "owner": "demo-emily", "placeId": "cairo-muizz-street", "visibility": "everyone", "caption": "Bab al-Futuh" },
         { "file": "cairo_al_azhar_courtyard.jpg", "owner": "demo-amelie", "placeId": "cairo-al-azhar", "visibility": "group", "caption": "Al-Azhar courtyard" }
+      ] },
+    { "id": "demo-trip-emily-luxor-temples", "cityId": "luxor", "title": "Luxor temples with Nour", "startInDays": -12, "dayCount": 1, "pace": "medium", "languages": ["en"], "joinLimits": {}, "status": "completed", "visibility": "private",
+      "members": [{ "uid": "demo-emily", "tastes": ["ancient-history", "temples", "photography"] }, { "uid": "demo-nour", "tastes": ["temples", "photography", "slow-pace"] }],
+      "stops": [
+        { "day": 0, "placeId": "luxor-karnak", "startTime": "08:00", "durationMin": 180, "reason": "Go early, before the heat and the tour buses." },
+        { "day": 0, "placeId": "luxor-temple", "startTime": "16:30", "durationMin": 75, "reason": "The late light is kind to the columns." }
+      ],
+      "photos": [
+        { "file": "karnak_hypostyle_hall.jpg", "owner": "demo-nour", "placeId": "luxor-karnak", "visibility": "group", "caption": "Hypostyle Hall" },
+        { "file": "luxor_temple_pylon_obelisk.jpg", "owner": "demo-emily", "placeId": "luxor-temple", "visibility": "everyone", "caption": "Luxor Temple pylon" },
+        { "file": "karnak_sacred_lake.jpg", "owner": "demo-emily", "placeId": "luxor-karnak", "visibility": "onlyMe", "caption": "Sacred Lake" }
+      ] },
+    { "id": "demo-trip-emily-giza-day", "cityId": "giza", "title": "Pyramids day with Yuki", "startInDays": -20, "dayCount": 1, "pace": "medium", "languages": ["en"], "joinLimits": {}, "status": "completed", "visibility": "private",
+      "members": [{ "uid": "demo-emily", "tastes": ["ancient-history", "photography"] }, { "uid": "demo-yuki", "tastes": ["ancient-history", "photography", "hidden-gems"] }],
+      "stops": [
+        { "day": 0, "placeId": "giza-pyramids", "startTime": "08:00", "durationMin": 180, "reason": "Early light for photos before the tour buses." }
+      ],
+      "photos": [
+        { "file": "giza_khafre_pyramid.jpg", "owner": "demo-yuki", "placeId": "giza-pyramids", "visibility": "group", "caption": "Khafre's Pyramid" },
+        { "file": "giza_great_sphinx.jpg", "owner": "demo-emily", "placeId": "giza-pyramids", "visibility": "everyone", "caption": "The Great Sphinx" }
       ] }
   ],
   "reviews": [

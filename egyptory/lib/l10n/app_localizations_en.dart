@@ -1552,6 +1552,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get explore_typeOther => 'Place';
 
   @override
+  String get explore_passportGold => 'Gold = explored';
+
+  @override
+  String explore_passportVisited(String date) {
+    return 'Visited $date';
+  }
+
+  @override
+  String get explore_passportStampLine =>
+      'The stamp lands with a haptic thunk.';
+
+  @override
   String get snap_title => 'Snap and Listen';
 
   @override
