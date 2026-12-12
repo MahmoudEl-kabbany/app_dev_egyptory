@@ -1,9 +1,14 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../../core/models/models.dart';
 import '../../../core/state/session_state.dart';
+import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_radius.dart';
 import '../../../core/theme/app_spacing.dart';
+import '../../../core/theme/app_text_styles.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../explore/data/places_repository.dart';
 import '../../passport/data/check_in_service.dart';
@@ -150,7 +155,7 @@ class _Summary extends StatefulWidget {
   State<_Summary> createState() => _SummaryState();
 }
 
-class _SummaryState extends State<_Summary> {
+class _SummaryState extends State<_Summary> with SingleTickerProviderStateMixin {
   late final _summary = Future<String?>.sync(
     () => context.read<ReviewSummaryService>().summarize(
       placeId: widget.placeId,
@@ -159,15 +164,114 @@ class _SummaryState extends State<_Summary> {
       reviews: widget.reviews,
     ),
   );
+
+  /// The placeholder pulses softly while the summary is being written.
+  late final AnimationController _pulse = AnimationController(vsync: this, duration: const Duration(milliseconds: 900));
+  Timer? _wait;
+  bool _slow = false;
+
+  @override
+  void initState() {
+    super.initState();
+    // A cached summary (or no summary at all) answers within a moment: show the
+    // placeholder only when it is really being written, so nothing flashes.
+    _wait = Timer(const Duration(milliseconds: 300), () {
+      if (!mounted) return;
+      setState(() => _slow = true);
+      _pulse.repeat(reverse: true, count: 8); // a few seconds, then it rests
+    });
+  }
+
+  @override
+  void dispose() {
+    _wait?.cancel();
+    _pulse.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) => FutureBuilder<String?>(
     future: _summary,
-    builder: (context, result) => result.data == null || result.data!.trim().isEmpty
-        ? const SizedBox.shrink()
-        : AiCallout(
+    builder: (context, result) {
+      final text = result.data?.trim() ?? '';
+      final Widget child;
+      if (result.connectionState != ConnectionState.done) {
+        child = _slow
+            ? _Gap(key: const ValueKey('summary-loading'), child: _SummarySkeleton(pulse: _pulse, title: context.l10n.reviews_summary))
+            : const SizedBox.shrink(key: ValueKey('summary-waiting'));
+      } else if (text.isEmpty) {
+        child = const SizedBox.shrink(key: ValueKey('summary-none'));
+      } else {
+        child = _Gap(
+          key: const ValueKey('summary-ready'),
+          child: AiCallout(
             title: context.l10n.reviews_summary,
             caption: context.l10n.reviews_summaryCount(widget.reviews.length),
             text: result.data!,
           ),
+        );
+      }
+      // The box grows to the text and the placeholder fades into it: the
+      // reviews below never jump.
+      return AnimatedSize(
+        duration: const Duration(milliseconds: 250),
+        curve: Curves.easeOut,
+        alignment: Alignment.topCenter,
+        child: AnimatedSwitcher(duration: const Duration(milliseconds: 250), child: child),
+      );
+    },
+  );
+}
+
+/// Space above the summary, between it and the country chips.
+class _Gap extends StatelessWidget {
+  const _Gap({super.key, required this.child});
+  final Widget child;
+  @override
+  Widget build(BuildContext context) => Padding(padding: const EdgeInsets.only(top: AppSpacing.md), child: child);
+}
+
+/// The summary callout while Gemini writes it: the same box, title and sparkle,
+/// with three soft bars where the text will be.
+class _SummarySkeleton extends StatelessWidget {
+  const _SummarySkeleton({required this.pulse, required this.title});
+  final Animation<double> pulse;
+  final String title;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    width: double.infinity,
+    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12), // as AiCallout
+    decoration: BoxDecoration(color: AppColors.skyTint, borderRadius: BorderRadius.circular(AppRadius.card)),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Row(
+          children: [
+            const Icon(Icons.auto_awesome, size: 20, color: AppColors.lapisBlue),
+            const SizedBox(width: AppSpacing.sm),
+            Expanded(child: Text(title, style: AppTextStyles.body(context.lang, size: 13, weight: FontWeight.w800, color: AppColors.nileNavy))),
+          ],
+        ),
+        const SizedBox(height: AppSpacing.sm),
+        AnimatedBuilder(
+          animation: pulse,
+          builder: (context, _) {
+            final bar = AppColors.nileNavy.withValues(alpha: 0.07 + 0.09 * pulse.value);
+            Widget line(double width) => FractionallySizedBox(
+              widthFactor: width,
+              alignment: AlignmentDirectional.centerStart,
+              child: Container(
+                height: AppSpacing.sm + AppSpacing.xs / 2,
+                margin: const EdgeInsets.only(bottom: AppSpacing.sm),
+                decoration: BoxDecoration(color: bar, borderRadius: BorderRadius.circular(AppRadius.tag)),
+              ),
+            );
+            return Column(children: [line(1), line(0.94), line(0.6)]);
+          },
+        ),
+      ],
+    ),
   );
 }

@@ -17,7 +17,8 @@ abstract class ReviewSummaryService {
   });
 }
 
-/// STUB: no summary yet. TODO(rana): GeminiReviewSummaryService with cache.
+/// STUB: no summary. The app uses GeminiReviewSummaryService unless
+/// `--dart-define=STUB_REVIEW_SUMMARY=true`.
 class StubReviewSummaryService implements ReviewSummaryService {
   @override
   Future<String?> summarize({

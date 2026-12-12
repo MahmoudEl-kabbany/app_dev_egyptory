@@ -6,7 +6,9 @@ import '../../core/services/gemini_client.dart';
 import '../../core/services/local_cache.dart';
 import '../../core/services/osrm_service.dart';
 import '../../core/state/session_state.dart';
+import '../matching/gemini_matching_service.dart';
 import '../matching/matching_service.dart';
+import '../place/data/gemini_review_summary_service.dart';
 import '../place/data/review_summary_service.dart';
 import '../planner/gemini_planner_service.dart';
 import '../planner/planner_service.dart';
@@ -49,8 +51,21 @@ final List<SingleChildWidget> exploreModuleProviders = [
       isPremium: () => c.read<SessionState>().isPremium,
     ),
   ),
-  Provider<MatchingService>(create: (_) => StubMatchingService()),
-  Provider<ReviewSummaryService>(create: (_) => StubReviewSummaryService()),
+  Provider<MatchingService>(
+    create: (c) => buildMatchingService(
+      gemini: c.read<GeminiClient>(),
+      db: c.read<Db>(),
+      places: c.read<PlacesRepository>(),
+      uid: () => c.read<SessionState>().uid,
+    ),
+  ),
+  Provider<ReviewSummaryService>(
+    create: (c) => buildReviewSummaryService(
+      gemini: c.read<GeminiClient>(),
+      db: c.read<Db>(),
+      uid: () => c.read<SessionState>().uid,
+    ),
+  ),
   Provider<NarrationPlayer>(create: (_) => NarrationPlayer(), dispose: (_, p) => p.stop()),
   ChangeNotifierProvider<SimulatedLocation>(create: (_) => SimulatedLocation()),
   Provider<SnapDevices>(create: (_) => SnapDevices()),

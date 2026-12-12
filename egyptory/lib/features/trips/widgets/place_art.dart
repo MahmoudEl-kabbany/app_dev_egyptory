@@ -53,20 +53,3 @@ String durationLabel(int minutes) {
   final h = minutes ~/ 60, m = minutes % 60;
   return m == 0 ? '$h h' : '$h h ${m.toString().padLeft(2, '0')}';
 }
-
-/// Makes a whole [PosterCard] tappable. The kit's card puts its footer above
-/// its tap area, so taps on the footer (the title, where people tap) were
-/// lost; an outer detector catches them. Taps on the art still go to the
-/// card's own ripple, and buttons inside the footer still win their own taps.
-/// TODO(rana): fix in PosterCard, then drop this.
-class TappablePoster extends StatelessWidget {
-  const TappablePoster({super.key, required this.onTap, this.onLongPress, required this.child});
-  final VoidCallback? onTap;
-  final VoidCallback? onLongPress;
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) => onTap == null && onLongPress == null
-      ? child
-      : GestureDetector(onTap: onTap, onLongPress: onLongPress, child: child);
-}

@@ -455,6 +455,49 @@ void main() {
       },
     );
 
+    Restaurant listed(String placeId) => Restaurant(
+      id: '$placeId-row',
+      ownerId: 'owner',
+      placeId: placeId,
+      cityId: 'luxor',
+      name: placeId,
+      featuredUntil: DateTime.now().add(const Duration(days: 30)),
+    );
+
+    test('the same featured restaurant never appears on two days when another one exists', () async {
+      await seed([
+        ...city(),
+        featuredRestaurant('terrace2', km: 0.4),
+        // Day 2 avoids all of day 1's stops, so it needs sights of its own.
+        sight('e', km: 0.6, visit: 60),
+        sight('f', km: 0.8, visit: 60),
+        sight('g', km: 1.2, visit: 60),
+      ]);
+      final svc = service(
+        picker: CodeTastePicker(),
+        restaurants: (_) async => [listed('terrace'), listed('terrace2')],
+      );
+      final day0 = await svc.generateDetailed(request());
+      expect(day0.featuredInserted, isTrue);
+      // Day 2 avoids every place of day 1, as Create trip does.
+      final day1 = await svc.generateDetailed(request(day: 1, avoid: [for (final s in day0.stops) s.placeId]));
+      expect(day1.featuredInserted, isTrue, reason: 'there is another featured restaurant to use');
+      expect(day1.featuredId, isNot(day0.featuredId));
+      expect({day0.featuredId, day1.featuredId}, {'terrace', 'terrace2'});
+      expect(day1.stops.map((s) => s.placeId), isNot(contains(day0.featuredId)));
+    });
+
+    test('with only one featured restaurant it is used on day 1 and left out on day 2', () async {
+      await seed(city());
+      final svc = service(picker: CodeTastePicker(), restaurants: (_) async => [listed('terrace')]);
+      final day0 = await svc.generateDetailed(request());
+      expect(day0.featuredId, 'terrace');
+      final day1 = await svc.generateDetailed(request(day: 1, avoid: [for (final s in day0.stops) s.placeId]));
+      expect(day1.featuredInserted, isFalse);
+      expect(day1.stops.map((s) => s.placeId), isNot(contains('terrace')));
+      expect(day1.stops.any((s) => s.isFeatured), isFalse);
+    });
+
     test('never when the trip is premium (noFeatured)', () async {
       await seed(city());
       final debug = await service(picker: CodeTastePicker())

@@ -11,11 +11,11 @@ import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../explore/data/places_repository.dart';
 import '../../matching/matching_service.dart';
+import '../../matching/widgets/taste_sheet.dart';
 import '../../safety/data/safety_repository.dart';
 import '../../trips/data/trip_repository.dart';
 import '../../trips/logic/taste_catalog.dart';
 import '../../trips/widgets/place_art.dart';
-import '../../trips/widgets/trip_widgets.dart';
 import '../data/join_request_repository.dart';
 import '../logic/public_plan_filter.dart';
 import '../widgets/plan_match_card.dart';
@@ -45,6 +45,13 @@ class _PublicPlansScreenState extends State<PublicPlansScreen> {
   late List<String> _tastes;
   Object? _error;
   int _rankRun = 0;
+
+  /// Gemini is ranking with new tastes ("Finding your best matches…").
+  bool _ranking = false;
+
+  /// The taste sheet opens by itself once per visit, when no tastes are saved.
+  bool _askedTastes = false;
+  Map<String, String> _cityNames = const {};
 
   @override
   void initState() {
@@ -102,22 +109,33 @@ class _PublicPlansScreenState extends State<PublicPlansScreen> {
       if (mounted && run == _rankRun) setState(() => _ranked = sortByScore(ranked));
     } catch (e) {
       if (mounted && run == _rankRun) setState(() => _ranked = [for (final p in joinable) MatchResult(p, 0, '')]);
+    } finally {
+      if (mounted && run == _rankRun && _ranking) setState(() => _ranking = false);
     }
   }
 
+  /// Rana's "What do you love?" sheet. Saving re-ranks the plans with Gemini.
   Future<List<String>?> _editTastes() async {
     final cache = context.read<LocalCache>();
-    final picked = await showTastePickerSheet(
-      context,
-      initial: _tastes.toSet(),
-      confirmLabel: context.l10n.common_save,
-    );
+    final picked = await showTasteSheet(context, cityName: _cityNames[_cityId] ?? '', initial: _tastes.toSet());
     if (picked == null || !mounted) return null;
     await cache.put(LocalCache.settingsBox, _tastesKey, picked);
     if (!mounted) return picked;
-    setState(() => _tastes = picked);
+    setState(() {
+      _tastes = picked;
+      _ranking = true;
+    });
     _rank();
     return picked;
+  }
+
+  /// First visit without tastes: ask before scoring anything.
+  void _askTastesOnce() {
+    if (_askedTastes || _tastes.isNotEmpty || _cityNames[_cityId] == null) return;
+    _askedTastes = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _editTastes();
+    });
   }
 
   Future<void> _request(MatchResult<Trip> m) async {
@@ -125,28 +143,16 @@ class _PublicPlansScreenState extends State<PublicPlansScreen> {
     final messenger = ScaffoldMessenger.of(context);
     final l10n = context.l10n;
     final repo = context.read<JoinRequestRepository>();
-    final matching = context.read<MatchingService>();
-    final me = context.read<SessionState>().user;
-    var tastes = _tastes;
-    var match = m;
-    if (tastes.isEmpty) {
-      tastes = await _editTastes() ?? const [];
-      if (!mounted) return;
-      // The card's score was computed without tastes; score this plan again.
-      if (me != null && tastes.isNotEmpty) {
-        final again = await matching
-            .rankPlans(me: me, myTastes: tastes, plans: [m.item])
-            .catchError((Object _) => <MatchResult<Trip>>[]);
-        if (again.isNotEmpty) match = again.first;
-      }
-    }
+    // Tastes were asked when the screen opened; the request carries the
+    // score the traveler saw (none when they skipped the tastes).
+    final scored = _tastes.isNotEmpty;
     try {
       await repo.sendRequest(
-        match.item.id,
+        m.item.id,
         uid,
-        matchScore: match.score,
-        matchReason: match.reason.isEmpty ? null : match.reason,
-        tastes: tastes,
+        matchScore: scored ? m.score : null,
+        matchReason: scored && m.reason.isNotEmpty ? m.reason : null,
+        tastes: _tastes,
       );
       messenger.showSnackBar(SnackBar(content: Text(l10n.join_requestSent)));
     } catch (e) {
@@ -172,6 +178,8 @@ class _PublicPlansScreenState extends State<PublicPlansScreen> {
                 });
               }
               final cityNames = {for (final c in cities) c.id: c.name(context.lang)};
+              _cityNames = cityNames;
+              _askTastesOnce();
               return Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
@@ -239,7 +247,6 @@ class _PublicPlansScreenState extends State<PublicPlansScreen> {
     builder: (ctx) => StatefulBuilder(
       builder: (ctx, setSheet) => SafeArea(
         child: PosterSheet(
-          showHandle: false, // the sheet theme draws the handle
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -302,23 +309,41 @@ class _PublicPlansScreenState extends State<PublicPlansScreen> {
   }
 
   Widget _list(List<MatchResult<Trip>> items, Map<String, String> cityNames, {required bool showScore}) {
-    // Without tastes every match is 0%: nudge once, on the scored tabs.
-    final nudge = showScore && _tastes.isEmpty
-        ? Padding(
-            padding: const EdgeInsets.only(bottom: AppSpacing.md),
-            child: InfoBanner(
-              text: context.l10n.join_pickTastesHint,
-              icon: Icons.favorite_border,
-              actionLabel: context.l10n.join_pick,
-              onAction: _editTastes,
-            ),
-          )
-        : null;
+    // Without tastes there is no score to show: nudge instead, on the scored
+    // tabs. With tastes: "Finding your best matches…" while Gemini ranks, then
+    // the tastes with Edit.
+    final Widget? nudge;
+    if (!showScore) {
+      nudge = null;
+    } else if (_tastes.isEmpty) {
+      nudge = InfoBanner(
+        key: const ValueKey('joinPickTastes'),
+        text: context.l10n.join_pickTastesHint,
+        icon: Icons.favorite_border,
+        actionLabel: context.l10n.join_pick,
+        onAction: _editTastes,
+      );
+    } else if (_ranking) {
+      nudge = InfoBanner(key: const ValueKey('joinRanking'), text: context.l10n.matching_ranking, icon: Icons.auto_awesome);
+    } else {
+      nudge = InfoBanner(
+        key: const ValueKey('joinMyTastes'),
+        text: _tastes.map(TasteCatalog.label).join(' · '),
+        icon: Icons.favorite_rounded,
+        actionLabel: context.l10n.join_edit,
+        onAction: _editTastes,
+      );
+    }
+    final scored = showScore && _tastes.isNotEmpty;
     if (items.isEmpty) {
       return ListView(
         padding: const EdgeInsets.all(AppSpacing.screen),
         children: [
-          ?nudge,
+          if (nudge != null)
+            Padding(
+              padding: const EdgeInsets.only(bottom: AppSpacing.md),
+              child: nudge,
+            ),
           EmptyState(message: context.l10n.join_noPlans, icon: Icons.travel_explore),
         ],
       );
@@ -330,7 +355,9 @@ class _PublicPlansScreenState extends State<PublicPlansScreen> {
       padding: const EdgeInsets.fromLTRB(AppSpacing.screen, AppSpacing.md, AppSpacing.screen, AppSpacing.md),
       itemCount: items.length + offset,
       itemBuilder: (context, index) {
-        if (index < offset) return nudge!;
+        if (index < offset) {
+          return Padding(padding: const EdgeInsets.only(bottom: AppSpacing.md), child: nudge);
+        }
         final m = items[index - offset];
         return Padding(
           key: ValueKey(m.item.id),
@@ -340,8 +367,8 @@ class _PublicPlansScreenState extends State<PublicPlansScreen> {
             builder: (context, snap) => PlanMatchCard(
               trip: m.item,
               cityName: cityNames[m.item.cityId] ?? m.item.cityId,
-              score: showScore ? m.score : null,
-              reason: m.reason,
+              score: scored ? m.score : null,
+              reason: scored ? m.reason : '',
               request: snap.data,
               onRequest: () => _request(m),
               onCancel: () => repo.cancel(m.item.id, uid),

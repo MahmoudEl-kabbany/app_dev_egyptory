@@ -194,6 +194,62 @@ void main() {
     expect(find.text('Stale France'), findsNothing);
     expect(find.text('Egypt summary'), findsOneWidget);
   });
+  Future<void> frenchReview() => db.reviews
+      .doc('FR')
+      .set(
+        const Review(
+          id: 'FR',
+          targetType: ReviewTargetType.place,
+          targetId: 'p',
+          authorId: 'FR',
+          authorName: 'FR',
+          authorNationality: 'FR',
+          rating: 4,
+          text: 'Review FR',
+        ),
+      );
+
+  testWidgets('a slow summary shows a placeholder in the same box, then the text replaces it', (tester) async {
+    await frenchReview();
+    await pump(tester, const PlaceReviewsTab(placeId: 'p'));
+    await tester.tap(find.text('France').first);
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(find.byKey(const ValueKey('summary-loading')), findsNothing, reason: 'not before it is really slow');
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.byKey(const ValueKey('summary-loading')), findsOneWidget);
+    expect(find.text('What these travelers say'), findsOneWidget);
+    summary.requests.single.complete('Go early. Bring water.');
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('summary-loading')), findsNothing);
+    expect(find.text('Go early. Bring water.'), findsOneWidget);
+    expect(find.text('What these travelers say'), findsOneWidget);
+  });
+
+  testWidgets('a quick answer never flashes the placeholder', (tester) async {
+    await frenchReview();
+    await pump(tester, const PlaceReviewsTab(placeId: 'p'));
+    await tester.tap(find.text('France').first);
+    await tester.pump();
+    summary.requests.single.complete('From the cache.');
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(find.byKey(const ValueKey('summary-loading')), findsNothing);
+    await tester.pumpAndSettle();
+    expect(find.text('From the cache.'), findsOneWidget);
+  });
+
+  testWidgets('no summary (too few reviews): no placeholder left behind and no gap', (tester) async {
+    await frenchReview();
+    await pump(tester, const PlaceReviewsTab(placeId: 'p'));
+    await tester.tap(find.text('France').first);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(find.byKey(const ValueKey('summary-loading')), findsOneWidget);
+    summary.requests.single.complete(null);
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('summary-loading')), findsNothing);
+    expect(find.byType(AiCallout), findsNothing);
+  });
+
   testWidgets('passport merges a legacy proof with repeated history and counts one city', (tester) async {
     await db.cities
         .doc('luxor')

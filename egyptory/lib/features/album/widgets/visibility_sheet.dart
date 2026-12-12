@@ -84,7 +84,6 @@ Future<PhotoVisibility?> showVisibilitySheet(
       builder: (ctx, setState) => SafeArea(
         child: SingleChildScrollView(
           child: PosterSheet(
-            showHandle: false, // the sheet theme draws the handle
             padding: const EdgeInsets.fromLTRB(AppSpacing.screen, AppSpacing.sm, AppSpacing.screen, AppSpacing.md),
             child: Column(
               mainAxisSize: MainAxisSize.min,

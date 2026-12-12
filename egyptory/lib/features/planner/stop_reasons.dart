@@ -169,25 +169,9 @@ Map<String, String> validateReasons(String reply, List<String> stopIds) {
   return out;
 }
 
-/// THE one place that decides where a reason is stored. `Stop` (core/models, not
-/// ours) has no field for it, so the reason is the FIRST LINE of `Stop.note`,
-/// followed by a newline and the existing notes (taxi, heat, featured, wait),
-/// which are on one line separated by " · ". Moving to a dedicated field later
-/// means changing only this function.
-Stop attachReason(Stop stop, String reason) => Stop(
-      id: stop.id,
-      dayIndex: stop.dayIndex,
-      order: stop.order,
-      placeId: stop.placeId,
-      placeName: stop.placeName,
-      startTime: stop.startTime,
-      durationMin: stop.durationMin,
-      walkMinFromPrev: stop.walkMinFromPrev,
-      proposedBy: stop.proposedBy,
-      isFeatured: stop.isFeatured,
-      boostCount: stop.boostCount,
-      vetoCount: stop.vetoCount,
-      note: stop.note == null ? reason : '$reason\n${stop.note}',
-    );
+/// THE one place that decides where a reason is stored: the dedicated
+/// `Stop.reason` field. `Stop.note` stays for the practical notes only (taxi,
+/// heat, featured, wait) and is never touched here.
+Stop attachReason(Stop stop, String reason) => stop.copyWith(reason: reason);
 
 String _hm(int minutes) => '${(minutes ~/ 60).toString().padLeft(2, '0')}:${(minutes % 60).toString().padLeft(2, '0')}';

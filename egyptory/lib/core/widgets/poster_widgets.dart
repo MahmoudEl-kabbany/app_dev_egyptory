@@ -174,6 +174,7 @@ class PosterCard extends StatelessWidget {
     this.bottomEnd,
     this.footer,
     this.onTap,
+    this.onLongPress,
     this.semanticLabel,
   });
 
@@ -190,7 +191,14 @@ class PosterCard extends StatelessWidget {
   /// Bottom bar, usually a [PosterCardFooter].
   final Widget? footer;
   final VoidCallback? onTap;
+  final VoidCallback? onLongPress;
   final String? semanticLabel;
+
+  /// The corner slots and the footer sit above the ripple layer, so they would
+  /// swallow taps meant for the card. Wrapping them hands those taps to [onTap]
+  /// (buttons inside still win their own taps).
+  Widget _tappable(Widget child) =>
+      onTap == null && onLongPress == null ? child : GestureDetector(onTap: onTap, onLongPress: onLongPress, child: child);
 
   @override
   Widget build(BuildContext context) {
@@ -206,11 +214,11 @@ class PosterCard extends StatelessWidget {
             fit: StackFit.expand,
             children: [
               PosterBackdrop(image: image, art: art),
-              if (onTap != null) Positioned.fill(child: Material(type: MaterialType.transparency, child: InkWell(onTap: onTap))),
-              if (topStart != null) PositionedDirectional(top: 12, start: 12, child: topStart!),
-              if (topEnd != null) PositionedDirectional(top: 12, end: 12, child: topEnd!),
-              if (bottomEnd != null) PositionedDirectional(bottom: 10, end: 12, child: bottomEnd!),
-              if (footer != null) PositionedDirectional(start: 0, end: 0, bottom: 0, child: footer!),
+              if (onTap != null || onLongPress != null) Positioned.fill(child: Material(type: MaterialType.transparency, child: InkWell(onTap: onTap, onLongPress: onLongPress))),
+              if (topStart != null) PositionedDirectional(top: 12, start: 12, child: _tappable(topStart!)),
+              if (topEnd != null) PositionedDirectional(top: 12, end: 12, child: _tappable(topEnd!)),
+              if (bottomEnd != null) PositionedDirectional(bottom: 10, end: 12, child: _tappable(bottomEnd!)),
+              if (footer != null) PositionedDirectional(start: 0, end: 0, bottom: 0, child: _tappable(footer!)),
             ],
           ),
         ),

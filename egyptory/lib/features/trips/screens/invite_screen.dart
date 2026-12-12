@@ -72,21 +72,16 @@ class _InviteScreenState extends State<InviteScreen> {
               Text(trip.title, style: text.bodyMedium?.copyWith(color: AppColors.inkMuted)),
               if (isOrganizer) ...[
                 SectionTitle(l10n.trips_accessLabel),
-                // Scales down instead of overflowing with long labels / big text.
-                FittedBox(
-                  fit: BoxFit.scaleDown,
-                  alignment: AlignmentDirectional.centerStart,
-                  child: SegmentedPill<MemberAccess>(
-                    background: AppColors.skyTint,
-                    items: [
-                      for (final a in [MemberAccess.edit, MemberAccess.vote, MemberAccess.view])
-                        SegmentedItem(value: a, label: accessLabel(context, a)),
-                    ],
-                    value: _access,
-                    onChanged: (a) {
-                      if (!_busy && a != _access) _selectAccess(trip, a);
-                    },
-                  ),
+                SegmentedPill<MemberAccess>(
+                  background: AppColors.skyTint,
+                  items: [
+                    for (final a in [MemberAccess.edit, MemberAccess.vote, MemberAccess.view])
+                      SegmentedItem(value: a, label: accessLabel(context, a)),
+                  ],
+                  value: _access,
+                  onChanged: (a) {
+                    if (!_busy && a != _access) _selectAccess(trip, a);
+                  },
                 ),
               ],
               const SizedBox(height: AppSpacing.md),

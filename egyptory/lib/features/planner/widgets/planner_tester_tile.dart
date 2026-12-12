@@ -190,6 +190,7 @@ String describePlan(PlanDebug r) {
     if (i > 0 || stop.walkMinFromPrev != null) {
       b.writeln('    ${s.taxi ? 'taxi' : 'walk'} ${s.travelMinFromPrev} min from the previous stop');
     }
+    if (stop.reason != null) b.writeln('    Reason: ${stop.reason}');
     if (stop.note != null) b.writeln('    ${stop.note!.replaceAll('\n', '\n    ')}');
   }
   if (r.scheduled.isNotEmpty) {

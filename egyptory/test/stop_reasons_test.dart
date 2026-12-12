@@ -159,7 +159,7 @@ void main() {
   Future<PlanDebug> baseline() => service().generateDetailed(request());
 
   group('valid reasons', () {
-    test('are attached to the right stops, first line of the note', () async {
+    test('are attached to the right stops, in Stop.reason', () async {
       final base = await baseline();
       final debug = await service(call: (_, _) async => goodReply(base))
           .generateDetailed(request());
@@ -168,9 +168,8 @@ void main() {
         for (final s in base.scheduled) s.place.id,
       });
       for (final stop in debug.stops) {
-        expect(stop.note, isNotNull);
         expect(
-          stop.note!.split('\n').first,
+          stop.reason,
           'Fits the group because of ${stop.placeId}.',
           reason: stop.placeId,
         );
@@ -181,24 +180,19 @@ void main() {
       }
     });
 
-    test('the existing notes follow on the next line', () async {
+    test('Stop.note is left exactly as it was: only taxi, heat, featured and wait notes', () async {
       final base = await baseline();
       final debug = await service(call: (_, _) async => goodReply(base))
           .generateDetailed(request());
       for (var i = 0; i < debug.stops.length; i++) {
-        final before = base.stops[i].note;
-        final after = debug.stops[i].note!;
-        if (before == null) {
-          expect(after, 'Fits the group because of ${debug.stops[i].placeId}.');
-        } else {
-          expect(
-            after,
-            'Fits the group because of ${debug.stops[i].placeId}.\n$before',
-          );
-        }
+        expect(debug.stops[i].note, base.stops[i].note, reason: debug.stops[i].placeId);
+        expect(debug.stops[i].note ?? '', isNot(contains('Fits the group')));
       }
-      // At least one stop had notes (the featured restaurant is labelled), so both shapes are covered.
+      // At least one stop had a note (the featured restaurant is labelled), so both shapes are covered.
       expect(base.stops.any((s) => s.note != null), isTrue);
+      expect(base.stops.any((s) => s.note == null), isTrue);
+      // And with no reasons, nothing is in Stop.reason.
+      expect(base.stops.every((s) => s.reason == null), isTrue);
     });
 
     test(
@@ -230,7 +224,7 @@ void main() {
       },
     );
 
-    test('the Featured label survives: the stop is still featured and its note still says Featured', () async {
+    test('the Featured label survives: the stop is still featured and its note is still just the label', () async {
       final base = await baseline();
       expect(base.featuredInserted, isTrue);
       final debug = await service(call: (_, _) async => goodReply(base))
@@ -238,17 +232,18 @@ void main() {
       final featured = debug.stops.firstWhere((s) => s.placeId == 'terrace');
       expect(featured.isFeatured, isTrue);
       expect(featured.note, contains('Featured'));
-      expect(featured.note!.split('\n').first, isNot('Featured'));
+      expect(featured.reason, isNotNull);
+      expect(featured.note, isNot(contains(featured.reason!)));
     });
 
     test(
-      'generatePlan returns the same stops with the reasons in the notes',
+      'generatePlan returns the same stops with the reasons in Stop.reason',
       () async {
         final base = await baseline();
         final stops = await service(call: (_, _) async => goodReply(base))
             .generatePlan(request());
         expect(
-          stops.every((s) => s.note!.startsWith('Fits the group')),
+          stops.every((s) => s.reason!.startsWith('Fits the group') && !(s.note ?? '').contains('Fits the group')),
           isTrue,
         );
       },
@@ -552,7 +547,7 @@ void main() {
     });
   });
 
-  group('stored as the first line of Stop.note', () {
+  group('stored in Stop.reason, never in Stop.note', () {
     const base = Stop(
       id: '',
       dayIndex: 0,
@@ -565,20 +560,19 @@ void main() {
       note: 'Featured',
     );
 
-    test(
-      'attachReason puts the reason first, then a newline, then the old note',
-      () {
-        final s = attachReason(base, 'Great for temple lovers.');
-        expect(s.note, 'Great for temple lovers.\nFeatured');
-      },
-    );
+    test('attachReason sets Stop.reason and leaves the note alone', () {
+      final s = attachReason(base, 'Great for temple lovers.');
+      expect(s.reason, 'Great for temple lovers.');
+      expect(s.note, 'Featured');
+    });
 
-    test('with no old note the note is just the reason', () {
+    test('a stop with no note gets a reason and still has no note', () {
       final s = attachReason(
         const Stop(id: '', dayIndex: 0, order: 0, placeId: 'p', placeName: 'P'),
         'Great.',
       );
-      expect(s.note, 'Great.');
+      expect(s.reason, 'Great.');
+      expect(s.note, isNull);
     });
 
     test('everything else about the stop is copied', () {

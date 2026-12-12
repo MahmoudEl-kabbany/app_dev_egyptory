@@ -1598,6 +1598,49 @@ class AppLocalizationsAr extends AppLocalizations {
   String get snap_step3 => 'استمع بالعربية أو الإنجليزية';
 
   @override
+  String get matching_tasteKicker => 'مطابقتك الشخصية';
+
+  @override
+  String get matching_tasteTitle => 'ماذا تحب؟';
+
+  @override
+  String matching_tasteSubtitle(String city) {
+    return 'اختر ٣ أو أكثر، وسنرتب الخطط العامة في $city حسب ما يناسبك.';
+  }
+
+  @override
+  String matching_tasteCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'اخترت $count',
+      one: 'اخترت واحدًا',
+      zero: 'لم تختر شيئًا بعد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String matching_tastePickMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'اختر $count أخرى',
+      one: 'اختر واحدًا آخر',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get matching_tasteShow => 'اعرض ما يناسبني';
+
+  @override
+  String get matching_tasteNotNow => 'ليس الآن';
+
+  @override
+  String get matching_ranking => 'نبحث عن أنسب الخطط لك…';
+
+  @override
   String get snap_identifying => 'نتعرّف على صورتك…';
 
   @override

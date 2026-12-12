@@ -86,7 +86,6 @@ class _TripSettingsSheetState extends State<_TripSettingsSheet> {
       child: SingleChildScrollView(
         padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
         child: PosterSheet(
-          showHandle: false, // the sheet theme draws the handle
           padding: const EdgeInsets.fromLTRB(AppSpacing.screen, AppSpacing.sm, AppSpacing.screen, AppSpacing.md),
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             PosterTitle(l10n.trips_settings, size: 30),

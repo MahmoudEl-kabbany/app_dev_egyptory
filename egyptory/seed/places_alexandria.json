@@ -1,0 +1,420 @@
+{
+  "_note": "Fact cards are DRAFTS (verified:false). Opening hours are demo defaults: confirm before relying on them.",
+  "places": [
+    {
+      "id": "alexandria-qaitbay-citadel",
+      "cityId": "alexandria",
+      "nameEn": "Citadel of Qaitbay",
+      "nameAr": "قلعة قايتباي",
+      "type": "monument",
+      "location": {
+        "lat": 31.2138,
+        "lng": 29.8856
+      },
+      "tags": [
+        "architecture",
+        "history",
+        "sunsets"
+      ],
+      "eras": [
+        "islamic",
+        "medieval"
+      ],
+      "openingHours": {
+        "mon": [
+          {
+            "open": 540,
+            "close": 1020
+          }
+        ],
+        "tue": [
+          {
+            "open": 540,
+            "close": 1020
+          }
+        ],
+        "wed": [
+          {
+            "open": 540,
+            "close": 1020
+          }
+        ],
+        "thu": [
+          {
+            "open": 540,
+            "close": 1020
+          }
+        ],
+        "fri": [
+          {
+            "open": 540,
+            "close": 1020
+          }
+        ],
+        "sat": [
+          {
+            "open": 540,
+            "close": 1020
+          }
+        ],
+        "sun": [
+          {
+            "open": 540,
+            "close": 1020
+          }
+        ]
+      },
+      "avgVisitMin": 90,
+      "outdoor": true,
+      "descriptionEn": "A 15th-century Mamluk fortress on the Mediterranean, built on the site of the ancient Pharos lighthouse.",
+      "ratingAvg": 0,
+      "ratingCount": 0,
+      "featured": false,
+      "subElements": [
+        {
+          "id": "qaitbay-fortress",
+          "nameEn": "Qaitbay Fortress",
+          "nameAr": "قلعة قايتباي",
+          "hintKeywords": [
+            "square keep",
+            "crenellated towers",
+            "sea-facing walls",
+            "harbour entrance",
+            "sandstone blocks"
+          ],
+          "factCard": {
+            "bulletsEn": [
+              "Built between 1477 and 1479 AD by the Mamluk Sultan Qaitbay on the eastern point of Pharos Island.",
+              "It stands on the site of the ancient Lighthouse of Alexandria, one of the Seven Wonders of the Ancient World.",
+              "It was built to defend Alexandria's harbour against attack from the sea.",
+              "Today the fortress houses a maritime museum."
+            ],
+            "bulletsAr": [
+              "بُنيت بين عامي 1477 و1479م بأمر السلطان المملوكي قايتباي عند الطرف الشرقي لجزيرة فاروس.",
+              "تقوم القلعة في موضع فنار الإسكندرية القديم، أحد عجائب الدنيا السبع في العالم القديم.",
+              "شُيّدت للدفاع عن ميناء الإسكندرية ضد الهجمات القادمة من البحر.",
+              "تضم القلعة اليوم متحفاً بحرياً."
+            ],
+            "sources": [
+              "https://en.wikipedia.org/wiki/Citadel_of_Qaitbay",
+              "https://egymonuments.gov.eg/monuments/qaitbay-fort/"
+            ],
+            "verified": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "alexandria-bibliotheca",
+      "cityId": "alexandria",
+      "nameEn": "Bibliotheca Alexandrina",
+      "nameAr": "مكتبة الإسكندرية",
+      "type": "museum",
+      "location": {
+        "lat": 31.2089,
+        "lng": 29.9092
+      },
+      "tags": [
+        "architecture",
+        "museums",
+        "indoor"
+      ],
+      "eras": [
+        "modern"
+      ],
+      "openingHours": {
+        "mon": [
+          {
+            "open": 600,
+            "close": 1140
+          }
+        ],
+        "tue": [
+          {
+            "open": 600,
+            "close": 1140
+          }
+        ],
+        "wed": [
+          {
+            "open": 600,
+            "close": 1140
+          }
+        ],
+        "thu": [
+          {
+            "open": 600,
+            "close": 1140
+          }
+        ],
+        "fri": [
+          {
+            "open": 600,
+            "close": 1140
+          }
+        ],
+        "sat": [
+          {
+            "open": 600,
+            "close": 1140
+          }
+        ],
+        "sun": [
+          {
+            "open": 600,
+            "close": 1140
+          }
+        ]
+      },
+      "avgVisitMin": 120,
+      "outdoor": false,
+      "descriptionEn": "A modern library and cultural centre on the Alexandria waterfront, a tribute to the ancient Library of Alexandria.",
+      "ratingAvg": 0,
+      "ratingCount": 0,
+      "featured": false,
+      "subElements": []
+    },
+    {
+      "id": "alexandria-pompeys-pillar",
+      "cityId": "alexandria",
+      "nameEn": "Pompey's Pillar",
+      "nameAr": "عمود السواري",
+      "type": "monument",
+      "location": {
+        "lat": 31.1822,
+        "lng": 29.8962
+      },
+      "tags": [
+        "ancient-history",
+        "photography",
+        "hidden-gems"
+      ],
+      "eras": [
+        "roman"
+      ],
+      "openingHours": {
+        "mon": [
+          {
+            "open": 480,
+            "close": 1020
+          }
+        ],
+        "tue": [
+          {
+            "open": 480,
+            "close": 1020
+          }
+        ],
+        "wed": [
+          {
+            "open": 480,
+            "close": 1020
+          }
+        ],
+        "thu": [
+          {
+            "open": 480,
+            "close": 1020
+          }
+        ],
+        "fri": [
+          {
+            "open": 480,
+            "close": 1020
+          }
+        ],
+        "sat": [
+          {
+            "open": 480,
+            "close": 1020
+          }
+        ],
+        "sun": [
+          {
+            "open": 480,
+            "close": 1020
+          }
+        ]
+      },
+      "avgVisitMin": 45,
+      "outdoor": true,
+      "descriptionEn": "A tall Roman-era granite column standing on the Serapeum hill in Alexandria.",
+      "ratingAvg": 0,
+      "ratingCount": 0,
+      "featured": false,
+      "subElements": [
+        {
+          "id": "pompeys-column",
+          "nameEn": "Pompey's Column",
+          "nameAr": "عمود السواري",
+          "hintKeywords": [
+            "single granite column",
+            "Corinthian capital",
+            "red granite shaft",
+            "tall column",
+            "ruins at its base"
+          ],
+          "factCard": {
+            "bulletsEn": [
+              "A Roman triumphal column cut from red Aswan granite, usually dated to about 297 to 303 AD.",
+              "The shaft is about 20 metres tall; with its base and capital the column stands about 27 metres high.",
+              "It once carried a statue of the emperor Diocletian.",
+              "The name is a misnomer: Pompey died in 48 BC, long before the column was raised."
+            ],
+            "bulletsAr": [
+              "عمود روماني تذكاري منحوت من الغرانيت الأحمر الأسواني، ويؤرَّخ عادةً بين عامي 297 و303م تقريباً.",
+              "يبلغ ارتفاع بدن العمود نحو 20 متراً، ومع القاعدة والتاج يبلغ ارتفاعه نحو 27 متراً.",
+              "كان يعلوه في الأصل تمثال للإمبراطور دقلديانوس.",
+              "التسمية خاطئة: فقد توفي بومبي عام 48 ق.م، قبل إقامة العمود بزمن طويل."
+            ],
+            "sources": [
+              "https://en.wikipedia.org/wiki/Pompey%27s_Pillar",
+              "https://www.worldatlas.com/articles/fascinating-facts-about-the-pompey-s-pillar-in-alexandria-egypt.html"
+            ],
+            "verified": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "alexandria-kom-el-shoqafa",
+      "cityId": "alexandria",
+      "nameEn": "Catacombs of Kom el-Shoqafa",
+      "nameAr": "كوم الشقافة",
+      "type": "monument",
+      "location": {
+        "lat": 31.1771,
+        "lng": 29.893
+      },
+      "tags": [
+        "hidden-gems",
+        "ancient-history",
+        "architecture"
+      ],
+      "eras": [
+        "roman"
+      ],
+      "openingHours": {
+        "mon": [
+          {
+            "open": 480,
+            "close": 1020
+          }
+        ],
+        "tue": [
+          {
+            "open": 480,
+            "close": 1020
+          }
+        ],
+        "wed": [
+          {
+            "open": 480,
+            "close": 1020
+          }
+        ],
+        "thu": [
+          {
+            "open": 480,
+            "close": 1020
+          }
+        ],
+        "fri": [
+          {
+            "open": 480,
+            "close": 1020
+          }
+        ],
+        "sat": [
+          {
+            "open": 480,
+            "close": 1020
+          }
+        ],
+        "sun": [
+          {
+            "open": 480,
+            "close": 1020
+          }
+        ]
+      },
+      "avgVisitMin": 60,
+      "outdoor": false,
+      "descriptionEn": "Roman-era catacombs cut into the rock, mixing Egyptian, Greek and Roman styles.",
+      "ratingAvg": 0,
+      "ratingCount": 0,
+      "featured": false,
+      "subElements": []
+    },
+    {
+      "id": "alexandria-montazah-gardens",
+      "cityId": "alexandria",
+      "nameEn": "Montaza Gardens",
+      "nameAr": "حدائق المنتزه",
+      "type": "nature",
+      "location": {
+        "lat": 31.289,
+        "lng": 30.0172
+      },
+      "tags": [
+        "sunsets",
+        "slow-pace",
+        "photography"
+      ],
+      "eras": [
+        "modern"
+      ],
+      "openingHours": {
+        "mon": [
+          {
+            "open": 480,
+            "close": 1320
+          }
+        ],
+        "tue": [
+          {
+            "open": 480,
+            "close": 1320
+          }
+        ],
+        "wed": [
+          {
+            "open": 480,
+            "close": 1320
+          }
+        ],
+        "thu": [
+          {
+            "open": 480,
+            "close": 1320
+          }
+        ],
+        "fri": [
+          {
+            "open": 480,
+            "close": 1320
+          }
+        ],
+        "sat": [
+          {
+            "open": 480,
+            "close": 1320
+          }
+        ],
+        "sun": [
+          {
+            "open": 480,
+            "close": 1320
+          }
+        ]
+      },
+      "avgVisitMin": 90,
+      "outdoor": true,
+      "descriptionEn": "Royal palace grounds with gardens and beaches on Alexandria's eastern shore.",
+      "ratingAvg": 0,
+      "ratingCount": 0,
+      "featured": false,
+      "subElements": []
+    }
+  ]
+}

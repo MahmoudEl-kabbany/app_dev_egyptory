@@ -2810,6 +2810,54 @@ abstract class AppLocalizations {
   /// **'Listen in English or Arabic'**
   String get snap_step3;
 
+  /// No description provided for @matching_tasteKicker.
+  ///
+  /// In en, this message translates to:
+  /// **'Your personal match'**
+  String get matching_tasteKicker;
+
+  /// No description provided for @matching_tasteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What do you love?'**
+  String get matching_tasteTitle;
+
+  /// No description provided for @matching_tasteSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick 3 or more. We\'ll rank {city}\'s public plans by how well they fit you.'**
+  String matching_tasteSubtitle(String city);
+
+  /// No description provided for @matching_tasteCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Nothing picked yet} =1{1 picked} other{{count} picked}}'**
+  String matching_tasteCount(int count);
+
+  /// No description provided for @matching_tastePickMore.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Pick 1 more} other{Pick {count} more}}'**
+  String matching_tastePickMore(int count);
+
+  /// No description provided for @matching_tasteShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Show my matches'**
+  String get matching_tasteShow;
+
+  /// No description provided for @matching_tasteNotNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get matching_tasteNotNow;
+
+  /// No description provided for @matching_ranking.
+  ///
+  /// In en, this message translates to:
+  /// **'Finding your best matches…'**
+  String get matching_ranking;
+
   /// No description provided for @snap_identifying.
   ///
   /// In en, this message translates to:
