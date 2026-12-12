@@ -33,6 +33,38 @@
   "auth_password": "كلمة المرور",
   "auth_signIn": "تسجيل الدخول",
   "auth_sessionExpired": "انتهت جلستك. سجّل الدخول مرة أخرى لإكمال إعداد ملفك الشخصي.",
+  "auth_forgotPassword": "هل نسيت كلمة المرور؟",
+  "auth_resetEmailRequired": "أدخل بريدك الإلكتروني أولاً.",
+  "auth_resetSent": "إذا كان هناك حساب بهذا البريد، فسيصلك رابط إعادة تعيين كلمة المرور.",
+  "auth_errInvalidCredentials": "البريد الإلكتروني وكلمة المرور غير متطابقين.",
+  "auth_errInvalidEmail": "أدخل عنوان بريد إلكتروني صالحًا.",
+  "auth_errEmailInUse": "يوجد حساب بهذا البريد بالفعل. جرّب تسجيل الدخول.",
+  "auth_errWeakPassword": "اختر كلمة مرور أقوى وحاول مرة أخرى.",
+  "auth_errUserDisabled": "هذا الحساب معطّل. تواصل مع الدعم للمساعدة.",
+  "auth_errTooManyRequests": "محاولات كثيرة جدًا. انتظر قليلاً ثم حاول مرة أخرى.",
+  "auth_errNetwork": "تعذّر الاتصال بخدمة تسجيل الدخول. تحقّق من اتصالك وحاول مرة أخرى.",
+  "auth_errGeneric": "تعذّر إكمال الطلب. حاول مرة أخرى.",
+  "profile_publicTitle": "ملف المسافر",
+  "profile_notFound": "هذا الملف الشخصي غير متاح.",
+  "profile_plansJoined": "رحلات انضم إليها",
+  "profile_tripMateRating": "تقييم رفاق الرحلة",
+  "profile_citiesExplored": "مدن استكشفها",
+  "profile_recentReviews": "من رفاق الرحلة",
+  "profile_noReviews": "لا توجد تقييمات من رفاق الرحلة بعد.",
+  "profile_blockUser": "حظر",
+  "profile_unblockUser": "إلغاء الحظر",
+  "profile_blockConfirm": "حظر هذا المسافر؟ لن يتمكن من طلب الانضمام إلى رحلاتك العامة.",
+  "profile_unblockConfirm": "إلغاء حظر هذا المسافر؟",
+  "profile_blockedUsers": "المسافرون المحظورون",
+  "profile_noBlockedUsers": "لم تحظر أي شخص.",
+  "profile_blocked": "تم حظر المسافر.",
+  "profile_unblocked": "تم إلغاء حظر المسافر.",
+  "safety_report": "إبلاغ",
+  "safety_reportReason": "لماذا تبلّغ عن هذا؟",
+  "safety_reasonInappropriate": "محتوى غير لائق",
+  "safety_reasonPrivacy": "يظهرني دون موافقتي",
+  "safety_reasonSpam": "مزعج أو غير ذي صلة",
+  "safety_reported": "شكرًا لك، سنراجع البلاغ.",
   "auth_signUp": "إنشاء حساب",
   "auth_noAccount": "ليس لديك حساب؟ أنشئ واحدًا",
   "auth_haveAccount": "لديك حساب بالفعل؟ سجّل الدخول",
@@ -141,6 +173,16 @@
   "trips_joinCodeHint": "اطلب من المنظّم الرمز المكوّن من 6 أحرف، أو امسح رمز QR الخاص به.",
   "trips_scanHint": "وجّه الكاميرا إلى رمز QR الخاص بالمنظّم.",
   "trips_inviteHint": "يمسح أصدقاؤك رمز QR أو يكتبون الرمز في الرحلات ← الانضمام برمز.",
+  "trips_lockTitle": "قفل الخطة؟",
+  "trips_lock": "اقفل",
+  "trips_completeTitle": "تعليم الرحلة كمنتهية؟",
+  "trips_completeConfirm": "يمكن للأعضاء بعدها تقييم الأماكن ورفاق الرحلة. لا يمكن تعديل الخطة بعد ذلك.",
+  "trips_complete": "تعليم كمنتهية",
+  "trips_leaveTitle": "مغادرة هذه الرحلة؟",
+  "trips_removeTitle": "إزالة هذه المحطة؟",
+  "trips_removeConfirm": "ستتم إزالة {place} من الخطة للجميع.",
+  "trips_remove": "إزالة",
+  "trips_chooseCityFirst": "اختر مدينة أولاً",
   "trips_public": "خطة عامة",
   "trips_publicHint": "يمكن للمسافرين العثور على هذه الخطة وطلب الانضمام.",
   "trips_limits": "من يمكنه طلب الانضمام",
@@ -230,6 +272,7 @@
   "album_visEveryonePlace": "تظهر في صفحة {place}. يمكن الإبلاغ عنها.",
   "album_you": "أنت",
   "album_whoCanSeeShort": "من يراها؟",
+  "album_deleteTitle": "حذف هذه الصورة؟",
   "album_title": "صور مصرية",
   "album_all": "الكل",
   "album_group": "المجموعة",
@@ -249,7 +292,7 @@
   "album_tagPlace": "المكان (اختياري)",
   "album_noPlace": "بدون مكان",
   "album_delete": "حذف الصورة",
-  "album_deleteConfirm": "حذف هذه الصورة للجميع؟",
+  "album_deleteConfirm": "ستُحذف لكل من في الرحلة.",
   "album_report": "الإبلاغ عن الصورة",
   "album_reportReason": "لماذا تبلّغ عن هذه الصورة؟",
   "album_reasonInappropriate": "غير لائقة",
@@ -292,19 +335,25 @@
   "explore_hubPlaceCount": "{count, plural, =1{مكان واحد} other{{count} أماكن}}",
   "@explore_hubPlaceCount": {
     "placeholders": {
-      "count": {"type": "int"}
+      "count": {
+        "type": "int"
+      }
     }
   },
   "explore_hubPlacesIn": "أماكن في {city}",
   "@explore_hubPlacesIn": {
     "placeholders": {
-      "city": {"type": "String"}
+      "city": {
+        "type": "String"
+      }
     }
   },
   "explore_hubStartTrip": "ابدأ رحلة {city} مع أصدقائك",
   "@explore_hubStartTrip": {
     "placeholders": {
-      "city": {"type": "String"}
+      "city": {
+        "type": "String"
+      }
     }
   },
   "explore_hubPlanTrip": "خطّط رحلة",
@@ -313,7 +362,9 @@
   "explore_hubEmpty": "لا توجد أماكن هنا بعد. {city} قريبًا.",
   "@explore_hubEmpty": {
     "placeholders": {
-      "city": {"type": "String"}
+      "city": {
+        "type": "String"
+      }
     }
   },
   "explore_hubHiddenGem": "جوهرة خفية",
@@ -323,14 +374,20 @@
   "explore_hubVisit": "~{minutes} دقيقة",
   "@explore_hubVisit": {
     "placeholders": {
-      "minutes": {"type": "int"}
+      "minutes": {
+        "type": "int"
+      }
     }
   },
   "explore_hubMeta": "{type} · ~{minutes} دقيقة",
   "@explore_hubMeta": {
     "placeholders": {
-      "type": {"type": "String"},
-      "minutes": {"type": "int"}
+      "type": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
     }
   },
   "explore_hubNoMatch": "لا توجد أماكن تطابق هذه الفلاتر.",
@@ -425,7 +482,6 @@
   "snap_warmThings": "{count, plural, =1{عنصر واحد} other{{count} عناصر}}",
   "snap_warmProgress": "{done} من {total}…",
   "snap_warmResult": "{ok} من {total} جاهز",
-
   "@@x-section-ui": "---------------- ui kit: core/theme + core/widgets + widget gallery (Rana Ali) ----------------",
   "ui_show": "إظهار",
   "ui_hide": "إخفاء",

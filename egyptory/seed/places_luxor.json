@@ -1207,10 +1207,10 @@
       },
       "avgVisitMin": 75,
       "outdoor": false,
-      "descriptionEn": "DEMO featured restaurant used in the wireframes.",
+      "descriptionEn": "A demo restaurant beside the Nile in Luxor.",
       "ratingAvg": 4.6,
       "ratingCount": 0,
-      "featured": true,
+      "featured": false,
       "subElements": [],
       "restaurantId": "nile-terrace"
     },

@@ -15,12 +15,13 @@
  *           --project <id>  default: egyptory-d3510
  *
  * Safe to re-run: documents are overwritten with the JSON content, but live
- * fields (ratingAvg/ratingCount) are preserved with merge.
+ * live Place ratings are preserved with merge. Campaigns start unfeatured and
+ * analytics start at zero; only trusted functions update those fields.
  */
 const fs = require("fs");
 const path = require("path");
 const { initializeApp } = require("firebase-admin/app");
-const { getFirestore, GeoPoint, Timestamp } = require("firebase-admin/firestore");
+const { getFirestore, GeoPoint } = require("firebase-admin/firestore");
 
 const args = process.argv.slice(2);
 const arg = (name, def) => {
@@ -78,10 +79,21 @@ async function main() {
   }
 
   const { restaurants } = read("restaurants.json");
-  const in30days = Timestamp.fromDate(new Date(Date.now() + 30 * 24 * 3600 * 1000));
   for (const r of restaurants) {
     const { id, ...rest } = r;
-    writes.push((b) => b.set(db.doc(`restaurants/${id}`), { ...rest, ownerId: ownerUid, featuredUntil: in30days }));
+    const { plansThisWeek, pageTaps, ratingAvg, ...listing } = rest;
+    writes.push((b) => b.set(db.doc(`restaurants/${id}`), {
+      ...listing,
+      ownerId: ownerUid,
+      plansThisWeek: 0,
+      pageTaps: 0,
+      ratingAvg: 0,
+      featuredSlots: [],
+      featuredForFamilyTrips: false,
+      featuredUntil: null,
+      pendingFeaturingRequestId: null,
+      activeFeaturingRequestId: null,
+    }, { merge: true }));
   }
 
   await commitInChunks(writes);

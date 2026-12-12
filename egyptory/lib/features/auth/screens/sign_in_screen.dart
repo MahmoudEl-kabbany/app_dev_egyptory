@@ -7,6 +7,7 @@ import '../../../core/router/routes.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../../core/widgets/widgets.dart';
+import '../data/auth_error_message.dart';
 import '../data/auth_repository.dart';
 
 /// OWNER: Mahmoud Magdy. Email/password sign-in and sign-up, styled after
@@ -30,6 +31,7 @@ class _SignInScreenState extends State<SignInScreen> {
   final _confirm = TextEditingController(); // sign-up only: UI check, never sent anywhere
   bool _busy = false;
   String? _error;
+  String? _emailError;
   String? _confirmError;
 
   @override
@@ -44,6 +46,7 @@ class _SignInScreenState extends State<SignInScreen> {
     setState(() {
       _busy = true;
       _error = null;
+      _emailError = null;
     });
     final auth = context.read<AuthRepository>();
     try {
@@ -53,7 +56,34 @@ class _SignInScreenState extends State<SignInScreen> {
         await auth.signIn(_email.text, _password.text);
       }
     } on FirebaseAuthException catch (e) {
-      setState(() => _error = e.message ?? e.code); // TODO(magdy): localized messages
+      if (mounted) setState(() => _error = authErrorMessage(context.l10n, e));
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _sendPasswordReset() async {
+    final email = _email.text.trim();
+    if (email.isEmpty) {
+      setState(() => _emailError = context.l10n.auth_resetEmailRequired);
+      return;
+    }
+    setState(() {
+      _busy = true;
+      _error = null;
+      _emailError = null;
+    });
+    final messenger = ScaffoldMessenger.of(context);
+    final l10n = context.l10n;
+    try {
+      await context.read<AuthRepository>().sendPasswordReset(email);
+      messenger.showSnackBar(SnackBar(content: Text(l10n.auth_resetSent)));
+    } on FirebaseAuthException catch (error) {
+      if (error.code == 'user-not-found') {
+        messenger.showSnackBar(SnackBar(content: Text(l10n.auth_resetSent)));
+      } else if (mounted) {
+        setState(() => _emailError = authErrorMessage(l10n, error));
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -101,6 +131,7 @@ class _SignInScreenState extends State<SignInScreen> {
           controller: _email,
           keyboardType: TextInputType.emailAddress,
           autofillHints: const [AutofillHints.email],
+          errorText: _emailError,
         ),
         const SizedBox(height: 12),
         LabeledTextField(
@@ -126,6 +157,11 @@ class _SignInScreenState extends State<SignInScreen> {
             onFieldSubmitted: (_) => _onSubmitPressed(),
           ),
         ],
+        if (!signUp)
+          Align(
+            alignment: AlignmentDirectional.centerEnd,
+            child: TextButton(onPressed: _busy ? null : _sendPasswordReset, child: Text(l10n.auth_forgotPassword)),
+          ),
         const SizedBox(height: 22),
         AppButton(
           signUp ? l10n.ui_auth_createAccount : l10n.auth_signIn,

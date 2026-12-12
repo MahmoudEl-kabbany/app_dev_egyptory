@@ -47,6 +47,42 @@ void main() {
     final reviews = await repository.watchReviews(ReviewTargetType.place, 'p', nationality: 'FR').first;
     expect(reviews.map((r) => r.id), ['fr']);
   });
+  test('hidden reviews and tips are excluded from their public streams', () async {
+    final db = Db(FakeFirebaseFirestore());
+    final repository = ReviewRepository(db);
+    for (final (id, hidden) in [('visible', false), ('hidden', true)]) {
+      await db.reviews
+          .doc(id)
+          .set(
+            Review(
+              id: id,
+              targetType: ReviewTargetType.tripMate,
+              targetId: 'traveler',
+              authorId: 'author',
+              authorName: 'Author',
+              rating: 5,
+              text: id,
+              hidden: hidden,
+            ),
+          );
+      await db.tips
+          .doc(id)
+          .set(
+            Tip(
+              id: id,
+              placeId: 'place',
+              cityId: 'city',
+              authorId: 'author',
+              authorName: 'Author',
+              text: id,
+              hidden: hidden,
+            ),
+          );
+    }
+
+    expect((await repository.watchReviews(ReviewTargetType.tripMate, 'traveler').first).map((r) => r.id), ['visible']);
+    expect((await repository.watchTips('place').first).map((tip) => tip.id), ['visible']);
+  });
   test('verified visit queries isolate accounts and deduplicate city IDs', () async {
     final db = Db(FakeFirebaseFirestore());
     final service = FirestoreCheckInService(db);

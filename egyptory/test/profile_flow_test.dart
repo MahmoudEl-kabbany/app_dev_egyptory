@@ -3,11 +3,16 @@ import 'package:egyptory/core/firestore/db.dart';
 import 'package:egyptory/core/models/models.dart';
 import 'package:egyptory/core/router/routes.dart';
 import 'package:egyptory/core/services/local_cache.dart';
+import 'package:egyptory/core/state/session_state.dart';
 import 'package:egyptory/features/explore/data/places_repository.dart';
 import 'package:egyptory/features/notifications/notification_service.dart';
 import 'package:egyptory/features/profile/data/profile_codes.dart';
 import 'package:egyptory/features/profile/data/profile_repository.dart';
+import 'package:egyptory/features/profile/screens/blocked_users_screen.dart';
+import 'package:egyptory/features/profile/screens/public_profile_screen.dart';
 import 'package:egyptory/features/profile/widgets/profile_card.dart';
+import 'package:egyptory/features/reviews/data/review_repository.dart';
+import 'package:egyptory/features/safety/data/safety_repository.dart';
 import 'package:egyptory/l10n/app_localizations.dart';
 import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -26,10 +31,7 @@ class _ExpiredUser extends MockUser {
   @override
   Future<String> getIdToken([bool forceRefresh = false]) {
     if (!forceRefresh) return super.getIdToken();
-    throw FirebaseAuthException(
-      code: 'unknown',
-      message: 'An internal error has occurred. [ INVALID_REFRESH_TOKEN ]',
-    );
+    throw FirebaseAuthException(code: 'unknown', message: 'An internal error has occurred. [ INVALID_REFRESH_TOKEN ]');
   }
 }
 
@@ -45,12 +47,14 @@ void main() {
   testWidgets('Finish offers sign-in when Firebase rejects the restored session', (tester) async {
     final firestore = FakeFirebaseFirestore();
     final auth = MockFirebaseAuth(signedIn: true, mockUser: _ExpiredUser());
-    await tester.pumpWidget(EgyptoryApp(
-      auth: auth,
-      firestore: firestore,
-      cache: MemoryLocalCache(),
-      notifications: NoopNotificationService(),
-    ));
+    await tester.pumpWidget(
+      EgyptoryApp(
+        auth: auth,
+        firestore: firestore,
+        cache: MemoryLocalCache(),
+        notifications: NoopNotificationService(),
+      ),
+    );
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextFormField), 'Salma');
     await tester.ensureVisible(find.text('Continue'));
@@ -88,20 +92,115 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(find.text('Cairo'), findsOneWidget);
-    await repo.saveProfile(
-      profile.copyWith(visibility: const ProfileVisibility(homeCity: false)),
-      original: profile,
-    );
+    await repo.saveProfile(profile.copyWith(visibility: const ProfileVisibility(homeCity: false)), original: profile);
     await tester.pumpAndSettle();
     expect(find.text('Cairo'), findsNothing);
     expect(find.text('Salma'), findsOneWidget);
     expect((await db.user('other-traveler').get()).data()!.homeCityId, 'cairo');
   });
 
+  testWidgets('public profile shows shared fields, stats, recent reviews, and safety actions', (tester) async {
+    final firestore = FakeFirebaseFirestore();
+    final db = Db(firestore);
+    final profiles = ProfileRepository(db);
+    const profile = AppUser(
+      uid: 'traveler',
+      displayName: 'Salma',
+      email: 'private@example.com',
+      gender: Gender.female,
+      birthYear: 1998,
+      nationality: 'EG',
+      languages: ['ar'],
+      visibility: ProfileVisibility(age: true, nationality: true, languages: true),
+    );
+    await profiles.saveProfile(profile);
+    await firestore.doc('publicProfiles/traveler').update({
+      'plansJoined': 6,
+      'citiesExplored': 2,
+      'tripMateRating': {'avg': 4.8, 'count': 2},
+    });
+    await db.reviews
+        .doc('mate-review')
+        .set(
+          const Review(
+            id: 'mate-review',
+            targetType: ReviewTargetType.tripMate,
+            targetId: 'traveler',
+            authorId: 'reviewer',
+            authorName: 'Omar',
+            rating: 5,
+            text: 'Kind and on time.',
+          ),
+        );
+    final session = SessionState(
+      auth: MockFirebaseAuth(signedIn: true, mockUser: MockUser(uid: 'viewer')),
+      db: db,
+    );
+    addTearDown(session.dispose);
+    await tester.pumpWidget(
+      MultiProvider(
+        providers: [
+          ChangeNotifierProvider<SessionState>.value(value: session),
+          Provider.value(value: profiles),
+          Provider.value(value: ReviewRepository(db)),
+          Provider.value(value: SafetyRepository(db)),
+          Provider.value(value: PlacesRepository(db)),
+        ],
+        child: const MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          home: PublicProfileScreen(uid: 'traveler'),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Salma'), findsOneWidget);
+    expect(find.text('Female'), findsNothing);
+    expect(find.text('Egypt'), findsOneWidget);
+    expect(find.text('Arabic'), findsOneWidget);
+    expect(find.text('${DateTime.now().year - 1998}'), findsOneWidget);
+    expect(find.text('4.8'), findsOneWidget);
+    expect(find.text('Omar'), findsOneWidget);
+    expect(find.text('Kind and on time.'), findsOneWidget);
+    expect(find.text('private@example.com'), findsNothing);
+    expect(find.text('Male'), findsNothing);
+
+    await tester.tap(find.widgetWithText(FilledButton, 'Block'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(TextButton, 'Block'));
+    await tester.pumpAndSettle();
+    expect((await firestore.doc('blocks/viewer_traveler').get()).exists, isTrue);
+    expect(find.widgetWithText(OutlinedButton, 'Unblock'), findsOneWidget);
+
+    await tester.tap(find.widgetWithText(OutlinedButton, 'Report'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Spam or unrelated'));
+    await tester.pumpAndSettle();
+    expect((await firestore.doc('reports/viewer_traveler').get()).get('targetType'), 'user');
+
+    await tester.pumpWidget(
+      MultiProvider(
+        providers: [
+          ChangeNotifierProvider<SessionState>.value(value: session),
+          Provider.value(value: profiles),
+          Provider.value(value: ReviewRepository(db)),
+          Provider.value(value: SafetyRepository(db)),
+          Provider.value(value: PlacesRepository(db)),
+        ],
+        child: const MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          home: BlockedUsersScreen(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Salma'), findsOneWidget);
+    await tester.tap(find.widgetWithText(TextButton, 'Unblock'));
+    await tester.pumpAndSettle();
+    expect((await firestore.doc('blocks/viewer_traveler').get()).exists, isFalse);
+  });
+
   for (final role in UserRole.values) {
-    testWidgets('${role.name} completes onboarding and opens both editors from the profile tab', (
-      tester,
-    ) async {
+    testWidgets('${role.name} completes onboarding and opens both editors from the profile tab', (tester) async {
       tester.view.devicePixelRatio = 1;
       tester.view.physicalSize = const Size(390, 844);
       addTearDown(tester.view.reset);
@@ -122,11 +221,7 @@ void main() {
       }
 
       String path() =>
-          GoRouter.of(tester.element(find.byType(NavigationBar).first))
-              .routerDelegate
-              .currentConfiguration
-              .uri
-              .path;
+          GoRouter.of(tester.element(find.byType(NavigationBar).first)).routerDelegate.currentConfiguration.uri.path;
       await tester.pumpWidget(app());
       await tester.pumpAndSettle();
       await tester.enterText(find.byType(TextFormField), owner ? 'Nile Terrace' : 'Salma');
@@ -169,10 +264,7 @@ void main() {
       await tester.enterText(find.byType(TextFormField).first, 'Unsaved');
       await tap(find.text('Cancel'));
       expect(path(), profilePath);
-      expect(
-        (await firestore.doc('users/test-account').get())['displayName'],
-        owner ? 'Nile Terrace' : 'Salma',
-      );
+      expect((await firestore.doc('users/test-account').get())['displayName'], owner ? 'Nile Terrace' : 'Salma');
       if (owner) expect(find.text('Cairo'), findsOneWidget);
       if (owner) {
         final visible = (await repo.getPublicProfile('test-account'))!;
@@ -188,7 +280,9 @@ void main() {
       expect(path(), profilePath);
       expect(find.text('Cairo'), findsNothing);
       expect((await repo.getPublicProfile('test-account'))!.homeCityId, isNull);
-      if (owner) expect((await firestore.doc('users/test-account').get())['homeCityId'], 'cairo');
+      if (owner) {
+        expect((await firestore.doc('users/test-account').get())['homeCityId'], 'cairo');
+      }
     });
   }
 }

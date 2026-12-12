@@ -14,6 +14,7 @@ import { initializeApp } from "firebase-admin/app";
 import { getAuth } from "firebase-admin/auth";
 import { FieldValue, getFirestore, Timestamp } from "firebase-admin/firestore";
 import { setGlobalOptions } from "firebase-functions";
+import { onSchedule } from "firebase-functions/v2/scheduler";
 import {
   onDocumentCreated,
   onDocumentWritten,
@@ -55,6 +56,17 @@ async function claimPushSlot(tripId: string, kind: "plan" | "votes"): Promise<bo
   });
 }
 
+export const expireRestaurantPageTapMarkers = onSchedule("every day 00:20", async () => {
+  const expired = await db().collection(Col.restaurantPageTapMarkers)
+    .where("expiresAt", "<=", Timestamp.now())
+    .get();
+  for (let i = 0; i < expired.docs.length; i += 400) {
+    const batch = db().batch();
+    expired.docs.slice(i, i + 400).forEach((marker) => batch.delete(marker.ref));
+    await batch.commit();
+  }
+});
+
 /** Everyone in the trip except whoever made the change. */
 export function otherMembers(memberIds: string[] | undefined, actorId: string | undefined): string[] {
   return (memberIds ?? []).filter((u) => u && u !== actorId);
@@ -76,6 +88,7 @@ export const onStopWritten = onDocumentWrittenWithAuthContext(
     const after = event.data?.after.data();
     if (before && after && before.placeId === after.placeId && before.order === after.order &&
         before.startTime === after.startTime && before.dayIndex === after.dayIndex) return;
+    await syncRestaurantPlanMarkers(tripId, before?.placeId, after?.placeId);
     const others = otherMembers(trip.get("memberIds"), event.authId);
     // Nobody else to tell (e.g. the organizer's own plan while creating the
     // trip): don't use up the throttle window.
@@ -229,16 +242,30 @@ export const onJoinRequestWritten = onDocumentWritten(
 // SAFETY, REVIEWS, PASSPORT, ROLES: owner Mahmoud Magdy
 // =============================================================================
 
-/** "A reported photo hides itself after a few reports." */
+/** Hide reported content at the threshold; the private marker makes retries idempotent. */
 export const onReportCreated = onDocumentCreated(`${Col.reports}/{reportId}`, async (event) => {
   const report = event.data?.data();
-  if (!report || report.targetType !== "photo") return; // TODO(magdy): reviews / tips / users
-  const ref = db().doc(`${Col.photos}/${report.targetId}`);
+  if (!report || !["photo", "review", "tip"].includes(report.targetType)) return;
+  const collection = report.targetType === "photo"
+    ? Col.photos
+    : report.targetType === "review"
+      ? Col.reviews
+      : Col.tips;
+  const targetRef = db().doc(`${collection}/${report.targetId}`);
+  const eventRef = db().doc(`${Col.moderationEvents}/${report.targetType}_${event.params.reportId}`);
   await db().runTransaction(async (tx) => {
-    const photo = await tx.get(ref);
-    if (!photo.exists) return;
-    const count = ((photo.get("reportCount") as number | undefined) ?? 0) + 1;
-    tx.update(ref, { reportCount: count, hidden: count >= REPORT_HIDE_THRESHOLD });
+    const processed = await tx.get(eventRef);
+    if (processed.exists) return;
+    const target = await tx.get(targetRef);
+    if (!target.exists) return;
+    const previousCount = target.get("reportCount");
+    const count = (typeof previousCount === "number" ? previousCount : 0) + 1;
+    tx.set(eventRef, {
+      targetType: report.targetType,
+      targetId: report.targetId,
+      processedAt: FieldValue.serverTimestamp(),
+    });
+    tx.update(targetRef, { reportCount: count, hidden: count >= REPORT_HIDE_THRESHOLD });
   });
 });
 
@@ -246,17 +273,302 @@ export const onReportCreated = onDocumentCreated(`${Col.reports}/{reportId}`, as
 /** Recalculate source ratings so retries, edits and deletes converge. */
 export const onReviewWritten = onDocumentWritten(`${Col.reviews}/{reviewId}`, async (event) => {
   const review = event.data?.after.data() ?? event.data?.before.data();
-  if (!review || !["place", "tripMate"].includes(review.targetType)) return;
-  const target = db().doc(`${review.targetType === "place" ? Col.places : Col.publicProfiles}/${review.targetId}`);
+  if (!review || !["place", "restaurant", "tripMate"].includes(review.targetType)) return;
+  const collection = review.targetType === "place"
+    ? Col.places
+    : review.targetType === "restaurant"
+      ? Col.restaurants
+      : Col.publicProfiles;
+  const target = db().doc(`${collection}/${review.targetId}`);
   await db().runTransaction(async (tx) => {
     const previous = await tx.get(target);
     if (!previous.exists) return;
     const rows = await tx.get(db().collection(Col.reviews).where("targetType", "==", review.targetType).where("targetId", "==", review.targetId).where("hidden", "==", false));
-    const ratings = rows.docs.map(r => r.get("rating") as number);
+    const ratings = rows.docs.map(r => Number(r.get("rating"))).filter((rating) => Number.isFinite(rating));
     const count = ratings.length;
     const avg = count ? ratings.reduce((a,b) => a+b,0)/count : 0;
-    tx.update(target, review.targetType === "place" ? {ratingAvg:avg,ratingCount:count} : {tripMateRating:{avg,count}});
+    if (review.targetType === "place") {
+      tx.update(target, { ratingAvg: avg, ratingCount: count });
+    } else if (review.targetType === "restaurant") {
+      const placeId = previous.get("placeId") as string | undefined;
+      const place = placeId ? db().doc(`${Col.places}/${placeId}`) : null;
+      const placeSnap = place ? await tx.get(place) : null;
+      tx.update(target, { ratingAvg: avg });
+      if (place && placeSnap?.exists) tx.update(place, { ratingAvg: avg, ratingCount: count });
+    } else {
+      tx.update(target, { tripMateRating: { avg, count } });
+    }
   });
+});
+
+// =============================================================================
+// RESTAURANTS: owner listings, trusted featuring, and planner statistics
+// =============================================================================
+
+function isoWeek(date: Date): string {
+  const day = new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate()));
+  day.setUTCDate(day.getUTCDate() + 4 - (day.getUTCDay() || 7));
+  const yearStart = new Date(Date.UTC(day.getUTCFullYear(), 0, 1));
+  const week = Math.ceil((((day.getTime() - yearStart.getTime()) / 86400000) + 1) / 7);
+  return `${day.getUTCFullYear()}-${String(week).padStart(2, "0")}`;
+}
+
+function utcDay(date: Date): string {
+  return date.toISOString().slice(0, 10);
+}
+
+async function syncRestaurantPlanMarkers(tripId: string, beforePlaceId?: string, afterPlaceId?: string): Promise<void> {
+  const placeIds = new Set([beforePlaceId, afterPlaceId].filter((id): id is string => !!id));
+  if (placeIds.size === 0) return;
+  const week = isoWeek(new Date());
+  const tripRef = db().doc(`${Col.trips}/${tripId}`);
+  const trip = await tripRef.get();
+  if (!trip.exists || trip.get("status") === "completed") return;
+  for (const placeId of placeIds) {
+    const restaurants = await db().collection(Col.restaurants).where("placeId", "==", placeId).get();
+    for (const restaurant of restaurants.docs) {
+      const allStops = await db().collection(`${Col.trips}/${tripId}/${Col.stops}`).where("placeId", "==", placeId).get();
+      const matches = !allStops.empty;
+      const marker = db().doc(`${Col.restaurantPlanMarkers}/${restaurant.id}_${week}_${tripId}`);
+      await db().runTransaction(async (tx) => {
+        const [markerSnap, restaurantSnap] = await Promise.all([tx.get(marker), tx.get(restaurant.ref)]);
+        if (!restaurantSnap.exists) return;
+        const currentWeek = restaurantSnap.get("plansThisWeekWeek") as string | undefined;
+        const count = currentWeek === week ? Number(restaurantSnap.get("plansThisWeek") ?? 0) : 0;
+        if (matches && !markerSnap.exists) {
+          tx.create(marker, { restaurantId: restaurant.id, tripId, week, createdAt: FieldValue.serverTimestamp() });
+          tx.update(restaurant.ref, { plansThisWeek: count + 1, plansThisWeekWeek: week });
+        } else if (matches && markerSnap.exists && currentWeek !== week) {
+          tx.update(restaurant.ref, { plansThisWeek: 1, plansThisWeekWeek: week });
+        } else if (!matches && markerSnap.exists) {
+          tx.delete(marker);
+          tx.update(restaurant.ref, { plansThisWeek: Math.max(0, count - 1), plansThisWeekWeek: week });
+        } else if (currentWeek !== week) {
+          tx.update(restaurant.ref, { plansThisWeek: count, plansThisWeekWeek: week });
+        }
+      });
+    }
+  }
+}
+
+export const onRestaurantWritten = onDocumentWritten(`${Col.restaurants}/{restaurantId}`, async (event) => {
+  const restaurant = event.data?.after.data();
+  if (!restaurant) return;
+  const placeId = restaurant.placeId as string | undefined;
+  if (!placeId || !restaurant.location || !restaurant.cityId || !restaurant.nameEn || !restaurant.nameAr) return;
+  const place = db().doc(`${Col.places}/${placeId}`);
+  await place.set({
+    cityId: restaurant.cityId,
+    nameEn: restaurant.nameEn,
+    nameAr: restaurant.nameAr,
+    type: "restaurant",
+    tags: restaurant.tags ?? [],
+    location: restaurant.location,
+    openingHours: restaurant.openingHours ?? {},
+    avgVisitMin: restaurant.avgVisitMin ?? 75,
+    outdoor: restaurant.outdoor === true,
+    restaurantId: event.params.restaurantId,
+    descriptionEn: restaurant.descriptionEn ?? null,
+    descriptionAr: restaurant.descriptionAr ?? null,
+  }, { merge: true });
+});
+
+export const requestFeaturing = onCall(async (req) => {
+  if (!req.auth) throw new HttpsError("unauthenticated", "Sign in first");
+  const restaurantId = req.data?.restaurantId;
+  const requestId = req.data?.requestId;
+  const periodDays = req.data?.periodDays;
+  const slots = req.data?.slots;
+  const familyTrips = req.data?.familyTrips;
+  if (typeof restaurantId !== "string" || !restaurantId || typeof requestId !== "string" || !requestId ||
+      ![7, 30, 90].includes(periodDays) || !Array.isArray(slots) ||
+      slots.length === 0 || slots.some((slot: unknown) => !["lunch", "dinner"].includes(String(slot))) ||
+      typeof familyTrips !== "boolean") {
+    throw new HttpsError("invalid-argument", "The featuring request is invalid");
+  }
+  const uid = req.auth.uid;
+  const user = await db().doc(`${Col.users}/${uid}`).get();
+  if (!user.exists || user.get("role") !== "restaurantOwner") {
+    throw new HttpsError("permission-denied", "Restaurant owner access is required");
+  }
+  const restaurantRef = db().doc(`${Col.restaurants}/${restaurantId}`);
+  const requestRef = restaurantRef.collection("featuringRequests").doc(requestId);
+  const now = Timestamp.now();
+  return db().runTransaction(async (tx) => {
+    const [restaurant, existingRequest] = await Promise.all([tx.get(restaurantRef), tx.get(requestRef)]);
+    if (!restaurant.exists || restaurant.get("ownerId") !== uid) {
+      throw new HttpsError("permission-denied", "You do not own this restaurant");
+    }
+    if (existingRequest.exists) {
+      const existing = existingRequest.data()!;
+      const samePayload = existing.ownerId === uid && existing.periodDays === periodDays &&
+        JSON.stringify([...(existing.slots as string[] ?? [])].sort()) === JSON.stringify([...slots].sort()) &&
+        existing.familyTrips === familyTrips;
+      if (!samePayload) throw new HttpsError("already-exists", "This request ID was already used");
+      return { requestId, status: existing.status };
+    }
+    if (familyTrips && restaurant.get("familyFriendly") !== true) {
+      throw new HttpsError("failed-precondition", "This restaurant is not marked family-friendly");
+    }
+    const pendingId = restaurant.get("pendingFeaturingRequestId") as string | undefined;
+    const activeId = restaurant.get("activeFeaturingRequestId") as string | undefined;
+    const activeUntil = restaurant.get("featuredUntil") as Timestamp | undefined;
+    if (pendingId) throw new HttpsError("failed-precondition", "A featuring request is already pending");
+    if (activeUntil && activeUntil.toMillis() > now.toMillis()) {
+      throw new HttpsError("failed-precondition", "This restaurant already has an active campaign");
+    }
+    if (activeId || activeUntil) {
+      const oldRequest = activeId
+        ? restaurantRef.collection("featuringRequests").doc(activeId)
+        : null;
+      const oldRequestSnap = oldRequest ? await tx.get(oldRequest) : null;
+      const placeId = restaurant.get("placeId") as string | undefined;
+      const placeRef = placeId ? db().doc(`${Col.places}/${placeId}`) : null;
+      const placeSnap = placeRef ? await tx.get(placeRef) : null;
+      if (oldRequest && oldRequestSnap?.exists) {
+        tx.update(oldRequest, { status: "expired", expiredAt: now });
+      }
+      if (placeRef && placeSnap?.exists) tx.update(placeRef, { featured: false });
+    }
+    tx.create(requestRef, {
+      ownerId: uid,
+      periodDays,
+      slots: [...new Set(slots as string[])],
+      familyTrips,
+      status: "pending",
+      createdAt: now,
+    });
+    tx.update(restaurantRef, {
+      pendingFeaturingRequestId: requestId,
+      ...(activeId || activeUntil ? {
+        activeFeaturingRequestId: FieldValue.delete(),
+        featuredUntil: FieldValue.delete(),
+        featuredSlots: FieldValue.delete(),
+        featuredForFamilyTrips: FieldValue.delete(),
+      } : {}),
+    });
+    return { requestId, status: "pending" };
+  });
+});
+
+export const onFeaturingRequestCreated = onDocumentCreated(
+  `${Col.restaurants}/{restaurantId}/featuringRequests/{requestId}`,
+  async (event) => {
+    const request = event.data?.data();
+    if (!request || request.status !== "pending") return;
+    const restaurantRef = db().doc(`${Col.restaurants}/${event.params.restaurantId}`);
+    const requestRef = event.data!.ref;
+    await db().runTransaction(async (tx) => {
+      const [currentRequest, restaurant] = await Promise.all([tx.get(requestRef), tx.get(restaurantRef)]);
+      if (!currentRequest.exists || !restaurant.exists || currentRequest.get("status") !== "pending") return;
+      if (restaurant.get("ownerId") !== currentRequest.get("ownerId") ||
+          restaurant.get("pendingFeaturingRequestId") !== event.params.requestId) {
+        tx.update(requestRef, { status: "rejected", rejectedAt: FieldValue.serverTimestamp() });
+        return;
+      }
+      const slots = currentRequest.get("slots") as string[];
+      const familyTrips = currentRequest.get("familyTrips") === true;
+      if (![7, 30, 90].includes(currentRequest.get("periodDays")) || !Array.isArray(slots) ||
+          slots.length === 0 || slots.some((slot) => !["lunch", "dinner"].includes(slot)) ||
+          (familyTrips && restaurant.get("familyFriendly") !== true)) {
+        tx.update(requestRef, { status: "rejected", rejectedAt: FieldValue.serverTimestamp() });
+        tx.update(restaurantRef, { pendingFeaturingRequestId: FieldValue.delete() });
+        return;
+      }
+      const placeId = restaurant.get("placeId") as string | undefined;
+      const placeRef = placeId ? db().doc(`${Col.places}/${placeId}`) : null;
+      const place = placeRef ? await tx.get(placeRef) : null;
+      const approvedAt = Timestamp.now();
+      const expiresAt = Timestamp.fromMillis(approvedAt.toMillis() + Number(currentRequest.get("periodDays")) * 86400000);
+      tx.update(requestRef, { status: "approved", approvedAt, expiresAt });
+      tx.update(restaurantRef, {
+        pendingFeaturingRequestId: FieldValue.delete(),
+        activeFeaturingRequestId: event.params.requestId,
+        featuredUntil: expiresAt,
+        featuredSlots: slots,
+        featuredForFamilyTrips: familyTrips,
+      });
+      if (placeRef && place?.exists) tx.update(placeRef, { featured: true });
+    });
+  },
+);
+
+export const expireFeaturingCampaigns = onSchedule("every 15 minutes", async () => {
+  const now = Timestamp.now();
+  const ended = await db().collection(Col.restaurants)
+    .where("featuredUntil", "<=", now)
+    .get();
+  for (const restaurantDoc of ended.docs) {
+    await db().runTransaction(async (tx) => {
+      const current = await tx.get(restaurantDoc.ref);
+      const requestId = current.get("activeFeaturingRequestId") as string | undefined;
+      const until = current.get("featuredUntil") as Timestamp | undefined;
+      if (!requestId || !until || until.toMillis() > now.toMillis()) return;
+      const requestRef = restaurantDoc.ref.collection("featuringRequests").doc(requestId);
+      const placeId = current.get("placeId") as string | undefined;
+      const placeRef = placeId ? db().doc(`${Col.places}/${placeId}`) : null;
+      const [request, place] = await Promise.all([
+        tx.get(requestRef),
+        placeRef ? tx.get(placeRef) : Promise.resolve(null),
+      ]);
+      if (request.exists && request.get("status") === "approved") {
+        tx.update(requestRef, { status: "expired", expiredAt: now });
+      }
+      tx.update(restaurantDoc.ref, {
+        activeFeaturingRequestId: FieldValue.delete(),
+        featuredUntil: FieldValue.delete(),
+        featuredSlots: FieldValue.delete(),
+        featuredForFamilyTrips: FieldValue.delete(),
+      });
+      if (placeRef && place?.exists) tx.update(placeRef, { featured: false });
+    });
+  }
+});
+
+export const recordRestaurantPageTap = onCall(async (req) => {
+  if (!req.auth) throw new HttpsError("unauthenticated", "Sign in first");
+  const restaurantId = req.data?.restaurantId;
+  if (typeof restaurantId !== "string" || !restaurantId) {
+    throw new HttpsError("invalid-argument", "A restaurant ID is required");
+  }
+  const uid = req.auth.uid;
+  const day = utcDay(new Date());
+  const restaurantRef = db().doc(`${Col.restaurants}/${restaurantId}`);
+  const marker = db().doc(`${Col.restaurantPageTapMarkers}/${restaurantId}_${uid}_${day}`);
+  return db().runTransaction(async (tx) => {
+    const [restaurant, counted] = await Promise.all([tx.get(restaurantRef), tx.get(marker)]);
+    if (!restaurant.exists) throw new HttpsError("not-found", "Restaurant not found");
+    if (restaurant.get("ownerId") === uid || counted.exists) return { recorded: false };
+    const tomorrow = new Date(`${day}T00:00:00.000Z`);
+    tomorrow.setUTCDate(tomorrow.getUTCDate() + 1);
+    tx.create(marker, {
+      restaurantId,
+      viewerId: uid,
+      day,
+      expiresAt: Timestamp.fromDate(tomorrow),
+      createdAt: FieldValue.serverTimestamp(),
+    });
+    tx.update(restaurantRef, { pageTaps: Number(restaurant.get("pageTaps") ?? 0) + 1 });
+    return { recorded: true };
+  });
+});
+
+export const resetRestaurantPlanCounts = onSchedule("5 0 * * 1", async () => {
+  const week = isoWeek(new Date());
+  const restaurants = await db().collection(Col.restaurants).get();
+  for (const restaurant of restaurants.docs) {
+    await db().runTransaction(async (tx) => {
+      const current = await tx.get(restaurant.ref);
+      if (current.get("plansThisWeekWeek") === week) return;
+      tx.update(restaurant.ref, { plansThisWeek: 0, plansThisWeekWeek: week });
+    });
+  }
+  const staleMarkers = await db().collection(Col.restaurantPlanMarkers).where("week", "!=", week).get();
+  for (let i = 0; i < staleMarkers.docs.length; i += 400) {
+    const batch = db().batch();
+    staleMarkers.docs.slice(i, i + 400).forEach((marker) => batch.delete(marker.ref));
+    await batch.commit();
+  }
 });
 export { checkIn, submitTripFeedback } from "./visits";
 

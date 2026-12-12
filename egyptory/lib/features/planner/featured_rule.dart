@@ -65,10 +65,18 @@ Future<FeaturedOutcome> applyFeaturedRule({
   int startMinute = defaultStartMinute,
   LatLng? startPoint,
   Map<String, List<MealSlot>> featuredSlots = const {},
+  Set<String>? familyTripEligiblePlaceIds,
 }) async {
-  if (noFeatured || isPremium || route.stops.isEmpty) return FeaturedOutcome(route);
+  if (noFeatured || isPremium || route.stops.isEmpty) {
+    return FeaturedOutcome(route);
+  }
   try {
-    final best = _best(route, featuredRestaurants, mergedTastes);
+    final best = _best(
+      route,
+      featuredRestaurants,
+      mergedTastes,
+      familyTripEligiblePlaceIds: familyTripEligiblePlaceIds,
+    );
     if (best == null) return FeaturedOutcome(route);
 
     final allowed = _allowedSlots(featuredSlots[best.id]);
@@ -76,23 +84,31 @@ Future<FeaturedOutcome> applyFeaturedRule({
 
     final cap = paceStopCap[pace] ?? paceStopCap[Pace.medium]!;
     Future<OptimizedRoute> run(List<Place> places) => optimizer.optimize(
-          places: places,
-          day: day,
-          startMinute: startMinute,
-          pace: pace,
-          startPoint: startPoint,
-          maxStops: cap + 1,
-        );
+      places: places,
+      day: day,
+      startMinute: startMinute,
+      pace: pace,
+      startPoint: startPoint,
+      maxStops: cap + 1,
+    );
 
     /// The trial's stop for [best] if the trial obeys every rule, else null.
     ScheduledStop? accepted(OptimizedRoute trial, {MealSlot? mustLandIn}) {
       final stop = trial.stops.where((s) => s.place.id == best.id).firstOrNull;
       if (stop == null) return null;
-      if (trial.droppedPlaceIds.toSet().difference(route.droppedPlaceIds.toSet()).isNotEmpty) return null;
+      if (trial.droppedPlaceIds
+          .toSet()
+          .difference(route.droppedPlaceIds.toSet())
+          .isNotEmpty) {
+        return null;
+      }
       if (trial.stops.length > cap + 1) return null;
       if (trial.stops.any((s) => s.leaveMin > dayEndMinute)) return null;
       final slot = _slotOf(stop);
-      if (!allowed.contains(slot) || (mustLandIn != null && slot != mustLandIn)) return null;
+      if (!allowed.contains(slot) ||
+          (mustLandIn != null && slot != mustLandIn)) {
+        return null;
+      }
       return stop;
     }
 
@@ -101,7 +117,10 @@ Future<FeaturedOutcome> applyFeaturedRule({
     if (accepted(plain) != null) {
       return FeaturedOutcome(
         OptimizedRoute(
-          stops: [for (final s in plain.stops) s.place.id == best.id ? _labelled(s) : s],
+          stops: [
+            for (final s in plain.stops)
+              s.place.id == best.id ? _labelled(s) : s,
+          ],
           droppedPlaceIds: plain.droppedPlaceIds,
           notes: plain.notes,
         ),
@@ -113,10 +132,16 @@ Future<FeaturedOutcome> applyFeaturedRule({
     final priority = {for (var i = 0; i < picked.length; i++) picked[i].id: i};
     for (final slot in const [MealSlot.lunch, MealSlot.dinner]) {
       if (!allowed.contains(slot)) continue;
-      final regulars = [
-        for (final s in route.stops)
-          if (s.place.type == PlaceType.restaurant && !s.place.featured && _slotOf(s) == slot) s.place,
-      ]..sort((a, b) => (priority[b.id] ?? -1).compareTo(priority[a.id] ?? -1)); // lowest priority first
+      final regulars =
+          [
+            for (final s in route.stops)
+              if (s.place.type == PlaceType.restaurant &&
+                  !s.place.featured &&
+                  _slotOf(s) == slot)
+                s.place,
+          ]..sort(
+            (a, b) => (priority[b.id] ?? -1).compareTo(priority[a.id] ?? -1),
+          ); // lowest priority first
       if (regulars.isEmpty) continue;
 
       final out = regulars.first;
@@ -124,13 +149,26 @@ Future<FeaturedOutcome> applyFeaturedRule({
       if (accepted(trial, mustLandIn: slot) == null) continue;
 
       // The replaced restaurant is reported with the other drops, in picker order.
-      final entries = [
-        for (var i = 0; i < trial.droppedPlaceIds.length; i++) (id: trial.droppedPlaceIds[i], note: trial.notes[i]),
-        (id: out.id, note: '${out.nameEn} was replaced by the featured ${best.nameEn}.'),
-      ]..sort((a, b) => (priority[a.id] ?? 1 << 20).compareTo(priority[b.id] ?? 1 << 20));
+      final entries =
+          [
+            for (var i = 0; i < trial.droppedPlaceIds.length; i++)
+              (id: trial.droppedPlaceIds[i], note: trial.notes[i]),
+            (
+              id: out.id,
+              note:
+                  '${out.nameEn} was replaced by the featured ${best.nameEn}.',
+            ),
+          ]..sort(
+            (a, b) => (priority[a.id] ?? 1 << 20).compareTo(
+              priority[b.id] ?? 1 << 20,
+            ),
+          );
       return FeaturedOutcome(
         OptimizedRoute(
-          stops: [for (final s in trial.stops) s.place.id == best.id ? _labelled(s) : s],
+          stops: [
+            for (final s in trial.stops)
+              s.place.id == best.id ? _labelled(s) : s,
+          ],
           droppedPlaceIds: [for (final e in entries) e.id],
           notes: [for (final e in entries) e.note],
         ),
@@ -145,7 +183,8 @@ Future<FeaturedOutcome> applyFeaturedRule({
 }
 
 /// Which meal a restaurant stop is: lunch up to 16:30, dinner after.
-MealSlot _slotOf(ScheduledStop s) => s.startMin <= mealSplitMinute ? MealSlot.lunch : MealSlot.dinner;
+MealSlot _slotOf(ScheduledStop s) =>
+    s.startMin <= mealSplitMinute ? MealSlot.lunch : MealSlot.dinner;
 
 /// Lunch and dinner are the slots the optimizer can place a restaurant in.
 Set<MealSlot> _allowedSlots(List<MealSlot>? slots) {
@@ -154,23 +193,38 @@ Set<MealSlot> _allowedSlots(List<MealSlot>? slots) {
   return slots.toSet().intersection(both);
 }
 
-Place? _best(OptimizedRoute route, List<Place> restaurants, List<String> mergedTastes) {
+Place? _best(
+  OptimizedRoute route,
+  List<Place> restaurants,
+  List<String> mergedTastes, {
+  Set<String>? familyTripEligiblePlaceIds,
+}) {
   final onRoute = {for (final s in route.stops) s.place.id};
   final pool = [
     for (final p in restaurants)
-      if (p.type == PlaceType.restaurant && p.featured && !onRoute.contains(p.id)) p,
+      if (p.type == PlaceType.restaurant &&
+          p.featured &&
+          !onRoute.contains(p.id) &&
+          (familyTripEligiblePlaceIds == null ||
+              familyTripEligiblePlaceIds.contains(p.id)))
+        p,
   ];
   final scored = [
     for (final p in pool) (place: p, taste: matchingTags(p, mergedTastes)),
   ];
-  final eligible = featuredNeedsTasteMatch && mergedTastes.isNotEmpty ? scored.where((e) => e.taste > 0).toList() : scored;
+  final eligible = featuredNeedsTasteMatch && mergedTastes.isNotEmpty
+      ? scored.where((e) => e.taste > 0).toList()
+      : scored;
   if (eligible.isEmpty) return null;
 
   final mid = _midpoint(route);
   eligible.sort((a, b) {
     final byTaste = b.taste.compareTo(a.taste);
     if (byTaste != 0) return byTaste;
-    final byDistance = Geo.meters(mid, latLngFromGeo(a.place.location)).compareTo(Geo.meters(mid, latLngFromGeo(b.place.location)));
+    final byDistance = Geo.meters(
+      mid,
+      latLngFromGeo(a.place.location),
+    ).compareTo(Geo.meters(mid, latLngFromGeo(b.place.location)));
     if (byDistance != 0) return byDistance;
     return a.place.id.compareTo(b.place.id);
   });
@@ -189,11 +243,11 @@ LatLng _midpoint(OptimizedRoute route) {
 }
 
 ScheduledStop _labelled(ScheduledStop s) => ScheduledStop(
-      place: s.place,
-      arriveMin: s.arriveMin,
-      startMin: s.startMin,
-      leaveMin: s.leaveMin,
-      travelMinFromPrev: s.travelMinFromPrev,
-      taxi: s.taxi,
-      note: s.note == null ? featuredNote : '$featuredNote · ${s.note}',
-    );
+  place: s.place,
+  arriveMin: s.arriveMin,
+  startMin: s.startMin,
+  leaveMin: s.leaveMin,
+  travelMinFromPrev: s.travelMinFromPrev,
+  taxi: s.taxi,
+  note: s.note == null ? featuredNote : '$featuredNote · ${s.note}',
+);

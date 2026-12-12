@@ -114,6 +114,45 @@ class AppLocalizationsAr extends AppLocalizations {
       'انتهت جلستك. سجّل الدخول مرة أخرى لإكمال إعداد ملفك الشخصي.';
 
   @override
+  String get auth_forgotPassword => 'هل نسيت كلمة المرور؟';
+
+  @override
+  String get auth_resetEmailRequired => 'أدخل بريدك الإلكتروني أولاً.';
+
+  @override
+  String get auth_resetSent =>
+      'إذا كان هناك حساب بهذا البريد، فسيصلك رابط إعادة تعيين كلمة المرور.';
+
+  @override
+  String get auth_errInvalidCredentials =>
+      'البريد الإلكتروني وكلمة المرور غير متطابقين.';
+
+  @override
+  String get auth_errInvalidEmail => 'أدخل عنوان بريد إلكتروني صالحًا.';
+
+  @override
+  String get auth_errEmailInUse =>
+      'يوجد حساب بهذا البريد بالفعل. جرّب تسجيل الدخول.';
+
+  @override
+  String get auth_errWeakPassword => 'اختر كلمة مرور أقوى وحاول مرة أخرى.';
+
+  @override
+  String get auth_errUserDisabled =>
+      'هذا الحساب معطّل. تواصل مع الدعم للمساعدة.';
+
+  @override
+  String get auth_errTooManyRequests =>
+      'محاولات كثيرة جدًا. انتظر قليلاً ثم حاول مرة أخرى.';
+
+  @override
+  String get auth_errNetwork =>
+      'تعذّر الاتصال بخدمة تسجيل الدخول. تحقّق من اتصالك وحاول مرة أخرى.';
+
+  @override
+  String get auth_errGeneric => 'تعذّر إكمال الطلب. حاول مرة أخرى.';
+
+  @override
   String get auth_signUp => 'إنشاء حساب';
 
   @override
@@ -228,6 +267,80 @@ class AppLocalizationsAr extends AppLocalizations {
   String get profile_clear => 'Clear selection';
 
   @override
+  String get profile_publicTitle => 'ملف المسافر';
+
+  @override
+  String get profile_notFound => 'هذا الملف الشخصي غير متاح.';
+
+  @override
+  String get profile_plansJoined => 'رحلات انضم إليها';
+
+  @override
+  String get profile_tripMateRating => 'تقييم رفاق الرحلة';
+
+  @override
+  String get profile_citiesExplored => 'مدن استكشفها';
+
+  @override
+  String get profile_recentReviews => 'من رفاق الرحلة';
+
+  @override
+  String get profile_noReviews => 'لا توجد تقييمات من رفاق الرحلة بعد.';
+
+  @override
+  String get profile_blockUser => 'حظر';
+
+  @override
+  String get profile_unblockUser => 'إلغاء الحظر';
+
+  @override
+  String get profile_blockConfirm =>
+      'حظر هذا المسافر؟ لن يتمكن من طلب الانضمام إلى رحلاتك العامة.';
+
+  @override
+  String get profile_unblockConfirm => 'إلغاء حظر هذا المسافر؟';
+
+  @override
+  String get profile_blockedUsers => 'المسافرون المحظورون';
+
+  @override
+  String get profile_noBlockedUsers => 'لم تحظر أي شخص.';
+
+  @override
+  String get profile_blocked => 'تم حظر المسافر.';
+
+  @override
+  String get profile_unblocked => 'تم إلغاء حظر المسافر.';
+
+  @override
+  String get profile_safetyActions => 'Profile safety actions';
+
+  @override
+  String get profile_premiumTitle => 'Premium demo access';
+
+  @override
+  String get profile_premiumHelp =>
+      'Hide featured places from your generated plans.';
+
+  @override
+  String get safety_report => 'إبلاغ';
+
+  @override
+  String get safety_reportReason => 'لماذا تبلّغ عن هذا؟';
+
+  @override
+  String get safety_reasonInappropriate => 'محتوى غير لائق';
+
+  @override
+  String get safety_reasonPrivacy => 'يظهرني دون موافقتي';
+
+  @override
+  String get safety_reasonSpam => 'مزعج أو غير ذي صلة';
+
+  @override
+  String get safety_reported => 'شكرًا لك، سنراجع البلاغ.';
+
+  @override
   String get settings_title => 'الإعدادات';
 
   @override
@@ -238,6 +351,173 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get settings_english => 'English';
+
+  @override
+  String get owner_listingCreate => 'Add restaurant';
+
+  @override
+  String get owner_listingSelect => 'Restaurant';
+
+  @override
+  String get owner_listingCity => 'City';
+
+  @override
+  String get owner_listingNameRequired => 'Enter a restaurant name.';
+
+  @override
+  String get owner_listingIdentity => 'Identity';
+
+  @override
+  String get owner_listingNameEn => 'English display name';
+
+  @override
+  String get owner_listingNameAr => 'Arabic place name';
+
+  @override
+  String get owner_listingCuisine => 'Cuisine';
+
+  @override
+  String get owner_listingPhone => 'Phone';
+
+  @override
+  String get owner_listingLocation => 'Location';
+
+  @override
+  String get owner_listingChooseLocation => 'Choose location on map';
+
+  @override
+  String get owner_listingDragPin =>
+      'Drag pin to choose the restaurant location';
+
+  @override
+  String get owner_listingConfirmLocation => 'Use this location';
+
+  @override
+  String get owner_listingHours => 'Opening hours';
+
+  @override
+  String get owner_listingClosed => 'Closed';
+
+  @override
+  String get owner_listingOpen => 'Open';
+
+  @override
+  String get owner_listingClose => 'Close';
+
+  @override
+  String get owner_listingPlannerDetails => 'Planner details';
+
+  @override
+  String get owner_listingVisitDuration => 'Visit duration (minutes)';
+
+  @override
+  String get owner_listingOutdoor => 'Outdoor seating';
+
+  @override
+  String get owner_listingFamilyFriendly => 'Family-friendly';
+
+  @override
+  String get owner_listingTags => 'Cuisine and experience tags';
+
+  @override
+  String get owner_listingDescriptionEn => 'Description (English)';
+
+  @override
+  String get owner_listingDescriptionAr => 'Description (Arabic content)';
+
+  @override
+  String get owner_listingLocationRequired => 'Choose a location on the map.';
+
+  @override
+  String get owner_listingHoursRequired =>
+      'Add at least one valid opening window.';
+
+  @override
+  String get owner_listingSaved => 'Restaurant listing saved.';
+
+  @override
+  String get owner_listingLoadError =>
+      'Couldn\'t load your restaurant listings.';
+
+  @override
+  String get owner_listingNoRestaurants =>
+      'Add a restaurant to create its planner listing.';
+
+  @override
+  String get owner_reviewsEmpty => 'No visible restaurant reviews yet.';
+
+  @override
+  String get owner_reviewsTitle => 'Guest reviews';
+
+  @override
+  String get owner_featuredTitle => 'Get featured';
+
+  @override
+  String get owner_featuredPlans => 'Plans this week';
+
+  @override
+  String get owner_featuredPageTaps => 'Page taps';
+
+  @override
+  String get owner_featuredRating => 'Guest rating';
+
+  @override
+  String get owner_featuredPeriod => 'Campaign length';
+
+  @override
+  String get owner_featuredWeek => '1 week';
+
+  @override
+  String get owner_featuredMonth => '1 month';
+
+  @override
+  String get owner_featuredThreeMonths => '3 months';
+
+  @override
+  String get owner_featuredSlots => 'Meal times';
+
+  @override
+  String get owner_featuredLunch => 'Lunch';
+
+  @override
+  String get owner_featuredDinner => 'Dinner';
+
+  @override
+  String get owner_featuredFamilyTrips => 'Family trips';
+
+  @override
+  String get owner_featuredActive => 'Campaign active';
+
+  @override
+  String get owner_featuredPending => 'Request pending';
+
+  @override
+  String get owner_featuredExpired => 'Campaign expired';
+
+  @override
+  String get owner_featuredRequest => 'Request featuring';
+
+  @override
+  String get owner_featuredNoRestaurant =>
+      'Create a restaurant listing before requesting featuring.';
+
+  @override
+  String get owner_featuredCallout =>
+      'Featured restaurants are considered when they fit the trip route, opening hours, tastes, and campaign audience. Premium plans exclude featured places.';
+
+  @override
+  String get owner_featuredRequestSent =>
+      'Featuring request sent for approval.';
+
+  @override
+  String get owner_featuredRequestFailed =>
+      'The featuring request couldn\'t be sent.';
+
+  @override
+  String get owner_featuredSelectSlot => 'Choose lunch or dinner.';
+
+  @override
+  String get trips_familyTrip => 'Family trip';
 
   @override
   String get trips_title => 'رحلاتك';
@@ -597,6 +877,39 @@ class AppLocalizationsAr extends AppLocalizations {
       'يمسح أصدقاؤك رمز QR أو يكتبون الرمز في الرحلات ← الانضمام برمز.';
 
   @override
+  String get trips_lockTitle => 'قفل الخطة؟';
+
+  @override
+  String get trips_lock => 'اقفل';
+
+  @override
+  String get trips_completeTitle => 'تعليم الرحلة كمنتهية؟';
+
+  @override
+  String get trips_completeConfirm =>
+      'يمكن للأعضاء بعدها تقييم الأماكن ورفاق الرحلة. لا يمكن تعديل الخطة بعد ذلك.';
+
+  @override
+  String get trips_complete => 'تعليم كمنتهية';
+
+  @override
+  String get trips_leaveTitle => 'مغادرة هذه الرحلة؟';
+
+  @override
+  String get trips_removeTitle => 'إزالة هذه المحطة؟';
+
+  @override
+  String trips_removeConfirm(String place) {
+    return 'ستتم إزالة $place من الخطة للجميع.';
+  }
+
+  @override
+  String get trips_remove => 'إزالة';
+
+  @override
+  String get trips_chooseCityFirst => 'اختر مدينة أولاً';
+
+  @override
   String get trips_public => 'خطة عامة';
 
   @override
@@ -948,6 +1261,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get album_whoCanSeeShort => 'من يراها؟';
 
   @override
+  String get album_deleteTitle => 'حذف هذه الصورة؟';
+
+  @override
   String get album_title => 'صور مصرية';
 
   @override
@@ -1015,7 +1331,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get album_delete => 'حذف الصورة';
 
   @override
-  String get album_deleteConfirm => 'حذف هذه الصورة للجميع؟';
+  String get album_deleteConfirm => 'ستُحذف لكل من في الرحلة.';
 
   @override
   String get album_report => 'الإبلاغ عن الصورة';

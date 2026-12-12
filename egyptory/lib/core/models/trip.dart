@@ -12,21 +12,24 @@ class JoinLimits {
 
   const JoinLimits({this.gender, this.minAge, this.maxAge, this.maxMembers});
 
-  bool get isEmpty => gender == null && minAge == null && maxAge == null && maxMembers == null;
+  bool get isEmpty =>
+      gender == null && minAge == null && maxAge == null && maxMembers == null;
 
   factory JoinLimits.fromMap(Map<String, dynamic> m) => JoinLimits(
-        gender: m['gender'] == null ? null : enumFrom(Gender.values, m['gender'], Gender.unspecified),
-        minAge: m['minAge'] as int?,
-        maxAge: m['maxAge'] as int?,
-        maxMembers: m['maxMembers'] as int?,
-      );
+    gender: m['gender'] == null
+        ? null
+        : enumFrom(Gender.values, m['gender'], Gender.unspecified),
+    minAge: m['minAge'] as int?,
+    maxAge: m['maxAge'] as int?,
+    maxMembers: m['maxMembers'] as int?,
+  );
 
   Map<String, dynamic> toMap() => {
-        'gender': gender?.name,
-        'minAge': minAge,
-        'maxAge': maxAge,
-        'maxMembers': maxMembers,
-      };
+    'gender': gender?.name,
+    'minAge': minAge,
+    'maxAge': maxAge,
+    'maxMembers': maxMembers,
+  };
 }
 
 class MeetingPoint {
@@ -35,16 +38,26 @@ class MeetingPoint {
   final String setBy;
   final String? placeId;
 
-  const MeetingPoint({required this.location, required this.label, required this.setBy, this.placeId});
+  const MeetingPoint({
+    required this.location,
+    required this.label,
+    required this.setBy,
+    this.placeId,
+  });
 
   factory MeetingPoint.fromMap(Map<String, dynamic> m) => MeetingPoint(
-        location: geoFrom(m['location']) ?? const GeoPoint(0, 0),
-        label: m['label'] as String? ?? '',
-        setBy: m['setBy'] as String? ?? '',
-        placeId: m['placeId'] as String?,
-      );
+    location: geoFrom(m['location']) ?? const GeoPoint(0, 0),
+    label: m['label'] as String? ?? '',
+    setBy: m['setBy'] as String? ?? '',
+    placeId: m['placeId'] as String?,
+  );
 
-  Map<String, dynamic> toMap() => {'location': location, 'label': label, 'setBy': setBy, 'placeId': placeId};
+  Map<String, dynamic> toMap() => {
+    'location': location,
+    'label': label,
+    'setBy': setBy,
+    'placeId': placeId,
+  };
 }
 
 /// `trips/{tripId}`: one city, one or more days.
@@ -73,6 +86,7 @@ class Trip {
   final List<String> tasteConflicts;
   final Pace pace;
   final bool noFeatured; // premium: "no featured places"
+  final bool isFamilyTrip;
   final List<String> languages; // for matching (shared language rule)
   final MeetingPoint? meetingPoint;
   final DateTime? createdAt;
@@ -94,6 +108,7 @@ class Trip {
     this.tasteConflicts = const [],
     this.pace = Pace.medium,
     this.noFeatured = false,
+    this.isFamilyTrip = false,
     this.languages = const [],
     this.meetingPoint,
     this.createdAt,
@@ -108,48 +123,58 @@ class Trip {
       Trip.fromMap(doc.id, doc.data() ?? const {});
 
   factory Trip.fromMap(String id, Map<String, dynamic> m) => Trip(
-        id: id,
-        cityId: m['cityId'] as String? ?? '',
-        title: m['title'] as String? ?? '',
-        startDate: dateFrom(m['startDate']) ?? DateTime.now(),
-        dayCount: toInt(m['dayCount'], 1),
-        organizerId: m['organizerId'] as String? ?? '',
-        memberIds: stringList(m['memberIds']),
-        status: enumFrom(TripStatus.values, m['status'], TripStatus.planning),
-        visibility: enumFrom(TripVisibility.values, m['visibility'], TripVisibility.private),
-        joinLimits: JoinLimits.fromMap(mapFrom(m['joinLimits'])),
-        inviteCode: m['inviteCode'] as String?,
-        accessCodes: mapFrom(m['accessCodes']).map((k, v) => MapEntry(k, '$v')),
-        mergedTastes: stringList(m['mergedTastes']),
-        tasteConflicts: stringList(m['tasteConflicts']),
-        pace: enumFrom(Pace.values, m['pace'], Pace.medium),
-        noFeatured: m['noFeatured'] == true,
-        languages: stringList(m['languages']),
-        meetingPoint: m['meetingPoint'] == null ? null : MeetingPoint.fromMap(mapFrom(m['meetingPoint'])),
-        createdAt: dateFrom(m['createdAt']),
-      );
+    id: id,
+    cityId: m['cityId'] as String? ?? '',
+    title: m['title'] as String? ?? '',
+    startDate: dateFrom(m['startDate']) ?? DateTime.now(),
+    dayCount: toInt(m['dayCount'], 1),
+    organizerId: m['organizerId'] as String? ?? '',
+    memberIds: stringList(m['memberIds']),
+    status: enumFrom(TripStatus.values, m['status'], TripStatus.planning),
+    visibility: enumFrom(
+      TripVisibility.values,
+      m['visibility'],
+      TripVisibility.private,
+    ),
+    joinLimits: JoinLimits.fromMap(mapFrom(m['joinLimits'])),
+    inviteCode: m['inviteCode'] as String?,
+    accessCodes: mapFrom(m['accessCodes']).map((k, v) => MapEntry(k, '$v')),
+    mergedTastes: stringList(m['mergedTastes']),
+    tasteConflicts: stringList(m['tasteConflicts']),
+    pace: enumFrom(Pace.values, m['pace'], Pace.medium),
+    noFeatured: m['noFeatured'] == true,
+    isFamilyTrip: m['isFamilyTrip'] == true,
+    languages: stringList(m['languages']),
+    meetingPoint: m['meetingPoint'] == null
+        ? null
+        : MeetingPoint.fromMap(mapFrom(m['meetingPoint'])),
+    createdAt: dateFrom(m['createdAt']),
+  );
 
   Map<String, dynamic> toMap() => {
-        'cityId': cityId,
-        'title': title,
-        'startDate': tsFrom(startDate),
-        'endDate': tsFrom(endDate), // stored for range queries (matching)
-        'dayCount': dayCount,
-        'organizerId': organizerId,
-        'memberIds': memberIds,
-        'status': status.name,
-        'visibility': visibility.name,
-        'joinLimits': joinLimits.toMap(),
-        'inviteCode': inviteCode,
-        'accessCodes': accessCodes,
-        'mergedTastes': mergedTastes,
-        'tasteConflicts': tasteConflicts,
-        'pace': pace.name,
-        'noFeatured': noFeatured,
-        'languages': languages,
-        'meetingPoint': meetingPoint?.toMap(),
-        'createdAt': createdAt == null ? FieldValue.serverTimestamp() : tsFrom(createdAt),
-      };
+    'cityId': cityId,
+    'title': title,
+    'startDate': tsFrom(startDate),
+    'endDate': tsFrom(endDate), // stored for range queries (matching)
+    'dayCount': dayCount,
+    'organizerId': organizerId,
+    'memberIds': memberIds,
+    'status': status.name,
+    'visibility': visibility.name,
+    'joinLimits': joinLimits.toMap(),
+    'inviteCode': inviteCode,
+    'accessCodes': accessCodes,
+    'mergedTastes': mergedTastes,
+    'tasteConflicts': tasteConflicts,
+    'pace': pace.name,
+    'noFeatured': noFeatured,
+    'isFamilyTrip': isFamilyTrip,
+    'languages': languages,
+    'meetingPoint': meetingPoint?.toMap(),
+    'createdAt': createdAt == null
+        ? FieldValue.serverTimestamp()
+        : tsFrom(createdAt),
+  };
 
   Trip copyWith({
     String? title,
@@ -164,28 +189,29 @@ class Trip {
     List<String>? tasteConflicts,
     Pace? pace,
     bool? noFeatured,
+    bool? isFamilyTrip,
     List<String>? languages,
     MeetingPoint? meetingPoint,
-  }) =>
-      Trip(
-        id: id,
-        cityId: cityId,
-        organizerId: organizerId,
-        createdAt: createdAt,
-        title: title ?? this.title,
-        startDate: startDate ?? this.startDate,
-        dayCount: dayCount ?? this.dayCount,
-        memberIds: memberIds ?? this.memberIds,
-        status: status ?? this.status,
-        visibility: visibility ?? this.visibility,
-        joinLimits: joinLimits ?? this.joinLimits,
-        inviteCode: inviteCode ?? this.inviteCode,
-        accessCodes: accessCodes,
-        mergedTastes: mergedTastes ?? this.mergedTastes,
-        tasteConflicts: tasteConflicts ?? this.tasteConflicts,
-        pace: pace ?? this.pace,
-        noFeatured: noFeatured ?? this.noFeatured,
-        languages: languages ?? this.languages,
-        meetingPoint: meetingPoint ?? this.meetingPoint,
-      );
+  }) => Trip(
+    id: id,
+    cityId: cityId,
+    organizerId: organizerId,
+    createdAt: createdAt,
+    title: title ?? this.title,
+    startDate: startDate ?? this.startDate,
+    dayCount: dayCount ?? this.dayCount,
+    memberIds: memberIds ?? this.memberIds,
+    status: status ?? this.status,
+    visibility: visibility ?? this.visibility,
+    joinLimits: joinLimits ?? this.joinLimits,
+    inviteCode: inviteCode ?? this.inviteCode,
+    accessCodes: accessCodes,
+    mergedTastes: mergedTastes ?? this.mergedTastes,
+    tasteConflicts: tasteConflicts ?? this.tasteConflicts,
+    pace: pace ?? this.pace,
+    noFeatured: noFeatured ?? this.noFeatured,
+    isFamilyTrip: isFamilyTrip ?? this.isFamilyTrip,
+    languages: languages ?? this.languages,
+    meetingPoint: meetingPoint ?? this.meetingPoint,
+  );
 }

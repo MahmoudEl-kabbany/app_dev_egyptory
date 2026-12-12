@@ -19,6 +19,7 @@ import 'package:egyptory/features/reviews/data/review_repository.dart';
 import 'package:egyptory/features/reviews/screens/trip_feedback_screen.dart';
 import 'package:egyptory/features/reviews/widgets/place_reviews_tab.dart';
 import 'package:egyptory/features/reviews/widgets/place_tips_tab.dart';
+import 'package:egyptory/features/safety/data/safety_repository.dart';
 import 'package:egyptory/features/trips/data/trip_repository.dart';
 import 'package:egyptory/l10n/app_localizations.dart';
 import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';
@@ -61,7 +62,9 @@ class RetryingReviews extends ReviewRepository {
     String text = '',
     String? stopId,
   }) async {
-    if (type == ReviewTargetType.place && failPlace) throw StateError('Connection lost');
+    if (type == ReviewTargetType.place && failPlace) {
+      throw StateError('Connection lost');
+    }
     final id = type.name + targetId;
     if (!(await db.reviews.doc(id).get()).exists) {
       writes++;
@@ -146,6 +149,7 @@ void main() {
           Provider<LocalCache>.value(value: MemoryLocalCache()),
           Provider.value(value: PlacesRepository(db)),
           Provider.value(value: repository ?? ReviewRepository(db)),
+          Provider.value(value: SafetyRepository(db)),
           Provider.value(value: ProfileRepository(db)),
           Provider.value(value: TripRepository(db)),
           Provider<ReviewSummaryService>.value(value: summary),
@@ -274,6 +278,46 @@ void main() {
     expect(find.text('Tip false'), findsOneWidget);
     expect(find.text('Hidden'), findsNothing);
     expect(tester.takeException(), isNull);
+  });
+  testWidgets('visible place reviews and local tips can be reported', (tester) async {
+    await db.reviews
+        .doc('review-public')
+        .set(
+          const Review(
+            id: 'review-public',
+            targetType: ReviewTargetType.place,
+            targetId: 'p',
+            authorId: 'traveler-b',
+            authorName: 'Bob',
+            rating: 4,
+            text: 'A helpful review.',
+          ),
+        );
+    await pump(tester, const PlaceReviewsTab(placeId: 'p'));
+    await tester.tap(find.byTooltip('Report'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Spam or unrelated'));
+    await tester.pumpAndSettle();
+    expect((await db.reports.doc('a_review-public').get()).data()!.targetType, ReportTargetType.review);
+
+    await db.tips
+        .doc('tip-public')
+        .set(
+          const Tip(
+            id: 'tip-public',
+            placeId: 'p',
+            cityId: 'luxor',
+            authorId: 'traveler-b',
+            authorName: 'Bob',
+            text: 'A helpful tip.',
+          ),
+        );
+    await pump(tester, const PlaceTipsTab(placeId: 'p'));
+    await tester.tap(find.byTooltip('Report'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Inappropriate'));
+    await tester.pumpAndSettle();
+    expect((await db.reports.doc('a_tip-public').get()).data()!.targetType, ReportTargetType.tip);
   });
   testWidgets('feedback retries only pending rows after a partial submission', (tester) async {
     final repository = RetryingReviews(db);

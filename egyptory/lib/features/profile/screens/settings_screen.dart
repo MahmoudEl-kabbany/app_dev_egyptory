@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
@@ -6,9 +5,9 @@ import 'package:provider/provider.dart';
 import '../../../core/router/routes.dart';
 import '../../../core/state/session_state.dart';
 import '../../../core/widgets/widgets.dart';
+import '../data/profile_repository.dart';
 
 /// OWNER: Mahmoud Magdy. The UI is English only, so there is no language option.
-/// TODO(magdy): premium toggle, notification preferences.
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
 
@@ -20,13 +19,36 @@ class SettingsScreen extends StatelessWidget {
       body: ListView(
         children: [
           const Divider(),
-          if (kDebugMode)
-            ListTile(
-              leading: const Icon(Icons.bug_report_outlined),
-              title: const Text('Developer tools'),
-              subtitle: const Text('Location simulator, route index'),
-              onTap: () => context.push(AppRoutes.dev),
+          Consumer<SessionState>(
+            builder: (context, session, _) => SwitchListTile(
+              secondary: const Icon(Icons.workspace_premium_outlined),
+              title: Text(l10n.profile_premiumTitle),
+              subtitle: Text(l10n.profile_premiumHelp),
+              value: session.isPremium,
+              onChanged: session.uid == null
+                  ? null
+                  : (value) async {
+                      try {
+                        await context.read<ProfileRepository>().setPremium(
+                          session.uid!,
+                          value,
+                        );
+                      } catch (error) {
+                        if (context.mounted) {
+                          showErrorSnackBar(
+                            ScaffoldMessenger.of(context),
+                            error,
+                          );
+                        }
+                      }
+                    },
             ),
+          ),
+          ListTile(
+            leading: const Icon(Icons.block_outlined),
+            title: Text(l10n.profile_blockedUsers),
+            onTap: () => context.push(AppRoutes.profileBlocked),
+          ),
           ListTile(
             leading: const Icon(Icons.logout),
             title: Text(l10n.auth_signOut),

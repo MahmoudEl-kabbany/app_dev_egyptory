@@ -14,12 +14,19 @@ class ProfileRepository {
 
   final Db _db;
 
-  Stream<AppUser?> watchUser(String uid) => _db.user(uid).snapshots().map((s) => s.data());
+  Stream<AppUser?> watchUser(String uid) =>
+      _db.user(uid).snapshots().map((s) => s.data());
 
   Stream<PublicProfile?> watchPublicProfile(String uid) =>
       _db.publicProfile(uid).snapshots().map((s) => s.data());
 
-  Future<PublicProfile?> getPublicProfile(String uid) async => (await _db.publicProfile(uid).get()).data();
+  Future<PublicProfile?> getPublicProfile(String uid) async =>
+      (await _db.publicProfile(uid).get()).data();
+
+  /// Change only this account's premium demo entitlement. Firestore rules
+  /// restrict the write to the authenticated user document.
+  Future<void> setPremium(String uid, bool value) =>
+      _db.user(uid).update({'isPremium': value});
 
   /// Merge edits against the latest private document before projecting it.
   /// A stale editor must never republish a field another device just hid.
@@ -66,7 +73,9 @@ class ProfileRepository {
       ]) {
         final previous = before[key];
         final next = after[key];
-        final unchanged = previous is List && next is List ? listEquals(previous, next) : previous == next;
+        final unchanged = previous is List && next is List
+            ? listEquals(previous, next)
+            : previous == next;
         if (!unchanged) {
           patch[key] = after[key];
         }
@@ -74,12 +83,16 @@ class ProfileRepository {
       final visibility = current.visibility.toMap();
       final oldVisibility = baseline.visibility.toMap();
       for (final entry in user.visibility.toMap().entries) {
-        if (oldVisibility[entry.key] != entry.value) visibility[entry.key] = entry.value;
+        if (oldVisibility[entry.key] != entry.value) {
+          visibility[entry.key] = entry.value;
+        }
       }
       patch['visibility'] = visibility;
       final merged = AppUser.fromMap(user.uid, {...current.toMap(), ...patch});
       if (current.photoUrl != null && current.photoUrl != merged.photoUrl) {
-        patch['pendingPhotoRemovals'] = FieldValue.arrayUnion([current.photoUrl]);
+        patch['pendingPhotoRemovals'] = FieldValue.arrayUnion([
+          current.photoUrl,
+        ]);
       }
       tx.update(private, patch);
       publish(merged);
@@ -89,13 +102,18 @@ class ProfileRepository {
 
   /// Keep old photos queued privately until Storage confirms deletion. A later
   /// edit can finish cleanup if the app closes after the profile commit.
-  Future<void> removePendingPhotos(String uid, Future<void> Function(String url) remove) async {
+  Future<void> removePendingPhotos(
+    String uid,
+    Future<void> Function(String url) remove,
+  ) async {
     final private = _db.raw.doc(_db.user(uid).path);
     final data = (await private.get()).data();
     final pending = data?['pendingPhotoRemovals'] as List<dynamic>?;
     for (final url in pending?.whereType<String>() ?? const <String>[]) {
       if (url != data?['photoUrl']) await remove(url);
-      await private.update({'pendingPhotoRemovals': FieldValue.arrayRemove([url])});
+      await private.update({
+        'pendingPhotoRemovals': FieldValue.arrayRemove([url]),
+      });
     }
   }
 
