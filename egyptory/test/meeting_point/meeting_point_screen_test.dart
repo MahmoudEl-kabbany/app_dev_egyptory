@@ -1,7 +1,10 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:egyptory/app.dart';
+import 'package:egyptory/core/firestore/db.dart';
 import 'package:egyptory/core/services/local_cache.dart';
+import 'package:egyptory/core/widgets/avatars.dart';
 import 'package:egyptory/features/notifications/notification_service.dart';
+import 'package:egyptory/features/profile/screens/profile_screen.dart';
 import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';
 import 'package:firebase_auth_mocks/firebase_auth_mocks.dart';
 import 'package:flutter/material.dart';
@@ -66,5 +69,20 @@ void main() {
     expect(point['setBy'], 'alice');
     // with a meeting point, each sharing member shows distance + walk time
     expect(find.textContaining(RegExp(r'\d+ m · \d+ min')), findsNWidgets(2));
+
+    const photoUrl = 'https://example.test/meeting-point-member.png';
+    await Db(f).publicProfile('bob').update({'photoUrl': photoUrl});
+    await tester.pumpAndSettle();
+    final bobAvatars = find.byWidgetPredicate((w) => w is InitialsAvatar && w.photoUrl == photoUrl);
+    expect(bobAvatars, findsNWidgets(2));
+    await tester.tap(find.byWidgetPredicate((w) => w is InitialsAvatar && w.photoUrl == photoUrl && w.size == 40));
+    await tester.pumpAndSettle();
+    expect(find.text('Traveler profile'), findsOneWidget);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    expect(bobAvatars, findsNWidgets(2));
+    await tester.tap(find.byWidgetPredicate((w) => w is InitialsAvatar && w.text == 'A' && w.size == 40));
+    await tester.pumpAndSettle();
+    expect(find.byType(ProfileScreen), findsOneWidget);
   });
 }

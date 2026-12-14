@@ -12,6 +12,7 @@ import '../../safety/data/safety_repository.dart';
 import '../../safety/widgets/report_flow.dart';
 import '../data/profile_codes.dart';
 import '../data/profile_repository.dart';
+import '../widgets/profile_avatar.dart';
 
 class PublicProfileScreen extends StatelessWidget {
   const PublicProfileScreen({super.key, required this.uid});
@@ -102,19 +103,13 @@ class _ProfileHeader extends StatelessWidget {
         children: [
           Row(
             children: [
-              CircleAvatar(
-                radius: 36,
-                backgroundColor: AppColors.lapisBlue,
-                foregroundImage: profile.photoUrl == null
-                    ? null
-                    : NetworkImage(profile.photoUrl!),
-                child: Text(
-                  profile.displayName.isEmpty
-                      ? '?'
-                      : profile.displayName.characters.first.toUpperCase(),
-                  style: Theme.of(context).textTheme.headlineSmall
-                      ?.copyWith(color: AppColors.white),
-                ),
+              ProfileAvatar(
+                uid: profile.uid,
+                name: profile.displayName,
+                photoUrl: profile.photoUrl,
+                size: 72,
+                tone: AvatarTone.lapis,
+                ring: false,
               ),
               const SizedBox(width: AppSpacing.md),
               Expanded(

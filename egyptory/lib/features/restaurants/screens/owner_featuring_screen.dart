@@ -5,11 +5,11 @@ import '../../../core/firestore/db.dart';
 import '../../../core/models/models.dart';
 import '../../../core/state/session_state.dart';
 import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_radius.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/widgets/widgets.dart';
 import '../data/restaurant_repository.dart';
 import '../widgets/owner_header.dart';
-import '../widgets/owner_tab_strip.dart';
 
 class OwnerFeaturingScreen extends StatefulWidget {
   const OwnerFeaturingScreen({super.key});
@@ -31,8 +31,6 @@ class _OwnerFeaturingScreenState extends State<OwnerFeaturingScreen> {
       bottom: false,
       child: Column(
         children: [
-          OwnerHeader(title: context.l10n.owner_featuredTitle),
-          const OwnerTabStrip(selected: 1),
           Expanded(
             child: StreamBuilder<List<Restaurant>>(
               stream: context.read<RestaurantRepository>().watchOwnedBy(
@@ -43,9 +41,16 @@ class _OwnerFeaturingScreenState extends State<OwnerFeaturingScreen> {
                 if (!snapshot.hasData) return const LoadingView();
                 final restaurants = snapshot.data!;
                 if (restaurants.isEmpty) {
-                  return EmptyState(
-                    message: context.l10n.owner_featuredNoRestaurant,
-                    icon: Icons.campaign_outlined,
+                  return Column(
+                    children: [
+                      OwnerHeader(title: context.l10n.owner_featuredTitle),
+                      Expanded(
+                        child: EmptyState(
+                          message: context.l10n.owner_featuredNoRestaurant,
+                          icon: Icons.campaign_outlined,
+                        ),
+                      ),
+                    ],
                   );
                 }
                 final restaurant =
@@ -56,6 +61,28 @@ class _OwnerFeaturingScreenState extends State<OwnerFeaturingScreen> {
                 _restaurantId = restaurant.id;
                 return Column(
                   children: [
+                    StreamBuilder(
+                      stream: context
+                          .read<Db>()
+                          .cities
+                          .doc(restaurant.cityId)
+                          .snapshots(),
+                      builder: (context, city) => OwnerHeader(
+                        title: restaurant.nameEn,
+                        bottom: Wrap(
+                          spacing: AppSpacing.xs,
+                          runSpacing: AppSpacing.xs,
+                          children: [
+                            Pill(
+                              context.l10n.owner_businessOwner,
+                              background: AppColors.sunGold,
+                            ),
+                            if (city.data?.data() case final item?)
+                              Pill(item.nameEn, background: AppColors.white),
+                          ],
+                        ),
+                      ),
+                    ),
                     if (restaurants.length > 1)
                       Padding(
                         padding: const EdgeInsets.fromLTRB(
@@ -77,11 +104,17 @@ class _OwnerFeaturingScreenState extends State<OwnerFeaturingScreen> {
                                 child: Text(item.nameEn),
                               ),
                           ],
-                          onChanged: (id) => setState(() => _restaurantId = id),
+                          onChanged: _sending
+                              ? null
+                              : (id) => setState(() {
+                                  _restaurantId = id;
+                                  _familyTrips = false;
+                                }),
                         ),
                       ),
                     Expanded(
                       child: StreamBuilder<List<FeaturingRequest>>(
+                        key: ValueKey(restaurant.id),
                         stream: context
                             .read<RestaurantRepository>()
                             .watchFeaturingRequests(restaurant.id),
@@ -97,7 +130,8 @@ class _OwnerFeaturingScreenState extends State<OwnerFeaturingScreen> {
                             requests: requestsSnapshot.data!,
                             periodDays: _periodDays,
                             slots: _slots,
-                            familyTrips: _familyTrips,
+                            familyTrips:
+                                restaurant.familyFriendly && _familyTrips,
                             sending: _sending,
                             onPeriodChanged: (value) =>
                                 setState(() => _periodDays = value),
@@ -138,7 +172,7 @@ class _OwnerFeaturingScreenState extends State<OwnerFeaturingScreen> {
           ownerId: context.read<SessionState>().uid!,
           periodDays: _periodDays,
           slots: _slots.toList(),
-          familyTrips: _familyTrips,
+          familyTrips: restaurant.familyFriendly && _familyTrips,
         ),
       );
       if (mounted) {
@@ -184,22 +218,49 @@ class _FeaturingContent extends StatelessWidget {
     final newest = requests.firstOrNull;
     final pending =
         restaurant.pendingFeaturingRequestId != null ||
-        requests.any((request) => request.status == FeaturingStatus.pending);
+        newest?.status == FeaturingStatus.pending;
     final active = restaurant.isFeaturedNow;
     final expired = !active && newest?.status == FeaturingStatus.expired;
+    final rejected =
+        !pending && !active && newest?.status == FeaturingStatus.rejected;
     final disabled = pending || active || sending || slots.isEmpty;
     return ListView(
       padding: const EdgeInsets.all(AppSpacing.screen),
       children: [
-        AppCard(
-          tone: AppCardTone.soft,
+        Container(
+          padding: const EdgeInsets.all(AppSpacing.md),
+          decoration: BoxDecoration(
+            color: AppColors.nileNavy,
+            borderRadius: BorderRadius.circular(AppRadius.card),
+          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                restaurant.nameEn,
-                style: Theme.of(context).textTheme.titleLarge,
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      active
+                          ? context.l10n.owner_featuredActive
+                          : context.l10n.owner_featuredTitle,
+                      style: Theme.of(context).textTheme.titleLarge
+                          ?.copyWith(color: AppColors.white),
+                    ),
+                  ),
+                  if (active)
+                    Pill(
+                      context.l10n.owner_featuredLive,
+                      background: AppColors.sunGold,
+                    ),
+                ],
               ),
+              if (restaurant.featuredUntil case final until? when active)
+                Text(
+                  context.l10n.owner_featuredUntil(
+                    MaterialLocalizations.of(context).formatMediumDate(until),
+                  ),
+                  style: const TextStyle(color: AppColors.skyTint),
+                ),
               const SizedBox(height: AppSpacing.sm),
               Row(
                 children: [
@@ -223,13 +284,6 @@ class _FeaturingContent extends StatelessWidget {
                   ),
                 ],
               ),
-              if (active && restaurant.featuredUntil != null) ...[
-                const SizedBox(height: AppSpacing.sm),
-                Pill(
-                  '${context.l10n.owner_featuredActive} · ${MaterialLocalizations.of(context).formatMediumDate(restaurant.featuredUntil!)}',
-                  background: AppColors.goldTint,
-                ),
-              ],
               if (pending) ...[
                 const SizedBox(height: AppSpacing.sm),
                 Pill(
@@ -241,6 +295,13 @@ class _FeaturingContent extends StatelessWidget {
                 const SizedBox(height: AppSpacing.sm),
                 Pill(
                   context.l10n.owner_featuredExpired,
+                  background: AppColors.skyTint,
+                ),
+              ],
+              if (rejected) ...[
+                const SizedBox(height: AppSpacing.sm),
+                Pill(
+                  context.l10n.owner_featuredRejected,
                   background: AppColors.skyTint,
                 ),
               ],
@@ -307,11 +368,16 @@ class _Stat extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Column(
     children: [
-      Text(value, style: Theme.of(context).textTheme.titleLarge),
+      Text(
+        value,
+        style: Theme.of(context).textTheme.titleLarge
+            ?.copyWith(color: AppColors.sunGold),
+      ),
       Text(
         label,
         textAlign: TextAlign.center,
-        style: Theme.of(context).textTheme.bodySmall,
+        style: Theme.of(context).textTheme.bodySmall
+            ?.copyWith(color: AppColors.skyTint),
       ),
     ],
   );

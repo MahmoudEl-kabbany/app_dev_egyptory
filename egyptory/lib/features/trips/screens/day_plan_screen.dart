@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
-import '../../../core/firestore/db.dart';
 import '../../../core/models/models.dart';
 import '../../../core/router/routes.dart';
 import '../../../core/theme/app_colors.dart';
@@ -14,6 +13,7 @@ import '../logic/plan_timeline.dart';
 import '../widgets/place_art.dart';
 import '../widgets/stop_card.dart';
 import '../widgets/trip_live_builder.dart';
+import '../widgets/trip_widgets.dart';
 
 /// The ordered day plan (Timeline wireframe, Fig. 4): the city poster, a
 /// timeline per day with walking or taxi minutes, "Rebuild from here" for
@@ -29,17 +29,6 @@ class DayPlanScreen extends StatefulWidget {
 class _DayPlanScreenState extends State<DayPlanScreen> {
   int _day = 0;
   bool _busy = false;
-  final Map<String, String> _names = {};
-
-  void _loadNames(List<String> uids) {
-    final db = context.read<Db>();
-    for (final u in uids.where((u) => !_names.containsKey(u))) {
-      _names[u] = '…';
-      db.publicProfile(u).get().then((s) {
-        if (mounted) setState(() => _names[u] = s.data()?.displayName ?? '?');
-      });
-    }
-  }
 
   /// Keeps the stops up to and including [from] unchanged, asks the planner
   /// for what comes after [from] (avoiding every place already in the trip)
@@ -82,7 +71,6 @@ class _DayPlanScreenState extends State<DayPlanScreen> {
     return TripLiveBuilder(
       tripId: widget.tripId,
       builder: (context, live) {
-        _loadNames(live.trip.memberIds);
         final trip = live.trip;
         if (_day >= trip.dayCount) _day = 0;
         final day = live.stopsOfDay(_day);
@@ -120,7 +108,7 @@ class _DayPlanScreenState extends State<DayPlanScreen> {
                           ),
                         ),
                         const SizedBox(width: AppSpacing.sm),
-                        AvatarStack(names: [for (final u in trip.memberIds) _names[u] ?? '?'], size: 36),
+                        MemberAvatars(uids: trip.memberIds, size: 36),
                       ],
                     ),
                     const SizedBox(height: AppSpacing.md),

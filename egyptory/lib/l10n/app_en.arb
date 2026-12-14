@@ -113,6 +113,7 @@
   "settings_arabic": "العربية",
   "settings_english": "English",
   "owner_listingCreate": "Add restaurant",
+  "owner_listingEdit": "Edit listing",
   "owner_listingSelect": "Restaurant",
   "owner_listingCity": "City",
   "owner_listingNameRequired": "Enter a restaurant name.",
@@ -156,12 +157,21 @@
   "owner_featuredDinner": "Dinner",
   "owner_featuredFamilyTrips": "Family trips",
   "owner_featuredActive": "Campaign active",
+  "owner_featuredLive": "Live",
+  "owner_featuredUntil": "Until {date} · Shown as Featured to travelers",
+  "@owner_featuredUntil": {
+    "placeholders": {
+      "date": {"type": "String"}
+    }
+  },
+  "owner_businessOwner": "Business owner",
   "owner_featuredPending": "Request pending",
   "owner_featuredExpired": "Campaign expired",
+  "owner_featuredRejected": "Request rejected",
   "owner_featuredRequest": "Request featuring",
   "owner_featuredNoRestaurant": "Create a restaurant listing before requesting featuring.",
   "owner_featuredCallout": "Featured restaurants are considered when they fit the trip route, opening hours, tastes, and campaign audience. Premium plans exclude featured places.",
-  "owner_featuredRequestSent": "Featuring request sent for approval.",
+  "owner_featuredRequestSent": "Featuring request sent. Valid requests are approved automatically.",
   "owner_featuredRequestFailed": "The featuring request couldn't be sent.",
   "owner_featuredSelectSlot": "Choose lunch or dinner.",
   "trips_familyTrip": "Family trip",
@@ -478,6 +488,7 @@
   "join_noRequests": "No pending requests.",
   "join_accept": "Accept",
   "join_reject": "Reject",
+  "join_viewProfile": "View profile",
   "join_accepted": "{name} joined the trip",
   "@join_accepted": {
     "placeholders": {
@@ -1406,11 +1417,12 @@
   "reviews_text": "Your experience",
   "reviews_post": "Post",
   "reviews_saved": "Posted",
-  "reviews_eligible": "Check in here before writing a review.",
+  "reviews_eligible": "Check in here or complete a trip that includes this place before writing a review.",
   "reviews_localPreview": "Your tip will show a Local badge for this city.",
   "reviews_feedback": "How was your trip?",
   "reviews_city": "The city overall",
   "reviews_places": "Places you visited",
+  "reviews_stopComment": "Comment (optional)",
   "reviews_mates": "Rate your trip mates",
   "reviews_shownAs": "Shown as",
   "reviews_feedbackPost": "Post feedback",

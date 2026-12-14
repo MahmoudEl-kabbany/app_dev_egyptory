@@ -239,6 +239,24 @@ void main() {
       await tester.pump(const Duration(milliseconds: 50));
     }
 
+    testWidgets('the Explore header follows changes to the signed-in profile photo', (tester) async {
+      const url = 'https://example.test/explore-avatar.png';
+      await db.raw.doc('users/u1').set({'displayName': 'Mahmoud', 'role': 'traveler'});
+      await open(tester);
+      expect(find.text('M'), findsOneWidget);
+
+      await db.user('u1').update({'photoUrl': url});
+      await tester.pump();
+      await tester.pump();
+      final picture = find.byWidgetPredicate((widget) => widget is Image && widget.image == const NetworkImage(url));
+      expect(picture, findsOneWidget);
+
+      await db.user('u1').update({'photoUrl': null});
+      await tester.pump();
+      await tester.pump();
+      expect(picture, findsNothing);
+    });
+
     /// Tap on the map at the artboard position of [lat],[lng].
     Future<void> tapMap(WidgetTester tester, double lat, double lng) async {
       final box = tester.getRect(find.byType(EgyptMap));

@@ -6,9 +6,8 @@ import '../../../core/models/models.dart';
 /// OWNER: Mahmoud Magdy. Reviews (places, restaurants, cities, trip mates)
 /// and local tips.
 ///
-/// Rules enforce "a review can only be posted after a check-in or a completed
-/// trip in that city". Check `CheckInService.hasVerifiedVisit` in the UI
-/// too, so you can show a friendly message instead of a permission error.
+/// Firestore rules require a verified check-in for direct place reviews.
+/// Reviews of completed-trip stops are submitted through the feedback callable.
 class ReviewRepository {
   ReviewRepository(this._db);
 
@@ -59,6 +58,36 @@ class ReviewRepository {
       .where('tripId', isEqualTo: tripId)
       .snapshots()
       .map((s) => s.docs.map((d) => d.data()).toList());
+
+  Future<Review?> getTripPlaceReview(String uid, String tripId, String placeId) async {
+    final result = await _db.reviews
+        .where('authorId', isEqualTo: uid)
+        .where('tripId', isEqualTo: tripId)
+        .where('targetType', isEqualTo: ReviewTargetType.place.name)
+        .where('targetId', isEqualTo: placeId)
+        .limit(1)
+        .get();
+    return result.docs.firstOrNull?.data();
+  }
+
+  /// Adds text to a previously posted, rating-only review.
+  Future<void> addTripReviewComment(String reviewId, String uid, String text) async {
+    final ref = _db.reviews.doc(reviewId);
+    await _db.raw.runTransaction((tx) async {
+      final review = (await tx.get(ref)).data();
+      if (review == null ||
+          review.authorId != uid ||
+          review.hidden ||
+          review.tripId == null ||
+          review.targetType != ReviewTargetType.place) {
+        throw StateError('Trip review is unavailable');
+      }
+      if (review.text == text) return;
+      if (review.text.trim().isNotEmpty) throw StateError('Trip review already has a comment');
+      tx.update(ref, {'text': text});
+    });
+  }
+
   Future<void> submitFeedback({
     required String tripId,
     required ReviewTargetType type,

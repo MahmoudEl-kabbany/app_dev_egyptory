@@ -7,6 +7,7 @@ import 'package:egyptory/core/models/models.dart';
 import 'package:egyptory/core/services/local_cache.dart';
 import 'package:egyptory/core/services/location_service.dart';
 import 'package:egyptory/core/state/session_state.dart';
+import 'package:egyptory/core/theme/app_spacing.dart';
 import 'package:egyptory/core/widgets/widgets.dart';
 import 'package:egyptory/features/explore/data/places_repository.dart';
 import 'package:egyptory/features/notifications/notification_service.dart';
@@ -152,6 +153,7 @@ void main() {
           Provider.value(value: SafetyRepository(db)),
           Provider.value(value: ProfileRepository(db)),
           Provider.value(value: TripRepository(db)),
+          Provider<CheckInService>.value(value: TestCheckIns()),
           Provider<ReviewSummaryService>.value(value: summary),
         ],
         child: MaterialApp(
@@ -366,6 +368,7 @@ void main() {
             authorId: 'traveler-b',
             authorName: 'Bob',
             text: 'A helpful tip.',
+            isLocal: true,
           ),
         );
     await pump(tester, const PlaceTipsTab(placeId: 'p'));
@@ -374,6 +377,11 @@ void main() {
     await tester.tap(find.text('Inappropriate'));
     await tester.pumpAndSettle();
     expect((await db.reports.doc('a_tip-public').get()).data()!.targetType, ReportTargetType.tip);
+
+    await pump(tester, const PlaceReviewsTab(placeId: 'p'));
+    final tipCard = find.ancestor(of: find.text('A helpful tip.'), matching: find.byType(AppCard));
+    final writeButton = find.widgetWithText(AppButton, 'Write a review');
+    expect(tester.getTopLeft(writeButton).dy - tester.getBottomLeft(tipCard).dy, AppSpacing.md);
   });
   testWidgets('feedback retries only pending rows after a partial submission', (tester) async {
     final repository = RetryingReviews(db);
@@ -399,6 +407,12 @@ void main() {
     await tester.tap(find.descendant(of: stars.at(0), matching: find.byType(GestureDetector)).last);
     await tester.tap(find.descendant(of: stars.at(1), matching: find.byType(GestureDetector)).last);
     await tester.pumpAndSettle();
+    await tester.enterText(
+      find.widgetWithText(TextFormField, 'Comment (optional)'),
+      'The Hypostyle Hall was a highlight.',
+    );
+    await tester.testTextInput.receiveAction(TextInputAction.done);
+    await tester.pumpAndSettle();
     final post = find.text('Post feedback');
     await tester.ensureVisible(post);
     await tester.tap(post);
@@ -411,8 +425,120 @@ void main() {
     await tester.pumpAndSettle();
     expect(repository.writes, 2);
     expect((await db.reviews.get()).size, 2);
+    expect((await db.reviews.doc('placep').get()).data()!.text, 'The Hypostyle Hall was a highlight.');
     expect(find.text('Posted'), findsOneWidget);
   });
+
+  testWidgets('a completed trip member can post only a stop review and see it on the place page', (tester) async {
+    final repository = RetryingReviews(db)..failPlace = false;
+    await db
+        .trip('t')
+        .set(
+          Trip(
+            id: 't',
+            cityId: 'luxor',
+            title: 'Luxor',
+            startDate: DateTime(2026),
+            organizerId: 'a',
+            memberIds: const ['a'],
+            status: TripStatus.completed,
+          ),
+        );
+    await db
+        .stops('t')
+        .doc('stop')
+        .set(const Stop(id: 'stop', dayIndex: 0, order: 0, placeId: 'p', placeName: 'Karnak'));
+    await pump(tester, const TripFeedbackScreen(tripId: 't'), repository: repository);
+    final stopStars = find.descendant(of: find.byType(ListTile), matching: find.byType(RatingStars));
+    await tester.tap(find.descendant(of: stopStars, matching: find.byType(GestureDetector)).last);
+    await tester.pumpAndSettle();
+    final comment = find.widgetWithText(TextFormField, 'Comment (optional)');
+    await tester.enterText(comment, '  Go early for a quiet visit.  ');
+    await tester.testTextInput.receiveAction(TextInputAction.done);
+    await tester.pumpAndSettle();
+    final post = find.text('Post feedback');
+    await tester.ensureVisible(post);
+    await tester.tap(post);
+    await tester.pumpAndSettle();
+
+    final review = (await db.reviews.get()).docs.single.data();
+    expect(review.targetType, ReviewTargetType.place);
+    expect(review.text, 'Go early for a quiet visit.');
+    expect(find.text(review.text), findsOneWidget);
+    expect(comment, findsNothing);
+    expect((await db.checkIns.get()).docs, isEmpty);
+
+    await pump(tester, const PlaceReviewsTab(placeId: 'p'));
+    expect(find.text(review.text), findsOneWidget);
+  });
+
+  for (final alreadyRated in [false, true]) {
+    testWidgets('place page accepts completed-trip proof, already rated: $alreadyRated', (tester) async {
+      final repository = RetryingReviews(db)..failPlace = false;
+      await db
+          .place('p')
+          .set(const Place(id: 'p', cityId: 'luxor', nameEn: 'Karnak', nameAr: '', location: GeoPoint(25, 32)));
+      await db
+          .trip('t')
+          .set(
+            Trip(
+              id: 't',
+              cityId: 'luxor',
+              title: 'Luxor',
+              startDate: DateTime(2026),
+              organizerId: 'a',
+              memberIds: const ['a'],
+            ),
+          );
+      await db
+          .stops('t')
+          .doc('stop')
+          .set(const Stop(id: 'stop', dayIndex: 0, order: 0, placeId: 'p', placeName: 'Karnak'));
+      if (alreadyRated) {
+        await db.reviews
+            .doc('placep')
+            .set(
+              const Review(
+                id: 'placep',
+                tripId: 't',
+                targetType: ReviewTargetType.place,
+                targetId: 'p',
+                authorId: 'a',
+                authorName: 'Alice',
+                rating: 3,
+                text: '',
+              ),
+            );
+      }
+
+      await pump(tester, const PlaceReviewsTab(placeId: 'p'), repository: repository);
+      await tester.tap(find.text('Write a review'));
+      await tester.pumpAndSettle();
+      expect(find.byType(TextField), findsNothing);
+      expect(find.textContaining('complete a trip that includes this place'), findsOneWidget);
+
+      await db.trip('t').update({'status': 'completed'});
+      await tester.tap(find.text('Write a review'));
+      await tester.pumpAndSettle();
+      if (!alreadyRated) {
+        final stars = find.descendant(of: find.byType(BottomSheet), matching: find.byType(RatingStars));
+        await tester.tap(find.descendant(of: stars, matching: find.byType(GestureDetector)).last);
+      }
+      await tester.enterText(find.byType(TextField), 'The columns were the highlight.');
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Post'));
+      await tester.pumpAndSettle();
+
+      final review = (await db.reviews.get()).docs.single.data();
+      expect(review.tripId, 't');
+      expect(review.rating, alreadyRated ? 3 : 5);
+      expect(review.text, 'The columns were the highlight.');
+      expect(repository.writes, alreadyRated ? 0 : 1);
+      expect(find.text(review.text), findsOneWidget);
+    });
+  }
+
   testWidgets('developer route index opens a shell destination without duplicating navigators', (tester) async {
     await tester.pumpWidget(
       EgyptoryApp(

@@ -14,21 +14,30 @@ import '../../explore/data/places_repository.dart';
 import '../../passport/data/check_in_service.dart';
 import '../../place/data/review_summary_service.dart';
 import '../../profile/data/profile_codes.dart';
+import '../../profile/widgets/profile_avatar.dart';
 import '../../safety/widgets/report_flow.dart';
+import '../../trips/data/trip_repository.dart';
 import '../data/review_repository.dart';
 import 'place_local_tip_preview.dart';
 import 'review_composer.dart';
 
 class PlaceReviewsTab extends StatefulWidget {
-  const PlaceReviewsTab({super.key, required this.placeId, this.targetType = ReviewTargetType.place});
+  const PlaceReviewsTab({
+    super.key,
+    required this.placeId,
+    this.targetType = ReviewTargetType.place,
+    this.showAllLocalTips = false,
+  });
   final String placeId;
   final ReviewTargetType targetType;
+  final bool showAllLocalTips;
   @override
   State<PlaceReviewsTab> createState() => _PlaceReviewsTabState();
 }
 
 class _PlaceReviewsTabState extends State<PlaceReviewsTab> {
   String? _nationality;
+  bool _openingComposer = false;
   late Stream<List<Review>> _reviews = context.read<ReviewRepository>().watchReviews(widget.targetType, widget.placeId);
   @override
   void didUpdateWidget(covariant PlaceReviewsTab oldWidget) {
@@ -40,26 +49,42 @@ class _PlaceReviewsTabState extends State<PlaceReviewsTab> {
   }
 
   Future<void> _compose() async {
+    final uid = context.read<SessionState>().uid;
+    if (uid == null || _openingComposer) return;
+    final placeId = widget.placeId;
+    final trips = context.read<TripRepository>();
+    final reviews = context.read<ReviewRepository>();
+    final checkIns = context.read<CheckInService>();
+    final places = context.read<PlacesRepository>();
+    setState(() => _openingComposer = true);
     try {
-      final uid = context.read<SessionState>().uid;
-      if (uid == null) return;
-      final eligible = await context.read<CheckInService>().hasVerifiedVisit(uid, placeId: widget.placeId);
-      if (!mounted) return;
-      if (!eligible) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.l10n.reviews_eligible)));
+      final stop = await trips.findCompletedTripStop(uid, placeId);
+      final existing = stop == null ? null : await reviews.getTripPlaceReview(uid, stop.tripId, placeId);
+      final canReviewTrip = stop != null && (existing == null || (!existing.hidden && existing.text.trim().isEmpty));
+      if (!canReviewTrip && !await checkIns.hasVerifiedVisit(uid, placeId: placeId)) {
+        if (mounted && widget.placeId == placeId) {
+          final l10n = context.l10n;
+          ScaffoldMessenger.of(context)
+              .showSnackBar(SnackBar(content: Text(existing == null ? l10n.reviews_eligible : l10n.reviews_posted)));
+        }
         return;
       }
-      final place = await context.read<PlacesRepository>().getPlace(widget.placeId);
-      if (!mounted || place == null) return;
-      await showModalBottomSheet<void>(
+      final place = await places.getPlace(placeId);
+      if (!mounted || place == null || widget.placeId != placeId || context.read<SessionState>().uid != uid) return;
+      unawaited(showModalBottomSheet<void>(
         context: context,
         isScrollControlled: true,
-        builder: (_) => ReviewComposer(place: place),
-      );
+        builder: (_) => ReviewComposer(
+          place: place,
+          tripFeedback: canReviewTrip ? (tripId: stop.tripId, stopId: stop.stopId, existing: existing) : null,
+        ),
+      ));
     } catch (_) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.l10n.passport_retry)));
       }
+    } finally {
+      if (mounted) setState(() => _openingComposer = false);
     }
   }
 
@@ -113,7 +138,7 @@ class _PlaceReviewsTabState extends State<PlaceReviewsTab> {
                   children: [
                     Row(
                       children: [
-                        InitialsAvatar(review.authorName),
+                        PublicProfileAvatar(uid: review.authorId, fallbackName: review.authorName),
                         const SizedBox(width: AppSpacing.sm),
                         Expanded(child: Text(review.authorName)),
                         RatingStars(rating: review.rating.toDouble()),
@@ -138,8 +163,18 @@ class _PlaceReviewsTabState extends State<PlaceReviewsTab> {
               ),
             ),
           if (shown.isEmpty) const EmptyState(icon: Icons.rate_review_outlined),
-          PlaceLocalTipPreview(key: ValueKey(widget.placeId), placeId: widget.placeId),
-          AppButton(context.l10n.reviews_write, variant: AppButtonVariant.outline, onPressed: _compose),
+          PlaceLocalTipPreview(
+            key: ValueKey(widget.placeId),
+            placeId: widget.placeId,
+            showAll: widget.showAllLocalTips,
+          ),
+          const SizedBox(height: AppSpacing.md),
+          AppButton(
+            context.l10n.reviews_write,
+            variant: AppButtonVariant.outline,
+            loading: _openingComposer,
+            onPressed: _openingComposer ? null : _compose,
+          ),
         ],
       );
     }),
@@ -197,7 +232,10 @@ class _SummaryState extends State<_Summary> with SingleTickerProviderStateMixin 
       final Widget child;
       if (result.connectionState != ConnectionState.done) {
         child = _slow
-            ? _Gap(key: const ValueKey('summary-loading'), child: _SummarySkeleton(pulse: _pulse, title: context.l10n.reviews_summary))
+            ? _Gap(
+                key: const ValueKey('summary-loading'),
+                child: _SummarySkeleton(pulse: _pulse, title: context.l10n.reviews_summary),
+              )
             : const SizedBox.shrink(key: ValueKey('summary-waiting'));
       } else if (text.isEmpty) {
         child = const SizedBox.shrink(key: ValueKey('summary-none'));
@@ -228,7 +266,10 @@ class _Gap extends StatelessWidget {
   const _Gap({super.key, required this.child});
   final Widget child;
   @override
-  Widget build(BuildContext context) => Padding(padding: const EdgeInsets.only(top: AppSpacing.md), child: child);
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(top: AppSpacing.md),
+    child: child,
+  );
 }
 
 /// The summary callout while Gemini writes it: the same box, title and sparkle,
@@ -251,7 +292,12 @@ class _SummarySkeleton extends StatelessWidget {
           children: [
             const Icon(Icons.auto_awesome, size: 20, color: AppColors.lapisBlue),
             const SizedBox(width: AppSpacing.sm),
-            Expanded(child: Text(title, style: AppTextStyles.body(context.lang, size: 13, weight: FontWeight.w800, color: AppColors.nileNavy))),
+            Expanded(
+              child: Text(
+                title,
+                style: AppTextStyles.body(context.lang, size: 13, weight: FontWeight.w800, color: AppColors.nileNavy),
+              ),
+            ),
           ],
         ),
         const SizedBox(height: AppSpacing.sm),

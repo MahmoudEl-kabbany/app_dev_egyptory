@@ -1,4 +1,6 @@
+import 'dart:async';
 import 'dart:typed_data';
+import 'dart:ui' as ui;
 
 import 'package:egyptory/core/services/local_cache.dart';
 import 'package:egyptory/core/state/settings_state.dart';
@@ -209,6 +211,44 @@ void main() {
     testWidgets('InitialsAvatar falls back to ? for an empty name', (tester) async {
       await tester.pumpWidget(host(InitialsAvatar('  ')));
       expect(find.text('?'), findsOneWidget);
+    });
+
+    testWidgets('InitialsAvatar is tappable while loading and after the photo renders', (tester) async {
+      const photo = NetworkImage('https://example.test/loading-avatar.png');
+      final frame = Completer<ImageInfo>();
+      final cache = PaintingBinding.instance.imageCache;
+      cache.putIfAbsent(photo, () => OneFrameImageStreamCompleter(frame.future));
+      addTearDown(() => cache.evict(photo));
+      var taps = 0;
+      await tester.pumpWidget(host(InitialsAvatar('Rana', photoUrl: photo.url, onTap: () => taps++)));
+      expect(find.text('R'), findsOneWidget);
+      await tester.tap(find.text('R'));
+
+      final recorder = ui.PictureRecorder();
+      ui.Canvas(recorder).drawColor(Colors.blue, BlendMode.src);
+      final picture = recorder.endRecording();
+      frame.complete(ImageInfo(image: picture.toImageSync(1, 1)));
+      picture.dispose();
+      await tester.pumpAndSettle();
+
+      expect(find.text('R'), findsNothing);
+      final image = find.byWidgetPredicate((widget) => widget is RawImage && widget.image != null);
+      expect(image, findsOneWidget);
+      await tester.tap(image);
+      expect(taps, 2);
+    });
+
+    testWidgets('InitialsAvatar keeps the initials if the photo fails', (tester) async {
+      const photo = NetworkImage('https://example.test/failed-avatar.png');
+      final frame = Completer<ImageInfo>();
+      final cache = PaintingBinding.instance.imageCache;
+      cache.putIfAbsent(photo, () => OneFrameImageStreamCompleter(frame.future));
+      addTearDown(() => cache.evict(photo));
+      await tester.pumpWidget(host(InitialsAvatar('Rana', photoUrl: photo.url)));
+      frame.completeError(StateError('Photo failed to load'));
+      await tester.pumpAndSettle();
+      expect(find.text('R'), findsOneWidget);
+      expect(tester.takeException(), isNull);
     });
 
     testWidgets('AvatarStack collapses extra people into +N', (tester) async {

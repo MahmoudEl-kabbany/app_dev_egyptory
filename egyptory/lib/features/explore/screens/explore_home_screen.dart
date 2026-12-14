@@ -13,6 +13,7 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../passport/data/check_in_service.dart';
+import '../../profile/widgets/profile_avatar.dart';
 import '../data/city_status.dart';
 import '../data/egypt_paths.dart';
 import '../data/featured_cities.dart';
@@ -84,7 +85,6 @@ class _ExploreHomeScreenState extends State<ExploreHomeScreen> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final lang = context.lang;
-    final name = context.select<SessionState, String>((s) => s.user?.displayName ?? '');
     // The session may still be loading on first build, so follow the uid.
     final uid = context.select<SessionState, String?>((s) => s.uid);
     if (uid != _uid) {
@@ -129,7 +129,7 @@ class _ExploreHomeScreenState extends State<ExploreHomeScreen> {
                               // off a narrow phone at large text sizes.
                               Flexible(child: PosterTitle(l10n.appName, size: 30, color: AppColors.nileNavy)),
                               const SizedBox(width: AppSpacing.sm),
-                              InitialsAvatar(name, size: 36),
+                              ProfileAvatar(uid: uid, size: 36),
                             ],
                           ),
                         ),

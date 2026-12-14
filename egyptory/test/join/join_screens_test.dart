@@ -1,6 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:egyptory/app.dart';
 import 'package:egyptory/core/services/local_cache.dart';
+import 'package:egyptory/core/widgets/avatars.dart';
 import 'package:egyptory/features/matching/widgets/taste_sheet.dart';
 import 'package:egyptory/features/notifications/notification_service.dart';
 import 'package:egyptory/l10n/app_localizations.dart';
@@ -71,6 +72,13 @@ void main() {
     // Gemini isn't reachable in tests: the stub score (1 of 3 tastes shared).
     expect(find.text('33% match'), findsOneWidget);
 
+    await tester.tap(find.text('A'));
+    await tester.pumpAndSettle();
+    expect(find.text('Traveler profile'), findsOneWidget);
+    expect(find.text('Alice'), findsOneWidget);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+
     // Request to join no longer asks for tastes: it sends the score shown.
     await tester.tap(find.text('Request to join'));
     await tester.pumpAndSettle();
@@ -118,6 +126,7 @@ void main() {
 
     expect(find.text('Bob'), findsOneWidget);
     expect(find.text('86%'), findsOneWidget);
+    await tester.ensureVisible(find.text('Accept'));
     await tester.tap(find.text('Accept'));
     await tester.pumpAndSettle();
 
@@ -126,6 +135,43 @@ void main() {
     expect(trip['mergedTastes'], containsAll(['street-food', 'bazaars']));
     expect((await f.doc('trips/t1/members/bob').get()).data()!['tastes'], ['bazaars']);
     expect(find.text('No pending requests.'), findsOneWidget);
+  });
+
+  testWidgets('the organizer can open a requester profile and block or unblock them', (tester) async {
+    final f = await seed();
+    const photoUrl = 'https://example.test/requester.png';
+    await f.doc('publicProfiles/bob').update({'photoUrl': photoUrl});
+    await f.doc('trips/t1/joinRequests/bob').set({
+      'requesterId': 'bob', 'status': 'pending', 'createdAt': Timestamp.now(),
+    });
+    await pumpApp(tester, f, 'alice');
+    await tester.tap(find.text('Old Cairo food walk'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byType(PopupMenuButton<String>));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Join requests'));
+    await tester.pumpAndSettle();
+
+    expect(find.byWidgetPredicate((w) => w is InitialsAvatar && w.photoUrl == photoUrl), findsOneWidget);
+    await tester.tap(find.text('View profile'));
+    await tester.pumpAndSettle();
+    expect(find.text('Traveler profile'), findsOneWidget);
+    expect(find.text('Bob'), findsOneWidget);
+    expect(find.text('Report'), findsOneWidget);
+
+    for (final (action, nextAction) in [('Block', 'Unblock'), ('Unblock', 'Block')]) {
+      await tester.ensureVisible(find.text(action));
+      await tester.tap(find.text(action));
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(TextButton, action));
+      await tester.pumpAndSettle();
+      expect(find.text(nextAction), findsOneWidget);
+    }
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    expect(find.text('View profile'), findsOneWidget);
+    expect(find.text('Accept'), findsOneWidget);
+    expect(find.text('Reject'), findsOneWidget);
   });
 
   testWidgets('a foreground push shows a banner whose Open action follows the route', (tester) async {

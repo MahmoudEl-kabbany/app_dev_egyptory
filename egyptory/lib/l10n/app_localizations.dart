@@ -752,6 +752,12 @@ abstract class AppLocalizations {
   /// **'Add restaurant'**
   String get owner_listingCreate;
 
+  /// No description provided for @owner_listingEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit listing'**
+  String get owner_listingEdit;
+
   /// No description provided for @owner_listingSelect.
   ///
   /// In en, this message translates to:
@@ -1010,6 +1016,24 @@ abstract class AppLocalizations {
   /// **'Campaign active'**
   String get owner_featuredActive;
 
+  /// No description provided for @owner_featuredLive.
+  ///
+  /// In en, this message translates to:
+  /// **'Live'**
+  String get owner_featuredLive;
+
+  /// No description provided for @owner_featuredUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Until {date} · Shown as Featured to travelers'**
+  String owner_featuredUntil(String date);
+
+  /// No description provided for @owner_businessOwner.
+  ///
+  /// In en, this message translates to:
+  /// **'Business owner'**
+  String get owner_businessOwner;
+
   /// No description provided for @owner_featuredPending.
   ///
   /// In en, this message translates to:
@@ -1021,6 +1045,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Campaign expired'**
   String get owner_featuredExpired;
+
+  /// No description provided for @owner_featuredRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Request rejected'**
+  String get owner_featuredRejected;
 
   /// No description provided for @owner_featuredRequest.
   ///
@@ -1043,7 +1073,7 @@ abstract class AppLocalizations {
   /// No description provided for @owner_featuredRequestSent.
   ///
   /// In en, this message translates to:
-  /// **'Featuring request sent for approval.'**
+  /// **'Featuring request sent. Valid requests are approved automatically.'**
   String get owner_featuredRequestSent;
 
   /// No description provided for @owner_featuredRequestFailed.
@@ -1885,6 +1915,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reject'**
   String get join_reject;
+
+  /// No description provided for @join_viewProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'View profile'**
+  String get join_viewProfile;
 
   /// No description provided for @join_accepted.
   ///
@@ -4313,7 +4349,7 @@ abstract class AppLocalizations {
   /// No description provided for @reviews_eligible.
   ///
   /// In en, this message translates to:
-  /// **'Check in here before writing a review.'**
+  /// **'Check in here or complete a trip that includes this place before writing a review.'**
   String get reviews_eligible;
 
   /// No description provided for @reviews_localPreview.
@@ -4339,6 +4375,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Places you visited'**
   String get reviews_places;
+
+  /// No description provided for @reviews_stopComment.
+  ///
+  /// In en, this message translates to:
+  /// **'Comment (optional)'**
+  String get reviews_stopComment;
 
   /// No description provided for @reviews_mates.
   ///

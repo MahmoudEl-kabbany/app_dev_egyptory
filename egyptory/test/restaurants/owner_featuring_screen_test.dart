@@ -80,6 +80,7 @@ void main() {
     expect(find.text('30'), findsOneWidget);
     expect(find.text('4.5'), findsOneWidget);
     expect(find.textContaining('Campaign active'), findsOneWidget);
+    expect(find.text('Live'), findsOneWidget);
     expect(find.text('Family trips'), findsOneWidget);
     await tester.drag(find.byType(ListView), const Offset(0, -1000));
     await tester.pumpAndSettle();
@@ -87,5 +88,16 @@ void main() {
       find.widgetWithText(FilledButton, 'Request featuring'),
     );
     expect(action.onPressed, isNull);
+    await firestore.doc('restaurants/nile-terrace').update({
+      'activeFeaturingRequestId': null,
+      'featuredUntil': null,
+    });
+    await firestore
+        .doc('restaurants/nile-terrace/featuringRequests/active')
+        .update({'status': 'rejected'});
+    await tester.pumpAndSettle();
+    await tester.drag(find.byType(ListView), const Offset(0, 1000));
+    await tester.pumpAndSettle();
+    expect(find.text('Request rejected'), findsOneWidget);
   });
 }

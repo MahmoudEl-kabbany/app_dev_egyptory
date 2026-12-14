@@ -6,9 +6,9 @@ import '../../../core/state/session_state.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../reviews/data/review_repository.dart';
+import '../../reviews/widgets/place_local_tip_preview.dart';
 import '../data/restaurant_repository.dart';
 import '../widgets/owner_header.dart';
-import '../widgets/owner_tab_strip.dart';
 
 class OwnerReviewsScreen extends StatefulWidget {
   const OwnerReviewsScreen({super.key});
@@ -27,7 +27,6 @@ class _OwnerReviewsScreenState extends State<OwnerReviewsScreen> {
       child: Column(
         children: [
           OwnerHeader(title: context.l10n.owner_reviewsTitle),
-          const OwnerTabStrip(selected: 2),
           Expanded(
             child: StreamBuilder<List<Restaurant>>(
               stream: context.read<RestaurantRepository>().watchOwnedBy(
@@ -71,34 +70,9 @@ class _OwnerReviewsScreenState extends State<OwnerReviewsScreen> {
                         ),
                       ),
                     Expanded(
-                      child: StreamBuilder<List<Review>>(
-                        stream: context.read<ReviewRepository>().watchReviews(
-                          ReviewTargetType.restaurant,
-                          selected.id,
-                        ),
-                        builder: (context, reviewsSnapshot) {
-                          if (reviewsSnapshot.hasError) {
-                            return ErrorView(error: reviewsSnapshot.error);
-                          }
-                          if (!reviewsSnapshot.hasData) {
-                            return const LoadingView();
-                          }
-                          final reviews = reviewsSnapshot.data!;
-                          if (reviews.isEmpty) {
-                            return EmptyState(
-                              message: context.l10n.owner_reviewsEmpty,
-                              icon: Icons.rate_review_outlined,
-                            );
-                          }
-                          return ListView.separated(
-                            padding: const EdgeInsets.all(AppSpacing.screen),
-                            itemCount: reviews.length,
-                            separatorBuilder: (_, _) =>
-                                const SizedBox(height: AppSpacing.sm),
-                            itemBuilder: (context, index) =>
-                                _ReviewCard(review: reviews[index]),
-                          );
-                        },
+                      child: _GuestReviews(
+                        key: ValueKey(selected.id),
+                        restaurant: selected,
                       ),
                     ),
                   ],
@@ -108,6 +82,67 @@ class _OwnerReviewsScreenState extends State<OwnerReviewsScreen> {
           ),
         ],
       ),
+    ),
+  );
+}
+
+class _GuestReviews extends StatefulWidget {
+  const _GuestReviews({super.key, required this.restaurant});
+
+  final Restaurant restaurant;
+
+  @override
+  State<_GuestReviews> createState() => _GuestReviewsState();
+}
+
+class _GuestReviewsState extends State<_GuestReviews> {
+  late final _repository = context.read<ReviewRepository>();
+  late final _restaurantReviews = _repository.watchReviews(
+    ReviewTargetType.restaurant,
+    widget.restaurant.id,
+  );
+  late final _placeReviews = _repository.watchReviews(
+    ReviewTargetType.place,
+    widget.restaurant.placeId,
+  );
+
+  @override
+  Widget build(BuildContext context) => StreamBuilder<List<Review>>(
+    stream: _restaurantReviews,
+    builder: (context, restaurant) => StreamBuilder<List<Review>>(
+      stream: _placeReviews,
+      builder: (context, place) {
+        final reviews = [...?restaurant.data, ...?place.data]
+          ..sort(
+            (a, b) => (b.createdAt?.millisecondsSinceEpoch ?? 0).compareTo(
+              a.createdAt?.millisecondsSinceEpoch ?? 0,
+            ),
+          );
+        final error = restaurant.error ?? place.error;
+        return ListView(
+          padding: const EdgeInsets.all(AppSpacing.screen),
+          children: [
+            if (error != null)
+              Text(errorMessage(context.l10n, error))
+            else if (!restaurant.hasData || !place.hasData)
+              const LoadingView()
+            else if (reviews.isEmpty)
+              EmptyState(
+                message: context.l10n.owner_reviewsEmpty,
+                icon: Icons.rate_review_outlined,
+              ),
+            for (final review in reviews)
+              Padding(
+                padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+                child: _ReviewCard(review: review),
+              ),
+            PlaceLocalTipPreview(
+              placeId: widget.restaurant.placeId,
+              showAll: true,
+            ),
+          ],
+        );
+      },
     ),
   );
 }

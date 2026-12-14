@@ -215,6 +215,7 @@
   "join_noRequests": "لا توجد طلبات معلّقة.",
   "join_accept": "قبول",
   "join_reject": "رفض",
+  "join_viewProfile": "عرض الملف الشخصي",
   "join_accepted": "انضم {name} إلى الرحلة",
   "join_whoCanRequest": "من يمكنه الطلب",
   "join_everyone": "الجميع",
@@ -742,5 +743,13 @@
   "place_addToPlan": "أضف إلى الخطة",
   "place_reviews": "التقييمات",
   "place_notFound": "تعذّر العثور على هذا المكان.",
-  "place_ratingLabel": "التقييم {rating} من 5"
+  "place_ratingLabel": "التقييم {rating} من 5",
+  "reviews_stopComment": "تعليق (اختياري)",
+  "reviews_eligible": "سجّل وصولك هنا أو أكمل رحلة تشمل هذا المكان قبل كتابة تقييم.",
+  "owner_listingEdit": "تعديل بيانات المطعم",
+  "owner_featuredLive": "نشط",
+  "owner_featuredUntil": "حتى {date} · يظهر للمسافرين كمطعم مميّز",
+  "owner_businessOwner": "صاحب المطعم",
+  "owner_featuredRejected": "رُفض الطلب",
+  "owner_featuredRequestSent": "أُرسل طلب التمييز. تُعتمد الطلبات الصالحة تلقائيًا."
 }

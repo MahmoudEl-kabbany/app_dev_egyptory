@@ -9,6 +9,7 @@ import '../../../core/widgets/widgets.dart';
 import '../../planner/planner_service.dart';
 import '../../profile/data/profile_codes.dart';
 import '../../profile/data/profile_repository.dart';
+import '../../profile/widgets/profile_avatar.dart';
 import '../../reviews/data/review_repository.dart';
 import '../../trips/data/trip_repository.dart';
 import '../../trips/logic/taste_catalog.dart';
@@ -175,7 +176,13 @@ class _RequesterCard extends StatelessWidget {
     return AppCard(
       onTap: onOpen,
       child: Row(children: [
-        InitialsAvatar(p?.displayName ?? '?', size: 40, tone: AvatarTone.gold),
+        ProfileAvatar(
+          uid: request.requesterId,
+          name: p?.displayName ?? '?',
+          photoUrl: p?.photoUrl,
+          size: 40,
+          tone: AvatarTone.gold,
+        ),
         const SizedBox(width: AppSpacing.md),
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -198,7 +205,13 @@ class _RequesterCard extends StatelessWidget {
       padding: const EdgeInsets.all(AppSpacing.md),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          InitialsAvatar(p?.displayName ?? '?', size: 52, tone: AvatarTone.lapis),
+          ProfileAvatar(
+            uid: request.requesterId,
+            name: p?.displayName ?? '?',
+            photoUrl: p?.photoUrl,
+            size: 52,
+            tone: AvatarTone.lapis,
+          ),
           const SizedBox(width: AppSpacing.md),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -234,6 +247,14 @@ class _RequesterCard extends StatelessWidget {
           const SizedBox(height: AppSpacing.sm),
           Text('“${request.message}”', style: text.bodyMedium?.copyWith(fontStyle: FontStyle.italic)),
         ],
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: TextButton.icon(
+            onPressed: profileTap(context, request.requesterId),
+            icon: const Icon(Icons.person_outline),
+            label: Text(l10n.join_viewProfile),
+          ),
+        ),
         const SizedBox(height: AppSpacing.md),
         Row(children: [
           Expanded(

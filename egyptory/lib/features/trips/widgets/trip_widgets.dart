@@ -1,12 +1,16 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
-import '../../../core/firestore/db.dart';
 import '../../../core/models/models.dart';
+import '../../../core/state/session_state.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/widgets.dart';
+import '../../profile/data/profile_repository.dart';
+import '../../profile/widgets/profile_avatar.dart';
 import '../logic/taste_catalog.dart';
 import 'place_art.dart';
 
@@ -16,7 +20,9 @@ String tripDateRange(Trip t, String lang) {
   return t.dayCount <= 1 ? f.format(t.startDate) : '${f.format(t.startDate)} – ${f.format(t.endDate)}';
 }
 
-/// Overlapping initials of trip members, read from their public profiles.
+const _maxVisibleMembers = 4;
+
+/// Overlapping avatars of trip members, read from their public profiles.
 class MemberAvatars extends StatefulWidget {
   const MemberAvatars({super.key, required this.uids, this.size = 28});
   final List<String> uids;
@@ -27,25 +33,81 @@ class MemberAvatars extends StatefulWidget {
 }
 
 class _MemberAvatarsState extends State<MemberAvatars> {
-  late Future<List<String>> _names = _load();
+  final _profiles = <String, PublicProfile?>{};
+  final _subscriptions = <String, StreamSubscription<PublicProfile?>>{};
 
-  Future<List<String>> _load() {
-    final db = context.read<Db>();
-    return Future.wait(widget.uids.map((u) async => (await db.publicProfile(u).get()).data()?.displayName ?? '?'));
+  @override
+  void initState() {
+    super.initState();
+    _syncProfiles();
+  }
+
+  void _syncProfiles() {
+    final visible = widget.uids.take(_maxVisibleMembers).where((uid) => uid.isNotEmpty).toSet();
+    _subscriptions.removeWhere((uid, subscription) {
+      if (visible.contains(uid)) return false;
+      unawaited(subscription.cancel());
+      _profiles.remove(uid);
+      return true;
+    });
+    if (visible.isEmpty) return;
+    final profiles = context.read<ProfileRepository>();
+    for (final uid in visible.difference(_subscriptions.keys.toSet())) {
+      _subscriptions[uid] = profiles.watchPublicProfile(uid).listen((profile) {
+        if (mounted) setState(() => _profiles[uid] = profile);
+      }, onError: (Object error) {
+        debugPrint('Unable to load trip card member profile: $error');
+      });
+    }
   }
 
   @override
   void didUpdateWidget(MemberAvatars old) {
     super.didUpdateWidget(old);
-    if (old.uids.join(',') != widget.uids.join(',')) _names = _load();
+    _syncProfiles();
   }
 
   @override
-  Widget build(BuildContext context) => FutureBuilder<List<String>>(
-    future: _names,
-    builder: (context, snap) =>
-        AvatarStack(names: snap.data ?? List.filled(widget.uids.length, '?'), size: widget.size),
+  void dispose() {
+    for (final subscription in _subscriptions.values) {
+      unawaited(subscription.cancel());
+    }
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => MemberAvatarStack(
+    uids: widget.uids,
+    profiles: _profiles,
+    size: widget.size,
   );
+}
+
+/// Trip member avatars when the caller already watches the public profiles.
+class MemberAvatarStack extends StatelessWidget {
+  const MemberAvatarStack({super.key, required this.uids, required this.profiles, required this.size});
+
+  final List<String> uids;
+  final Map<String, PublicProfile?> profiles;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    final self = context.watch<SessionState?>()?.user;
+    return AvatarStack(
+      names: [
+        for (final uid in uids)
+          (uid == self?.uid ? self?.displayName : profiles[uid]?.displayName) ?? '?',
+      ],
+      photoUrls: [
+        for (final uid in uids)
+          (uid == self?.uid ? self?.photoUrl : null) ?? profiles[uid]?.photoUrl,
+      ],
+      onAvatarTap: (index) => profileTap(context, uids[index]),
+      size: size,
+      max: _maxVisibleMembers,
+    );
+  }
 }
 
 /// Card in "Your trips": the city's poster with the trip's status, and a

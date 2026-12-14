@@ -23,6 +23,7 @@ final GoRoute profileRoute = GoRoute(
     GoRoute(path: 'blocked', parentNavigatorKey: rootNavigatorKey, builder: (_, _) => const BlockedUsersScreen()),
     GoRoute(
       path: 'user/:uid', // /profile/user/<uid>: someone else's public profile
+      parentNavigatorKey: rootNavigatorKey,
       builder: (_, state) => PublicProfileScreen(uid: state.pathParameters['uid']!),
     ),
   ],

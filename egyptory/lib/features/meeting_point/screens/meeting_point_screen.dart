@@ -1,16 +1,19 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:provider/provider.dart';
 
 import '../../../core/firestore/converters.dart';
-import '../../../core/firestore/db.dart';
 import '../../../core/models/models.dart';
 import '../../../core/services/location_service.dart';
 import '../../../core/services/osrm_service.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/widgets.dart';
+import '../../profile/data/profile_repository.dart';
+import '../../profile/widgets/profile_avatar.dart';
 import '../../trips/data/trip_repository.dart';
 import '../../trips/logic/plan_timeline.dart';
 import '../../trips/widgets/place_art.dart';
@@ -44,20 +47,30 @@ class _MeetingPointScreenState extends State<MeetingPointScreen> {
   static const _snapToPlaceMeters = 150.0;
 
   final _map = MapController();
-  final _names = <String, String>{};
+  final _profiles = <String, PublicProfile?>{};
+  final _profileSubscriptions = <String, StreamSubscription<PublicProfile?>>{};
   final _etas = <String, _Eta>{};
   final _etaInFlight = <String>{};
   bool _toggling = false;
   bool _resumeChecked = false;
 
-  void _loadNames(List<String> uids) {
-    final db = context.read<Db>();
-    for (final u in uids.where((u) => !_names.containsKey(u))) {
-      _names[u] = '…';
-      db.publicProfile(u).get().then((s) {
-        if (mounted) setState(() => _names[u] = s.data()?.displayName ?? '?');
+  void _loadProfiles(List<String> uids) {
+    final profiles = context.read<ProfileRepository>();
+    for (final uid in uids.where((uid) => !_profileSubscriptions.containsKey(uid))) {
+      _profileSubscriptions[uid] = profiles.watchPublicProfile(uid).listen((profile) {
+        if (mounted) setState(() => _profiles[uid] = profile);
+      }, onError: (Object error) {
+        debugPrint('Unable to load meeting point member profile: $error');
       });
     }
+  }
+
+  @override
+  void dispose() {
+    for (final subscription in _profileSubscriptions.values) {
+      unawaited(subscription.cancel());
+    }
+    super.dispose();
   }
 
   /// Walking minutes from [from] to [to]: a straight-line estimate at once,
@@ -187,7 +200,7 @@ class _MeetingPointScreenState extends State<MeetingPointScreen> {
     return TripLiveBuilder(
       tripId: widget.tripId,
       builder: (context, live) {
-        _loadNames(live.trip.memberIds);
+        _loadProfiles(live.trip.memberIds);
         _resumeIfNeeded(live);
         final sharing = live.members.where((m) => m.sharingLocation && m.location != null).toList();
         final meet = live.trip.meetingPoint;
@@ -275,7 +288,13 @@ class _MeetingPointScreenState extends State<MeetingPointScreen> {
               // The avatar sits on the member's position; the distance to its right.
               alignment: const Alignment(0.7, 0),
               child: Row(children: [
-                InitialsAvatar(_names[m.uid] ?? '?', size: 38, tone: _tones[(memberIndex[m.uid] ?? 0) % 3]),
+                ProfileAvatar(
+                  uid: m.uid,
+                  name: _profiles[m.uid]?.displayName ?? '?',
+                  photoUrl: _profiles[m.uid]?.photoUrl,
+                  size: 38,
+                  tone: _tones[(memberIndex[m.uid] ?? 0) % 3],
+                ),
                 if (meetAt != null) ...[
                   const SizedBox(width: AppSpacing.xs),
                   Flexible(
@@ -379,7 +398,8 @@ class _MeetingPointScreenState extends State<MeetingPointScreen> {
     final text = Theme.of(context).textTheme;
     final isMe = m.uid == live.uid;
     final index = live.trip.memberIds.indexOf(m.uid);
-    final name = isMe ? '${_names[m.uid] ?? ''} (${l10n.meet_you})' : (_names[m.uid] ?? '…');
+    final profile = _profiles[m.uid];
+    final name = isMe ? '${profile?.displayName ?? ''} (${l10n.meet_you})' : (profile?.displayName ?? '…');
     final at = m.sharingLocation && m.location != null ? latLngFromGeo(m.location!) : null;
     final meters = distances[m.uid];
     final String status;
@@ -395,7 +415,13 @@ class _MeetingPointScreenState extends State<MeetingPointScreen> {
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
         child: Row(children: [
-          InitialsAvatar(_names[m.uid] ?? '?', size: 40, tone: at == null ? AvatarTone.navy : _tones[(index < 0 ? 0 : index) % 3]),
+          ProfileAvatar(
+            uid: m.uid,
+            name: profile?.displayName ?? '?',
+            photoUrl: profile?.photoUrl,
+            size: 40,
+            tone: at == null ? AvatarTone.navy : _tones[(index < 0 ? 0 : index) % 3],
+          ),
           const SizedBox(width: AppSpacing.md),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [

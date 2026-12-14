@@ -6,6 +6,7 @@ import '../../../core/state/session_state.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../explore/data/places_repository.dart';
+import '../../profile/widgets/profile_avatar.dart';
 import '../../safety/widgets/report_flow.dart';
 import '../data/review_repository.dart';
 import 'review_composer.dart';
@@ -64,7 +65,7 @@ class _PlaceTipsTabState extends State<PlaceTipsTab> {
                   children: [
                     Row(
                       children: [
-                        InitialsAvatar(tip.authorName),
+                        PublicProfileAvatar(uid: tip.authorId, fallbackName: tip.authorName),
                         const SizedBox(width: AppSpacing.sm),
                         Expanded(child: Text(tip.authorName)),
                         if (context.read<SessionState>().uid case final String uid when uid != tip.authorId)
