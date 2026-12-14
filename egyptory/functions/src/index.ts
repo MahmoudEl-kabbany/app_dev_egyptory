@@ -293,20 +293,33 @@ export const onReviewWritten = onDocumentWritten(`${Col.reviews}/{reviewId}`, as
   await db().runTransaction(async (tx) => {
     const previous = await tx.get(target);
     if (!previous.exists) return;
-    const rows = await tx.get(db().collection(Col.reviews).where("targetType", "==", review.targetType).where("targetId", "==", review.targetId).where("hidden", "==", false));
-    const ratings = rows.docs.map(r => Number(r.get("rating"))).filter((rating) => Number.isFinite(rating));
-    const count = ratings.length;
-    const avg = count ? ratings.reduce((a,b) => a+b,0)/count : 0;
-    if (review.targetType === "place") {
-      tx.update(target, { ratingAvg: avg, ratingCount: count });
-    } else if (review.targetType === "restaurant") {
-      const placeId = previous.get("placeId") as string | undefined;
-      const place = placeId ? db().doc(`${Col.places}/${placeId}`) : null;
-      const placeSnap = place ? await tx.get(place) : null;
-      tx.update(target, { ratingAvg: avg });
-      if (place && placeSnap?.exists) tx.update(place, { ratingAvg: avg, ratingCount: count });
-    } else {
+    const visibleReviews = (type: string, id: string) => db().collection(Col.reviews)
+      .where("targetType", "==", type).where("targetId", "==", id).where("hidden", "==", false);
+    const linkedId = previous.get(review.targetType === "restaurant" ? "placeId" : "restaurantId");
+    const linkedPath = review.targetType === "restaurant" ? Col.places : Col.restaurants;
+    const linked = review.targetType !== "tripMate" && typeof linkedId === "string" && linkedId
+      ? await tx.get(db().doc(`${linkedPath}/${linkedId}`))
+      : null;
+    const restaurant = review.targetType === "restaurant"
+      ? previous
+      : linked?.get("placeId") === target.id ? linked : null;
+    const place = review.targetType === "place" ? previous : linked;
+    const rows = await tx.get(visibleReviews(review.targetType, target.id));
+    const ratings = rows.docs.map(row => Number(row.get("rating")));
+    if (restaurant && place?.exists) {
+      const otherType = review.targetType === "restaurant" ? "place" : "restaurant";
+      const otherId = otherType === "place" ? place.id : restaurant.id;
+      const otherRows = await tx.get(visibleReviews(otherType, otherId));
+      ratings.push(...otherRows.docs.map(row => Number(row.get("rating"))));
+    }
+    const validRatings = ratings.filter(Number.isFinite);
+    const count = validRatings.length;
+    const avg = count ? validRatings.reduce((a, b) => a + b, 0) / count : 0;
+    if (review.targetType === "tripMate") {
       tx.update(target, { tripMateRating: { avg, count } });
+    } else {
+      if (restaurant) tx.update(restaurant.ref, { ratingAvg: avg });
+      if (place?.exists) tx.update(place.ref, { ratingAvg: avg, ratingCount: count });
     }
   });
 });
@@ -362,25 +375,28 @@ async function syncRestaurantPlanMarkers(tripId: string, beforePlaceId?: string,
 }
 
 export const onRestaurantWritten = onDocumentWritten(`${Col.restaurants}/{restaurantId}`, async (event) => {
-  const restaurant = event.data?.after.data();
-  if (!restaurant) return;
-  const placeId = restaurant.placeId as string | undefined;
-  if (!placeId || !restaurant.location || !restaurant.cityId || !restaurant.nameEn || !restaurant.nameAr) return;
-  const place = db().doc(`${Col.places}/${placeId}`);
-  await place.set({
-    cityId: restaurant.cityId,
-    nameEn: restaurant.nameEn,
-    nameAr: restaurant.nameAr,
-    type: "restaurant",
-    tags: restaurant.tags ?? [],
-    location: restaurant.location,
-    openingHours: restaurant.openingHours ?? {},
-    avgVisitMin: restaurant.avgVisitMin ?? 75,
-    outdoor: restaurant.outdoor === true,
-    restaurantId: event.params.restaurantId,
-    descriptionEn: restaurant.descriptionEn ?? null,
-    descriptionAr: restaurant.descriptionAr ?? null,
-  }, { merge: true });
+  const after = event.data?.after;
+  if (!after?.exists) return;
+  await db().runTransaction(async (tx) => {
+    const restaurant = (await tx.get(after.ref)).data();
+    if (!restaurant?.placeId || !restaurant.location || !restaurant.cityId || !restaurant.nameEn || !restaurant.nameAr) return;
+    const place = db().doc(`${Col.places}/${restaurant.placeId}`);
+    tx.set(place, {
+      cityId: restaurant.cityId,
+      nameEn: restaurant.nameEn,
+      nameAr: restaurant.nameAr,
+      type: "restaurant",
+      tags: restaurant.tags ?? [],
+      location: restaurant.location,
+      openingHours: restaurant.openingHours ?? {},
+      avgVisitMin: restaurant.avgVisitMin ?? 75,
+      outdoor: restaurant.outdoor === true,
+      restaurantId: event.params.restaurantId,
+      featured: restaurant.featuredUntil instanceof Timestamp && restaurant.featuredUntil.toMillis() > Date.now(),
+      descriptionEn: restaurant.descriptionEn ?? null,
+      descriptionAr: restaurant.descriptionAr ?? null,
+    }, { merge: true });
+  });
 });
 
 export const requestFeaturing = onCall(async (req) => {

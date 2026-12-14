@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
@@ -5,6 +7,7 @@ import 'package:provider/provider.dart';
 import '../../../core/firestore/db.dart';
 import '../../../core/models/models.dart';
 import '../../../core/router/routes.dart';
+import '../../../core/state/session_state.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/widgets.dart';
@@ -34,22 +37,31 @@ class LivePlanScreen extends StatefulWidget {
 
 class _LivePlanScreenState extends State<LivePlanScreen> {
   int _day = 0;
-  final Map<String, String> _names = {};
+  final Map<String, PublicProfile?> _profiles = {};
+  final List<StreamSubscription<PublicProfile?>> _profileSubscriptions = [];
 
   TripRepository get _repo => context.read<TripRepository>();
 
-  void _loadNames(List<String> uids) {
-    final missing = uids.where((u) => !_names.containsKey(u)).toList();
-    if (missing.isEmpty) return;
-    for (final u in missing) {
-      _names[u] = '…';
-    }
+  void _loadProfiles(List<String> uids) {
     final db = context.read<Db>();
-    for (final u in missing) {
-      db.publicProfile(u).get().then((s) {
-        if (mounted) setState(() => _names[u] = s.data()?.displayName ?? '?');
-      });
+    for (final uid in uids.where((uid) => !_profiles.containsKey(uid))) {
+      _profiles[uid] = null;
+      _profileSubscriptions.add(
+        db.publicProfile(uid).snapshots().map((snapshot) => snapshot.data()).listen((profile) {
+          if (mounted) setState(() => _profiles[uid] = profile);
+        }, onError: (Object error) {
+          debugPrint('Unable to load trip member profile: $error');
+        }),
+      );
     }
+  }
+
+  @override
+  void dispose() {
+    for (final subscription in _profileSubscriptions) {
+      subscription.cancel();
+    }
+    super.dispose();
   }
 
   Future<void> _run(Future<void> Function() action) async {
@@ -60,8 +72,9 @@ class _LivePlanScreenState extends State<LivePlanScreen> {
     }
   }
 
-  Future<void> _saveDay(TripLive live, List<Stop> ordered) =>
-      _run(() => _repo.replaceStops(widget.tripId, _day, retime(ordered, live.places, dayIndex: _day), editedBy: live.uid));
+  Future<void> _saveDay(TripLive live, List<Stop> ordered) => _run(
+    () => _repo.replaceStops(widget.tripId, _day, retime(ordered, live.places, dayIndex: _day), editedBy: live.uid),
+  );
 
   Future<void> _vote(TripLive live, Stop s, VoteType type, StopVotes v) => _run(
     () => v.mine == type
@@ -71,7 +84,8 @@ class _LivePlanScreenState extends State<LivePlanScreen> {
 
   Future<void> _addStop(TripLive live, List<Stop> day) async {
     final used = {for (final s in day) s.placeId};
-    final candidates = live.places.values.where((p) => !used.contains(p.id)).toList()
+    final hideFeatured = live.trip.noFeatured || context.read<SessionState>().isPremium;
+    final candidates = live.places.values.where((p) => !used.contains(p.id) && (!hideFeatured || !p.featured)).toList()
       ..sort((a, b) => a.name(context.lang).compareTo(b.name(context.lang)));
     final place = await showModalBottomSheet<Place>(
       context: context,
@@ -91,17 +105,22 @@ class _LivePlanScreenState extends State<LivePlanScreen> {
                 onTap: () => Navigator.pop(ctx, p),
                 child: Padding(
                   padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
-                  child: Row(children: [
-                    PosterThumb(size: 46, image: imageForPlace(p), art: artForPlace(p)),
-                    const SizedBox(width: AppSpacing.md),
-                    Expanded(
-                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                        Text(p.name(ctx.lang), style: Theme.of(ctx).textTheme.titleMedium),
-                        Text(durationLabel(p.avgVisitMin), style: Theme.of(ctx).textTheme.bodySmall),
-                      ]),
-                    ),
-                    if (p.featured) const FeaturedBadge(),
-                  ]),
+                  child: Row(
+                    children: [
+                      PosterThumb(size: 46, image: imageForPlace(p), art: artForPlace(p)),
+                      const SizedBox(width: AppSpacing.md),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(p.name(ctx.lang), style: Theme.of(ctx).textTheme.titleMedium),
+                            Text(durationLabel(p.avgVisitMin), style: Theme.of(ctx).textTheme.bodySmall),
+                          ],
+                        ),
+                      ),
+                      if (p.featured) const FeaturedBadge(),
+                    ],
+                  ),
                 ),
               ),
           ],
@@ -161,7 +180,7 @@ class _LivePlanScreenState extends State<LivePlanScreen> {
     return TripLiveBuilder(
       tripId: widget.tripId,
       builder: (context, live) {
-        _loadNames(live.trip.memberIds);
+        _loadProfiles(live.trip.memberIds);
         final trip = live.trip;
         if (_day >= trip.dayCount) _day = 0;
         final day = live.stopsOfDay(_day);
@@ -279,7 +298,11 @@ class _LivePlanScreenState extends State<LivePlanScreen> {
               const SizedBox(width: AppSpacing.sm),
               Padding(
                 padding: const EdgeInsets.only(top: AppSpacing.xs),
-                child: AvatarStack(names: [for (final u in trip.memberIds) _names[u] ?? '?'], size: 36),
+                child: AvatarStack(
+                  names: [for (final uid in trip.memberIds) _profiles[uid]?.displayName ?? '?'],
+                  photoUrls: [for (final uid in trip.memberIds) _profiles[uid]?.photoUrl],
+                  size: 36,
+                ),
               ),
             ],
           ),
@@ -398,8 +421,8 @@ class _LivePlanScreenState extends State<LivePlanScreen> {
           place: live.places[s.placeId],
           votes: v,
           memberCount: live.trip.memberIds.length,
-          proposerName: s.proposedBy == 'ai' ? null : (_names[s.proposedBy] ?? '…'),
-          boosterName: booster == null ? null : (_names[booster] ?? '…'),
+          proposerName: s.proposedBy == 'ai' ? null : (_profiles[s.proposedBy]?.displayName ?? '…'),
+          boosterName: booster == null ? null : (_profiles[booster]?.displayName ?? '…'),
           onTap: () => context.push(AppRoutes.place(s.placeId)),
           onBoost: live.canVote ? () => _vote(live, s, VoteType.boost, v) : null,
           onVeto: live.canVote ? () => _vote(live, s, VoteType.veto, v) : null,

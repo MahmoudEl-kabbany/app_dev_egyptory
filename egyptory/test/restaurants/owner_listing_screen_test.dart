@@ -134,6 +134,9 @@ void main() {
       ),
     );
     await _pumpOwner(tester);
+    expect(find.text('Save'), findsNothing);
+    await tester.tap(find.text('Edit listing'));
+    await _pumpOwner(tester);
     final nameField = find.descendant(
       of: find.byKey(const ValueKey('owner-name-en')),
       matching: find.byType(TextFormField),
@@ -149,6 +152,37 @@ void main() {
     expect(saved['plansThisWeek'], 11);
     expect(saved['pageTaps'], 22);
     expect(saved['ratingAvg'], 4.7);
+    expect(find.text('Edit listing'), findsOneWidget);
+    expect(find.text('Save'), findsNothing);
+    expect(find.text('Nile Terrace Updated'), findsOneWidget);
+
+    await repository.save(
+      const Restaurant(
+        id: 'another',
+        ownerId: 'owner',
+        placeId: 'restaurant-another',
+        cityId: 'luxor',
+        name: 'Another Cafe',
+        nameAr: 'مقهى',
+        location: GeoPoint(25.7, 32.6),
+        openingHours: OpeningHours({
+          'mon': [OpenWindow(720, 1380)],
+        }),
+      ),
+    );
+    await _pumpOwner(tester);
+    await tester.tap(find.text('Add restaurant'));
+    await _pumpOwner(tester);
+    expect(find.text('Save'), findsOneWidget);
+    expect(tester.widget<TextFormField>(nameField).controller!.text, isEmpty);
+    expect(tester.takeException(), isNull);
+    await tester.tap(find.text('Cancel'));
+    await _pumpOwner(tester);
+    expect(find.text('Edit listing'), findsOneWidget);
+    expect(
+      (await firestore.collection('restaurants').get()).docs,
+      hasLength(2),
+    );
   });
 
   testWidgets('the map pin can be dragged to select a restaurant location', (

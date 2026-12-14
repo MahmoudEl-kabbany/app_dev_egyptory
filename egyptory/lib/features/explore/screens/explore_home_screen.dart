@@ -85,6 +85,7 @@ class _ExploreHomeScreenState extends State<ExploreHomeScreen> {
     final l10n = context.l10n;
     final lang = context.lang;
     final name = context.select<SessionState, String>((s) => s.user?.displayName ?? '');
+    final photoUrl = context.select<SessionState, String?>((s) => s.user?.photoUrl);
     // The session may still be loading on first build, so follow the uid.
     final uid = context.select<SessionState, String?>((s) => s.uid);
     if (uid != _uid) {
@@ -129,7 +130,7 @@ class _ExploreHomeScreenState extends State<ExploreHomeScreen> {
                               // off a narrow phone at large text sizes.
                               Flexible(child: PosterTitle(l10n.appName, size: 30, color: AppColors.nileNavy)),
                               const SizedBox(width: AppSpacing.sm),
-                              InitialsAvatar(name, size: 36),
+                              InitialsAvatar(name, size: 36, photoUrl: photoUrl),
                             ],
                           ),
                         ),

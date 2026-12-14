@@ -152,6 +152,7 @@ void main() {
           Provider.value(value: SafetyRepository(db)),
           Provider.value(value: ProfileRepository(db)),
           Provider.value(value: TripRepository(db)),
+          Provider<CheckInService>.value(value: TestCheckIns()),
           Provider<ReviewSummaryService>.value(value: summary),
         ],
         child: MaterialApp(
@@ -463,6 +464,74 @@ void main() {
     await pump(tester, const PlaceReviewsTab(placeId: 'p'));
     expect(find.text(review.text), findsOneWidget);
   });
+
+  for (final alreadyRated in [false, true]) {
+    testWidgets('place page accepts completed-trip proof, already rated: $alreadyRated', (tester) async {
+      final repository = RetryingReviews(db)..failPlace = false;
+      await db
+          .place('p')
+          .set(const Place(id: 'p', cityId: 'luxor', nameEn: 'Karnak', nameAr: '', location: GeoPoint(25, 32)));
+      await db
+          .trip('t')
+          .set(
+            Trip(
+              id: 't',
+              cityId: 'luxor',
+              title: 'Luxor',
+              startDate: DateTime(2026),
+              organizerId: 'a',
+              memberIds: const ['a'],
+            ),
+          );
+      await db
+          .stops('t')
+          .doc('stop')
+          .set(const Stop(id: 'stop', dayIndex: 0, order: 0, placeId: 'p', placeName: 'Karnak'));
+      if (alreadyRated) {
+        await db.reviews
+            .doc('placep')
+            .set(
+              const Review(
+                id: 'placep',
+                tripId: 't',
+                targetType: ReviewTargetType.place,
+                targetId: 'p',
+                authorId: 'a',
+                authorName: 'Alice',
+                rating: 3,
+                text: '',
+              ),
+            );
+      }
+
+      await pump(tester, const PlaceReviewsTab(placeId: 'p'), repository: repository);
+      await tester.tap(find.text('Write a review'));
+      await tester.pumpAndSettle();
+      expect(find.byType(TextField), findsNothing);
+      expect(find.textContaining('complete a trip that includes this place'), findsOneWidget);
+
+      await db.trip('t').update({'status': 'completed'});
+      await tester.tap(find.text('Write a review'));
+      await tester.pumpAndSettle();
+      if (!alreadyRated) {
+        final stars = find.descendant(of: find.byType(BottomSheet), matching: find.byType(RatingStars));
+        await tester.tap(find.descendant(of: stars, matching: find.byType(GestureDetector)).last);
+      }
+      await tester.enterText(find.byType(TextField), 'The columns were the highlight.');
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Post'));
+      await tester.pumpAndSettle();
+
+      final review = (await db.reviews.get()).docs.single.data();
+      expect(review.tripId, 't');
+      expect(review.rating, alreadyRated ? 3 : 5);
+      expect(review.text, 'The columns were the highlight.');
+      expect(repository.writes, alreadyRated ? 0 : 1);
+      expect(find.text(review.text), findsOneWidget);
+    });
+  }
+
   testWidgets('developer route index opens a shell destination without duplicating navigators', (tester) async {
     await tester.pumpWidget(
       EgyptoryApp(

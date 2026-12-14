@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
@@ -16,7 +18,7 @@ String tripDateRange(Trip t, String lang) {
   return t.dayCount <= 1 ? f.format(t.startDate) : '${f.format(t.startDate)} – ${f.format(t.endDate)}';
 }
 
-/// Overlapping initials of trip members, read from their public profiles.
+/// Overlapping avatars of trip members, read from their public profiles.
 class MemberAvatars extends StatefulWidget {
   const MemberAvatars({super.key, required this.uids, this.size = 28});
   final List<String> uids;
@@ -27,24 +29,54 @@ class MemberAvatars extends StatefulWidget {
 }
 
 class _MemberAvatarsState extends State<MemberAvatars> {
-  late Future<List<String>> _names = _load();
+  static const _max = 4;
+  final _profiles = <String, PublicProfile?>{};
+  final _subscriptions = <String, StreamSubscription<PublicProfile?>>{};
 
-  Future<List<String>> _load() {
+  @override
+  void initState() {
+    super.initState();
+    _syncProfiles();
+  }
+
+  void _syncProfiles() {
+    final visible = widget.uids.take(_max).toSet();
+    _subscriptions.removeWhere((uid, subscription) {
+      if (visible.contains(uid)) return false;
+      unawaited(subscription.cancel());
+      _profiles.remove(uid);
+      return true;
+    });
     final db = context.read<Db>();
-    return Future.wait(widget.uids.map((u) async => (await db.publicProfile(u).get()).data()?.displayName ?? '?'));
+    for (final uid in visible.difference(_subscriptions.keys.toSet())) {
+      _subscriptions[uid] = db.publicProfile(uid).snapshots().map((snapshot) => snapshot.data()).listen((profile) {
+        if (mounted) setState(() => _profiles[uid] = profile);
+      }, onError: (Object error) {
+        debugPrint('Unable to load trip card member profile: $error');
+      });
+    }
   }
 
   @override
   void didUpdateWidget(MemberAvatars old) {
     super.didUpdateWidget(old);
-    if (old.uids.join(',') != widget.uids.join(',')) _names = _load();
+    _syncProfiles();
   }
 
   @override
-  Widget build(BuildContext context) => FutureBuilder<List<String>>(
-    future: _names,
-    builder: (context, snap) =>
-        AvatarStack(names: snap.data ?? List.filled(widget.uids.length, '?'), size: widget.size),
+  void dispose() {
+    for (final subscription in _subscriptions.values) {
+      unawaited(subscription.cancel());
+    }
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => AvatarStack(
+    names: [for (final uid in widget.uids) _profiles[uid]?.displayName ?? '?'],
+    photoUrls: [for (final uid in widget.uids.take(_max)) _profiles[uid]?.photoUrl],
+    size: widget.size,
+    max: _max,
   );
 }
 

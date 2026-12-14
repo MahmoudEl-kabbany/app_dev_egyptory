@@ -359,6 +359,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get owner_listingCreate => 'Add restaurant';
 
   @override
+  String get owner_listingEdit => 'Edit listing';
+
+  @override
   String get owner_listingSelect => 'Restaurant';
 
   @override
@@ -492,10 +495,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String get owner_featuredActive => 'Campaign active';
 
   @override
+  String get owner_featuredLive => 'Live';
+
+  @override
+  String owner_featuredUntil(String date) {
+    return 'Until $date · Shown as Featured to travelers';
+  }
+
+  @override
+  String get owner_businessOwner => 'Business owner';
+
+  @override
   String get owner_featuredPending => 'Request pending';
 
   @override
   String get owner_featuredExpired => 'Campaign expired';
+
+  @override
+  String get owner_featuredRejected => 'Request rejected';
 
   @override
   String get owner_featuredRequest => 'Request featuring';
@@ -510,7 +527,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get owner_featuredRequestSent =>
-      'Featuring request sent for approval.';
+      'Featuring request sent. Valid requests are approved automatically.';
 
   @override
   String get owner_featuredRequestFailed =>
@@ -2470,7 +2487,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reviews_saved => 'Posted';
 
   @override
-  String get reviews_eligible => 'Check in here before writing a review.';
+  String get reviews_eligible =>
+      'Check in here or complete a trip that includes this place before writing a review.';
 
   @override
   String get reviews_localPreview =>

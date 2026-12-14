@@ -20,11 +20,22 @@ class TripRepository {
       _db.trip(tripId).snapshots().map((s) => s.data());
 
   /// "My trips": every trip where I'm a member.
-  Stream<List<Trip>> watchMyTrips(String uid) => _db.trips
+  Query<Trip> _myTrips(String uid) => _db.trips
       .where('memberIds', arrayContains: uid)
-      .orderBy('startDate', descending: true)
-      .snapshots()
-      .map((q) => q.docs.map((d) => d.data()).toList());
+      .orderBy('startDate', descending: true);
+
+  Stream<List<Trip>> watchMyTrips(String uid) =>
+      _myTrips(uid).snapshots().map((q) => q.docs.map((d) => d.data()).toList());
+
+  Future<({String tripId, String stopId})?> findCompletedTripStop(String uid, String placeId) async {
+    final trips = await _myTrips(uid).get();
+    for (final doc in trips.docs) {
+      if (doc.data().status != TripStatus.completed) continue;
+      final stops = await _db.stops(doc.id).where('placeId', isEqualTo: placeId).limit(1).get();
+      if (stops.docs.isNotEmpty) return (tripId: doc.id, stopId: stops.docs.first.id);
+    }
+    return null;
+  }
 
   Stream<List<TripMember>> watchMembers(String tripId) => _db
       .members(tripId)

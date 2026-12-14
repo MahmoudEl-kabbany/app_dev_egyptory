@@ -26,17 +26,19 @@ enum AvatarTone {
 /// Circle with the person's initial and a 2px white ring (R, S, O in the
 /// wireframes). Sizes seen: 28, 30, 34, 40, 56.
 class InitialsAvatar extends StatelessWidget {
-  InitialsAvatar(String name, {super.key, this.size = 28, this.tone = AvatarTone.navy, this.ring = true})
+  InitialsAvatar(String name, {super.key, this.size = 28, this.tone = AvatarTone.navy, this.ring = true, this.photoUrl})
       : text = _initial(name),
         _semantic = name;
 
   /// Shows [text] as is ("+1", "88%").
   const InitialsAvatar.raw(this.text, {super.key, this.size = 28, this.tone = AvatarTone.gold, this.ring = true})
-      : _semantic = null;
+      : photoUrl = null,
+        _semantic = null;
 
   final String text;
   final double size;
   final AvatarTone tone;
+  final String? photoUrl;
 
   /// 2px white ring that separates overlapping avatars.
   final bool ring;
@@ -49,6 +51,12 @@ class InitialsAvatar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final url = photoUrl?.trim();
+    final initials = Text(
+      text,
+      maxLines: 1,
+      style: AppTextStyles.body(context.lang, size: (size * 0.39).roundToDouble(), weight: FontWeight.w800, color: tone.foreground),
+    );
     return Semantics(
       label: _semantic,
       excludeSemantics: _semantic != null,
@@ -61,21 +69,29 @@ class InitialsAvatar extends StatelessWidget {
           shape: BoxShape.circle,
           border: ring ? Border.all(color: AppColors.white, width: 2) : null,
         ),
-        child: Text(
-          text,
-          maxLines: 1,
-          style: AppTextStyles.body(context.lang, size: (size * 0.39).roundToDouble(), weight: FontWeight.w800, color: tone.foreground),
-        ),
+        child: url == null || url.isEmpty
+            ? initials
+            : ClipOval(
+                child: Image.network(
+                  url,
+                  width: size,
+                  height: size,
+                  fit: BoxFit.cover,
+                  frameBuilder: (_, image, frame, _) => frame == null ? Center(child: initials) : image,
+                  errorBuilder: (_, _, _) => Center(child: initials),
+                ),
+              ),
       ),
     );
   }
 }
 
-/// Overlapping member initials (header "R S O", card corner "M Y +1").
+/// Overlapping member avatars (header "R S O", card corner "M Y +1").
 class AvatarStack extends StatelessWidget {
-  const AvatarStack({super.key, required this.names, this.size = 28, this.max = 4});
+  const AvatarStack({super.key, required this.names, this.photoUrls = const [], this.size = 28, this.max = 4});
 
   final List<String> names;
+  final List<String?> photoUrls;
   final double size;
   final int max;
 
@@ -93,7 +109,12 @@ class AvatarStack extends StatelessWidget {
           for (var i = 0; i < shown.length; i++)
             PositionedDirectional(
               start: i * step,
-              child: InitialsAvatar(shown[i], size: size, tone: AvatarTone.forIndex(i)),
+              child: InitialsAvatar(
+                shown[i],
+                size: size,
+                tone: AvatarTone.forIndex(i),
+                photoUrl: i < photoUrls.length ? photoUrls[i] : null,
+              ),
             ),
           if (extra > 0)
             PositionedDirectional(

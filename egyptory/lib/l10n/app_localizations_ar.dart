@@ -356,6 +356,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get owner_listingCreate => 'Add restaurant';
 
   @override
+  String get owner_listingEdit => 'تعديل بيانات المطعم';
+
+  @override
   String get owner_listingSelect => 'Restaurant';
 
   @override
@@ -489,10 +492,24 @@ class AppLocalizationsAr extends AppLocalizations {
   String get owner_featuredActive => 'Campaign active';
 
   @override
+  String get owner_featuredLive => 'نشط';
+
+  @override
+  String owner_featuredUntil(String date) {
+    return 'حتى $date · يظهر للمسافرين كمطعم مميّز';
+  }
+
+  @override
+  String get owner_businessOwner => 'صاحب المطعم';
+
+  @override
   String get owner_featuredPending => 'Request pending';
 
   @override
   String get owner_featuredExpired => 'Campaign expired';
+
+  @override
+  String get owner_featuredRejected => 'رُفض الطلب';
 
   @override
   String get owner_featuredRequest => 'Request featuring';
@@ -507,7 +524,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get owner_featuredRequestSent =>
-      'Featuring request sent for approval.';
+      'أُرسل طلب التمييز. تُعتمد الطلبات الصالحة تلقائيًا.';
 
   @override
   String get owner_featuredRequestFailed =>
@@ -2468,7 +2485,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get reviews_saved => 'Posted';
 
   @override
-  String get reviews_eligible => 'Check in here before writing a review.';
+  String get reviews_eligible =>
+      'سجّل وصولك هنا أو أكمل رحلة تشمل هذا المكان قبل كتابة تقييم.';
 
   @override
   String get reviews_localPreview =>

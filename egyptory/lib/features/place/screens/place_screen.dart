@@ -92,7 +92,10 @@ class PlaceScreen extends StatelessWidget {
                   removeTop: true,
                   child: TabBarView(
                     children: [
-                      PlaceReviewsTab(placeId: place.id),
+                      PlaceReviewsTab(
+                        placeId: place.id,
+                        showAllLocalTips: place.type == PlaceType.restaurant,
+                      ),
                       PlaceTipsTab(placeId: place.id),
                     ],
                   ),
@@ -363,7 +366,9 @@ class _Sheet extends StatelessWidget {
             const SizedBox(height: AppSpacing.lg),
             _SnapListenButton(placeId: place.id),
             AppButton(
-              l10n.place_addToPlan,
+              place.type == PlaceType.restaurant
+                  ? l10n.trips_planTrip
+                  : l10n.place_addToPlan,
               key: const ValueKey('placeAddToPlan'),
               icon: Icons.add_rounded,
               variant: AppButtonVariant.outline,

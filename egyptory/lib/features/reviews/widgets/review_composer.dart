@@ -12,9 +12,10 @@ import '../../profile/data/profile_repository.dart';
 import '../data/review_repository.dart';
 
 class ReviewComposer extends StatefulWidget {
-  const ReviewComposer({super.key, required this.place, this.tip = false});
+  const ReviewComposer({super.key, required this.place, this.tip = false, this.tripFeedback});
   final Place place;
   final bool tip;
+  final ({String tripId, String stopId, Review? existing})? tripFeedback;
   @override
   State<ReviewComposer> createState() => _ReviewComposerState();
 }
@@ -25,7 +26,9 @@ class _ReviewComposerState extends State<ReviewComposer> {
   bool _busy = false;
   String? _error;
   late final _uid = context.read<SessionState>().uid!;
-  late final _key = 'review_${_uid}_${widget.place.id}_${widget.tip}';
+  late final _key =
+      'review_${_uid}_${widget.place.id}_${widget.tip}'
+      '${widget.tripFeedback == null ? '' : '_${widget.tripFeedback!.tripId}'}';
   late final _cache = context.read<LocalCache>();
   late final String _id;
   @override
@@ -34,7 +37,7 @@ class _ReviewComposerState extends State<ReviewComposer> {
     final draft = _cache.getMap(LocalCache.draftsBox, _key);
     _id = draft?['id'] as String? ?? const Uuid().v4();
     _text.text = draft?['text'] as String? ?? '';
-    _rating = draft?['rating'] as int? ?? 0;
+    _rating = widget.tripFeedback?.existing?.rating ?? draft?['rating'] as int? ?? 0;
   }
 
   Future<void> _saveDraft() =>
@@ -44,42 +47,65 @@ class _ReviewComposerState extends State<ReviewComposer> {
     try {
       await _saveDraft();
       if (!mounted) return;
-      final profiles = context.read<ProfileRepository>();
       final repository = context.read<ReviewRepository>();
-      final user = context.read<SessionState>().user!;
-      if (!widget.tip && !await context.read<CheckInService>().hasVerifiedVisit(_uid, placeId: widget.place.id)) {
-        if (mounted) setState(() => _error = context.l10n.reviews_eligible);
-        return;
-      }
-      final public = await profiles.getPublicProfile(_uid);
-      if (public == null) throw StateError('Missing profile');
-      if (widget.tip) {
-        await repository.saveTip(
-          Tip(
-            id: _id,
-            placeId: widget.place.id,
-            cityId: widget.place.cityId,
-            authorId: _uid,
-            authorName: public.displayName,
-            text: _text.text.trim(),
-            isLocal: user.homeCityId == widget.place.cityId,
-          ),
-        );
-      } else {
-        await repository.saveReview(
-          Review(
-            id: _id,
-            targetType: ReviewTargetType.place,
+      final session = context.read<SessionState>();
+      if (session.uid != _uid) throw StateError('The signed-in account changed');
+      final text = _text.text.trim();
+      if (widget.tripFeedback case final feedback?) {
+        if (feedback.existing case final review?) {
+          await repository.addTripReviewComment(review.id, _uid, text);
+        } else {
+          await repository.submitFeedback(
+            tripId: feedback.tripId,
+            type: ReviewTargetType.place,
             targetId: widget.place.id,
-            cityId: widget.place.cityId,
-            authorId: _uid,
-            authorName: public.displayName,
-            authorNationality: public.nationality,
-            authorLanguage: public.languages?.firstOrNull ?? 'en',
             rating: _rating,
-            text: _text.text.trim(),
-          ),
-        );
+            text: text,
+            stopId: feedback.stopId,
+          );
+          // Rate the trip may have saved stars only while this sheet was open.
+          final saved = await repository.getTripPlaceReview(_uid, feedback.tripId, widget.place.id);
+          if (saved != null && saved.text != text) {
+            await repository.addTripReviewComment(saved.id, _uid, text);
+          }
+        }
+      } else {
+        final profiles = context.read<ProfileRepository>();
+        final user = session.user!;
+        if (!widget.tip && !await context.read<CheckInService>().hasVerifiedVisit(_uid, placeId: widget.place.id)) {
+          if (mounted) setState(() => _error = context.l10n.reviews_eligible);
+          return;
+        }
+        final public = await profiles.getPublicProfile(_uid);
+        if (public == null) throw StateError('Missing profile');
+        if (widget.tip) {
+          await repository.saveTip(
+            Tip(
+              id: _id,
+              placeId: widget.place.id,
+              cityId: widget.place.cityId,
+              authorId: _uid,
+              authorName: public.displayName,
+              text: text,
+              isLocal: user.homeCityId == widget.place.cityId,
+            ),
+          );
+        } else {
+          await repository.saveReview(
+            Review(
+              id: _id,
+              targetType: ReviewTargetType.place,
+              targetId: widget.place.id,
+              cityId: widget.place.cityId,
+              authorId: _uid,
+              authorName: public.displayName,
+              authorNationality: public.nationality,
+              authorLanguage: public.languages?.firstOrNull ?? 'en',
+              rating: _rating,
+              text: text,
+            ),
+          );
+        }
       }
       await _cache.delete(LocalCache.draftsBox, _key);
       if (mounted) Navigator.pop(context);
@@ -112,10 +138,12 @@ class _ReviewComposerState extends State<ReviewComposer> {
           if (!widget.tip)
             RatingStars(
               rating: _rating.toDouble(),
-              onChanged: (v) {
-                setState(() => _rating = v);
-                _saveDraft();
-              },
+              onChanged: _busy || widget.tripFeedback?.existing != null
+                  ? null
+                  : (v) {
+                      setState(() => _rating = v);
+                      _saveDraft();
+                    },
             ),
           if (widget.tip && context.read<SessionState>().user?.homeCityId == widget.place.cityId)
             Text(context.l10n.reviews_localPreview),
@@ -123,6 +151,7 @@ class _ReviewComposerState extends State<ReviewComposer> {
             controller: _text,
             maxLines: 3,
             maxLength: 4000,
+            enabled: !_busy,
             decoration: InputDecoration(labelText: context.l10n.reviews_text),
             onChanged: (_) {
               setState(() {});

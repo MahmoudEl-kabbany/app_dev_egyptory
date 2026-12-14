@@ -1,18 +1,23 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:egyptory/app.dart';
+import 'package:egyptory/core/firestore/db.dart';
 import 'package:egyptory/core/services/local_cache.dart';
 import 'package:egyptory/features/notifications/notification_service.dart';
 import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';
 import 'package:firebase_auth_mocks/firebase_auth_mocks.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 void main() {
   setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
 
-  testWidgets('Your trips lists a trip the user belongs to', (tester) async {
+  testWidgets('Your trips lists a trip with photos and initials for its members', (tester) async {
+    const url = 'https://example.test/trip-card-avatar.png';
     final firestore = FakeFirebaseFirestore();
     await firestore.doc('users/u1').set({'displayName': 'Ashraf', 'role': 'traveler'});
+    await firestore.doc('publicProfiles/u1').set({'displayName': 'Ashraf'});
+    await firestore.doc('publicProfiles/u2').set({'displayName': 'Mahmoud', 'photoUrl': url});
     await firestore.doc('cities/luxor').set({'nameEn': 'Luxor', 'nameAr': 'الأقصر', 'order': 3});
     await firestore.doc('trips/t1').set({
       'cityId': 'luxor',
@@ -20,7 +25,7 @@ void main() {
       'startDate': Timestamp.fromDate(DateTime.now().add(const Duration(days: 3))),
       'dayCount': 2,
       'organizerId': 'u1',
-      'memberIds': ['u1'],
+      'memberIds': ['u1', 'u2'],
       'status': 'planning',
       'visibility': 'private',
     });
@@ -37,5 +42,13 @@ void main() {
 
     expect(find.text('Luxor with friends'), findsOneWidget);
     expect(find.text('Upcoming'), findsOneWidget);
+    expect(find.text('A'), findsOneWidget);
+    final picture = find.byWidgetPredicate((widget) => widget is Image && widget.image == const NetworkImage(url));
+    expect(picture, findsOneWidget);
+
+    await Db(firestore).publicProfile('u2').update({'photoUrl': null});
+    await tester.pumpAndSettle();
+    expect(picture, findsNothing);
+    expect(find.text('M'), findsOneWidget);
   });
 }

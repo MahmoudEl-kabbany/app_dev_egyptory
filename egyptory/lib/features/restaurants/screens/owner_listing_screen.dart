@@ -13,7 +13,6 @@ import '../../../core/widgets/widgets.dart';
 import '../../explore/data/places_repository.dart';
 import '../data/restaurant_repository.dart';
 import '../widgets/owner_header.dart';
-import '../widgets/owner_tab_strip.dart';
 
 class OwnerListingScreen extends StatefulWidget {
   const OwnerListingScreen({super.key});
@@ -34,7 +33,9 @@ class _OwnerListingScreenState extends State<OwnerListingScreen> {
   final _mapController = MapController();
 
   String? _selectedId;
-  String? _loadedId;
+  String? _editingId;
+  Restaurant? _lastSaved;
+  String? _placeId;
   String? _cityId;
   GeoPoint? _location;
   Map<String, List<OpenWindow>> _hours = {};
@@ -42,6 +43,7 @@ class _OwnerListingScreenState extends State<OwnerListingScreen> {
   bool _outdoor = false;
   bool _familyFriendly = false;
   bool _saving = false;
+  bool _editing = false;
 
   static const _tagLabels = {
     'street-food': 'Street food',
@@ -66,10 +68,9 @@ class _OwnerListingScreenState extends State<OwnerListingScreen> {
     super.dispose();
   }
 
-  void _load(Restaurant? restaurant, String? id) {
-    if (_loadedId == id) return;
-    _loadedId = id;
-    _selectedId = id;
+  void _load(Restaurant? restaurant, String id) {
+    _editingId = id;
+    _placeId = restaurant?.placeId;
     _nameEn.text = restaurant?.nameEn ?? '';
     _nameAr.text = restaurant?.nameAr ?? '';
     _cuisine.text = restaurant?.cuisine ?? '';
@@ -92,29 +93,25 @@ class _OwnerListingScreenState extends State<OwnerListingScreen> {
 
   void _newListing(List<City> cities) {
     final id = context.read<Db>().restaurants.doc().id;
-    _loadedId = null;
-    _location = null;
-    _hours = {};
-    _tags = {};
-    _outdoor = false;
-    _familyFriendly = false;
-    _load(null, id);
-    _cityId = cities.firstOrNull?.id;
-    setState(() {});
+    setState(() {
+      _load(null, id);
+      _cityId = cities.firstOrNull?.id;
+      _editing = true;
+    });
   }
 
   Future<void> _save() async {
+    if (_saving) return;
     final form = _formKey.currentState;
     if (form == null || !form.validate()) return;
     final uid = context.read<SessionState>().uid;
-    if (uid == null || _selectedId == null) return;
+    final id = _editingId;
+    if (uid == null || id == null) return;
     final visitDuration = int.tryParse(_visitDuration.text.trim());
     final candidate = Restaurant(
-      id: _selectedId!,
+      id: id,
       ownerId: uid,
-      placeId: _selectedId == 'nile-terrace'
-          ? 'luxor-nile-terrace'
-          : 'restaurant-$_selectedId',
+      placeId: _placeId ?? 'restaurant-$id',
       cityId: _cityId ?? '',
       name: _nameEn.text.trim(),
       nameEn: _nameEn.text.trim(),
@@ -122,7 +119,7 @@ class _OwnerListingScreenState extends State<OwnerListingScreen> {
       cuisine: _nullable(_cuisine.text),
       phone: _nullable(_phone.text),
       location: _location,
-      openingHours: OpeningHours(_hours),
+      openingHours: OpeningHours(Map.of(_hours)),
       avgVisitMin: visitDuration ?? 0,
       tags: _tags.toList()..sort(),
       outdoor: _outdoor,
@@ -148,6 +145,11 @@ class _OwnerListingScreenState extends State<OwnerListingScreen> {
     try {
       await context.read<RestaurantRepository>().save(candidate);
       if (!mounted) return;
+      setState(() {
+        _lastSaved = candidate;
+        _selectedId = candidate.id;
+        _editing = false;
+      });
       messenger.showSnackBar(
         SnackBar(content: Text(context.l10n.owner_listingSaved)),
       );
@@ -218,79 +220,23 @@ class _OwnerListingScreenState extends State<OwnerListingScreen> {
               if (snapshot.hasError) return ErrorView(error: snapshot.error);
               if (!snapshot.hasData) return const LoadingView();
               final restaurants = snapshot.data!;
-              final selected = restaurants
-                  .where((restaurant) => restaurant.id == _selectedId)
-                  .firstOrNull;
-              if (_selectedId == null && restaurants.isNotEmpty) {
-                WidgetsBinding.instance.addPostFrameCallback((_) {
-                  if (mounted && _selectedId == null) {
-                    setState(
-                      () => _load(restaurants.first, restaurants.first.id),
-                    );
-                  }
-                });
-              } else if (_selectedId != null &&
-                  _loadedId != _selectedId &&
-                  selected != null) {
-                _load(selected, selected.id);
-              }
-              final hasListing = selected != null || _selectedId != null;
+              final selected =
+                  restaurants
+                      .where((item) => item.id == _selectedId)
+                      .firstOrNull ??
+                  (_lastSaved?.id == _selectedId ? _lastSaved : null) ??
+                  restaurants.firstOrNull;
               return Column(
                 children: [
                   OwnerHeader(title: context.l10n.nav_listing),
-                  const OwnerTabStrip(selected: 0),
                   Expanded(
-                    child: !hasListing
-                        ? EmptyState(
-                            message: context.l10n.owner_listingNoRestaurants,
-                            icon: Icons.storefront_outlined,
-                            action: AppButton(
-                              context.l10n.owner_listingCreate,
-                              onPressed: () => _newListing(cities),
-                              size: AppButtonSize.medium,
-                              expand: false,
-                            ),
-                          )
+                    child: !_editing
+                        ? _overview(cities, restaurants, selected)
                         : Form(
                             key: _formKey,
                             child: ListView(
                               padding: const EdgeInsets.all(AppSpacing.screen),
                               children: [
-                                if (restaurants.length > 1)
-                                  DropdownButtonFormField<String>(
-                                    key: ValueKey(_selectedId),
-                                    initialValue: _selectedId,
-                                    decoration: InputDecoration(
-                                      labelText:
-                                          context.l10n.owner_listingSelect,
-                                    ),
-                                    items: [
-                                      for (final restaurant in restaurants)
-                                        DropdownMenuItem(
-                                          value: restaurant.id,
-                                          child: Text(restaurant.nameEn),
-                                        ),
-                                    ],
-                                    onChanged: (id) {
-                                      final restaurant = restaurants
-                                          .where((item) => item.id == id)
-                                          .firstOrNull;
-                                      if (restaurant != null) {
-                                        setState(() => _load(restaurant, id));
-                                      }
-                                    },
-                                  ),
-                                if (restaurants.isNotEmpty)
-                                  Align(
-                                    alignment: AlignmentDirectional.centerEnd,
-                                    child: TextButton.icon(
-                                      onPressed: () => _newListing(cities),
-                                      icon: const Icon(Icons.add),
-                                      label: Text(
-                                        context.l10n.owner_listingCreate,
-                                      ),
-                                    ),
-                                  ),
                                 SectionTitle(
                                   context.l10n.owner_listingIdentity,
                                 ),
@@ -460,23 +406,113 @@ class _OwnerListingScreenState extends State<OwnerListingScreen> {
         },
       ),
     ),
-    bottomNavigationBar: SafeArea(
-      top: false,
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(
-          AppSpacing.screen,
-          AppSpacing.sm,
-          AppSpacing.screen,
-          AppSpacing.sm,
-        ),
-        child: AppButton(
-          context.l10n.common_save,
-          onPressed: _selectedId == null || _saving ? null : _save,
-          loading: _saving,
-        ),
-      ),
-    ),
+    bottomNavigationBar: !_editing
+        ? null
+        : SafeArea(
+            top: false,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(
+                AppSpacing.screen,
+                AppSpacing.sm,
+                AppSpacing.screen,
+                AppSpacing.sm,
+              ),
+              child: Row(
+                children: [
+                  TextButton(
+                    onPressed: _saving
+                        ? null
+                        : () => setState(() => _editing = false),
+                    child: Text(context.l10n.common_cancel),
+                  ),
+                  const SizedBox(width: AppSpacing.sm),
+                  Expanded(
+                    child: AppButton(
+                      context.l10n.common_save,
+                      onPressed: _saving ? null : _save,
+                      loading: _saving,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
   );
+
+  Widget _overview(
+    List<City> cities,
+    List<Restaurant> restaurants,
+    Restaurant? selected,
+  ) {
+    final l10n = context.l10n;
+    if (selected == null) {
+      return EmptyState(
+        message: l10n.owner_listingNoRestaurants,
+        icon: Icons.storefront_outlined,
+        action: AppButton(
+          l10n.owner_listingCreate,
+          onPressed: () => _newListing(cities),
+          size: AppButtonSize.medium,
+          expand: false,
+        ),
+      );
+    }
+    final cityName = cities
+        .where((city) => city.id == selected.cityId)
+        .firstOrNull
+        ?.nameEn;
+    final selectedIsSaved = restaurants.any((item) => item.id == selected.id);
+    return ListView(
+      padding: const EdgeInsets.all(AppSpacing.screen),
+      children: [
+        if (restaurants.length > 1)
+          DropdownButtonFormField<String>(
+            key: ValueKey(selected.id),
+            initialValue: selectedIsSaved ? selected.id : null,
+            decoration: InputDecoration(labelText: l10n.owner_listingSelect),
+            items: [
+              for (final restaurant in restaurants)
+                DropdownMenuItem(
+                  value: restaurant.id,
+                  child: Text(restaurant.nameEn),
+                ),
+            ],
+            onChanged: (id) => setState(() => _selectedId = id),
+          ),
+        Align(
+          alignment: AlignmentDirectional.centerEnd,
+          child: TextButton.icon(
+            onPressed: () => _newListing(cities),
+            icon: const Icon(Icons.add),
+            label: Text(l10n.owner_listingCreate),
+          ),
+        ),
+        AppCard(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SectionTitle(selected.nameEn),
+              ArabicText(selected.nameAr),
+              if (cityName != null || selected.cuisine != null)
+                Text([?cityName, ?selected.cuisine].join(' ? ')),
+              if (selected.phone case final phone?) Text(phone),
+              if (selected.descriptionEn case final description?)
+                Text(description),
+            ],
+          ),
+        ),
+        const SizedBox(height: AppSpacing.md),
+        AppButton(
+          l10n.owner_listingEdit,
+          icon: Icons.edit_outlined,
+          onPressed: () => setState(() {
+            _load(selected, selected.id);
+            _editing = true;
+          }),
+        ),
+      ],
+    );
+  }
 
   Widget _hoursRow(String day) {
     final windows = _hours[day] ?? const <OpenWindow>[];
