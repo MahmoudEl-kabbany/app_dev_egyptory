@@ -100,7 +100,7 @@ class _CreateTripScreenState extends State<CreateTripScreen> {
               ),
             );
             used.addAll(stops.map((s) => s.placeId));
-            await repo.replaceStops(id, d, stops);
+            await repo.replaceStops(id, d, stops, editedBy: session.uid);
           }
           if (used.isEmpty) {
             messenger.showSnackBar(

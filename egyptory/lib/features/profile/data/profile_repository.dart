@@ -120,4 +120,8 @@ class ProfileRepository {
   Future<void> addFcmToken(String uid, String token) => _db.user(uid).update({
     'fcmTokens': FieldValue.arrayUnion([token]),
   });
+
+  Future<void> removeFcmToken(String uid, String token) => _db.user(uid).update({
+    'fcmTokens': FieldValue.arrayRemove([token]),
+  });
 }

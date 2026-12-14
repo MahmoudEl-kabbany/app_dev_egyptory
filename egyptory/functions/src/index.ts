@@ -13,7 +13,7 @@
 import { initializeApp } from "firebase-admin/app";
 import { getAuth } from "firebase-admin/auth";
 import { FieldValue, getFirestore, Timestamp } from "firebase-admin/firestore";
-import { setGlobalOptions } from "firebase-functions";
+import { logger, setGlobalOptions } from "firebase-functions";
 import { onSchedule } from "firebase-functions/v2/scheduler";
 import {
   onDocumentCreated,
@@ -22,6 +22,7 @@ import {
 } from "firebase-functions/firestore";
 import { HttpsError, onCall } from "firebase-functions/https";
 import { PLAN_PUSH_THROTTLE_SECONDS, REGION, REPORT_HIDE_THRESHOLD } from "./config";
+import { stopActor } from "./actor";
 import { notifyUsers } from "./notify";
 import { Col, Routes } from "./paths";
 
@@ -89,7 +90,16 @@ export const onStopWritten = onDocumentWrittenWithAuthContext(
     if (before && after && before.placeId === after.placeId && before.order === after.order &&
         before.startTime === after.startTime && before.dayIndex === after.dayIndex) return;
     await syncRestaurantPlanMarkers(tripId, before?.placeId, after?.placeId);
-    const others = otherMembers(trip.get("memberIds"), event.authId);
+    // Who made the change: the app stamps `editedBy` on every stop it writes.
+    // The event's auth info is a fallback only (on the real project it didn't
+    // identify the editor, so they were notified about their own change).
+    const actor = stopActor(after, event.authType, event.authId);
+    if (!actor) {
+      // e.g. a lone delete with no auth info: better silent than self-notify.
+      logger.warn(`onStopWritten: editor unknown (authType=${event.authType}), no push`);
+      return;
+    }
+    const others = otherMembers(trip.get("memberIds"), actor);
     // Nobody else to tell (e.g. the organizer's own plan while creating the
     // trip): don't use up the throttle window.
     if (others.length === 0 || !(await claimPushSlot(tripId, "plan"))) return;

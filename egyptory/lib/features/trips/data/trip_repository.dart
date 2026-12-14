@@ -161,11 +161,15 @@ class TripRepository {
   /// Stops that keep their id are overwritten in place (so their votes stay
   /// attached); stops no longer in the list are deleted; new stops (empty id)
   /// get fresh ids.
+  /// [editedBy] (the signed-in user) is stamped on every stop written, so the
+  /// onStopWritten push can leave out whoever made the change. The function's
+  /// own auth info for the write isn't reliable enough for that.
   Future<void> replaceStops(
     String tripId,
     int dayIndex,
-    List<Stop> stops,
-  ) async {
+    List<Stop> stops, {
+    String? editedBy,
+  }) async {
     final existing = await _db
         .stops(tripId)
         .where('dayIndex', isEqualTo: dayIndex)
@@ -179,10 +183,9 @@ class TripRepository {
       if (!keep.contains(d.id)) batch.delete(d.reference);
     }
     for (final s in stops) {
-      batch.set(
-        s.id.isEmpty ? _db.stops(tripId).doc() : _db.stops(tripId).doc(s.id),
-        s,
-      );
+      final ref = s.id.isEmpty ? _db.stops(tripId).doc() : _db.stops(tripId).doc(s.id);
+      batch.set(ref, s);
+      if (editedBy != null) batch.update(ref, {'editedBy': editedBy});
     }
     await batch.commit();
   }

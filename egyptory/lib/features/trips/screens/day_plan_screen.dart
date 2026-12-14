@@ -68,7 +68,7 @@ class _DayPlanScreenState extends State<DayPlanScreen> {
       );
       // Safety net in case a place slips through.
       final rest = generated.where((s) => !keptPlaces.contains(s.placeId)).toList();
-      await repo.replaceStops(widget.tripId, _day, reorderOnly([...kept, ...rest], dayIndex: _day));
+      await repo.replaceStops(widget.tripId, _day, reorderOnly([...kept, ...rest], dayIndex: _day), editedBy: live.uid);
     } catch (e) {
       showErrorSnackBar(messenger, e);
     } finally {
