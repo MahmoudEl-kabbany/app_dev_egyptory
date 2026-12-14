@@ -62,8 +62,18 @@ void openPushRoute(GoRouter router, String route) {
   if (route.startsWith('/')) router.go(route);
 }
 
-/// Firebase Cloud Messaging implementation. Background pushes use FCM's
-/// default Android channel.
+/// Firebase Cloud Messaging implementation. Background pushes use the
+/// high-importance "trip_updates" Android channel (created in MainActivity.kt,
+/// named in AndroidManifest.xml and functions/src/notify.ts).
+///
+/// Token bookkeeping (users/{uid}.fcmTokens), all run one at a time through
+/// [_serial] so a sign-out's deleteToken can't race the next sign-in's
+/// getToken (which used to save a soon-dead token on the new account):
+///  - signed in / token refresh / app resumed: add this device's token;
+///  - sign-out: remove it from the account while still signed in, then
+///    delete it on the device so the next account gets a fresh one. Saving
+///    is paused until the sign-out lands: deleting the token makes FCM issue
+///    a new one, which must not be saved on the account being signed out.
 class FcmNotificationService implements NotificationService {
   FcmNotificationService(this._messaging, this._profiles, this._session);
 
@@ -71,7 +81,21 @@ class FcmNotificationService implements NotificationService {
   final ProfileRepository _profiles;
   final SessionState _session;
   GoRouter? _router;
+
+  /// The account and token last saved for this device.
   String? _registeredFor;
+  String? _token;
+
+  /// True from the start of sign-out until the session reports signed out.
+  bool _signingOut = false;
+
+  Future<void> _queue = Future.value();
+  // ignore: unused_field
+  AppLifecycleListener? _lifecycle;
+
+  Future<void> _serial(Future<void> Function() job) => _queue = _queue.then((_) => job()).catchError((Object e) {
+        debugPrint('NotificationService: $e');
+      });
 
   @override
   Future<void> attach(GoRouter router) async {
@@ -93,9 +117,13 @@ class FcmNotificationService implements NotificationService {
     // also offers register()/onRegistered (FID); switch once the Admin SDK
     // path for FIDs is confirmed.
     // ignore: deprecated_member_use
-    _messaging.onTokenRefresh.listen((_) => _registerToken(force: true));
-    _session.addListener(_registerToken);
-    _registerToken(); // a token doesn't need the permission on Android
+    _messaging.onTokenRefresh.listen((_) => _serial(() => _sync(force: true)));
+    _session.addListener(() => _serial(_sync));
+    _session.addBeforeSignOut(() => _serial(_unregister));
+    // Re-save on resume: the server prunes tokens FCM rejects, and this puts
+    // a still-valid one back without needing a restart.
+    _lifecycle = AppLifecycleListener(onResume: () => _serial(() => _sync(force: true)));
+    _serial(_sync); // a token doesn't need the permission on Android
     try {
       // App opened from a terminated state by tapping a notification.
       final initial = await _messaging.getInitialMessage();
@@ -112,33 +140,56 @@ class FcmNotificationService implements NotificationService {
     if (route is String && _router != null) openPushRoute(_router!, route);
   }
 
-  Future<void> _registerToken({bool force = false}) async {
-    final uid = _session.status == SessionStatus.ready ? _session.uid : null;
-    if (uid == null) {
-      // Signed out: a token belongs to the DEVICE, so drop it. Otherwise the
-      // next account on this phone gets the previous one's pushes. FCM then
-      // reports the old token as dead and notifyUsers prunes it.
-      if (_session.status == SessionStatus.signedOut && _registeredFor != null) {
-        _registeredFor = null;
-        try {
-          // Pairs with getToken() below (classic tokens; see attach()).
-          // ignore: deprecated_member_use
-          await _messaging.deleteToken();
-        } catch (e) {
-          debugPrint('NotificationService: deleteToken failed: $e');
-        }
+  /// Before sign-out: this device stops getting the account's pushes.
+  Future<void> _unregister() async {
+    _signingOut = true;
+    final uid = _registeredFor;
+    final token = _token;
+    if (uid != null && token != null) {
+      try {
+        await _profiles.removeFcmToken(uid, token);
+      } catch (e) {
+        debugPrint('NotificationService: removing the token failed: $e');
       }
+    }
+    await _deleteDeviceToken();
+  }
+
+  Future<void> _deleteDeviceToken() async {
+    _registeredFor = null;
+    _token = null;
+    try {
+      // Pairs with getToken() below (classic tokens; see attach()).
+      // ignore: deprecated_member_use
+      await _messaging.deleteToken();
+    } catch (e) {
+      debugPrint('NotificationService: deleteToken failed: $e');
+    }
+  }
+
+  Future<void> _sync({bool force = false}) async {
+    final uid = _session.status == SessionStatus.ready ? _session.uid : null;
+    if (_session.status == SessionStatus.signedOut) _signingOut = false;
+    if (_signingOut) return; // the old account still looks signed in
+    if (uid == null) {
+      // Signed out without signOut() (e.g. account deleted, session expired):
+      // still drop the device token so the next account gets a fresh one.
+      // FCM then reports the old token as dead and notifyUsers prunes it.
+      if (_session.status == SessionStatus.signedOut && _registeredFor != null) await _deleteDeviceToken();
       return;
     }
     if (!force && _registeredFor == uid) return;
-    _registeredFor = uid;
     try {
       // ignore: deprecated_member_use
       final token = await _messaging.getToken();
-      if (token != null) await _profiles.addFcmToken(uid, token);
+      if (token == null) return;
+      final old = _token;
+      await _profiles.addFcmToken(uid, token);
+      if (old != null && old != token && _registeredFor == uid) await _profiles.removeFcmToken(uid, old);
+      _registeredFor = uid;
+      _token = token;
     } catch (e) {
-      // e.g. offline at start: forget it so the next session change retries.
-      if (_registeredFor == uid) _registeredFor = null;
+      // e.g. offline at start: the next session change or resume retries.
       debugPrint('NotificationService: token registration failed: $e');
     }
   }

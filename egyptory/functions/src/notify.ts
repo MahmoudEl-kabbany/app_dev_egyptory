@@ -30,7 +30,9 @@ export async function notifyUsers(uids: string[], push: Push): Promise<void> {
     tokens: owners.map((o) => o.token),
     notification: { title: push.title, body: push.body },
     data: { route: push.route },
-    android: { priority: "high" },
+    // "trip_updates" is the app's high-importance channel (MainActivity.kt),
+    // so background pushes pop up on screen instead of only in the tray.
+    android: { priority: "high", notification: { channelId: "trip_updates" } },
   });
 
   // Remove tokens FCM says are no longer valid.
@@ -41,5 +43,10 @@ export async function notifyUsers(uids: string[], push: Push): Promise<void> {
       r.error?.code === "messaging/invalid-registration-token");
   await Promise.all(dead.map(({ o }) =>
     db.doc(`${Col.users}/${o.uid}`).update({ fcmTokens: FieldValue.arrayRemove(o.token) })));
-  logger.info(`push "${push.title}" → ${res.successCount} ok, ${res.failureCount} failed`);
+  // Which account each failure belongs to and why (uid and token shortened).
+  const why = res.responses
+    .map((r, i) => r.success ? null : `${owners[i].uid.slice(0, 6)}/${owners[i].token.slice(0, 6)}: ${r.error?.code} ${r.error?.message ?? ""}`)
+    .filter(Boolean);
+  logger.info(`push "${push.title}" to [${unique.map((u) => u.slice(0, 6)).join(", ")}] → ` +
+    `${res.successCount} ok, ${res.failureCount} failed${why.length ? ` (${why.join("; ")})` : ""}`);
 }

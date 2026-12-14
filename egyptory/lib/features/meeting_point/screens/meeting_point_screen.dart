@@ -175,7 +175,7 @@ class _MeetingPointScreenState extends State<MeetingPointScreen> {
     final name = place.name(context.lang);
     try {
       final stops = [...live.stopsOfDay(day), stopForPlace(place, proposedBy: live.uid, dayIndex: day)];
-      await repo.replaceStops(widget.tripId, day, retime(stops, live.places, dayIndex: day));
+      await repo.replaceStops(widget.tripId, day, retime(stops, live.places, dayIndex: day), editedBy: live.uid);
       messenger.showSnackBar(SnackBar(content: Text(l10n.meet_added(name, day + 1))));
     } catch (e) {
       showErrorSnackBar(messenger, e);

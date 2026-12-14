@@ -9,6 +9,7 @@
 const { test, before } = require("node:test");
 const assert = require("node:assert");
 const { initializeApp } = require("firebase-admin/app");
+const { stopActor } = require("../lib/actor.js");
 const { getFirestore, FieldValue } = require("firebase-admin/firestore");
 
 initializeApp({ projectId: "demo-egyptory-push" });
@@ -28,14 +29,14 @@ before(async () => {
 
 test("an organizer alone editing their plan doesn't use up the push window", async () => {
   await db.doc("trips/t1").set({ title: "T1", organizerId: "a", memberIds: ["a"] });
-  await db.doc("trips/t1/stops/s1").set({ placeId: "p1", order: 0, dayIndex: 0, startTime: "09:00" });
+  await db.doc("trips/t1/stops/s1").set({ placeId: "p1", order: 0, dayIndex: 0, startTime: "09:00", editedBy: "a" });
   await settle();
   assert.deepStrictEqual(await stamps("t1"), { plan: false, votes: false });
 });
 
 test("with two members an edit pushes, and a vote right after still pushes", async () => {
   await db.doc("trips/t1").update({ memberIds: FieldValue.arrayUnion("b") });
-  await db.doc("trips/t1/stops/s2").set({ placeId: "p2", order: 1, dayIndex: 0, startTime: "11:00" });
+  await db.doc("trips/t1/stops/s2").set({ placeId: "p2", order: 1, dayIndex: 0, startTime: "11:00", editedBy: "a" });
   await settle();
   assert.strictEqual((await stamps("t1")).plan, true);
   await db.doc("trips/t1/votes/s1_a").set({ stopId: "s1", uid: "a", type: "boost" });
@@ -67,4 +68,19 @@ test("joining a trip increments plansJoined once for non-organizers", async () =
   await db.doc("trips/t3").update({ memberIds: FieldValue.arrayUnion("b") });
   await settle();
   assert.strictEqual((await db.doc("publicProfiles/b").get()).get("plansJoined"), initialPlansJoined + 1);
+});
+
+test("a stop edit with no known editor sends nothing (never the editor's own push)", async () => {
+  await db.doc("trips/t4").set({ title: "T4", organizerId: "a", memberIds: ["a", "b"] });
+  await db.doc("trips/t4/stops/s1").set({ placeId: "p1", order: 0, dayIndex: 0, startTime: "09:00" });
+  await settle();
+  assert.strictEqual((await stamps("t4")).plan, false);
+});
+
+test("stopActor prefers the editedBy stamp over the event's auth info", () => {
+  assert.strictEqual(stopActor({ editedBy: "a" }, "app_user", "b"), "a");
+  assert.strictEqual(stopActor({}, "app_user", "b"), "b");
+  assert.strictEqual(stopActor(undefined, "app_user", "b"), "b");
+  assert.strictEqual(stopActor({}, "service_account", "svc"), undefined);
+  assert.strictEqual(stopActor(undefined, "unknown", undefined), undefined);
 });

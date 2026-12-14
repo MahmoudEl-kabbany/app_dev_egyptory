@@ -132,7 +132,23 @@ class SessionState extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> signOut() => _auth.signOut();
+  final List<Future<void> Function()> _beforeSignOut = [];
+
+  /// Runs [task] at the start of [signOut], while the user is still signed
+  /// in (e.g. removing this device's push token from their profile, which
+  /// the rules only allow the owner to do). Failures don't block sign-out.
+  void addBeforeSignOut(Future<void> Function() task) => _beforeSignOut.add(task);
+
+  Future<void> signOut() async {
+    for (final task in _beforeSignOut) {
+      try {
+        await task().timeout(const Duration(seconds: 5));
+      } catch (e) {
+        debugPrint('SessionState: before-sign-out task failed: $e');
+      }
+    }
+    await _auth.signOut();
+  }
 
   @override
   void dispose() {

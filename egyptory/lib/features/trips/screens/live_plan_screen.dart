@@ -61,7 +61,7 @@ class _LivePlanScreenState extends State<LivePlanScreen> {
   }
 
   Future<void> _saveDay(TripLive live, List<Stop> ordered) =>
-      _run(() => _repo.replaceStops(widget.tripId, _day, retime(ordered, live.places, dayIndex: _day)));
+      _run(() => _repo.replaceStops(widget.tripId, _day, retime(ordered, live.places, dayIndex: _day), editedBy: live.uid));
 
   Future<void> _vote(TripLive live, Stop s, VoteType type, StopVotes v) => _run(
     () => v.mine == type
