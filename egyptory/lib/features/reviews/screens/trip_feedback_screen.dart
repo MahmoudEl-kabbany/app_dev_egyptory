@@ -10,6 +10,7 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../profile/data/profile_codes.dart';
 import '../../profile/data/profile_repository.dart';
+import '../../profile/widgets/profile_avatar.dart';
 import '../../trips/data/trip_repository.dart';
 import '../data/review_repository.dart';
 
@@ -264,6 +265,7 @@ class _FeedbackState extends State<_Feedback> {
                     SectionTitle(context.l10n.reviews_mates),
                     for (final uid in mates)
                       Padding(
+                        key: ValueKey(uid),
                         padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
                         child: _MateRow(uid: uid, stars: _stars(ReviewTargetType.tripMate, uid, posted)),
                       ),
@@ -333,7 +335,7 @@ class _MateRowState extends State<_MateRow> {
       final name = snapshot.data?.displayName ?? '';
       return Row(
         children: [
-          InitialsAvatar(name),
+          ProfileAvatar(uid: widget.uid, name: name, photoUrl: snapshot.data?.photoUrl),
           const SizedBox(width: AppSpacing.sm),
           Expanded(child: Text(name)),
           widget.stars,

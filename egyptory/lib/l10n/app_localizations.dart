@@ -1916,6 +1916,12 @@ abstract class AppLocalizations {
   /// **'Reject'**
   String get join_reject;
 
+  /// No description provided for @join_viewProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'View profile'**
+  String get join_viewProfile;
+
   /// No description provided for @join_accepted.
   ///
   /// In en, this message translates to:

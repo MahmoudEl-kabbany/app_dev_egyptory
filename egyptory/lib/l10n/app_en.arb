@@ -488,6 +488,7 @@
   "join_noRequests": "No pending requests.",
   "join_accept": "Accept",
   "join_reject": "Reject",
+  "join_viewProfile": "View profile",
   "join_accepted": "{name} joined the trip",
   "@join_accepted": {
     "placeholders": {

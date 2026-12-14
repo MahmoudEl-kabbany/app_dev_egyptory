@@ -4,11 +4,13 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
-import '../../../core/firestore/db.dart';
 import '../../../core/models/models.dart';
+import '../../../core/state/session_state.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/widgets.dart';
+import '../../profile/data/profile_repository.dart';
+import '../../profile/widgets/profile_avatar.dart';
 import '../logic/taste_catalog.dart';
 import 'place_art.dart';
 
@@ -17,6 +19,8 @@ String tripDateRange(Trip t, String lang) {
   final f = DateFormat('EEE d MMM', lang);
   return t.dayCount <= 1 ? f.format(t.startDate) : '${f.format(t.startDate)} – ${f.format(t.endDate)}';
 }
+
+const _maxVisibleMembers = 4;
 
 /// Overlapping avatars of trip members, read from their public profiles.
 class MemberAvatars extends StatefulWidget {
@@ -29,7 +33,6 @@ class MemberAvatars extends StatefulWidget {
 }
 
 class _MemberAvatarsState extends State<MemberAvatars> {
-  static const _max = 4;
   final _profiles = <String, PublicProfile?>{};
   final _subscriptions = <String, StreamSubscription<PublicProfile?>>{};
 
@@ -40,16 +43,17 @@ class _MemberAvatarsState extends State<MemberAvatars> {
   }
 
   void _syncProfiles() {
-    final visible = widget.uids.take(_max).toSet();
+    final visible = widget.uids.take(_maxVisibleMembers).where((uid) => uid.isNotEmpty).toSet();
     _subscriptions.removeWhere((uid, subscription) {
       if (visible.contains(uid)) return false;
       unawaited(subscription.cancel());
       _profiles.remove(uid);
       return true;
     });
-    final db = context.read<Db>();
+    if (visible.isEmpty) return;
+    final profiles = context.read<ProfileRepository>();
     for (final uid in visible.difference(_subscriptions.keys.toSet())) {
-      _subscriptions[uid] = db.publicProfile(uid).snapshots().map((snapshot) => snapshot.data()).listen((profile) {
+      _subscriptions[uid] = profiles.watchPublicProfile(uid).listen((profile) {
         if (mounted) setState(() => _profiles[uid] = profile);
       }, onError: (Object error) {
         debugPrint('Unable to load trip card member profile: $error');
@@ -72,12 +76,38 @@ class _MemberAvatarsState extends State<MemberAvatars> {
   }
 
   @override
-  Widget build(BuildContext context) => AvatarStack(
-    names: [for (final uid in widget.uids) _profiles[uid]?.displayName ?? '?'],
-    photoUrls: [for (final uid in widget.uids.take(_max)) _profiles[uid]?.photoUrl],
+  Widget build(BuildContext context) => MemberAvatarStack(
+    uids: widget.uids,
+    profiles: _profiles,
     size: widget.size,
-    max: _max,
   );
+}
+
+/// Trip member avatars when the caller already watches the public profiles.
+class MemberAvatarStack extends StatelessWidget {
+  const MemberAvatarStack({super.key, required this.uids, required this.profiles, required this.size});
+
+  final List<String> uids;
+  final Map<String, PublicProfile?> profiles;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    final self = context.watch<SessionState?>()?.user;
+    return AvatarStack(
+      names: [
+        for (final uid in uids)
+          (uid == self?.uid ? self?.displayName : profiles[uid]?.displayName) ?? '?',
+      ],
+      photoUrls: [
+        for (final uid in uids)
+          (uid == self?.uid ? self?.photoUrl : null) ?? profiles[uid]?.photoUrl,
+      ],
+      onAvatarTap: (index) => profileTap(context, uids[index]),
+      size: size,
+      max: _maxVisibleMembers,
+    );
+  }
 }
 
 /// Card in "Your trips": the city's poster with the trip's status, and a

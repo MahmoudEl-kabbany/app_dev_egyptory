@@ -1,11 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../../../core/models/models.dart';
-import '../../../core/router/routes.dart';
 import '../../../core/state/session_state.dart';
-import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../explore/data/places_repository.dart';
@@ -13,6 +10,7 @@ import '../../safety/data/safety_repository.dart';
 import '../../safety/widgets/report_flow.dart';
 import '../data/profile_codes.dart';
 import '../data/profile_repository.dart';
+import 'profile_avatar.dart';
 
 /// CONTRACT, provided by Mahmoud Magdy.
 /// Consumed by Mahmoud Ashraf on the join-requests screen (Fig. 8) and
@@ -50,26 +48,17 @@ class ProfileCard extends StatelessWidget {
         return Card(
           child: InkWell(
             borderRadius: BorderRadius.circular(AppRadius.card),
-            onTap: onTap ?? () => context.push(AppRoutes.userProfile(uid)),
+            onTap: onTap ?? profileTap(context, uid),
             child: Padding(
               padding: const EdgeInsets.all(AppSpacing.md),
               child: Row(
                 children: [
-                  CircleAvatar(
-                    radius: 24,
-                    backgroundColor: AppColors.nileNavy,
-                    foregroundImage: p?.photoUrl == null
-                        ? null
-                        : NetworkImage(p!.photoUrl!),
-                    child: Text(
-                      (p?.displayName.isNotEmpty ?? false)
-                          ? p!.displayName.characters.first.toUpperCase()
-                          : '?',
-                      style: const TextStyle(
-                        color: AppColors.white,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
+                  ProfileAvatar(
+                    uid: uid,
+                    name: p?.displayName ?? '?',
+                    photoUrl: p?.photoUrl,
+                    size: 48,
+                    ring: false,
                   ),
                   const SizedBox(width: AppSpacing.md),
                   Expanded(

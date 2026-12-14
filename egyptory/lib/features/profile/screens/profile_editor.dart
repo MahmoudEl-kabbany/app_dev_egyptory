@@ -15,6 +15,7 @@ import '../../explore/data/places_repository.dart';
 import '../data/profile_codes.dart';
 import '../data/profile_photos.dart';
 import '../data/profile_repository.dart';
+import '../widgets/profile_avatar.dart';
 import '../widgets/profile_choice.dart';
 
 enum ProfileMode { onboarding, edit, privacy }
@@ -255,16 +256,16 @@ class _ProfileEditorState extends State<ProfileEditor> {
 
   Widget _photoField() {
     final l = context.l10n;
-    final url = _removePhoto ? null : _initial.photoUrl;
-    final ImageProvider? image = _photo != null
-        ? MemoryImage(_photo!)
-        : (url == null ? null : NetworkImage(url));
+    final url = _removePhoto ? null : _initial.photoUrl?.trim();
+    final hasPhoto = _photo != null || (url?.isNotEmpty ?? false);
     return Row(
       children: [
-        CircleAvatar(
-          radius: 28,
-          foregroundImage: image,
-          child: InitialsAvatar(widget.profile.displayName, size: 56),
+        InitialsAvatar(
+          widget.profile.displayName,
+          size: 56,
+          photoUrl: url,
+          image: _photo == null ? null : MemoryImage(_photo!),
+          onTap: _onboarding ? null : profileTap(context, widget.profile.uid),
         ),
         const SizedBox(width: AppSpacing.sm),
         Expanded(
@@ -272,9 +273,9 @@ class _ProfileEditorState extends State<ProfileEditor> {
             children: [
               TextButton(
                 onPressed: _pickPhoto,
-                child: Text(image == null ? l.profile_choosePhoto : l.profile_changePhoto),
+                child: Text(hasPhoto ? l.profile_changePhoto : l.profile_choosePhoto),
               ),
-              if (image != null)
+              if (hasPhoto)
                 TextButton(
                   onPressed: () => setState(() {
                     _photo = null;

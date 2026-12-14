@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
-import '../../../core/firestore/db.dart';
 import '../../../core/models/models.dart';
 import '../../../core/router/routes.dart';
 import '../../../core/state/session_state.dart';
@@ -12,6 +11,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../meeting_point/widgets/location_sim_sheet.dart';
+import '../../profile/data/profile_repository.dart';
 import '../data/trip_repository.dart';
 import '../logic/group_match.dart';
 import '../logic/plan_timeline.dart';
@@ -43,11 +43,11 @@ class _LivePlanScreenState extends State<LivePlanScreen> {
   TripRepository get _repo => context.read<TripRepository>();
 
   void _loadProfiles(List<String> uids) {
-    final db = context.read<Db>();
+    final profiles = context.read<ProfileRepository>();
     for (final uid in uids.where((uid) => !_profiles.containsKey(uid))) {
       _profiles[uid] = null;
       _profileSubscriptions.add(
-        db.publicProfile(uid).snapshots().map((snapshot) => snapshot.data()).listen((profile) {
+        profiles.watchPublicProfile(uid).listen((profile) {
           if (mounted) setState(() => _profiles[uid] = profile);
         }, onError: (Object error) {
           debugPrint('Unable to load trip member profile: $error');
@@ -298,9 +298,9 @@ class _LivePlanScreenState extends State<LivePlanScreen> {
               const SizedBox(width: AppSpacing.sm),
               Padding(
                 padding: const EdgeInsets.only(top: AppSpacing.xs),
-                child: AvatarStack(
-                  names: [for (final uid in trip.memberIds) _profiles[uid]?.displayName ?? '?'],
-                  photoUrls: [for (final uid in trip.memberIds) _profiles[uid]?.photoUrl],
+                child: MemberAvatarStack(
+                  uids: trip.memberIds,
+                  profiles: _profiles,
                   size: 36,
                 ),
               ),

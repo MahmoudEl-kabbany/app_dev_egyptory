@@ -1039,6 +1039,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get join_reject => 'Reject';
 
   @override
+  String get join_viewProfile => 'View profile';
+
+  @override
   String join_accepted(String name) {
     return '$name joined the trip';
   }

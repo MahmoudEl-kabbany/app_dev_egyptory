@@ -11,6 +11,7 @@ import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../explore/data/places_repository.dart';
 import '../../planner/planner_service.dart';
+import '../../profile/widgets/profile_avatar.dart';
 import '../data/trip_repository.dart';
 import '../widgets/place_art.dart';
 import '../widgets/trip_widgets.dart';
@@ -214,7 +215,7 @@ class _CreateTripScreenState extends State<CreateTripScreen> {
                           const SizedBox(width: AppSpacing.sm),
                           Expanded(
                             child: _GroupPill(
-                              name: session.user?.displayName ?? '',
+                              uid: session.uid,
                             ),
                           ),
                         ],
@@ -416,8 +417,8 @@ class _CityPicker extends StatelessWidget {
 
 /// "R S O + invite" pill. Friends are invited from the plan once it exists.
 class _GroupPill extends StatelessWidget {
-  const _GroupPill({required this.name});
-  final String name;
+  const _GroupPill({required this.uid});
+  final String? uid;
 
   @override
   Widget build(BuildContext context) => Material(
@@ -435,7 +436,7 @@ class _GroupPill extends StatelessWidget {
         ),
         child: Row(
           children: [
-            AvatarStack(names: [name.isEmpty ? '?' : name], size: 30),
+            ProfileAvatar(uid: uid, size: 30),
             const SizedBox(width: AppSpacing.sm),
             Flexible(
               child: Text(

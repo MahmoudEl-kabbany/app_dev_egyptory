@@ -1041,6 +1041,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get join_reject => 'رفض';
 
   @override
+  String get join_viewProfile => 'عرض الملف الشخصي';
+
+  @override
   String join_accepted(String name) {
     return 'انضم $name إلى الرحلة';
   }

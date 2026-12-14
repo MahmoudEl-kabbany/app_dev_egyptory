@@ -215,6 +215,7 @@
   "join_noRequests": "لا توجد طلبات معلّقة.",
   "join_accept": "قبول",
   "join_reject": "رفض",
+  "join_viewProfile": "عرض الملف الشخصي",
   "join_accepted": "انضم {name} إلى الرحلة",
   "join_whoCanRequest": "من يمكنه الطلب",
   "join_everyone": "الجميع",

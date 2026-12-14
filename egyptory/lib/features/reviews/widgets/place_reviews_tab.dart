@@ -14,6 +14,7 @@ import '../../explore/data/places_repository.dart';
 import '../../passport/data/check_in_service.dart';
 import '../../place/data/review_summary_service.dart';
 import '../../profile/data/profile_codes.dart';
+import '../../profile/widgets/profile_avatar.dart';
 import '../../safety/widgets/report_flow.dart';
 import '../../trips/data/trip_repository.dart';
 import '../data/review_repository.dart';
@@ -137,7 +138,7 @@ class _PlaceReviewsTabState extends State<PlaceReviewsTab> {
                   children: [
                     Row(
                       children: [
-                        InitialsAvatar(review.authorName),
+                        PublicProfileAvatar(uid: review.authorId, fallbackName: review.authorName),
                         const SizedBox(width: AppSpacing.sm),
                         Expanded(child: Text(review.authorName)),
                         RatingStars(rating: review.rating.toDouble()),
@@ -167,6 +168,7 @@ class _PlaceReviewsTabState extends State<PlaceReviewsTab> {
             placeId: widget.placeId,
             showAll: widget.showAllLocalTips,
           ),
+          const SizedBox(height: AppSpacing.md),
           AppButton(
             context.l10n.reviews_write,
             variant: AppButtonVariant.outline,

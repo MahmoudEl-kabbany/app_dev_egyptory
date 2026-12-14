@@ -2,17 +2,22 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:egyptory/app.dart';
 import 'package:egyptory/core/firestore/db.dart';
 import 'package:egyptory/core/services/local_cache.dart';
+import 'package:egyptory/core/widgets/avatars.dart';
 import 'package:egyptory/features/notifications/notification_service.dart';
+import 'package:egyptory/features/profile/screens/profile_screen.dart';
+import 'package:egyptory/features/profile/screens/public_profile_screen.dart';
+import 'package:egyptory/features/trips/screens/live_plan_screen.dart';
 import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';
 import 'package:firebase_auth_mocks/firebase_auth_mocks.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 void main() {
   setUpAll(() => GoogleFonts.config.allowRuntimeFetching = false);
 
-  testWidgets('Your trips lists a trip with photos and initials for its members', (tester) async {
+  testWidgets('Your trips opens member profiles from avatars and the trip from its card', (tester) async {
     const url = 'https://example.test/trip-card-avatar.png';
     final firestore = FakeFirebaseFirestore();
     await firestore.doc('users/u1').set({'displayName': 'Ashraf', 'role': 'traveler'});
@@ -45,10 +50,33 @@ void main() {
     expect(find.text('A'), findsOneWidget);
     final picture = find.byWidgetPredicate((widget) => widget is Image && widget.image == const NetworkImage(url));
     expect(picture, findsOneWidget);
+    final router = GoRouter.of(tester.element(find.text('Luxor with friends')));
+    final otherAvatar = find.byWidgetPredicate((w) => w is InitialsAvatar && w.photoUrl == url);
+    await tester.tap(otherAvatar);
+    await tester.pumpAndSettle();
+    expect(find.byType(PublicProfileScreen), findsOneWidget);
+    expect(find.text('Mahmoud'), findsOneWidget);
+    router.pop();
+    await tester.pumpAndSettle();
 
     await Db(firestore).publicProfile('u2').update({'photoUrl': null});
     await tester.pumpAndSettle();
     expect(picture, findsNothing);
     expect(find.text('M'), findsOneWidget);
+    await tester.tap(find.text('M'));
+    await tester.pumpAndSettle();
+    expect(find.byType(PublicProfileScreen), findsOneWidget);
+    router.pop();
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('A'));
+    await tester.pumpAndSettle();
+    expect(find.byType(ProfileScreen), findsOneWidget);
+    await tester.tap(find.text('Trips'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Luxor with friends'));
+    await tester.pumpAndSettle();
+    expect(find.byType(LivePlanScreen), findsOneWidget);
   });
 }

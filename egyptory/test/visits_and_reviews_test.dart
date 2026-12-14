@@ -7,6 +7,7 @@ import 'package:egyptory/core/models/models.dart';
 import 'package:egyptory/core/services/local_cache.dart';
 import 'package:egyptory/core/services/location_service.dart';
 import 'package:egyptory/core/state/session_state.dart';
+import 'package:egyptory/core/theme/app_spacing.dart';
 import 'package:egyptory/core/widgets/widgets.dart';
 import 'package:egyptory/features/explore/data/places_repository.dart';
 import 'package:egyptory/features/notifications/notification_service.dart';
@@ -367,6 +368,7 @@ void main() {
             authorId: 'traveler-b',
             authorName: 'Bob',
             text: 'A helpful tip.',
+            isLocal: true,
           ),
         );
     await pump(tester, const PlaceTipsTab(placeId: 'p'));
@@ -375,6 +377,11 @@ void main() {
     await tester.tap(find.text('Inappropriate'));
     await tester.pumpAndSettle();
     expect((await db.reports.doc('a_tip-public').get()).data()!.targetType, ReportTargetType.tip);
+
+    await pump(tester, const PlaceReviewsTab(placeId: 'p'));
+    final tipCard = find.ancestor(of: find.text('A helpful tip.'), matching: find.byType(AppCard));
+    final writeButton = find.widgetWithText(AppButton, 'Write a review');
+    expect(tester.getTopLeft(writeButton).dy - tester.getBottomLeft(tipCard).dy, AppSpacing.md);
   });
   testWidgets('feedback retries only pending rows after a partial submission', (tester) async {
     final repository = RetryingReviews(db);
