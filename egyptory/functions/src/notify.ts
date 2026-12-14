@@ -30,7 +30,9 @@ export async function notifyUsers(uids: string[], push: Push): Promise<void> {
     tokens: owners.map((o) => o.token),
     notification: { title: push.title, body: push.body },
     data: { route: push.route },
-    android: { priority: "high" },
+    // "trip_updates" is the app's high-importance channel (MainActivity.kt),
+    // so background pushes pop up on screen instead of only in the tray.
+    android: { priority: "high", notification: { channelId: "trip_updates" } },
   });
 
   // Remove tokens FCM says are no longer valid.

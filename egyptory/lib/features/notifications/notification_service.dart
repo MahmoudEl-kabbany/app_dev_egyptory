@@ -62,15 +62,18 @@ void openPushRoute(GoRouter router, String route) {
   if (route.startsWith('/')) router.go(route);
 }
 
-/// Firebase Cloud Messaging implementation. Background pushes use FCM's
-/// default Android channel.
+/// Firebase Cloud Messaging implementation. Background pushes use the
+/// high-importance "trip_updates" Android channel (created in MainActivity.kt,
+/// named in AndroidManifest.xml and functions/src/notify.ts).
 ///
 /// Token bookkeeping (users/{uid}.fcmTokens), all run one at a time through
 /// [_serial] so a sign-out's deleteToken can't race the next sign-in's
 /// getToken (which used to save a soon-dead token on the new account):
 ///  - signed in / token refresh / app resumed: add this device's token;
 ///  - sign-out: remove it from the account while still signed in, then
-///    delete it on the device so the next account gets a fresh one.
+///    delete it on the device so the next account gets a fresh one. Saving
+///    is paused until the sign-out lands: deleting the token makes FCM issue
+///    a new one, which must not be saved on the account being signed out.
 class FcmNotificationService implements NotificationService {
   FcmNotificationService(this._messaging, this._profiles, this._session);
 
@@ -82,6 +85,9 @@ class FcmNotificationService implements NotificationService {
   /// The account and token last saved for this device.
   String? _registeredFor;
   String? _token;
+
+  /// True from the start of sign-out until the session reports signed out.
+  bool _signingOut = false;
 
   Future<void> _queue = Future.value();
   // ignore: unused_field
@@ -136,6 +142,7 @@ class FcmNotificationService implements NotificationService {
 
   /// Before sign-out: this device stops getting the account's pushes.
   Future<void> _unregister() async {
+    _signingOut = true;
     final uid = _registeredFor;
     final token = _token;
     if (uid != null && token != null) {
@@ -162,6 +169,8 @@ class FcmNotificationService implements NotificationService {
 
   Future<void> _sync({bool force = false}) async {
     final uid = _session.status == SessionStatus.ready ? _session.uid : null;
+    if (_session.status == SessionStatus.signedOut) _signingOut = false;
+    if (_signingOut) return; // the old account still looks signed in
     if (uid == null) {
       // Signed out without signOut() (e.g. account deleted, session expired):
       // still drop the device token so the next account gets a fresh one.
