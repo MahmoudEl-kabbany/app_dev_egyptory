@@ -40,6 +40,7 @@ class _FeedbackState extends State<_Feedback> {
   late final _draftKey = 'feedback_${widget.uid}_${widget.tripId}';
   final _text = TextEditingController();
   final Map<String, int> _ratings = {};
+  final Map<String, String> _placeComments = {};
   bool _busy = false;
   String? _message;
   @override
@@ -55,39 +56,54 @@ class _FeedbackState extends State<_Feedback> {
         }
       }
     }
+    final placeComments = draft?['placeComments'];
+    if (placeComments is Map) {
+      for (final entry in placeComments.entries) {
+        if (entry.key is String && entry.value is String) {
+          _placeComments[entry.key as String] = entry.value as String;
+        }
+      }
+    }
   }
 
   String _key(ReviewTargetType type, String id) => '${type.name}/$id';
-  Future<void> _persist() =>
-      _cache.put(LocalCache.draftsBox, _draftKey, {'text': _text.text, 'ratings': Map<String, int>.from(_ratings)});
-  Future<void> _post(Trip trip, List<Stop> stops, List<Review> posted) async {
+  Future<void> _persist() => _cache.put(LocalCache.draftsBox, _draftKey, {
+    'text': _text.text,
+    'ratings': Map<String, int>.of(_ratings),
+    'placeComments': Map<String, String>.of(_placeComments),
+  });
+
+  Future<void> _post(String tripId, List<(ReviewTargetType, String, String?)> pending) async {
+    final repository = context.read<ReviewRepository>();
+    final cityComment = _text.text.trim();
     setState(() => _busy = true);
     try {
       await _persist();
-      if (!mounted) return;
-      final repository = context.read<ReviewRepository>();
-      final targets = <String, (ReviewTargetType, String, String?)>{
-        _key(ReviewTargetType.city, trip.cityId): (ReviewTargetType.city, trip.cityId, null),
-        for (final stop in stops)
-          _key(ReviewTargetType.place, stop.placeId): (ReviewTargetType.place, stop.placeId, stop.id),
-        for (final uid in trip.memberIds.where((id) => id != widget.uid))
-          _key(ReviewTargetType.tripMate, uid): (ReviewTargetType.tripMate, uid, null),
-      };
-      final done = posted.map((r) => _key(r.targetType, r.targetId)).toSet();
-      for (final entry in targets.entries) {
-        final rating = _ratings[entry.key] ?? 0;
-        if (rating == 0 || done.contains(entry.key)) continue;
-        final (type, id, stopId) = entry.value;
+      for (final (type, id, stopId) in pending) {
+        if (!mounted) return;
+        final key = _key(type, id);
         await repository.submitFeedback(
-          tripId: trip.id,
+          tripId: tripId,
           type: type,
           targetId: id,
           stopId: stopId,
-          rating: rating,
-          text: type == ReviewTargetType.city ? _text.text.trim() : '',
+          rating: _ratings[key]!,
+          text: switch (type) {
+            ReviewTargetType.city => cityComment,
+            ReviewTargetType.place => _placeComments[id]?.trim() ?? '',
+            _ => '',
+          },
         );
+        if (!mounted) return;
+        _ratings.remove(key);
+        if (type == ReviewTargetType.place) _placeComments.remove(id);
+        if (type == ReviewTargetType.city) _text.clear();
       }
-      await _cache.delete(LocalCache.draftsBox, _draftKey);
+      if (_ratings.isEmpty && _placeComments.isEmpty && _text.text.trim().isEmpty) {
+        await _cache.delete(LocalCache.draftsBox, _draftKey);
+      } else {
+        await _persist();
+      }
       if (mounted) setState(() => _message = context.l10n.reviews_saved);
     } catch (_) {
       if (mounted) setState(() => _message = context.l10n.passport_retry);
@@ -151,9 +167,24 @@ class _FeedbackState extends State<_Feedback> {
                   stops.putIfAbsent(stop.placeId, () => stop);
                 }
                 final posted = reviewSnapshot.data!;
-                final cityPosted = posted.any(
-                  (r) => r.targetType == ReviewTargetType.city && r.targetId == trip.cityId,
-                );
+                final placesPosted = {
+                  for (final review in posted)
+                    if (review.targetType == ReviewTargetType.place) review.targetId: review,
+                };
+                final cityReview = posted
+                    .where((r) => r.targetType == ReviewTargetType.city && r.targetId == trip.cityId)
+                    .firstOrNull;
+                final mates = trip.memberIds.where((id) => id != widget.uid);
+                final postedKeys = posted.map((review) => _key(review.targetType, review.targetId)).toSet();
+                final targets = <(ReviewTargetType, String, String?)>[
+                  (ReviewTargetType.city, trip.cityId, null),
+                  for (final stop in stops.values) (ReviewTargetType.place, stop.placeId, stop.id),
+                  for (final uid in mates) (ReviewTargetType.tripMate, uid, null),
+                ];
+                final pending = targets.where((target) {
+                  final key = _key(target.$1, target.$2);
+                  return (_ratings[key] ?? 0) > 0 && !postedKeys.contains(key);
+                }).toList();
                 return ListView(
                   padding: const EdgeInsets.all(AppSpacing.screen),
                   children: [
@@ -169,35 +200,69 @@ class _FeedbackState extends State<_Feedback> {
                               _stars(ReviewTargetType.city, trip.cityId, posted),
                             ],
                           ),
-                          TextField(
-                            controller: _text,
-                            maxLines: 3,
-                            maxLength: 4000,
-                            enabled: !cityPosted && !_busy,
-                            decoration: InputDecoration(hintText: context.l10n.reviews_text, counterText: ''),
-                            onChanged: (_) => _persist(),
-                          ),
+                          if (cityReview == null)
+                            TextField(
+                              controller: _text,
+                              maxLines: 3,
+                              maxLength: 4000,
+                              enabled: !_busy,
+                              decoration: InputDecoration(hintText: context.l10n.reviews_text, counterText: ''),
+                              onChanged: (_) => _persist(),
+                            )
+                          else if (cityReview.text.isNotEmpty)
+                            Align(alignment: AlignmentDirectional.centerStart, child: Text(cityReview.text)),
                         ],
                       ),
                     ),
                     SectionTitle(context.l10n.reviews_places),
                     for (final stop in stops.values)
-                      ListTile(
-                        leading: const PosterThumb(size: 46),
-                        contentPadding: EdgeInsets.zero,
-                        title: Text(stop.placeName),
-                        subtitle: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(context.l10n.reviews_visitDetail(stop.dayIndex + 1, stop.durationMin)),
-                            if (stop.isFeatured) const FeaturedBadge(),
-                          ],
-                        ),
-                        trailing: _stars(ReviewTargetType.place, stop.placeId, posted),
+                      Column(
+                        key: ValueKey(stop.placeId),
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          ListTile(
+                            leading: const PosterThumb(size: 46),
+                            contentPadding: EdgeInsets.zero,
+                            title: Text(stop.placeName),
+                            subtitle: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(context.l10n.reviews_visitDetail(stop.dayIndex + 1, stop.durationMin)),
+                                if (stop.isFeatured) const FeaturedBadge(),
+                              ],
+                            ),
+                            trailing: _stars(ReviewTargetType.place, stop.placeId, posted),
+                          ),
+                          if (placesPosted[stop.placeId]?.text case final String comment when comment.isNotEmpty)
+                            Padding(
+                              padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+                              child: Text(comment),
+                            )
+                          else if (!placesPosted.containsKey(stop.placeId) &&
+                              (_ratings[_key(ReviewTargetType.place, stop.placeId)] ?? 0) > 0)
+                            Padding(
+                              padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+                              child: TextFormField(
+                                initialValue: _placeComments[stop.placeId] ?? '',
+                                maxLines: 3,
+                                maxLength: 4000,
+                                enabled: !_busy,
+                                decoration: InputDecoration(
+                                  labelText: context.l10n.reviews_stopComment,
+                                  counterText: '',
+                                ),
+                                onChanged: (value) {
+                                  _placeComments[stop.placeId] = value;
+                                  _persist();
+                                },
+                              ),
+                            ),
+                          const Divider(),
+                        ],
                       ),
                     _ShownAs(uid: widget.uid),
                     SectionTitle(context.l10n.reviews_mates),
-                    for (final uid in trip.memberIds.where((id) => id != widget.uid))
+                    for (final uid in mates)
                       Padding(
                         padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
                         child: _MateRow(uid: uid, stars: _stars(ReviewTargetType.tripMate, uid, posted)),
@@ -206,10 +271,7 @@ class _FeedbackState extends State<_Feedback> {
                     AppButton(
                       context.l10n.reviews_feedbackPost,
                       loading: _busy,
-                      onPressed:
-                          _busy || (!cityPosted && (_ratings[_key(ReviewTargetType.city, trip.cityId)] ?? 0) == 0)
-                          ? null
-                          : () => _post(trip, stops.values.toList(), posted),
+                      onPressed: _busy || pending.isEmpty ? null : () => _post(trip.id, pending),
                     ),
                   ],
                 );

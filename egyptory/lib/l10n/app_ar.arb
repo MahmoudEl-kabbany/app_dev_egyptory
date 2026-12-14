@@ -742,5 +742,6 @@
   "place_addToPlan": "أضف إلى الخطة",
   "place_reviews": "التقييمات",
   "place_notFound": "تعذّر العثور على هذا المكان.",
-  "place_ratingLabel": "التقييم {rating} من 5"
+  "place_ratingLabel": "التقييم {rating} من 5",
+  "reviews_stopComment": "تعليق (اختياري)"
 }

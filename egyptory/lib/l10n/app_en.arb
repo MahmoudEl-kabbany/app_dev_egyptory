@@ -1411,6 +1411,7 @@
   "reviews_feedback": "How was your trip?",
   "reviews_city": "The city overall",
   "reviews_places": "Places you visited",
+  "reviews_stopComment": "Comment (optional)",
   "reviews_mates": "Rate your trip mates",
   "reviews_shownAs": "Shown as",
   "reviews_feedbackPost": "Post feedback",

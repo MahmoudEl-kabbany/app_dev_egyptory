@@ -4340,6 +4340,12 @@ abstract class AppLocalizations {
   /// **'Places you visited'**
   String get reviews_places;
 
+  /// No description provided for @reviews_stopComment.
+  ///
+  /// In en, this message translates to:
+  /// **'Comment (optional)'**
+  String get reviews_stopComment;
+
   /// No description provided for @reviews_mates.
   ///
   /// In en, this message translates to:

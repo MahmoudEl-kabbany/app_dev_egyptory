@@ -2486,6 +2486,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reviews_places => 'Places you visited';
 
   @override
+  String get reviews_stopComment => 'Comment (optional)';
+
+  @override
   String get reviews_mates => 'Rate your trip mates';
 
   @override
