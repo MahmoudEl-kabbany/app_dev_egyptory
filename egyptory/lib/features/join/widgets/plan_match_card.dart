@@ -70,15 +70,19 @@ class PlanMatchCard extends StatelessWidget {
       child: ClipRRect(
         borderRadius: BorderRadius.circular(AppRadius.card),
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          PosterCard(
-            height: 112,
-            radius: 0,
-            art: artForCity(trip.cityId),
-            topStart: Wrap(spacing: AppSpacing.sm, runSpacing: AppSpacing.xs, children: [
-              if (score != null) MatchBadge(percent: (score! * 100).round()),
-              for (final l in limitLabels(context, trip, withSpots: false)) Pill(l, background: AppColors.white),
-            ]),
-            bottomEnd: MemberAvatars(uids: trip.memberIds),
+          TripCover(
+            trip: trip,
+            builder: (context, image) => PosterCard(
+              height: 112,
+              radius: 0,
+              image: image,
+              art: artForCity(trip.cityId),
+              topStart: Wrap(spacing: AppSpacing.sm, runSpacing: AppSpacing.xs, children: [
+                if (score != null) MatchBadge(percent: (score! * 100).round()),
+                for (final l in limitLabels(context, trip, withSpots: false)) Pill(l, background: AppColors.white),
+              ]),
+              bottomEnd: MemberAvatars(uids: trip.memberIds),
+            ),
           ),
           Padding(
             padding: const EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.md, AppSpacing.md, AppSpacing.md),

@@ -42,6 +42,24 @@ ImageProvider? imageForPlace(Place? place) {
   return url == null || url.isEmpty ? null : CachedNetworkImageProvider(url);
 }
 
+/// A city's cover photo for trip cards: the bundled photo of its signature
+/// place, or null for cities with no photo yet (the caller then shows the
+/// city's poster scene).
+const _cityCoverPlace = {
+  'cairo': 'cairo-citadel',
+  'giza': 'giza-pyramids',
+  'luxor': 'luxor-karnak',
+  'qena': 'qena-dendera-temple',
+  'alexandria': 'alexandria-qaitbay-citadel',
+  'aswan': 'aswan-philae',
+};
+
+ImageProvider? imageForCity(String? cityId) {
+  final placeId = _cityCoverPlace[cityId];
+  final asset = placeId == null ? null : placePhotoAsset(placeId, card: true);
+  return asset == null ? null : AssetImage(asset);
+}
+
 /// Was the leg into [to] a taxi hop? The planner takes a taxi when walking
 /// would take longer than [taxiWalkThresholdMin] (Rana's rule) and then stores
 /// taxi minutes in `walkMinFromPrev`. Taxi minutes are far shorter than

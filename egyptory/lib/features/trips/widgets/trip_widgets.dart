@@ -9,8 +9,10 @@ import '../../../core/state/session_state.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/widgets.dart';
+import '../../explore/widgets/place_photo.dart' show placePhotoAsset;
 import '../../profile/data/profile_repository.dart';
 import '../../profile/widgets/profile_avatar.dart';
+import '../data/trip_repository.dart';
 import '../logic/taste_catalog.dart';
 import 'place_art.dart';
 
@@ -110,6 +112,34 @@ class MemberAvatarStack extends StatelessWidget {
   }
 }
 
+/// Cover photo of a trip: the photo of the first stop in the plan that has
+/// one, else the city's cover photo ([imageForCity]), else null (the caller
+/// shows the poster scene). Loads the stops once, so a card never flickers.
+class TripCover extends StatefulWidget {
+  const TripCover({super.key, required this.trip, required this.builder});
+  final Trip trip;
+  final Widget Function(BuildContext context, ImageProvider? image) builder;
+
+  @override
+  State<TripCover> createState() => _TripCoverState();
+}
+
+class _TripCoverState extends State<TripCover> {
+  late final Stream<List<Stop>> _stops = context.read<TripRepository>().watchStops(widget.trip.id);
+
+  @override
+  Widget build(BuildContext context) => StreamBuilder<List<Stop>>(
+    stream: _stops,
+    builder: (context, snap) {
+      final stops = [...?snap.data]
+        ..sort((a, b) => a.dayIndex != b.dayIndex ? a.dayIndex - b.dayIndex : a.order - b.order);
+      final first = stops.where((s) => placePhotoAsset(s.placeId) != null).firstOrNull;
+      final asset = first == null ? null : placePhotoAsset(first.placeId, card: true);
+      return widget.builder(context, asset != null ? AssetImage(asset) : imageForCity(widget.trip.cityId));
+    },
+  );
+}
+
 /// Card in "Your trips": the city's poster with the trip's status, and a
 /// navy footer with title, dates and members (same postcard look as the
 /// live plan).
@@ -137,17 +167,21 @@ class TripCard extends StatelessWidget {
       TripStatus.active => Pill(l10n.trips_live.toUpperCase(), icon: Icons.circle),
       TripStatus.completed => Pill(l10n.trips_completedShort, background: AppColors.white, icon: Icons.check),
     };
-    return PosterCard(
-      height: 150,
-      art: artForCity(trip.cityId),
-      onTap: onTap,
-      semanticLabel: trip.title,
-      topStart: status,
-      topEnd: trip.isPublic ? Pill(l10n.trips_public, background: AppColors.goldTint, icon: Icons.public) : null,
-      footer: PosterCardFooter(
-        title: trip.title,
-        subtitle: '$cityName · ${tripDateRange(trip, context.lang)} · ${l10n.trips_dayCount(trip.dayCount)}',
-        trailing: MemberAvatars(uids: trip.memberIds),
+    return TripCover(
+      trip: trip,
+      builder: (context, image) => PosterCard(
+        height: 150,
+        image: image,
+        art: artForCity(trip.cityId),
+        onTap: onTap,
+        semanticLabel: trip.title,
+        topStart: status,
+        topEnd: trip.isPublic ? Pill(l10n.trips_public, background: AppColors.goldTint, icon: Icons.public) : null,
+        footer: PosterCardFooter(
+          title: trip.title,
+          subtitle: '$cityName · ${tripDateRange(trip, context.lang)} · ${l10n.trips_dayCount(trip.dayCount)}',
+          trailing: MemberAvatars(uids: trip.memberIds),
+        ),
       ),
     );
   }
