@@ -7,6 +7,7 @@ import '../../../core/services/location_service.dart';
 import '../../../core/widgets/widgets.dart';
 import '../../explore/data/poster_looks.dart';
 import '../../explore/widgets/art/poster_art_kind.dart';
+import '../../explore/widgets/place_photo.dart' show placePhotoAsset;
 import '../../planner/route_optimizer.dart' show taxiWalkThresholdMin;
 
 /// The illustrated scene for a place when it has no photo: temples and old
@@ -30,9 +31,14 @@ PosterArtStyle artForCity(String? cityId) {
   return look.art ?? (look.landmarkKind == PosterArtKind.temple ? PosterArtStyle.temple : PosterArtStyle.pyramids);
 }
 
-/// The place's photo, when it has one.
+/// The place's photo, when it has one: the real photo bundled with the app
+/// (Explore uses the same files, see [placePhotoAsset]) first, else its
+/// `imageUrl`, else null (the caller shows the poster scene).
 ImageProvider? imageForPlace(Place? place) {
-  final url = place?.imageUrl;
+  if (place == null) return null;
+  final asset = placePhotoAsset(place.id, card: true);
+  if (asset != null) return AssetImage(asset);
+  final url = place.imageUrl;
   return url == null || url.isEmpty ? null : CachedNetworkImageProvider(url);
 }
 
