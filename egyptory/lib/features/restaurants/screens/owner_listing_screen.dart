@@ -494,7 +494,7 @@ class _OwnerListingScreenState extends State<OwnerListingScreen> {
               SectionTitle(selected.nameEn),
               ArabicText(selected.nameAr),
               if (cityName != null || selected.cuisine != null)
-                Text([?cityName, ?selected.cuisine].join(' ? ')),
+                Text([?cityName, ?selected.cuisine].join(' · ')),
               if (selected.phone case final phone?) Text(phone),
               if (selected.descriptionEn case final description?)
                 Text(description),
